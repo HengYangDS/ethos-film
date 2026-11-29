@@ -281,11 +281,18 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       Each changed label stands inside the frame, clear of every other text, on the timelines the
       engine derives from the edited scripts; the 26 picture tests pass, and the check finds nothing
       in any question.
-- [ ] 6.8 Declare both Chinese font subsets in `[[picture.subsets]]` with the whole font pinned as
+- [x] 6.8 Declare both Chinese font subsets in `[[picture.subsets]]` with the whole font pinned as
       the Change `cut-a-films-font-subsets` gives it, run `filmkit supply`, then `filmkit subset`,
-      once tasks 6.3, 6.4 and 6.7 have set the characters the film draws. Done when
+      once tasks 6.3 and 6.7 have set the characters the film draws (task 6.4 reads English
+      caption lines, which divide their thoughts and add no character). Done when
       `filmkit check --read-only` finds nothing under `subsets`; waits on task 2.1.1, and tasks 8.1
-      and 9.2 are done only after it (design decision 3).
+      and 9.2 are done only after it (design decision 3). Each subset names its weight of Noto
+      Sans CJK SC 2.004 at the release tag. The supply is task 2.5's, which ran before the subsets
+      were declared and so fetched no font; the lane fetches both whole fonts with its next
+      `filmkit supply`. The cut ran in the builder's clone, whose supply holds both whole fonts at
+      their pinned SHA-256, and reproduces from them. It added the 13 characters
+      举仅但向尚析添竟继足较送馈 and dropped 14 the film no longer draws, 643 mapped in each weight.
+      The check finds nothing.
 
 ## 7. Voices and narration
 
