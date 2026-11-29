@@ -6,10 +6,7 @@ import tomllib
 from pathlib import Path
 
 import filmkit
-import filmkit.film as film
-import filmkit.repository as repository
-from filmkit.production import CODES, Edition
-from filmkit.review.listening_plan import listening_plan
+import filmkit.api as api
 
 # Han characters and CJK or full-width punctuation.
 CHINESE = re.compile(r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]")
@@ -18,12 +15,12 @@ ENGINE_SOURCE = re.compile(r"^https://github\.com/HengYangDS/filmkit\?tag=v([^#]
 
 
 def test_the_declaration_loads_with_both_editions():
-    assert film.load(repository.ROOT) == film.FILM
-    assert tuple(film.FILM.editions) == CODES
+    assert api.editions() == ("zh", "en")
+    assert tuple(api.film().editions) == api.editions()
 
 
 def test_the_engine_is_the_release_the_lock_pins():
-    lock = tomllib.loads((repository.ROOT / "uv.lock").read_text())
+    lock = tomllib.loads((api.ROOT / "uv.lock").read_text())
     [engine] = [package for package in lock["package"] if package["name"] == "filmkit"]
     tag = ENGINE_SOURCE.match(engine["source"]["git"])
     assert tag is not None, engine["source"]
@@ -32,27 +29,15 @@ def test_the_engine_is_the_release_the_lock_pins():
     assert "site-packages" in Path(filmkit.__path__[0]).parts
 
 
-def test_each_narration_mirror_holds_its_script_segments():
-    for code in CODES:
-        segments = repository.read(Edition(code).script)["segments"]
-        mirror = (repository.ROOT / Edition(code).mirror).read_text()
-        assert mirror == "\n\n".join(segment["text"] for segment in segments) + "\n"
-
-
-def test_the_listening_plan_derives_from_the_current_scripts(tmp_path):
-    # The readings key each English heteronym by its offset, so an edit that moves one refuses.
-    derived = listening_plan(tmp_path / "listening-plan.json")
-    assert all(derived["occurrences"][code] for code in CODES)
-
-
 def test_each_edition_declares_the_summary_its_player_shows():
-    assert CHINESE.search(film.FILM.editions["zh"].summary) is not None
-    assert film.FILM.editions["en"].summary
-    assert CHINESE.search(film.FILM.editions["en"].summary) is None
+    editions = api.film().editions
+    assert CHINESE.search(editions["zh"].summary) is not None
+    assert editions["en"].summary
+    assert CHINESE.search(editions["en"].summary) is None
 
 
 def test_the_declaration_holds_the_palette_of_the_players():
-    assert film.FILM.player.model_dump() == {
+    assert api.film().player.model_dump() == {
         "background": "#0E1B20",
         "text": "#F6F1E8",
         "muted": "#C8CED0",
@@ -63,5 +48,5 @@ def test_the_declaration_holds_the_palette_of_the_players():
 
 def test_no_edition_holds_a_player_of_its_own():
     # The engine renders each edition's player from the declaration.
-    for code in CODES:
-        assert not (repository.ROOT / Edition(code).sources / "player.html").exists()
+    for code in api.editions():
+        assert not (api.ROOT / api.Edition(code).places.folder / "player.html").exists()

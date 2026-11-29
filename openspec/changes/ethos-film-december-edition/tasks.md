@@ -157,8 +157,10 @@ text.
 - [ ] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
       and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
       its test entry, delete the test of the removed timeline library, and read the release record
-      at `content/release.json`. Done when `mise run check` passes and `system/gates.toml` names no
-      `narration-mirrors`.
+      at `content/release.json`, holding the format policy's carriers to `[release] sources` and
+      leaving the comparison with the record to `filmkit verify --release` (design decision 17);
+      pass each edition's code to `typeset(text, code)`. Done when `mise run check` passes and
+      `system/gates.toml` names no `narration-mirrors`.
 - [ ] 4.5 Bring `README.md`, `CONTRIBUTING.md` and `NOTICE` to the edition: the runtime that follows
       the narration, FFmpeg with libx264, the verbs, the delivery folder, the native canvas, the
       release pages of design decision 11 in place of the sentence that all four films of each

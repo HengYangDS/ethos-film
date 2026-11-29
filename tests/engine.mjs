@@ -1,9 +1,9 @@
-/** The installed filmkit release, as uv.lock pins it: the tests import its Node modules from where uv installed it. */
+/** The engine's test entry, `filmkit.api.TEST_ENTRY`, of the release uv.lock pins: the film's tests import the
+ * composition, the film's own modules and the derived timeline from it alone. */
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const PACKAGE = execFileSync(
+const ENTRY = execFileSync(
   "uv",
   [
     "run",
@@ -11,11 +11,14 @@ const PACKAGE = execFileSync(
     "--offline",
     "--no-sync",
     "python",
+    "-I",
+    "-B",
     "-c",
-    "import filmkit, pathlib; print(pathlib.Path(filmkit.__file__).parent)",
+    "from filmkit import api; print(api.TEST_ENTRY)",
   ],
   { encoding: "utf8" },
 ).trim();
 
-/** The URL of one of the engine's modules, from its path below the package. */
-export const engineModule = (path) => pathToFileURL(join(PACKAGE, path)).href;
+export const { derivedTimeline, openComposition, openModules } = await import(
+  pathToFileURL(ENTRY).href
+);

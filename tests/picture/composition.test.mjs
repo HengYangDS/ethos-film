@@ -1,8 +1,8 @@
-/** This film's composition on the installed engine's headless runtime: film.js as staging inlines it, the tracked
- * bundle of the modules under picture/film/. The engine's own tools are tested in filmkit. */
+/** This film's composition on the installed engine's headless runtime, opened through the engine's test entry: film.js
+ * as staging inlines it, the tracked bundle of the modules under picture/film/. The engine's own tools are tested in
+ * filmkit. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import vm from "node:vm";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -10,15 +10,10 @@ import { fileURLToPath } from "node:url";
 import { transformSync } from "esbuild";
 
 import { bundle } from "../../picture/bundle.mjs";
-import { engineModule } from "../engine.mjs";
-import { authoredTimeline, emptySpeech, scenesThatPaint } from "./page.mjs";
-
-const { canvasStandIn, openComposition } = await import(
-  engineModule("picture/headless-composition.mjs")
-);
+import { openComposition } from "../engine.mjs";
+import { emptySpeech, scenesThatPaint, timelineOf } from "./page.mjs";
 
 // Scripts run in a context keep their file name, so coverage attributes them to their sources.
-const ENGINE = fileURLToPath(new URL("../../node_modules/gsap/dist/gsap.min.js", import.meta.url));
 const COMPOSITION = fileURLToPath(new URL("../../picture/film.js", import.meta.url));
 
 // The composition that release 2.0.0 was rendered and reviewed from. Its bytes are bound by the reviews and the release
@@ -42,23 +37,23 @@ test("picture/film.js is the bundle of the modules under picture/film/", async (
 });
 
 for (const code of ["zh", "en"]) {
-  test(`${code} bundle paints every authored scene and its credits`, async () => {
-    const film = await authoredTimeline(code),
-      composition = openComposition(film);
+  test(`${code} bundle paints every authored scene and its credits`, () => {
+    const film = timelineOf(code),
+      composition = openComposition(code, film);
     assert.equal(scenesThatPaint(composition, film).size, film.segments.length);
     assert.ok(composition.render(film.duration - 1).texts.some((v) => v.text === "Yang HENG"));
   });
 
-  test(`${code} bundle never plays speech over an empty picture`, async () => {
-    const film = await authoredTimeline(code);
-    assert.deepEqual(emptySpeech(openComposition(film), film), []);
+  test(`${code} bundle never plays speech over an empty picture`, () => {
+    const film = timelineOf(code);
+    assert.deepEqual(emptySpeech(openComposition(code, film), film), []);
   });
 }
 
 test("every paint of a scene is traced to its line of film.js, however deep its helpers", async () => {
-  const film = await authoredTimeline("en"),
+  const film = timelineOf("en"),
     origins = [];
-  const composition = openComposition(film);
+  const composition = openComposition("en", film);
   // Scene 01 sets its term row through helpers nested more deeply than V8's default ten frames.
   const scene = film.segments.find((v) => v.id === "01");
   for (const q of [0.15, 0.5])
@@ -83,9 +78,9 @@ test("every paint of a scene is traced to its line of film.js, however deep its 
   assert.ok(outside.every((origin) => origin === null || !sceneCode(origin)));
 });
 
-test("the film's own camera frames each scene", async () => {
-  const film = await authoredTimeline("zh"),
-    composition = openComposition(film);
+test("the film's own camera frames each scene", () => {
+  const film = timelineOf("zh"),
+    composition = openComposition("zh", film);
   for (const segment of film.segments) {
     const camera = composition.camera(segment, (segment.start + segment.end) / 2);
     assert.ok(camera.k >= 1 && camera.k < 1.1, segment.id);
@@ -94,36 +89,10 @@ test("the film's own camera frames each scene", async () => {
   assert.match(composition.palette.ground, /^#[0-9A-F]{6}$/i);
 });
 
-test("the pinned timeline engine seeks a paused timeline as the composition drives it", async () => {
-  const scope = { console, setTimeout, clearTimeout };
-  vm.createContext(scope);
-  vm.runInContext(await readFile(ENGINE, "utf8"), scope, { filename: ENGINE });
-  const { gsap } = scope.window;
-  assert.equal(gsap.version, "3.15.1");
-  const playhead = { time: 0 };
-  const timeline = gsap.timeline({ paused: true });
-  timeline.to(playhead, { time: 900, duration: 900, ease: "none" }, 0);
-  timeline.seek(50);
-  assert.equal(playhead.time, 50);
-  timeline.kill();
-  gsap.ticker.sleep();
-});
-
-async function wrapInComposition(film) {
-  const window = { FILM: film },
-    ctx = canvasStandIn(() => {}),
-    elements = { picture: { getContext: () => ctx }, film: { dataset: { width: "1920" } } };
-  const context = vm.createContext({
-    window,
-    document: { getElementById: (id) => elements[id] },
-  });
-  vm.runInContext(await readFile(COMPOSITION, "utf8"), context, { filename: COMPOSITION });
-  return (v, width, size) =>
-    vm.runInContext(`wrapName(${JSON.stringify(v)}, ${width}, ${size})`, context);
-}
-
-test("a Chinese name breaks only after a list or clause mark, and keeps every character", async () => {
-  const wrapName = await wrapInComposition(await authoredTimeline("zh"));
+test("a Chinese name breaks only after a list or clause mark, and keeps every character", () => {
+  const composition = openComposition("zh", timelineOf("zh"));
+  const wrapName = (v, width, size) =>
+    composition.evaluate(`wrapName(${JSON.stringify(v)}, ${width}, ${size})`);
   const joint = /[、，。；：,]$/u;
   for (const [v, width] of [
     ["代码、数据和实际使用，一次次给出的答案", 300],

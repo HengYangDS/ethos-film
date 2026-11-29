@@ -369,6 +369,21 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
     by the maintainer under D-28: the requirement and task 7.3 judge each pause as the assembly
     designs it from the declared policy, and keep native articulation and no time-stretching.
     Applies to: task 7.3; the requirement "The narration keeps an unhurried pace".
+17. **The film's tests leave the release comparison to `filmkit verify --release` and hold the
+    format policy to the declaration's film-bound sources.** Rests on: the film's test that its
+    film-bound sources hold the bytes the release record states, which holds only from a release
+    to the next edition's first change of a source: it failed through the 2.0.0 lane, and in this
+    one from task 2.2 on, since `content/release.json` stays 2.0.1's record until
+    `filmkit release` writes 2.1.0's; `filmkit verify --release`, which refuses a comparison when
+    a film-bound source differs from the record (`src/filmkit/delivery/reproduction.py:1-8` at
+    `v0.39.0`), run by the gate `film-reproduction` (task 4.2); and the declaration's
+    `[release] sources`, the film-bound sources `filmkit release` records
+    (`src/filmkit/film.py:555-559` at `v0.39.0`), which task 3.3 declares. Chosen by the
+    maintainer on 29 November 2026: one owner for the release comparison,
+    `filmkit verify --release`, so the film's own test of it is deleted; the declaration as the
+    one source of the film-bound sources, to which a test holds the format policy's immutable
+    carriers; and a test that `filmkit.api.release()` reads the record at `content/release.json`,
+    where filmkit 0.39.0 keeps it (decision 2). Applies to: tasks 3.3, 4.4.
 
 ## Risks / Trade-offs
 

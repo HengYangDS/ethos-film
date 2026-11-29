@@ -28,6 +28,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
 - The declaration states the row floor the frame audit reads, 1.5 em, and the film-bound sources
   that filmkit release records; the comment over its capture says what the capture decides under a
   native canvas.
+- The film's tests reach the engine through `filmkit.api` and its Node test entry alone, and draw
+  the picture over the timeline the engine derives from each script. The narration-mirror test,
+  the listening-plan test and the test of the removed timeline library go, and with them the gate
+  film-checks' dimension narration-mirrors. The font test sets each script's text in the marks of
+  its edition's language, `typeset(text, code)`. The release tests read the record at
+  content/release.json and hold the format policy's immutable carriers to the declaration's
+  film-bound sources; filmkit verify --release compares the sources with the record.
 - The review prompt cites the formal register, names each edition's files through the fields that
   filmkit fills for every edition, and judges each sentence at each level by what the level asks
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole
