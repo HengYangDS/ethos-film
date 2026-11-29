@@ -44,7 +44,7 @@ const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2,
  * line. */
 const STEPS = [80, 130, 180, 230, 280],
   STEP_R = 12;
-const stepsName = () => L("下一步都不一样", "A different next step");
+const stepsName = () => L("下一步都不同", "A different next step");
 /* How far right of the stack's right edge the staircase and its heading reach. */
 const stepsReach = () => Math.max(STEPS.at(-1) + STEP_R, STEPS[0] - STEP_R + measure(stepsName()));
 /* Where the stack stands once its steps stand beside it: the stack, the steps and their headings centred together on
@@ -55,7 +55,7 @@ const separateX = () => 960 - (PLANE_W + stepsReach()) / 2;
 export const outcomeNames = () => L(["通过", "拦下", "未知"], ["Pass", "Block", "Unknown"]);
 export const outcomeQuals = () =>
   L(
-    [["允许动手"], ["有冲突、明确失败或警告"], ["缺了，或者没法核实"]],
+    [["允许动手"], ["有冲突、明确失败或警告"], ["缺了，或者无法核实"]],
     [
       ["lets work go ahead"],
       ["a conflict, explicit failure or warning"],
@@ -283,7 +283,7 @@ export function outcomesStage(s, t, c, g) {
   });
   // Without a result nobody can say whether there is a problem: the question stands open under the stack in the
   // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack.
-  const open = L("有没有问题", "Whether there is a problem"),
+  const open = L("是否有问题", "Whether there is a problem"),
     openY = top + 5 * PLANE_STEP + 18,
     openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
     asked = g * named(t, c.anyProblem);
@@ -319,7 +319,7 @@ export function refusedStage(s, t, c, g) {
   cross(x + PLANE_W - 36, sy + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
   beats(t, x + PLANE_W - 36, sy + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
   nameText(
-    L("多一样要记着的东西", "One more thing to keep track of"),
+    L("多一样要记住的东西", "One more thing to keep track of"),
     x + PLANE_W / 2,
     sy + PLANE_H + NAME_GAP,
     {

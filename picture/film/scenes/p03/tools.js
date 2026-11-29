@@ -267,7 +267,7 @@ export function stageSystems(t, a, c) {
   const KX = 960,
     KY = 480,
     KR = 40,
-    // Each place holds its longest name with room to spare: the Chinese 运行那些 Agent 的应用 and the English "Apps your
+    // Each place holds its longest name with room to spare: the Chinese 运行那些 Agent 的应用 and the English "Apps their
     // Agents run in".
     W = L(370, 400),
     H = 84,
@@ -282,7 +282,7 @@ export function stageSystems(t, a, c) {
     joined = a * ramp(t, c.connect - 0.15, 0.4);
   // The places and their heading arrive a third of a second ahead of the heading's words, within its clause.
   const places = a * ramp(t, c.systems - 0.45, 0.4);
-  nameText(L("原有的系统", "The systems you already have"), KX, 290, { alpha: places });
+  nameText(L("原有的系统", "The systems adopters already have"), KX, 290, { alpha: places });
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
   nameText("ETHOS", KX, KY - KR - NAME_GAP, { valign: "bottom", alpha: a * named(t, c.sCut) });
   stroke(() => spots.forEach(([x, y]) => ctx.roundRect(x - W / 2, y - H / 2, W, H, 14)), {
@@ -294,7 +294,12 @@ export function stageSystems(t, a, c) {
     nameText(
       L(
         ["描述业务用的模型", "持续集成", "运行那些 Agent 的应用", "问题跟踪系统"],
-        ["Model of your business", "Automated checks", "Apps your Agents run in", "Issue tracker"],
+        [
+          "Model of their business",
+          "Automated checks",
+          "Apps their Agents run in",
+          "Issue tracker",
+        ],
       )[i],
       x,
       y,
@@ -317,7 +322,7 @@ export function stageSystems(t, a, c) {
   terminalIcon(KX - 90, 560, 180, 76, { alpha: machine });
   termRow(
     t,
-    [L("自己的机器", "Your own machine")],
+    [L("自己的机器", "Adopters' own machines")],
     [c.machine],
     [L("不依赖哪一家平台", "without depending on any one vendor")],
     [c.vendor],

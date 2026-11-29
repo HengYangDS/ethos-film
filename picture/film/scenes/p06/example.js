@@ -40,7 +40,7 @@ const AX = 440,
  * dashboard under the row, is balanced on the content centre. */
 const DROP = 60;
 const agentName = () => L("另一个 Agent", "A second Agent"),
-  movedName = () => L("往前走了", "Moved on");
+  movedName = () => L("向前推进", "Moved on");
 
 /* The example stands centred on what it shows, as one group. Its left edge is the second Agent's name; its right edge
  * is the branch while the Agent's view builds, then the branch's real head and what is said of it once someone else
@@ -56,11 +56,11 @@ function exampleShift(t, c) {
 
 /* The example's context, the pipeline of part 04: centred by itself while it is the whole picture, at `alone` in the
  * example's frame; large at the right once the second Agent is introduced, gliding there on the Agent's words; then
- * small at the top as the Agent's view builds, named as the example. Its points run the way that first glide carries
- * them, from the frame's centre to its place at the right, so their clock gives its pace up to that glide's and none
- * is seen faster than a glide (632 px/s); the clock keeps what it gave up through the stages that follow, so the
- * points never jump at a cut. */
-const contextName = () => L("例子", "The example");
+ * small at the top as the Agent's view builds, named as part 04 names it. Its points run the way that first glide
+ * carries them, from the frame's centre to its place at the right, so their clock gives its pace up to that glide's
+ * and none is seen faster than a glide (632 px/s); the clock keeps what it gave up through the stages that follow, so
+ * the points never jump at a cut. */
+const contextName = () => L("行情数据管线", "Market-data pipeline");
 /* The pipeline at `settle` of its way to the top from `x`, drawn with `marks`, and where its name stands: above the
  * large pipeline, sliding to its left as it settles at the top, over the pipeline as it shrinks away under it. */
 function contextAt(x, settle, marks = { alpha: 0 }) {
@@ -69,8 +69,8 @@ function contextAt(x, settle, marks = { alpha: 0 }) {
   return [mix(m.runX, m.feedX - 34 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
 }
 /* The way that times the context's settling: its name travels furthest, and fastest early on, where it leaves the
- * pipeline's top while the pipeline still shrinks under it, so the glide is timed by that stretch (pacedWay). Timed by
- * about 410 px, the name moved at up to 507 px/s in Chinese and 553 in English. */
+ * pipeline's top while the pipeline still shrinks under it, so the glide is timed by that stretch (pacedWay). Read
+ * every 1/60 s on the timelines derived before narration, its centre moves at up to 449 px/s in either edition. */
 const contextWay = () =>
   pacedWay((settle) => {
     const [x, y] = contextAt(1110, settle);
@@ -253,7 +253,7 @@ export function checkStage(s, t, c, g) {
   ring(mix(HEAD, NEW, moving), Y, 18, { color: P.ink, alpha: look, width: 2.5 });
   nameText(movedName(), NEW, ROW_NAMES, {
     valign: "top",
-    alpha: g * named(t, cueFrom(s, "往前走了", "moved on", c.movedOn)),
+    alpha: g * named(t, cueFrom(s, "向前推进", "moved on", c.movedOn)),
   });
   // Nothing is written: a stop at the gate.
   const stop = g * named(t, c.nothing);
@@ -346,22 +346,25 @@ export function oneStepStage(s, t, c, g) {
   ctx.restore();
 }
 
-/* 06.2 Several platforms, each recorded as it is: a version is pushed to three platforms, which succeed, fail or are
- * still pending, each named on its words; all three are recorded, and one joint outcome is refused under the
- * platforms. The names at the two ends of the fan share one line under the deeper end, the record; until the record
- * arrives, the version's name hangs one gap under its tag. The version and the platforms stand centred together, and
- * glide left as the record joins them, from its first frame, so the fan stands centred whole. */
+/* 06.2 Several platforms, each recorded as it is: a version is pushed to four platforms, which succeed, fail, have an
+ * unknown result or are still pending, each named on its words; all four are recorded, and one joint outcome is
+ * refused under the platforms. The names at the two ends of the fan share one line under the deeper end, the record;
+ * until the record arrives, the version's name hangs one gap under its tag. The version and the platforms stand
+ * centred together, and glide left as the record joins them, from its first frame, so the fan stands centred whole. */
 export function platformsStage(s, t, c, g) {
   // The platforms centre on the middle of the fan, between the version and the record.
   const VX = 540,
     LX = 1420,
     PW = 330,
     PX = (VX + LX) / 2 - PW / 2,
-    // The three platforms fan out about the example's axis, the middle one on it, so its links run straight.
-    ys = [Y - 130, Y, Y + 130],
-    states = ["pass", "block", "none"],
-    names = L(["成功", "失败", "还没推"], ["Succeeded", "Failed", "Still pending"]),
-    ats = [c.succeeded, c.failed, c.pending],
+    // The four platforms fan out evenly about the example's axis.
+    ys = [Y - 165, Y - 55, Y + 55, Y + 165],
+    states = ["pass", "block", "unknown", "none"],
+    names = L(
+      ["成功", "失败", "结果未知", "还没推送"],
+      ["Succeeded", "Failed", "Result is unknown", "Still pending"],
+    ),
+    ats = [c.succeeded, c.failed, c.unknown, c.pending],
     ends = rowNameTop([Y + 26, Y + 65]),
     versionName = L("一个版本", "A version"),
     recordName = L("照实记下", "All recorded"),
@@ -414,7 +417,7 @@ export function platformsStage(s, t, c, g) {
   rejectedName(
     L("要么都成功，要么都失败", "All succeed or fail together"),
     PX + PW / 2,
-    ys[2] + 30 + 70,
+    ys[3] + 30 + 70,
     {
       alpha: g * named(t, c.together),
       mark: ramp(t, c.together + 0.35, 0.35),

@@ -73,7 +73,7 @@ export function lane(s, t, a) {
     ["持有到什么时候", "until when"],
     ["受版本管理的文件", "file under version control"],
     ["再查一次", "checks once more"],
-    ["能不能写", "whether the write may go ahead"],
+    ["能否写入", "whether the write may go ahead"],
   ]);
   const ats = [reqAt, changeAt, laneAt, checkAt, fileAt],
     lists = [

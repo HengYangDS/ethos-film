@@ -469,7 +469,7 @@ export function notAuthorityStage(s, t, c, g) {
   const over = g * named(t, c.overwrite);
   cross(b.end, b.by, 14, { color: P.ink, alpha: over, width: 3 });
   // The English sets what is overwritten as the name's qualifier: on one line the name would reach the boundary.
-  const overwrite = L(["覆盖掉别人的工作"], ["Overwrite"]),
+  const overwrite = L(["覆盖别人的工作"], ["Overwrite"]),
     whose = L([], ["someone else's work"]);
   termRow(
     t,

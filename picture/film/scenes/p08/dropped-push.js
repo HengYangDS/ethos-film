@@ -13,8 +13,7 @@
 
 import { flowClock, link } from "../../drawing/links.js";
 import { dot, measure, ring } from "../../drawing/strokes.js";
-import { cross } from "../../drawing/symbols.js";
-import { askIcon } from "../../drawing/workspace.js";
+import { cross, stopSign } from "../../drawing/symbols.js";
 import { named } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
@@ -49,18 +48,19 @@ export function droppedPush(s, t, a) {
   if (a <= 0) return;
   const [nameAt, dropAt, againAt, landedAt, writeAt, noteAt, afterAt, stillAt, writtenAt, nextAt] =
     cues(s, [
-      ["要是推到一半断了线", "the connection drops"],
-      ["断了线", "drops"],
-      ["顺手再推一遍", "Just push again"],
-      ["也许已经成了", "may already have landed"],
+      ["推送到一半断线", "the connection drops"],
+      ["断线", "drops"],
+      ["直接再推送", "simply pushing again"],
+      ["也许已经成功", "may already have succeeded"],
       ["耗时的写入", "a long write"],
       ["先记下要做什么", "first notes"],
       ["之后说清楚", "afterwards reports"],
-      ["还在不在写", "whether it is still running"],
-      ["写进去没有", "whether anything was written"],
+      ["是否仍在运行", "whether it is still running"],
+      ["是否已经写入", "whether anything was written"],
       ["下一步做什么才安全", "the one safe next action"],
     ]);
   const whatAt = cueFrom(s, "要做什么", "what it is about to do", noteAt),
+    unsafeAt = cueFrom(s, "并不安全", "is not safe", againAt),
     firstAt = cueFrom(s, "上一次", "The first push", againAt);
   const dropped = ramp(t, dropAt - 0.1, 0.4),
     wx = mix(FROM, STOP, glideShare(t, nameAt, STOP - FROM, 0.9)),
@@ -80,7 +80,7 @@ export function droppedPush(s, t, a) {
   railFlow(t, X0, STOP, { alpha: a * (1 - dropped) });
   cross(CUT, RAIL_Y, 22, { color: P.ink, alpha: a * dropped, width: 3.5 });
   work(wx, RAIL_Y, a);
-  nameText(L("推到一半，断了线", "The connection drops"), CUT, below, {
+  nameText(L("推送到一半，断线", "The connection drops"), CUT, below, {
     valign: "top",
     alpha: a * named(t, nameAt),
   });
@@ -91,7 +91,8 @@ export function droppedPush(s, t, a) {
   platforms(PX, [RAIL_Y], { alpha: first, w: PLATFORM[0], h: PLATFORM[1] });
   nameText(L("上一次", "The first push"), PX, below, { valign: "top", alpha: first });
   verdictMark("unknown", PX, RAIL_Y + 13, 15, { alpha: a * named(t, landedAt) });
-  // The second push, in doubt: it leaves the work and stops at a question, drawing on at most 820 px/s.
+  // The second push, not safe: it leaves the work and stops at a stop sign that arrives on the words that say so,
+  // drawing on at most 820 px/s.
   const again = a * named(t, againAt);
   link(STOP, RAIL_Y - 26, ASK[0] - ASK_R - 8, ASK[1], {
     route: "vh",
@@ -105,8 +106,8 @@ export function droppedPush(s, t, a) {
     dash: [8, 9],
     end: false,
   });
-  askIcon(ASK[0], ASK[1], ASK_R, { alpha: a * named(t, againAt + 0.35), color: P.ink });
-  nameText(L("再推一遍？", "Push again?"), ASK[0], ASK[1] - ASK_R - NAME_GAP, {
+  stopSign(ASK[0], ASK[1], ASK_R, { alpha: a * named(t, unsafeAt), color: P.ink });
+  nameText(L("直接再推送", "Pushing again"), ASK[0], ASK[1] - ASK_R - NAME_GAP, {
     valign: "bottom",
     alpha: again,
   });
@@ -136,8 +137,8 @@ export function droppedPush(s, t, a) {
   // each joining on its own words.
   const report = a * named(t, afterAt),
     reports = [
-      L("还在不在写", "whether it is still running"),
-      L("写进去没有", "whether anything was written"),
+      L("是否仍在运行", "whether it is still running"),
+      L("是否已经写入", "whether anything was written"),
     ];
   link(REPORT_X, ROW_Y - DOC[1] / 2 - 10, REPORT_X, RAIL_Y + 6, {
     alpha: report,

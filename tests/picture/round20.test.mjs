@@ -23,8 +23,8 @@ for (const code of ["zh", "en"]) {
     const film = timelineOf(code),
       composition = openComposition(code, film),
       segment = film.segments.find((v) => v.id === "03");
-    const from = startOf(segment, code === "zh" ? "弄清一个问题" : "a problem", code) - 1,
-      to = startOf(segment, code === "zh" ? "用起来到底怎么样" : "in use", code) + 1.5;
+    const from = startOf(segment, code === "zh" ? "理解一个问题" : "a problem", code) - 1,
+      to = startOf(segment, code === "zh" ? "在使用中的效果" : "in use", code) + 1.5;
     /* The ink of the scene's longest row of level strokes, the path's line, in px. */
     const lineInk = (t) => {
       const rows = new Map();

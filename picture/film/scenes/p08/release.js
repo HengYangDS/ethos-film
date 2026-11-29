@@ -196,7 +196,7 @@ export function liveUse(s, t, a) {
   if (a <= 0) return;
   const [liveAt, worksAt, benefitAt, useAt, versionAt, envAt, baseAt, periodAt] = cues(s, [
     ["版本上线", "the version is live"],
-    ["管不管用", "whether it works"],
+    ["是否有效", "whether it works"],
     ["实际效益", "actual benefit"],
     ["实际使用", "real use"],
     ["上线的那个版本", "the version that went live"],
@@ -236,7 +236,7 @@ export function liveUse(s, t, a) {
   link(UX, RAIL_Y - 30, UX, RAIL_Y - 10, { alpha: u, draw: { t, at: useAt + 0.05 } });
   nameText(L("实际使用", "Real use"), UX, NAMES, { alpha: u });
   askIcon(QX, QY, 30, { alpha: q, color: P.ink });
-  nameText(L("管不管用", "Whether it works"), QX, QY - 30 - NAME_GAP, {
+  nameText(L("是否有效", "Whether it works"), QX, QY - 30 - NAME_GAP, {
     valign: "bottom",
     alpha: q,
   });
@@ -285,9 +285,9 @@ export function overview(s, t, a) {
     ["从这里往后", "From here on"],
     ["设计要走通的一段路", "ETHOS is designed for"],
     ["它的文档也写明", "its own documents"],
-    ["换 Agent 接手", "the handover to another Agent"],
+    ["换 Agent 接手", "handover to another Agent"],
     ["断线再推", "the dropped push"],
-    ["都还没有完成验收", "has not yet completed acceptance"],
+    ["都还没有完成验收", "has not yet passed acceptance"],
   ]);
   const h = a * named(t, handoverAt),
     dp = a * named(t, droppedAt),
@@ -329,7 +329,7 @@ export function overview(s, t, a) {
     },
   );
   const hb = nameText(
-    L("换 Agent 接手那一段", "The handover to another Agent"),
+    L("换 Agent 接手那一段", "Handover to another Agent"),
     (B[0] + B[1]) / 2,
     RAIL_Y + 30,
     {
@@ -337,7 +337,7 @@ export function overview(s, t, a) {
       alpha: h,
     },
   );
-  const eb = nameText(L("断线再推那一段", "The dropped push"), (E[0] + E[1]) / 2, RAIL_Y + 30, {
+  const eb = nameText(L("断线再推送那一段", "The dropped push"), (E[0] + E[1]) / 2, RAIL_Y + 30, {
     valign: "top",
     alpha: dp,
   });

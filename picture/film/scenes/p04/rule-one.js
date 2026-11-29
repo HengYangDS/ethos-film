@@ -31,7 +31,7 @@ export function ruleOneHeading(t, c, g) {
       number: L("第一条准则", "Rule one"),
       numberAt: c.first4,
       statement: L(
-        "用刚好够用的模型，留住原意",
+        "用恰好足够的模型，留住原意",
         "Preserve meaning with the smallest model that is enough",
       ),
       wrap: L(undefined, RULE_ONE_WRAP),
@@ -118,7 +118,7 @@ export function modelStage(s, t, c, g) {
   );
   termRow(
     t,
-    L(["刚好够用"], ["Just enough"]),
+    L(["恰好足够"], ["Just enough"]),
     [c.enough],
     L(["概念和结构"], ["concepts and structure"]),
     [c.concepts],
@@ -147,7 +147,7 @@ export function modelStage(s, t, c, g) {
     t,
     L(["小到装不下原意"], ["Too small"]),
     [c.small],
-    L(["半路丢掉"], ["the meaning is lost"]),
+    L(["半路丢失"], ["the meaning is lost"]),
     [c.lost],
     xs[0],
     under,
@@ -256,7 +256,7 @@ export function readersStage(s, t, c, g) {
   const bottom = ruleOneHeading(t, c, g);
   // The English readers' name is their noun, and its relative clause joins under it as a smaller gloss on its own
   // words, so no line ends on "who".
-  const readers = L(["后面接手的人和 Agent"], ["Everyone"]),
+  const readers = L(["后续接手的人和 Agent"], ["Everyone"]),
     readersQual = L([], ["who picks up the work"]),
     same = L("同一份", "The same thing"),
     term = L(["正式变更"], ["The Change"]),

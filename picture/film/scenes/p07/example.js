@@ -144,8 +144,8 @@ export function makings(s, t, a) {
     ["仓库自己声明的检查", "declared check"],
     ["去重这项义务", "the obligation to deduplicate"],
     ["正式变更里的任务清单", "the official Change's task list"],
-    ["接住了进度", "carries the progress"],
-    ["撤掉", "are retired"],
+    ["接管了进度", "carries the progress"],
+    ["撤除", "are retired"],
     ["以防万一", "just in case"],
   ]);
   // The makings step left as the words that bring the owners begin, so the declared check arrives clear of the script's
@@ -356,14 +356,14 @@ export const nameWidth = (v, width = Infinity, size = LABEL) =>
 export function ghost(s, t, a) {
   if (a <= 0) return;
   const [backAt, monthsAt, foundAt, resultAt, differAt, trustAt] = cues(s, [
-    ["这个脚本要是留着", "If the script stays"],
+    ["这个脚本如果留着", "If the script stays"],
     ["过几个月", "months later"],
-    ["又被人翻出来用", "someone may find it"],
-    ["它算出的结果", "its results"],
+    ["又被人找出来用", "someone may find it"],
+    ["脚本算出的结果", "its results"],
     ["不一样", "differ"],
     ["该信哪一个", "which to trust"],
   ]);
-  const FOUND = L("又被人翻出来用", "Someone"),
+  const FOUND = L("又被人找出来用", "Someone"),
     left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2),
     right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2),
     DX = 960 - (left + right) / 2,
@@ -411,12 +411,15 @@ export function ghost(s, t, a) {
     r2 = a * named(t, differAt),
     q = a * named(t, trustAt);
   resultCard(GX, RY, 3, { alpha: r1 });
-  nameText(L("它算出的结果", "Its results"), GX, RY + 60 + NAME_GAP, { valign: "top", alpha: r1 });
+  nameText(L("脚本算出的结果", "Its results"), GX, RY + 60 + NAME_GAP, {
+    valign: "top",
+    alpha: r1,
+  });
   resultCard(CX, RY, 4, { alpha: r2 });
   nameText(L("不一样", "The check's results"), CX, RY + 60 + NAME_GAP, {
     valign: "top",
     alpha: r2,
   });
   askIcon(QX, RY - 6, 30, { alpha: q, color: P.ink });
-  nameText(L("该信哪一个", "Which to trust?"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
+  nameText(L("该信哪一个", "Which to trust"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
 }

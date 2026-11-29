@@ -37,7 +37,7 @@ export function stageClaims(t, a, c) {
     claims = [c.everything, c.release, c.benefit2],
     own = ramp(t, c.ownPart - 0.15, 0.4);
   const evidenceNames = L(
-      ["本地跑通", "代码合进去", "部署成功"],
+      ["本地运行通过", "代码合并", "部署成功"],
       ["A run", "A merge", "A deployment"],
     ),
     evidenceQuals = L([[], [], []], [["passed on one machine"], [], []]),
@@ -119,7 +119,7 @@ export function stageTests(t, a, c) {
     cols = 8,
     rows = 4,
     writtenName = L("已经写好的那些测试", "The tests someone wrote"),
-    enoughName = L("这些测试够不够", "Whether those tests are enough"),
+    enoughName = L("这些测试是否足够", "Whether those tests are enough"),
     reachLeft = (cols * S) / 2 + NAME_GAP + measure(writtenName),
     reachRight = Math.max((cols * S) / 2, claimWidth() / 2 + CLAIM_DATUM, measure(enoughName) / 2),
     dx = glideSteps(t, 0, [[c.written, centring(960 - reachLeft, 960 + reachRight)]]),

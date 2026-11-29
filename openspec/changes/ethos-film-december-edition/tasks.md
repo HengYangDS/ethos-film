@@ -263,7 +263,7 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       (`0ee6fc43…`) and `owner-approval.md` stand in that folder; the second table,
       `build/evidence/next-edition/sheets-runtime-wording.toml`, enters its two quoted entries, and
       each of the four texts differs from task 6.3's only in its first sentence, now those words.
-- [ ] 6.7 Bring the picture's cues, and its labels that quote changed words, to the approved words,
+- [x] 6.7 Bring the picture's cues, and its labels that quote changed words, to the approved words,
       as `proposal-2.md` lists them for D-9's sheet (about 150 cue or label changes) and the
       elegance proposals `2026-11-21-elegance/proposal.md` and `proposal-en.md` list them for
       D-17's, the fourth platform state that the approved 06.2 adds in both editions among them (a
@@ -272,7 +272,15 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       segment 07 and "Whether it can be trusted" twice in segment 09). Done when each label row
       reads as its sheet's bytes, the picture tests pass on the timelines the engine derives from
       the edited scripts, and `filmkit check --read-only` finds no anchor the picture reads unmarked
-      (0.30.0).
+      (0.30.0). 169 cues and labels in 28 modules follow the approved words, the four label rows
+      among them, and 06.2's fourth platform takes its cue and its place in both editions. Each
+      label changed takes its new words from the approved narration at its thought or from its
+      D-11 row; the English "A way back after a mistake" (09) stays as released, since the approved
+      09.3 gives this condition as a clause, "the result can be recovered after a mistake", not as
+      a short name like its two siblings ("Meaning found in one place", "Claim within its evidence").
+      Each changed label stands inside the frame, clear of every other text, on the timelines the
+      engine derives from the edited scripts; the 26 picture tests pass, and the check finds nothing
+      in any question.
 - [ ] 6.8 Declare both Chinese font subsets in `[[picture.subsets]]` with the whole font pinned as
       the Change `cut-a-films-font-subsets` gives it, run `filmkit supply`, then `filmkit subset`,
       once tasks 6.3, 6.4 and 6.7 have set the characters the film draws. Done when

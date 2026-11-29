@@ -40,7 +40,7 @@ export const planeNames = () =>
     ],
   );
 export const planeQualifier = () =>
-  L(["可以在本地接着往下走"], ["the work may move forward locally"]);
+  L(["可以在本地继续推进"], ["the work may move forward locally"]);
 /* A state at the right of a plane: pass a check, unknown a question mark, and nothing yet an empty dashed ring. */
 export function planeState(kind, x, y, alpha) {
   if (kind === "none") ring(x, y, 15, { color: P.line, alpha, width: 2, dash: [5, 6] });
@@ -145,7 +145,7 @@ export function apartStage(s, t, c, g) {
   const ats = [c.local + 0.35, c.ci, c.release, c.use, c.benefit],
     stateAts = [c.passed, c.noResult, c.release, c.use, c.noObs],
     x = 960 - PLANE_W / 2;
-  termRow(t, [rule], [c.first2], L(["拆开来看"], ["taken apart"]), [c.apart], px, under, {
+  termRow(t, [rule], [c.first2], L(["拆开分析"], ["taken apart"]), [c.apart], px, under, {
     alpha: g,
     align: "center",
   });

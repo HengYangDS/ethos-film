@@ -119,7 +119,7 @@ const PILE_WRAP = 460;
 function burden(s, t, a) {
   if (a <= 0) return;
   const [goneAt, govAt, burdenAt] = cues(s, [
-    ["已经没有义务的机制", "the ones whose obligation is gone"],
+    ["已经没有义务的机制", "mechanisms whose obligation is gone"],
     ["治理本身", "governance itself"],
     ["治理本身就成了负担", "becomes the burden"],
   ]);
@@ -173,13 +173,13 @@ function burden(s, t, a) {
 
 scenes["07"] = function (s, t) {
   const [ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
-    ["这个脚本要是留着", "If the script stays"],
+    ["这个脚本如果留着", "If the script stays"],
     ["这就是第四条准则", "That is rule four"],
     ["ETHOS 判断", "ETHOS judges"],
     ["换上的新做法", "A replacement"],
     ["一项正式变更", "An official Change"],
     ["每个机制", "Every mechanism"],
-    ["已经没有义务的机制", "Keep the ones"],
+    ["已经没有义务的机制", "If mechanisms whose obligation"],
   ]);
   // One stage per idea, each cut in on its first words: the example's two (07.1, 07.2), the rule (07.3), its three
   // consequences (07.4) and the burden of mechanisms kept (07.5).

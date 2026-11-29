@@ -302,7 +302,7 @@ export function stageLifetimes(t, a, c) {
         [L("刚观察到的事实", "Fresh facts")],
         [c.facts],
         // A part that waits for the next one holds no trailing mark: the mark comes with the words after it.
-        L(["每次都重新去看", "，从不存下来"], ["observed again every time", ", never stored"]),
+        L(["每次都重新观察", "，从不存下来"], ["observed again every time", ", never stored"]),
         [c.again, c.never],
       ],
       [
@@ -313,16 +313,11 @@ export function stageLifetimes(t, a, c) {
       ],
     ],
     termTops = rows.map(([term, , qual], i) => ys[i] - 14 - termRowLayout(term, qual, 640).height);
-  nameText(
-    L("寿命不一样", "Different lengths of time"),
-    X0,
-    termTops[0] - labelSize(LABEL) * LEADING,
-    {
-      align: "left",
-      valign: "bottom",
-      alpha: a * named(t, L(c.lifetimes - 0.25, c.lifetimes)),
-    },
-  );
+  nameText(L("寿命不一样", "A different lifetime"), X0, termTops[0] - labelSize(LABEL) * LEADING, {
+    align: "left",
+    valign: "bottom",
+    alpha: a * named(t, L(c.lifetimes - 0.25, c.lifetimes)),
+  });
   // A point runs along each row from the cut, while the voice speaks: the rows' time passing.
   ys.forEach((y, i) =>
     flowAlong(
@@ -526,7 +521,7 @@ export function stageScope(t, a, c) {
     align: "left",
     alpha: a * named(t, c.reader),
   });
-  nameText(L("回头去查", "Check it later"), RX, (RY - 34 + bottom) / 2, {
+  nameText(L("据此核查", "Check it later"), RX, (RY - 34 + bottom) / 2, {
     align: "left",
     alpha: a * named(t, c.later),
   });

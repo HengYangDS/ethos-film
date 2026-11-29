@@ -98,12 +98,12 @@ export function corrections(s, t, a) {
     ["原值", "an original value"],
     ["一次更正", "a single correction"],
     ["第二次更正", "the second correction"],
-    ["覆盖掉了", "overwrites the first"],
+    ["覆盖了", "overwrites the first"],
   ]);
   const LATER = L("几天后", "Days later"),
     VENDOR = L("厂商", "The vendor"),
     TWO = L("两次更正", "Two corrections"),
-    OVER = L("覆盖掉了", "Overwritten"),
+    OVER = L("覆盖了", "Overwritten"),
     left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2),
     before = Math.max(RUN + 110, FEED + 40 + measure(LATER)),
     after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER) / 2),
@@ -198,7 +198,7 @@ export function judgement(s, t, a) {
   if (a <= 0) return;
   const [peopleAt, backAt, threeAt, obsAt, obsSays, infAt, infSays, remAt, remSays] = cues(s, [
     ["负责观察的人", "The people watching the pipeline"],
-    ["把情况报了回来", "report this back"],
+    ["反馈了这一情况", "report this back"],
     ["分开判断", "judged separately"],
     ["观察到的，是", "The observation is"],
     ["第一次更正不见了", "the first correction has disappeared"],
@@ -213,7 +213,7 @@ export function judgement(s, t, a) {
     ["被否决", "rejecting"],
     ["依然存在", "the problem go away"],
   ]);
-  // The Chinese "要分开" first occurs in the rule's "三件事要分开判断", so it is taken after the remedy's words.
+  // The Chinese "要分开" opens the reason after the remedy's words, past the rule's "三件事分开判断", and is taken there.
   const apartAt = cueFrom(s, "要分开", "They stay apart", remSays);
   // The report stands on the centre line until the panels come, then rises to make room for them. The people stand on
   // the report's bottom line, so the row's names hang one gap under each of their marks on one baseline.

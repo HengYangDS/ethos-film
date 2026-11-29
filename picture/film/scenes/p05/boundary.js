@@ -38,10 +38,10 @@ const names = () => ({
   checks: L("核对证据的程序", "What checks it"),
   // The English breaks between two-word phrases, never leaving one word alone on a line (M5-23).
   identity: L("独立控制的账户", ["An independently", "controlled identity"]),
-  whether: L("要不要做", "Whether one is needed"),
+  whether: L("是否需要", "Whether one is needed"),
   // The English qualifier takes two lines, broken at its phrase, so its ink keeps clear of the boundary's edge.
   decides: L(
-    ["看风险、规定，还有结论的范围"],
+    ["由风险、规定和结论的范围决定"],
     ["depends on risk, policy", "and the scope of the claim"],
   ),
 });
@@ -158,7 +158,7 @@ export function boundaryStage(s, t, c, g) {
     dash: [8, 9],
     flow,
   });
-  nameText(L("重跑一遍", "A re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
+  nameText(L("重新运行", "A re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
     valign: "bottom",
     alpha: rerun,
   });

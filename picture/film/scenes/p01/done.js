@@ -143,19 +143,19 @@ scenes["01"] = function (s, t) {
     qs = cues(s, [
       ["哪一次提交", "Which commit"],
       ["哪些测试", "Which tests ran"],
-      ["是不是提需求的人真正要的", "really asked for"],
-      ["能不能恢复原样", "can you get back"],
+      ["是否就是提需求的人真正要的", "really asked for"],
+      ["能否恢复原样", "can the result be recovered"],
     ]);
   // Chinese says the Agents before the code they change and what makes them interchangeable last. The stage cuts in on
   // 越来越多, the clause's first words, with the Agents and the repository, and the Agents' name, the concept's
   // rendering, builds in its place: its noun stands from the cut, half a second before its word, and the words that
   // make the Agents interchangeable join it on 可以互相替换. The link between the Agents and the code and its name
   // 改代码 arrive on their own words (zh-R19-06). With no name from the cut the stage stood 1.4 s of speech without a
-  // legible one, and cut in on 在替我们, where the Agents are set to work, the earlier stage stood 2.5 s into this
+  // legible one, and cut in on 在替人, where the Agents are set to work, the earlier stage stood 2.5 s into this
   // thought's speech, the film's longest hold.
   const [relay, codeAt, inter, ends, pick] = cues(s, [
-    ["越来越多", "our code"],
-    ["改代码", "our code"],
+    ["越来越多", "More and more code"],
+    ["改代码", "code is now changed"],
     ["可以互相替换", "interchangeable Agents"],
     ["会话结束了", "session ends"],
     ["换一个接着做", "another picks up"],
@@ -163,13 +163,13 @@ scenes["01"] = function (s, t) {
   const [writing, easier, flatAt, rely, hard] = cues(s, [
     ["写代码", "Writing code"],
     ["越来越容易", "keeps getting easier"],
-    ["能不能信得过它", "Knowing whether"],
-    ["能不能信得过它", "whether you can rely on it"],
+    ["判断代码是否可信", "Knowing whether"],
+    ["代码是否可信", "whether the code can be relied on"],
     ["难的是", "does not"],
   ]);
   const [heard, people, two, trust, again, luck, cant, cantName, many] = cues(s, [
     ["这样一句话", "a sentence like that"],
-    ["人一般", "people"],
+    ["人一般", "people usually"],
     ["两种做法", "two things"],
     ["照单全收", "take it on trust"],
     ["从头再查一遍", "check everything again"],
@@ -238,12 +238,17 @@ scenes["01"] = function (s, t) {
     // The four questions, each a station on the rail with its mark in a ring; the rail keeps its spoken order and each
     // question stands in its place in the finished row from its words, the finished row centred on its ink.
     const names = L(
-      ["哪一次提交？", "哪些测试，在哪儿？", "是不是提需求的人真正要的？", "能不能恢复原样？"],
-      ["Which commit?", "Which tests, and where?", "Really asked for?", "Can you get back?"],
+      ["哪一次提交？", "哪些测试，在哪里？", "是否就是提需求的人真正要的？", "能否恢复原样？"],
+      [
+        "Which commit?",
+        "Which tests, and where?",
+        "Really asked for?",
+        "Can the result be recovered?",
+      ],
     );
     // Every question stands on one line within its share of the rail, as a row of questions reads. The stations keep
     // each pair of neighbours half of each name's width plus a gap apart (railStations), so the widest question,
-    // 是不是提需求的人真正要的？, stands whole between its neighbours at the 360 px pitch. The row's ink reaches from
+    // 是否就是提需求的人真正要的？, stands whole between its neighbours at the 360 px pitch. The row's ink reaches from
     // the first question's ring or name to the last one's. While the last question is still to come its station is a
     // plain point, so the row reaches only that point and its neighbour's name for most of the build; the row stands
     // midway between where that building row and the finished one are centred, so neither stands more than half their
@@ -272,7 +277,7 @@ scenes["01"] = function (s, t) {
     // Every question's link leaves the panel by the same run down to its turn, and one that turns the way of the link
     // before it runs on along that link: over the ink the earlier links have drawn it stands at once, unseen, and from
     // where it leaves them it draws on at the tip pace by the length of its own way (drawShare). The fourth question
-    // opens with 要是做错了 / "And if it got something wrong" a second before its name, so its link may set off up to
+    // opens with 如果做错了 / "And if it got something wrong" a second before its name, so its link may set off up to
     // 0.4 s before that name.
     const newWay = (i, at) => lengthOf(at[i]) - sharedRun(at[i], at.slice(0, i));
     // The rail stands with the first question, as the index of 02 does: it runs between the stations, never under a
@@ -386,7 +391,7 @@ scenes["01"] = function (s, t) {
         alpha: changing,
       });
     else
-      nameText("Our code", RX, namesTop, {
+      nameText("Code", RX, namesTop, {
         valign: "top",
         alpha: stageB * named(t, codeAt),
       });
@@ -449,7 +454,7 @@ scenes["01"] = function (s, t) {
       X1 = 1300,
       Y0 = 610,
       writingName = L("写代码", "Writing code"),
-      relyName = L("能不能信得过它", "Whether you can rely on it"),
+      relyName = L("代码是否可信", "Whether the code can be relied on"),
       relyWide = Math.max(...wrapName(relyName, 300).map((v) => measure(v))),
       ends = X1 + 7 + NAME_GAP,
       centre = (w) => 960 - (X0 + ends + w) / 2,

@@ -41,7 +41,7 @@ const ROWS = [374, 458, 542, 626],
 const notPassName = () => L("只要不是通过", "Any result other than pass");
 const thingNames = () =>
   L(
-    ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "要不要人决定"],
+    ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "是否需要人决定"],
     [
       "What happened",
       "Why that step stopped",

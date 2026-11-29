@@ -115,7 +115,7 @@ export function ruleFour(s, t, a) {
   if (a <= 0) return;
   const [kickAt, ruleAt, everyAt, oneAt, sharedAt, ethosAt, eachAt, ownAt] = cues(s, [
     ["第四条准则", "rule four"],
-    ["义务没了", "retire a mechanism"],
+    ["义务消失", "retire a mechanism"],
     ["每一项义务", "Every obligation"],
     ["只有一个归属", "exactly one owner"],
     ["对所有仓库都一样的义务", "the same for every repository"],
@@ -128,7 +128,7 @@ export function ruleFour(s, t, a) {
   ruleHeading(t, {
     kick: L("第四条准则", "Rule four"),
     kickAt,
-    rule: L("义务没了，让机制退场", ["Retire a mechanism when its obligation disappears"]),
+    rule: L("义务消失，就让机制退场", ["Retire a mechanism when its obligation disappears"]),
     ruleAt,
     settleAt: oneAt + 0.25,
     alpha: a,

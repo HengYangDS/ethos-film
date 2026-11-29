@@ -17,7 +17,7 @@ scenes["08"] = function (s, t) {
   const [halfAt, proofAt, dropAt, liveAt, hereAt, daysAt] = cues(s, [
     ["做到一半", "Halfway through"],
     ["改完以后", "When the work is committed"],
-    ["要是推到一半断了线", "Say the connection drops"],
+    ["推送到一半断线", "If the connection drops"],
     ["版本上线以后", "Once the version is live"],
     ["从这里往后", "From here on"],
     ["几天后", "A few days later"],

@@ -67,15 +67,15 @@ export const boundShift = () =>
 function bound(s, t, a) {
   if (a <= 0) return;
   const [beganAt, doneAt, wayAt, sealAt, commitAt, provedAt, openAt, lookAt, trustAt] = cues(s, [
-    ["回到开头那句", "back to where we began"],
+    ["回到开头那句", "The story returns to its opening sentence"],
     ["做完了", "Done"],
-    ["按 ETHOS 的做法", "In ETHOS"],
+    ["在 ETHOS 里", "In ETHOS"],
     ["存证", "attestations"],
     ["哪一次提交", "which commit it means"],
     ["核验了什么", "what the proof checked"],
     ["哪里还没有结果", "what still has no result"],
     ["都找得到", "can all be looked up"],
-    ["这句话能不能信", "can be trusted"],
+    ["这句话是否可信", "can be trusted"],
   ]);
   // The sentence with its Agent centred; then the chain to the seal; then the finished picture. While the chain draws
   // out, the picture reaches to the name of ETHOS's way over its middle, and from the seal's words to the seal's name,
@@ -83,7 +83,7 @@ function bound(s, t, a) {
   const W = claimWidth(),
     alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2,
     wayRight =
-      (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("ETHOS 的做法", "In ETHOS"), NOTE) / 2,
+      (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("在 ETHOS 里", "In ETHOS"), NOTE) / 2,
     sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2),
     chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4,
     off = mix(
@@ -129,7 +129,7 @@ function bound(s, t, a) {
   const {
     datum: [dx, dy],
   } = claimPanel(t, PX, Y, { alpha: back, words: clear * named(t, doneAt) });
-  nameText(L("开头的那句话", "Where we began"), PX, Y - CLAIM_H / 2 - 44, {
+  nameText(L("开头的那句话", "Opening sentence"), PX, Y - CLAIM_H / 2 - 44, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -137,7 +137,7 @@ function bound(s, t, a) {
   });
   // The question whether the sentence can be trusted is put while it still stands with its attestations, and rises
   // with it when the judgement takes the picture.
-  nameText(L("能不能信", "Can it be trusted?"), PX, under, {
+  nameText(L("是否可信", "Whether it can be trusted"), PX, under, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -150,7 +150,7 @@ function bound(s, t, a) {
     end - dx - 16,
   );
   link(dx + 16, dy, end, dy, { alpha: way, upto: drawn, flow });
-  nameText(L("ETHOS 的做法", "In ETHOS"), (dx + end) / 2, dy - 22, {
+  nameText(L("在 ETHOS 里", "In ETHOS"), (dx + end) / 2, dy - 22, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -208,22 +208,22 @@ function bound(s, t, a) {
  * centred on the frame together, and the table glides to its place on the words that bring the first condition. */
 /* The conditions are ticked, so each is set as the condition met, a short affirmative name, rather than as the
  * question the narration asks. */
-const REFUSED = () => [L("谁说的", "Who said it"), L("走了多少流程", "How much process")],
+const REFUSED = () => [L("谁说的", "Who said it"), L("经过多少流程", "How much process")],
   CONDITIONS = () => [
     L("原意有一处可查", "Meaning found in one place"),
     L("结论不超出证据", "Claim within its evidence"),
-    L("出了错能恢复", "A way back after a mistake"),
+    L("出错能恢复", "A way back after a mistake"),
   ];
 function judged(s, t, a, cutAt) {
   if (a <= 0) return;
   const [trustAt, whoAt, processAt, alsoAt, meaningAt, withinAt, backAt] = cues(s, [
-    ["这句话能不能信", "can be trusted"],
+    ["这句话是否可信", "can be trusted"],
     ["谁说的", "who said it"],
-    ["走了多少流程", "how much process"],
-    ["也不看走了多少流程", "how much process"],
-    ["原意是不是有一处可查", "the meaning can be found in one place"],
-    ["结论有没有超出证据", "stays within its evidence"],
-    ["能不能恢复", "you can get back after a mistake"],
+    ["经过多少流程", "how much process"],
+    ["也不在于经过多少流程", "how much process"],
+    ["原意是否有一处可查", "the meaning can be found in one place"],
+    ["结论是否超出证据", "stays within its evidence"],
+    ["能否恢复", "the result can be recovered after a mistake"],
   ]);
   const refused = REFUSED(),
     conditions = CONDITIONS(),
@@ -255,7 +255,7 @@ function judged(s, t, a, cutAt) {
   // The gutter's rule comes with the judgement: it overhangs the boxes of the first and last conditions, the ink at
   // either end of the two lists, by the same 12 px.
   line(axis + shift, rows[0] - 30, axis + shift, rows[2] + 30, { alpha: a });
-  nameText(L("能不能信", "Can it be trusted?"), PX, PY + CLAIM_H / 2 + 18, {
+  nameText(L("是否可信", "Whether it can be trusted"), PX, PY + CLAIM_H / 2 + 18, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -449,9 +449,9 @@ function close(s, t, a) {
 
 scenes["09"] = function (s, t) {
   // The judgement takes the picture on the question: it is put over the sentence and its attestations from the start of
-  // its clause, and on its words 能不能信 / "can be trusted" the attestations give way and the sentence rises with it.
+  // its clause, and on its words 是否可信 / "can be trusted" the attestations give way and the sentence rises with it.
   const [judgeAt, markAt] = cues(s, [
-    ["能不能信", "can be trusted"],
+    ["是否可信", "can be trusted"],
     ["ETHOS 的标志", "The ETHOS mark"],
   ]);
   const a1 = stageOut(t, judgeAt),

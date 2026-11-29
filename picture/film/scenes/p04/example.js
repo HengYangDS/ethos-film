@@ -107,7 +107,7 @@ export function requestStage(s, t, c, g) {
     backDraw: { t, at: c.runAgain + 0.05 },
   });
   const term = [L("行情数据管线", "Market-data pipeline")],
-    qual = [L("可以再跑一遍", "can be run again")],
+    qual = [L("可以再次运行", "can be run again")],
     { height } = termRowLayout(term, qual, Infinity, false);
   termRow(t, term, [c.pipe], qual, [c.runAgain], 960, m.top - NAME_GAP - height, {
     alpha: g,
@@ -271,7 +271,7 @@ export function deleteStage(s, t, c, g) {
     qy = 300;
   quoteCard(tx + TW / 2 - qw / 2, qy, { alpha: g });
   link(tx + TW / 2, qy + 32, tx + TW / 2, ty, { alpha: g, draw: { t, at: c.follow + 0.05 } });
-  nameText(L("照这句话去做", "To the letter"), tx + TW / 2 + NAME_GAP, (qy + 32 + ty) / 2, {
+  nameText(L("照这句话执行", "To the letter"), tx + TW / 2 + NAME_GAP, (qy + 32 + ty) / 2, {
     align: "left",
     alpha: g * named(t, c.follow),
   });
@@ -313,7 +313,7 @@ export function deleteStage(s, t, c, g) {
     t,
     [keepName],
     [c.corrections],
-    [L("被删掉", "deleted")],
+    [L("被删除", "deleted")],
     [L(c.deletedName, c.corrections)],
     tx + TW + 40,
     ry + 3 * step - labelSize(LABEL) / 2,

@@ -85,7 +85,7 @@ export function examplesStage(s, t, c, g) {
     em = labelSize(LABEL),
     // The cards' names stand one gap above them and EXAMPLES_DROP under the heading.
     Y = heading.bottom + EXAMPLES_DROP + em + NAME_GAP,
-    goesName = L("要去掉", "Goes"),
+    goesName = L("要去除", "Dropped"),
     // The Chinese names the correction in the order it is said, as one name; the English keeps its qualifier.
     corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]),
     corrQual = L([], ["same stock, same day"]),
@@ -172,7 +172,7 @@ export function examplesStage(s, t, c, g) {
     sx = 960 + qw / 2 - 40,
     fy = (turn + qy - 32) / 2;
   stopSign(sx, fy, 18, { color: P.ink, alpha: fails });
-  nameText(L("过不了第二个例子", "Fails that second example"), sx + 18 + NAME_GAP, fy, {
+  nameText(L("过不了这个反例", "Fails that second example"), sx + 18 + NAME_GAP, fy, {
     align: "left",
     alpha: fails,
   });
@@ -190,7 +190,7 @@ export function constraintsStage(s, t, c, g) {
     kinds = ["pass", "cross", "unknown"],
     ats = [c.kept, c.excluded, c.unresolved],
     term = L(["相关的每一条约束"], ["Every relevant constraint"]),
-    qual = L(["都要有个交代"], ["accounted for"]),
+    qual = L(["都要有所交代"], ["accounted for"]),
     CW = 280,
     CH = 190,
     nw = Math.max(...names.map((v) => measure(v))),
@@ -276,7 +276,7 @@ export function compileStage(s, t, c, g) {
       t,
       [L("人", "A person")],
       [c.confirmed],
-      [L("确认过、采纳了", "has confirmed and accepted")],
+      [L("确认、采纳", "has confirmed and accepted")],
       [c.confirmedQual],
       xs[1],
       under,

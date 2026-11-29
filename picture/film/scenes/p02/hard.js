@@ -173,10 +173,10 @@ scenes["02"] = function (s, t) {
     wrong: ["是错的", "aimed at the wrong goal"],
     second: ["第二个", "The second"],
     n2: ["结论超出了证据", "claims go beyond their evidence"],
-    eCut: ["本地跑通了", "A run that passed"],
-    local: ["本地跑通了", "passed on one machine"],
+    eCut: ["本地运行通过了", "A run that passed"],
+    local: ["本地运行通过了", "passed on one machine"],
     everything: ["全部通过", "everything passes"],
-    merge: ["代码合进去了", "A merge"],
+    merge: ["代码合并了", "A merge"],
     release: ["已经发布", "a release"],
     releaseName: ["发布", "a release"],
     deploy: ["部署成功了", "a deployment"],
@@ -186,7 +186,7 @@ scenes["02"] = function (s, t) {
     tCut: ["就连", "Even"],
     allPass: ["测试全过", "all tests pass"],
     written: ["已经写好的那些测试", "the tests someone wrote"],
-    enough: ["这些测试够不够", "whether those tests are enough"],
+    enough: ["这些测试是否足够", "whether those tests are enough"],
     third: ["第三个", "The third"],
     // The third difficulty is told from its clause, 是事实 / changes; its name, which keeps its subject, 事实, stands on
     // its own words.

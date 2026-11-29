@@ -1730,12 +1730,12 @@ scenes["01"] = function(s, t) {
   const opens = cue(s, "它说的是", "Which commit"), qs = cues(s, [
     ["哪一次提交", "Which commit"],
     ["哪些测试", "Which tests ran"],
-    ["是不是提需求的人真正要的", "really asked for"],
-    ["能不能恢复原样", "can you get back"]
+    ["是否就是提需求的人真正要的", "really asked for"],
+    ["能否恢复原样", "can the result be recovered"]
   ]);
   const [relay, codeAt, inter, ends, pick] = cues(s, [
-    ["越来越多", "our code"],
-    ["改代码", "our code"],
+    ["越来越多", "More and more code"],
+    ["改代码", "code is now changed"],
     ["可以互相替换", "interchangeable Agents"],
     ["会话结束了", "session ends"],
     ["换一个接着做", "another picks up"]
@@ -1743,13 +1743,13 @@ scenes["01"] = function(s, t) {
   const [writing, easier, flatAt, rely, hard] = cues(s, [
     ["写代码", "Writing code"],
     ["越来越容易", "keeps getting easier"],
-    ["能不能信得过它", "Knowing whether"],
-    ["能不能信得过它", "whether you can rely on it"],
+    ["判断代码是否可信", "Knowing whether"],
+    ["代码是否可信", "whether the code can be relied on"],
     ["难的是", "does not"]
   ]);
   const [heard, people, two, trust, again, luck, cant, cantName, many] = cues(s, [
     ["这样一句话", "a sentence like that"],
-    ["人一般", "people"],
+    ["人一般", "people usually"],
     ["两种做法", "two things"],
     ["照单全收", "take it on trust"],
     ["从头再查一遍", "check everything again"],
@@ -1792,8 +1792,13 @@ scenes["01"] = function(s, t) {
     });
     beats(t, DX, DY, 30, [much], { alpha: stageA });
     const names2 = L(
-      ["哪一次提交？", "哪些测试，在哪儿？", "是不是提需求的人真正要的？", "能不能恢复原样？"],
-      ["Which commit?", "Which tests, and where?", "Really asked for?", "Can you get back?"]
+      ["哪一次提交？", "哪些测试，在哪里？", "是否就是提需求的人真正要的？", "能否恢复原样？"],
+      [
+        "Which commit?",
+        "Which tests, and where?",
+        "Really asked for?",
+        "Can the result be recovered?"
+      ]
     );
     const RY = 620, RR = 34, WRAP2 = 400, POINT = 9, base = railStations(names2, 420, 1500, { wrap: WRAP2 }), inkLeft = base[0] - Math.max(RR, measure(names2[0]) / 2), inkRight = base.at(-1) + Math.max(RR, measure(names2.at(-1)) / 2), buildRight = Math.max(
       base.at(-1) + POINT,
@@ -1882,7 +1887,7 @@ scenes["01"] = function(s, t) {
         alpha: changing
       });
     else
-      nameText("Our code", RX, namesTop, {
+      nameText("Code", RX, namesTop, {
         valign: "top",
         alpha: stageB * named(t, codeAt)
       });
@@ -1921,7 +1926,7 @@ scenes["01"] = function(s, t) {
     ctx.restore();
   }
   if (stageC > 0) {
-    const X02 = 340, X1 = 1300, Y0 = 610, writingName = L("写代码", "Writing code"), relyName = L("能不能信得过它", "Whether you can rely on it"), relyWide = Math.max(...wrapName(relyName, 300).map((v) => measure(v))), ends2 = X1 + 7 + NAME_GAP, centre = (w) => 960 - (X02 + ends2 + w) / 2, alone = centre(measure(writingName)), both = centre(Math.max(measure(writingName), relyWide)), shift = en ? mix(
+    const X02 = 340, X1 = 1300, Y0 = 610, writingName = L("写代码", "Writing code"), relyName = L("代码是否可信", "Whether the code can be relied on"), relyWide = Math.max(...wrapName(relyName, 300).map((v) => measure(v))), ends2 = X1 + 7 + NAME_GAP, centre = (w) => 960 - (X02 + ends2 + w) / 2, alone = centre(measure(writingName)), both = centre(Math.max(measure(writingName), relyWide)), shift = en ? mix(
       alone,
       both,
       glideShare(t, rely + 0.05, Math.abs(relyWide - measure(writingName)) / 2, 0.7)
@@ -2414,7 +2419,7 @@ function stageLifetimes(t, a, c) {
       [L("刚观察到的事实", "Fresh facts")],
       [c.facts],
       // A part that waits for the next one holds no trailing mark: the mark comes with the words after it.
-      L(["每次都重新去看", "，从不存下来"], ["observed again every time", ", never stored"]),
+      L(["每次都重新观察", "，从不存下来"], ["observed again every time", ", never stored"]),
       [c.again, c.never]
     ],
     [
@@ -2424,16 +2429,11 @@ function stageLifetimes(t, a, c) {
       [c.carried, c.discarded]
     ]
   ], termTops = rows.map(([term, , qual], i) => ys[i] - 14 - termRowLayout(term, qual, 640).height);
-  nameText(
-    L("寿命不一样", "Different lengths of time"),
-    X02,
-    termTops[0] - labelSize(LABEL) * LEADING,
-    {
-      align: "left",
-      valign: "bottom",
-      alpha: a * named(t, L(c.lifetimes - 0.25, c.lifetimes))
-    }
-  );
+  nameText(L("寿命不一样", "A different lifetime"), X02, termTops[0] - labelSize(LABEL) * LEADING, {
+    align: "left",
+    valign: "bottom",
+    alpha: a * named(t, L(c.lifetimes - 0.25, c.lifetimes))
+  });
   ys.forEach(
     (y, i) => flowAlong(
       [
@@ -2569,7 +2569,7 @@ function stageScope(t, a, c) {
     align: "left",
     alpha: a * named(t, c.reader)
   });
-  nameText(L("回头去查", "Check it later"), RX, (RY - 34 + bottom) / 2, {
+  nameText(L("据此核查", "Check it later"), RX, (RY - 34 + bottom) / 2, {
     align: "left",
     alpha: a * named(t, c.later)
   });
@@ -2594,7 +2594,7 @@ function stageClaims(t, a, c) {
   if (a <= 0) return;
   const X02 = 760, EW = 130, CW = 500, H = 30, ys = [430, 570, 710].map((y) => y + building(t, [c.eCut, c.merge, c.deploy], 105)), evidence = [c.local, c.merge, c.deploy], said = [c.eCut + STAGE_CUT + 0.15, ...evidence.slice(1)], claims = [c.everything, c.release, c.benefit2], own = ramp(t, c.ownPart - 0.15, 0.4);
   const evidenceNames = L(
-    ["本地跑通", "代码合进去", "部署成功"],
+    ["本地运行通过", "代码合并", "部署成功"],
     ["A run", "A merge", "A deployment"]
   ), evidenceQuals = L([[], [], []], [["passed on one machine"], [], []]), claimNames = L(
     ["全部通过", "发布", "实际效益"],
@@ -2653,7 +2653,7 @@ function stageClaims(t, a, c) {
 function stageTests(t, a, c) {
   if (a <= 0) return;
   illustrative(a);
-  const S = 46, cols = 8, rows = 4, writtenName = L("已经写好的那些测试", "The tests someone wrote"), enoughName = L("这些测试够不够", "Whether those tests are enough"), reachLeft = cols * S / 2 + NAME_GAP + measure(writtenName), reachRight = Math.max(cols * S / 2, claimWidth() / 2 + CLAIM_DATUM, measure(enoughName) / 2), dx = glideSteps(t, 0, [[c.written, centring(960 - reachLeft, 960 + reachRight)]]), PY = 380, GX2 = 960 + dx, GY = 650, left = GX2 - cols * S / 2, top = GY - rows * S / 2;
+  const S = 46, cols = 8, rows = 4, writtenName = L("已经写好的那些测试", "The tests someone wrote"), enoughName = L("这些测试是否足够", "Whether those tests are enough"), reachLeft = cols * S / 2 + NAME_GAP + measure(writtenName), reachRight = Math.max(cols * S / 2, claimWidth() / 2 + CLAIM_DATUM, measure(enoughName) / 2), dx = glideSteps(t, 0, [[c.written, centring(960 - reachLeft, 960 + reachRight)]]), PY = 380, GX2 = 960 + dx, GY = 650, left = GX2 - cols * S / 2, top = GY - rows * S / 2;
   claimPanel(t, GX2, PY, { alpha: a });
   const tests = a * ramp(t, c.written - 0.15, 0.4), q = flowClock(t);
   const cells = (pick) => () => {
@@ -3118,10 +3118,10 @@ scenes["02"] = function(s, t) {
     wrong: ["是错的", "aimed at the wrong goal"],
     second: ["第二个", "The second"],
     n2: ["结论超出了证据", "claims go beyond their evidence"],
-    eCut: ["本地跑通了", "A run that passed"],
-    local: ["本地跑通了", "passed on one machine"],
+    eCut: ["本地运行通过了", "A run that passed"],
+    local: ["本地运行通过了", "passed on one machine"],
     everything: ["全部通过", "everything passes"],
-    merge: ["代码合进去了", "A merge"],
+    merge: ["代码合并了", "A merge"],
     release: ["已经发布", "a release"],
     releaseName: ["发布", "a release"],
     deploy: ["部署成功了", "a deployment"],
@@ -3131,7 +3131,7 @@ scenes["02"] = function(s, t) {
     tCut: ["就连", "Even"],
     allPass: ["测试全过", "all tests pass"],
     written: ["已经写好的那些测试", "the tests someone wrote"],
-    enough: ["这些测试够不够", "whether those tests are enough"],
+    enough: ["这些测试是否足够", "whether those tests are enough"],
     third: ["第三个", "The third"],
     // The third difficulty is told from its clause, 是事实 / changes; its name, which keeps its subject, 事实, stands on
     // its own words.
@@ -3247,7 +3247,7 @@ function pathLine(x0, x1, y, gaps, { alpha = 1, split = Infinity } = {}) {
       { color: P.ink, alpha: alpha * 0.85, width: 3, dash: [9, 9] }
     );
 }
-var STATION_NAMES = () => L(["一个问题", "一个仓库", "用起来怎么样"], ["A problem", "A repository", "In use"]);
+var STATION_NAMES = () => L(["一个问题", "一个仓库", "使用中的效果"], ["A problem", "A repository", "In use"]);
 var NAME_PATH_Y = () => 600;
 function station(x, y, i, alpha, glyph = alpha) {
   if (alpha < 0.01) return;
@@ -3327,7 +3327,7 @@ var PATH_RISE = 90;
 var softMax = (a, b, s = 80) => (a + b + Math.hypot(a - b, s)) / 2;
 function stagePath(t, a, c) {
   if (a <= 0) return;
-  const nameAt = c.reliable, from = c.pCut + 0.18, whole = from + drawTime(PATH_LEN, L(1.8, 2)), drawn = drawShare(t, from, PATH_LEN, L(1.8, 2)), on = a * ramp(t, from - 0.4, 0.4), endName = L("靠得住的路", "One reliable path"), party = L(["人", "和可以互相替换的 Agent"], ["People and interchangeable Agents"]), travellers = party.join(""), alone = Math.max(60, measure(party[0])), heading = en ? measure(travellers) : mix(
+  const nameAt = c.reliable, from = c.pCut + 0.18, whole = from + drawTime(PATH_LEN, L(1.8, 2)), drawn = drawShare(t, from, PATH_LEN, L(1.8, 2)), on = a * ramp(t, from - 0.4, 0.4), endName = L("可靠的路", "One reliable path"), party = L(["人", "和可以互相替换的 Agent"], ["People and interchangeable Agents"]), travellers = party.join(""), alone = Math.max(60, measure(party[0])), heading = en ? measure(travellers) : mix(
     alone,
     measure(travellers),
     glideShare(t, c.agents + 0.05, (measure(travellers) - alone) / 2, 0.7)
@@ -3395,7 +3395,7 @@ function stagePath(t, a, c) {
   ps.forEach(
     (at, i) => nameText(
       L(
-        ["原意不丢", "拿不准的地方说清楚", "能恢复"],
+        ["原意不丢", "不确定的地方说清楚", "能恢复"],
         ["Meaning is kept", "Uncertainty is stated", "The result can be recovered"]
       )[i],
       IX + 22 + NAME_GAP,
@@ -3411,7 +3411,7 @@ function stagePath(t, a, c) {
 }
 function stageAims(t, a, c) {
   if (a <= 0) return;
-  const names2 = STATION_NAMES(), kernelName = L("光有这个内核", "The kernel alone"), claim = L(["整条路已经走通"], ["The whole path", "has been delivered"]), claimWide = Math.max(...claim.map((v) => measure(v))), base = railStations(names2, 850, 1390), docsName = L("它自己的文档", "Its own documents"), pathName = L("整条路", "The whole path"), left = Math.min(600, 700 - measure(kernelName) / 2), open = Math.max(
+  const names2 = STATION_NAMES(), kernelName = L("仅有这个内核", "The kernel alone"), claim = L(["整条路已经走通"], ["The whole path", "has been delivered"]), claimWide = Math.max(...claim.map((v) => measure(v))), base = railStations(names2, 850, 1390), docsName = L("它自己的文档", "Its own documents"), pathName = L("整条路", "The whole path"), left = Math.min(600, 700 - measure(kernelName) / 2), open = Math.max(
     1440 + 7 + NAME_GAP + measure(pathName),
     base[2] + measure(names2[2]) / 2,
     1186 + measure(docsName) / 2
@@ -3610,7 +3610,7 @@ function stageSystems(t, a, c) {
     [L(1400, 1450), 600]
   ], ats = [c.sys1, c.sys2, c.sys3, c.sys4], q = flowClock(t), joined = a * ramp(t, c.connect - 0.15, 0.4);
   const places = a * ramp(t, c.systems - 0.45, 0.4);
-  nameText(L("原有的系统", "The systems you already have"), KX, 290, { alpha: places });
+  nameText(L("原有的系统", "The systems adopters already have"), KX, 290, { alpha: places });
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
   nameText("ETHOS", KX, KY - KR - NAME_GAP, { valign: "bottom", alpha: a * named(t, c.sCut) });
   stroke(() => spots.forEach(([x, y]) => ctx.roundRect(x - W / 2, y - H / 2, W, H, 14)), {
@@ -3622,7 +3622,12 @@ function stageSystems(t, a, c) {
     nameText(
       L(
         ["描述业务用的模型", "持续集成", "运行那些 Agent 的应用", "问题跟踪系统"],
-        ["Model of your business", "Automated checks", "Apps your Agents run in", "Issue tracker"]
+        [
+          "Model of their business",
+          "Automated checks",
+          "Apps their Agents run in",
+          "Issue tracker"
+        ]
       )[i],
       x,
       y,
@@ -3641,7 +3646,7 @@ function stageSystems(t, a, c) {
   terminalIcon(KX - 90, 560, 180, 76, { alpha: machine });
   termRow(
     t,
-    [L("自己的机器", "Your own machine")],
+    [L("自己的机器", "Adopters' own machines")],
     [c.machine],
     [L("不依赖哪一家平台", "without depending on any one vendor")],
     [c.vendor],
@@ -3730,22 +3735,22 @@ scenes["03"] = function(s, t) {
     // Chinese names the travellers in two clauses, the people and then the Agents; English in one phrase.
     people: ["给人", "people and interchangeable Agents"],
     agents: ["可以互相替换的 Agent", "people and interchangeable Agents"],
-    reliable: ["靠得住的路", "one reliable path"],
-    st1: ["弄清一个问题", "a problem"],
+    reliable: ["可靠的路", "one reliable path"],
+    st1: ["理解一个问题", "a problem"],
     st2: ["改动一个仓库", "a repository"],
-    st3: ["用起来到底怎么样", "in use"],
+    st3: ["在使用中的效果", "in use"],
     three: ["它承诺三件事", "It promises three things"],
     p1: ["原意不丢", "meaning is kept"],
-    p2: ["拿不准的地方说清楚", "uncertainty is stated"],
+    p2: ["不确定的地方说清楚", "uncertainty is stated"],
     p3: ["能恢复", "the result can be recovered"],
     gov: ["多加一层治理", "More governance"],
     notPromise: ["不在它的承诺里", "is not one of its promises"],
     // 03.3 the kernel.
     // The Chinese cut falls on the clause that brings the kernel, so the kernel stands on its own words; its name
     // leads them as before. While "这条路" is said the path stays as 03.2 leaves it.
-    kCut: ["靠一个", "A small trust kernel"],
+    kCut: ["由一个", "A small trust kernel"],
     kernel: ["很小的信任内核", "a small trust kernel"],
-    takes: ["内核拿三样东西", "takes three inputs"],
+    takes: ["内核以三样东西", "takes three inputs"],
     in1: ["已经采纳的意图", "the intent"],
     in1q: ["已经采纳的意图", "that has been accepted"],
     in2: ["刚观察到的事实", "fresh facts"],
@@ -3754,7 +3759,7 @@ scenes["03"] = function(s, t) {
     in3t: ["存证", "attestations already on record"],
     rules: ["按固定的规则", "by fixed rules"],
     plan: ["一份计划", "a plan"],
-    writeAt: ["真要写入的那一刻", "At the moment it writes"],
+    writeAt: ["真正写入的那一刻", "At the moment it writes"],
     gateName: ["写入", "the moment it writes"],
     check: ["再核对一遍", "checks again"],
     recCut: ["最后把", "Then it records"],
@@ -3764,13 +3769,13 @@ scenes["03"] = function(s, t) {
     newAtt: ["新的存证", "new attestations"],
     // 03.4 lifetimes.
     // English cuts in on the words that bring the lifetimes, two words before their name, so the heading stands on it.
-    lCut: ["这几样东西", "last for different"],
-    lifetimes: ["寿命不一样", "different lengths of time"],
+    lCut: ["这几样东西", "has a different"],
+    lifetimes: ["寿命不一样", "different lifetime"],
     intent: ["意图写进", "Intent is written"],
     change: ["正式变更", "one official Change"],
     afresh: ["重新编译", "compiles it afresh"],
     facts: ["事实每次", "Facts are observed"],
-    again: ["每次都重新去看", "observed again every time"],
+    again: ["每次都重新观察", "observed again every time"],
     never: ["从不存下来", "never stored"],
     planRow: ["计划要么执行", "A plan is either"],
     carried: ["要么执行", "carried out"],
@@ -3785,7 +3790,7 @@ scenes["03"] = function(s, t) {
     who: ["是谁出具的", "who verified it"],
     scope: ["在什么范围内成立", "where it holds"],
     scopeName: ["范围", "where it holds"],
-    later: ["回头去查", "check it later"],
+    later: ["据此核查", "check it later"],
     outside: ["出了这个范围", "outside that scope"],
     notCount: ["就不算数", "does not count"],
     // 03.6 the tools it relies on, what they are shown to reduce, and the gap and the net benefit for which it writes
@@ -3813,12 +3818,12 @@ scenes["03"] = function(s, t) {
     ownTools: ["才自己写", "It writes its own tools"],
     // 03.7 the systems it leaves as they are, and what it owns in one place.
     sCut: ["ETHOS 也不接管", "ETHOS does not take over"],
-    systems: ["原有的系统", "the systems you already have"],
-    sys1: ["描述业务用的模型", "the model that describes your business"],
+    systems: ["原有的系统", "the systems adopters already have"],
+    sys1: ["描述业务用的模型", "the model that describes their business"],
     sys2: ["持续集成", "automated checks"],
-    sys3: ["运行那些 Agent 的应用", "the apps your Agents run in"],
-    sys4: ["问题跟踪系统", "your issue tracker"],
-    machine: ["自己的机器", "your own machine"],
+    sys3: ["运行那些 Agent 的应用", "the apps their Agents run in"],
+    sys4: ["问题跟踪系统", "their issue tracker"],
+    machine: ["自己的机器", "adopters' own machines"],
     vendor: ["不依赖哪一家平台", "without depending on any one vendor"],
     connect: ["接入的系统", "connecting a system"],
     truth: ["纳入", "part of ETHOS's own record"],
@@ -3834,7 +3839,7 @@ scenes["03"] = function(s, t) {
     aimsCut: ["整条路", "The whole path"],
     aims: ["设计目标", "design aim"],
     docs: ["它自己的文档", "its own documents"],
-    alone: ["光有这个内核", "the kernel alone"],
+    alone: ["仅有这个内核", "the kernel alone"],
     // 03.8 opens on the whole path too, so the refused claim is cued on its own words.
     wholePath: ["整条路已经走通", "the whole path has been delivered"]
   });
@@ -4089,7 +4094,7 @@ function requestStage(s, t, c, g) {
     flow: flowClock(t),
     backDraw: { t, at: c.runAgain + 0.05 }
   });
-  const term = [L("行情数据管线", "Market-data pipeline")], qual = [L("可以再跑一遍", "can be run again")], { height } = termRowLayout(term, qual, Infinity, false);
+  const term = [L("行情数据管线", "Market-data pipeline")], qual = [L("可以再次运行", "can be run again")], { height } = termRowLayout(term, qual, Infinity, false);
   termRow(t, term, [c.pipe], qual, [c.runAgain], 960, m.top - NAME_GAP - height, {
     alpha: g,
     align: "center"
@@ -4183,7 +4188,7 @@ function deleteStage(s, t, c, g) {
   const TW = 560, TH = 226, keepName = L("要留下的更正", "Corrections that had to stay"), room = glideShare(t, c.corrections - 0.1, (40 + measure(keepName)) / 2, 0.8), tx = 960 - (TW + room * (40 + measure(keepName))) / 2, ty = 420, qw = quoteWidth(), qy = 300;
   quoteCard(tx + TW / 2 - qw / 2, qy, { alpha: g });
   link(tx + TW / 2, qy + 32, tx + TW / 2, ty, { alpha: g, draw: { t, at: c.follow + 0.05 } });
-  nameText(L("照这句话去做", "To the letter"), tx + TW / 2 + NAME_GAP, (qy + 32 + ty) / 2, {
+  nameText(L("照这句话执行", "To the letter"), tx + TW / 2 + NAME_GAP, (qy + 32 + ty) / 2, {
     align: "left",
     alpha: g * named(t, c.follow)
   });
@@ -4218,7 +4223,7 @@ function deleteStage(s, t, c, g) {
     t,
     [keepName],
     [c.corrections],
-    [L("被删掉", "deleted")],
+    [L("被删除", "deleted")],
     [L(c.deletedName, c.corrections)],
     tx + TW + 40,
     ry + 3 * step - labelSize(LABEL) / 2,
@@ -4335,7 +4340,7 @@ function ruleOneHeading(t, c, g) {
     number: L("第一条准则", "Rule one"),
     numberAt: c.first4,
     statement: L(
-      "用刚好够用的模型，留住原意",
+      "用恰好足够的模型，留住原意",
       "Preserve meaning with the smallest model that is enough"
     ),
     wrap: L(void 0, RULE_ONE_WRAP),
@@ -4399,7 +4404,7 @@ function modelStage(s, t, c, g) {
   );
   termRow(
     t,
-    L(["刚好够用"], ["Just enough"]),
+    L(["恰好足够"], ["Just enough"]),
     [c.enough],
     L(["概念和结构"], ["concepts and structure"]),
     [c.concepts],
@@ -4426,7 +4431,7 @@ function modelStage(s, t, c, g) {
     t,
     L(["小到装不下原意"], ["Too small"]),
     [c.small],
-    L(["半路丢掉"], ["the meaning is lost"]),
+    L(["半路丢失"], ["the meaning is lost"]),
     [c.lost],
     xs[0],
     under,
@@ -4484,7 +4489,7 @@ function changeStage(s, t, c, g) {
 }
 function readersStage(s, t, c, g) {
   const bottom = ruleOneHeading(t, c, g);
-  const readers = L(["后面接手的人和 Agent"], ["Everyone"]), readersQual = L([], ["who picks up the work"]), same = L("同一份", "The same thing"), term = L(["正式变更"], ["The Change"]), qual = L(["只写在一处"], ["one copy"]), left = 250 + rowHalf(readers, readersQual), right = Math.max(CHANGE_W, CHANGE_W / 2 + rowHalf(term, qual)), read = CHANGE_W + NAME_GAP + 10 + measure(same), seat = 960 + (2 * left - right - read) / 4, cut = c.first5 + STAGE_CUT, from = L(changeX(cut, c), seat), arrive = glideShare(t, cut, seat - from), DX = mix(from, seat, arrive), DY = 440, RX = seat - 250, AY = 666, names2 = mix(rowNameTop([DY + CHANGE_H]), rowNameTop([AY + 22, DY + CHANGE_H]), arrive), who = g * named(t, c.readers), reading = g * named(t, c.same);
+  const readers = L(["后续接手的人和 Agent"], ["Everyone"]), readersQual = L([], ["who picks up the work"]), same = L("同一份", "The same thing"), term = L(["正式变更"], ["The Change"]), qual = L(["只写在一处"], ["one copy"]), left = 250 + rowHalf(readers, readersQual), right = Math.max(CHANGE_W, CHANGE_W / 2 + rowHalf(term, qual)), read = CHANGE_W + NAME_GAP + 10 + measure(same), seat = 960 + (2 * left - right - read) / 4, cut = c.first5 + STAGE_CUT, from = L(changeX(cut, c), seat), arrive = glideShare(t, cut, seat - from), DX = mix(from, seat, arrive), DY = 440, RX = seat - 250, AY = 666, names2 = mix(rowNameTop([DY + CHANGE_H]), rowNameTop([AY + 22, DY + CHANGE_H]), arrive), who = g * named(t, c.readers), reading = g * named(t, c.same);
   changeDocument(DX, DY, { alpha: g });
   termRow(t, term, [L(c.change, cut + 0.15)], qual, [cut + 0.15], DX + CHANGE_W / 2, names2, {
     alpha: g,
@@ -4543,7 +4548,7 @@ function examplesHeading(t, c, g, bottom) {
   );
 }
 function examplesStage(s, t, c, g) {
-  const heading = examplesHeading(t, c, g, ruleOneHeading(t, c, g)), em = labelSize(LABEL), Y3 = heading.bottom + EXAMPLES_DROP + em + NAME_GAP, goesName = L("要去掉", "Goes"), corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]), corrQual = L([], ["same stock, same day"]), reachLeft = 280 + EX_W / 2 + NAME_GAP + measure(goesName) + 24 + 10, reachRight = 280 + Math.max(
+  const heading = examplesHeading(t, c, g, ruleOneHeading(t, c, g)), em = labelSize(LABEL), Y3 = heading.bottom + EXAMPLES_DROP + em + NAME_GAP, goesName = L("要去除", "Dropped"), corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]), corrQual = L([], ["same stock, same day"]), reachLeft = 280 + EX_W / 2 + NAME_GAP + measure(goesName) + 24 + 10, reachRight = 280 + Math.max(
     EX_W,
     measure(corrTerm.join("")) + (corrQual.length ? TERM_GAP + measure(corrQual.join(""), NOTE) : 0)
   ) / 2, lean = en ? 0 : (reachLeft - reachRight) / 2 * (1 - glideShare(t, c.stays + 0.05, Math.abs(reachLeft - reachRight) / 2, 0.7)), X1 = 960 + lean - 280, X2 = X1 + 560, vy = Y3 + 72, q = flowClock(t);
@@ -4586,7 +4591,7 @@ function examplesStage(s, t, c, g) {
   );
   const fails = g * named(t, c.fails), sx = 960 + qw / 2 - 40, fy = (turn + qy - 32) / 2;
   stopSign(sx, fy, 18, { color: P.ink, alpha: fails });
-  nameText(L("过不了第二个例子", "Fails that second example"), sx + 18 + NAME_GAP, fy, {
+  nameText(L("过不了这个反例", "Fails that second example"), sx + 18 + NAME_GAP, fy, {
     align: "left",
     alpha: fails
   });
@@ -4596,7 +4601,7 @@ function constraintsStage(s, t, c, g) {
   const names2 = L(
     ["留下", "经授权明确排除", "标明还没解决"],
     ["Kept", "Excluded by an authorized decision", "Marked unresolved"]
-  ), kinds = ["pass", "cross", "unknown"], ats = [c.kept, c.excluded, c.unresolved], term = L(["相关的每一条约束"], ["Every relevant constraint"]), qual = L(["都要有个交代"], ["accounted for"]), CW = 280, CH = 190, nw = Math.max(...names2.map((v) => measure(v))), W = CW + 150 + 26 + NAME_GAP + nw, over = Math.max(0, rowHalf(term, qual) - CW / 2), CX = mix(
+  ), kinds = ["pass", "cross", "unknown"], ats = [c.kept, c.excluded, c.unresolved], term = L(["相关的每一条约束"], ["Every relevant constraint"]), qual = L(["都要有所交代"], ["accounted for"]), CW = 280, CH = 190, nw = Math.max(...names2.map((v) => measure(v))), W = CW + 150 + 26 + NAME_GAP + nw, over = Math.max(0, rowHalf(term, qual) - CW / 2), CX = mix(
     960 - CW / 2,
     960 - (W - over) / 2,
     glideShare(t, c.kept + 0.05, Math.abs(W - over - CW) / 2, 0.9)
@@ -4654,7 +4659,7 @@ function compileStage(s, t, c, g) {
       t,
       [L("人", "A person")],
       [c.confirmed],
-      [L("确认过、采纳了", "has confirmed and accepted")],
+      [L("确认、采纳", "has confirmed and accepted")],
       [c.confirmedQual],
       xs[1],
       under,
@@ -4744,14 +4749,14 @@ function cuesOf(s) {
     ethos: cue(s, "ETHOS", "Why is ETHOS"),
     contract: cue(s, "产品设计契约", "Product Design Contract"),
     rules: cue(s, "四条判断的准则", "four rules of judgment"),
-    first1b: cue(s, "下面用一个例子", "and one example"),
+    first1b: cue(s, "下面举一个例子", "and one example"),
     example: cue(s, "一个例子", "one example"),
     madeUp: cue(s, "例子是假设的", "The example is made up"),
     idea: cue(s, "只为说明道理", "to show the idea"),
     measured: cue(s, "实测", "a measured case"),
     first2: cue(s, "有一条行情", "There is a"),
     pipe: cue(s, "行情数据管线", "market-data pipeline"),
-    runAgain: cue(s, "可以再跑一遍", "can be run again"),
+    runAgain: cue(s, "可以再次运行", "can be run again"),
     researcher: cue(s, "研究员", "A researcher"),
     dup: cue(s, "不能多出重复的记录", "must not add duplicate records"),
     corrected: cue(s, "厂商更正过", "any value the vendor"),
@@ -4762,25 +4767,25 @@ function cuesOf(s) {
     single: cue(s, "只剩下一句", "a single line"),
     oneLine: cue(s, "一句", "a single line"),
     quote: cue(s, "按股票代码和日期去重", "Deduplicate by stock code and date"),
-    follow: cue(s, "照这句话去做", "Followed to the letter"),
+    follow: cue(s, "照这句话执行", "Followed to the letter"),
     corrections: cue(s, "最该留下的那些更正", "the corrections that had to stay"),
-    deleted: cue(s, "恰好会被删掉", "would delete exactly"),
-    deletedName: cue(s, "被删掉", "would delete exactly"),
+    deleted: cue(s, "恰恰会被删除", "would delete exactly"),
+    deletedName: cue(s, "被删除", "would delete exactly"),
     first3c: cue(s, "总结能让人读得快", "The summary made reading faster"),
     fast: cue(s, "读得快", "reading faster"),
     replace: cue(s, "顶替了原话", "takes the place"),
     original: cue(s, "顶替了原话", "the original words"),
     noOne: cue(s, "没人再回头看原话", "no one goes back"),
     first4: cue(s, "第一条准则", "Rule one"),
-    statement: cue(s, "用刚好够用的模型", "preserve meaning"),
+    statement: cue(s, "用恰好足够的模型", "preserve meaning"),
     keep: cue(s, "留住原意", "that is enough"),
-    enough: cue(s, "刚好够用", "preserve meaning"),
+    enough: cue(s, "恰好足够", "preserve meaning"),
     structure: cue(s, "这里说的模型", "smallest model"),
     concepts: cue(s, "概念和结构", "the concepts and structure"),
     big: cue(s, "模型大了", "bigger than it needs to be"),
     unneeded: cue(s, "用不上的概念", "concepts they do not need"),
     small: cue(s, "小到装不下原意", "too small"),
-    lost: cue(s, "半路丢掉", "the meaning is lost"),
+    lost: cue(s, "半路丢失", "the meaning is lost"),
     first4b: cue(s, "做法是", "The intent goes into"),
     intent: cue(s, "意图", "The intent"),
     into: cue(s, "写进一份正式变更", "goes into"),
@@ -4788,28 +4793,28 @@ function cuesOf(s) {
     only: cue(s, "只写在那里", "only there"),
     f1: cue(s, "要解决什么", "what is to be solved"),
     first5: cue(s, "只写在一处", "With one copy"),
-    readers: cue(s, "后面接手的人和 Agent", "everyone who picks up"),
-    readersWho: cue(s, "后面接手的人和 Agent", "who picks up the work"),
+    readers: cue(s, "后续接手的人和 Agent", "everyone who picks up"),
+    readersWho: cue(s, "后续接手的人和 Agent", "who picks up the work"),
     same: cue(s, "同一份", "the same thing"),
-    first5b: cue(s, "还要拿正例和反例", "Then positive and negative"),
+    first5b: cue(s, "还要用正例和反例", "Then positive and negative"),
     examples: cue(s, "正例和反例", "positive and negative examples"),
-    understood: cue(s, "来检验对它的理解", "test how it has been understood"),
+    understood: cue(s, "检验对它的理解", "test how it has been understood"),
     exact: cue(s, "一模一样的重复", "An exact repeat"),
     correction: cue(s, "同一天", "A correction to the same stock"),
-    fails: cue(s, "过不了第二个例子", "fails that second example"),
+    fails: cue(s, "过不了这个反例", "fails that second example"),
     saved: cue(s, "保住了", "saved"),
     first6: cue(s, "原话里相关的每一条约束", "Every relevant constraint"),
     constraint: cue(s, "相关的每一条约束", "Every relevant constraint"),
-    accounted: cue(s, "都要有个交代", "accounted for"),
+    accounted: cue(s, "都要有所交代", "accounted for"),
     kept: cue(s, "要么留下", "kept excluded"),
     excluded: cue(s, "经授权明确排除", "excluded by an authorized decision"),
     unresolved: cue(s, "标明还没解决", "marked as unresolved"),
     first6b: cue(s, "理解随时可以被质疑", "The interpretation always"),
     interpretation: cue(s, "理解随时", "The interpretation"),
     challenge: cue(s, "可以被质疑", "open to challenge"),
-    confirmed: cue(s, "人确认过", "a person has confirmed"),
-    confirmedQual: cue(s, "确认过", "has confirmed"),
-    accepted: cue(s, "采纳了的", "and accepted"),
+    confirmed: cue(s, "人确认", "a person has confirmed"),
+    confirmedQual: cue(s, "确认", "has confirmed"),
+    accepted: cue(s, "采纳的", "and accepted"),
     compiled: cue(s, "按固定的规则编译", "compiled into"),
     fixed: cue(s, "按固定的规则编译", "by fixed rules"),
     checks: cue(s, "检查", "checks"),
@@ -4821,7 +4826,7 @@ function cuesOf(s) {
     memory: cue(s, "记忆", "memories"),
     leads: cue(s, "只是线索", "only leads")
   };
-  c.goes = cueFrom(s, "要去掉", "goes", c.exact);
+  c.goes = cueFrom(s, "要去除", "is dropped", c.exact);
   c.stays = cueFrom(s, "要留下", "stays", c.correction);
   c.quote2 = cueFrom(s, "按股票代码和日期去重", "Deduplicate by stock code and date", c.correction);
   c.quoteClause = cueFrom(s, "那句", "Deduplicate by stock code and date", c.correction);
@@ -4871,7 +4876,7 @@ var planeNames = () => L(
     ["Actual benefit"]
   ]
 );
-var planeQualifier = () => L(["可以在本地接着往下走"], ["the work may move forward locally"]);
+var planeQualifier = () => L(["可以在本地继续推进"], ["the work may move forward locally"]);
 function planeState(kind, x, y, alpha) {
   if (kind === "none") ring(x, y, 15, { color: P.line, alpha, width: 2, dash: [5, 6] });
   else verdictMark(kind, x, y, 16, { alpha });
@@ -4931,7 +4936,7 @@ function apartStage(s, t, c, g) {
     nameTop: Math.max(ay + 22, mix(ay + 22, py + CLAIM_H / 2, rise)) + NAME_GAP + rise * latinDrop("Agent", rule)
   });
   const ats = [c.local + 0.35, c.ci, c.release, c.use, c.benefit], stateAts = [c.passed, c.noResult, c.release, c.use, c.noObs], x = 960 - PLANE_W / 2;
-  termRow(t, [rule], [c.first2], L(["拆开来看"], ["taken apart"]), [c.apart], px, under, {
+  termRow(t, [rule], [c.first2], L(["拆开分析"], ["taken apart"]), [c.apart], px, under, {
     alpha: g,
     align: "center"
   });
@@ -4961,10 +4966,10 @@ var names = () => ({
   checks: L("核对证据的程序", "What checks it"),
   // The English breaks between two-word phrases, never leaving one word alone on a line (M5-23).
   identity: L("独立控制的账户", ["An independently", "controlled identity"]),
-  whether: L("要不要做", "Whether one is needed"),
+  whether: L("是否需要", "Whether one is needed"),
   // The English qualifier takes two lines, broken at its phrase, so its ink keeps clear of the boundary's edge.
   decides: L(
-    ["看风险、规定，还有结论的范围"],
+    ["由风险、规定和结论的范围决定"],
     ["depends on risk, policy", "and the scope of the claim"]
   )
 });
@@ -5049,7 +5054,7 @@ function boundaryStage(s, t, c, g) {
     dash: [8, 9],
     flow
   });
-  nameText(L("重跑一遍", "A re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
+  nameText(L("重新运行", "A re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
     valign: "bottom",
     alpha: rerun
   });
@@ -5134,12 +5139,12 @@ var rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
 var lineOf = (top, k) => top + k * PLANE_STEP + PLANE_H / 2;
 var STEPS = [80, 130, 180, 230, 280];
 var STEP_R = 12;
-var stepsName = () => L("下一步都不一样", "A different next step");
+var stepsName = () => L("下一步都不同", "A different next step");
 var stepsReach = () => Math.max(STEPS.at(-1) + STEP_R, STEPS[0] - STEP_R + measure(stepsName()));
 var separateX = () => 960 - (PLANE_W + stepsReach()) / 2;
 var outcomeNames = () => L(["通过", "拦下", "未知"], ["Pass", "Block", "Unknown"]);
 var outcomeQuals = () => L(
-  [["允许动手"], ["有冲突、明确失败或警告"], ["缺了，或者没法核实"]],
+  [["允许动手"], ["有冲突、明确失败或警告"], ["缺了，或者无法核实"]],
   [
     ["lets work go ahead"],
     ["a conflict, explicit failure or warning"],
@@ -5297,7 +5302,7 @@ function outcomesStage(s, t, c, g) {
     draw: { t, at: c.isUnknown + 0.05 },
     flow: flowClock(t)
   });
-  const open = L("有没有问题", "Whether there is a problem"), openY = top + 5 * PLANE_STEP + 18, openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2, asked = g * named(t, c.anyProblem);
+  const open = L("是否有问题", "Whether there is a problem"), openY = top + 5 * PLANE_STEP + 18, openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2, asked = g * named(t, c.anyProblem);
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
   nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });
 }
@@ -5318,7 +5323,7 @@ function refusedStage(s, t, c, g) {
   cross(x + PLANE_W - 36, sy + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
   beats(t, x + PLANE_W - 36, sy + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
   nameText(
-    L("多一样要记着的东西", "One more thing to keep track of"),
+    L("多一样要记住的东西", "One more thing to keep track of"),
     x + PLANE_W / 2,
     sy + PLANE_H + NAME_GAP,
     {
@@ -5353,7 +5358,7 @@ var LEAD = 0.35;
 var MID = (ROWS[2] + ROWS[3]) / 2;
 var notPassName = () => L("只要不是通过", "Any result other than pass");
 var thingNames = () => L(
-  ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "要不要人决定"],
+  ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "是否需要人决定"],
   [
     "What happened",
     "Why that step stopped",
@@ -5445,20 +5450,20 @@ function nonPassStage(s, t, c, g) {
 function cuesOf2(s) {
   const c = {
     first2: cue(s, "按 ETHOS 的规则", "By ETHOS's rules"),
-    apart: cue(s, "拆开来看", "taken apart"),
+    apart: cue(s, "拆开分析", "taken apart"),
     local: cue(s, "在本地做的完整核验", "The local proof"),
     passed: cue(s, "通过了", "has passed"),
-    forward: cue(s, "可以在本地接着往下走", "may move forward locally"),
+    forward: cue(s, "可以在本地继续推进", "may move forward locally"),
     ci: cue(s, "GitLab 和 GitHub 上的自动检查", "The automated checks on GitLab"),
     noResult: cue(s, "还没出结果", "no result yet"),
     release: cue(s, "版本还没发布", "Nothing has been released"),
     use: cue(s, "还没有人在用", "No one is using it"),
     benefit: cue(s, "实际效益", "actual benefit"),
-    noObs: cue(s, "一点都还没观察过", "no observation at all"),
+    noObs: cue(s, "还没有任何观察", "no observation at all"),
     first3: cue(s, "这就是第二条准则", "That is rule two"),
     statement: cue(s, "只在会改变行动的地方做区分", "distinguish only what changes action"),
     separate: cue(s, "各自独立的证据", "separate planes of evidence"),
-    nextStep: cue(s, "允许做的下一步都不一样", "permits a different next step"),
+    nextStep: cue(s, "允许做的下一步都不同", "permits a different next step"),
     first3b: cue(s, "其中一样通过了", "One of them passing"),
     another: cue(s, "推不出另一样也通过", "never means another has passed"),
     verified: cue(s, "这一次确认过的", "were verified this time"),
@@ -5470,14 +5475,14 @@ function cuesOf2(s) {
     account: cue(s, "同一个账户", "the same identity"),
     produces: cue(s, "产生证据的程序", "what produces the evidence"),
     checks: cue(s, "核对证据的程序", "what checks it"),
-    alone: cue(s, "光靠本地核验", "local proof alone"),
+    alone: cue(s, "仅靠本地核验", "local proof alone"),
     forgery: cue(s, "排除不了伪造", "cannot rule out forgery"),
     independent: cue(s, "另一个独立控制的账户", "an independently controlled identity"),
-    rerun: cue(s, "重跑一遍", "a re-run"),
-    whether: cue(s, "要不要做", "whether one is needed"),
+    rerun: cue(s, "重新运行", "a re-run"),
+    whether: cue(s, "是否需要", "whether one is needed"),
     risk: cue(
       s,
-      "看风险、规定，还有结论的范围",
+      "由风险、规定和结论的范围决定",
       "depends on risk, policy and the scope of the claim"
     ),
     first4: cue(s, "一次判断的结果", "A judgment too"),
@@ -5491,9 +5496,9 @@ function cuesOf2(s) {
     onlyPass: cue(s, "只有通过", "Only pass"),
     ahead: cue(s, "才允许动手", "lets the work go ahead"),
     never: cue(s, "暂不动手", "it waits"),
-    example: cue(s, "比如 GitLab 和 GitHub 上的检查", "Take the checks on GitLab"),
+    example: cue(s, "例如 GitLab 和 GitHub 上的检查", "For example, the checks on GitLab"),
     isUnknown: cue(s, "这一项就是未知", "their result is unknown"),
-    anyProblem: cue(s, "有没有问题", "whether there is a problem"),
+    anyProblem: cue(s, "是否有问题", "whether there is a problem"),
     nonPassFirst: cue(
       s,
       "按 ETHOS 的设计，只要不是通过",
@@ -5504,12 +5509,12 @@ function cuesOf2(s) {
     why: cue(s, "为什么停下", "why that step stopped"),
     evidence: cue(s, "证据是什么", "its evidence"),
     nextSafe: cue(s, "下一步做什么才安全", "the one safe next action"),
-    person: cue(s, "要不要人来决定", "whether a person has to decide"),
-    first5: cue(s, "反过来", "And a distinction"),
+    person: cue(s, "是否需要人决定", "whether a person has to decide"),
+    first5: cue(s, "反过来", "Conversely"),
     distinction: cue(s, "一个区分", "a distinction"),
     sixth: cue(s, "改变不了任何行动", "would not change any action"),
-    never2: cue(s, "就不去加它", "is never added"),
-    oneMore: cue(s, "多一样要记着的东西", "one more thing to keep track of"),
+    never2: cue(s, "就不添加它", "never adds"),
+    oneMore: cue(s, "多一样要记住的东西", "one more thing to keep track of"),
     changesNone: cue(s, "改变不了行动的区分", "one that changes no action"),
     matter: cue(s, "真正要紧的那几个", "the ones that matter")
   };
@@ -5805,7 +5810,7 @@ function notAuthorityStage(s, t, c, g) {
   });
   const over = g * named(t, c.overwrite);
   cross(b.end, b.by, 14, { color: P.ink, alpha: over, width: 3 });
-  const overwrite = L(["覆盖掉别人的工作"], ["Overwrite"]), whose = L([], ["someone else's work"]);
+  const overwrite = L(["覆盖别人的工作"], ["Overwrite"]), whose = L([], ["someone else's work"]);
   termRow(
     t,
     overwrite,
@@ -5843,14 +5848,14 @@ var ROW_NAMES = rowNameTop([Y + 60, Y + 75, Y + 22]);
 var COMMIT = 10.5;
 var DROP = 60;
 var agentName = () => L("另一个 Agent", "A second Agent");
-var movedName = () => L("往前走了", "Moved on");
+var movedName = () => L("向前推进", "Moved on");
 var exampleLeft = () => AX - 22 - NAME_GAP - measure(agentName());
 var buildingShift = () => 960 - (exampleLeft() + HEAD + COMMIT) / 2;
 function exampleShift(t, c) {
   const building2 = buildingShift(), checked = 960 - (exampleLeft() + NEW + Math.max(18 + 1.25, measure(movedName()) / 2)) / 2;
   return mix(building2, checked, glideShare(t, c.changed + 0.05, building2 - checked, 0.8));
 }
-var contextName = () => L("例子", "The example");
+var contextName = () => L("行情数据管线", "Market-data pipeline");
 function contextAt(x, settle, marks = { alpha: 0 }) {
   const m = pipelineMark(mix(x, 1e3, settle), mix(Y, 222, settle), mix(700, 400, settle), marks), w = measure(contextName());
   return [mix(m.runX, m.feedX - 34 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
@@ -6003,7 +6008,7 @@ function checkStage(s, t, c, g) {
   ring(mix(HEAD, NEW, moving), Y, 18, { color: P.ink, alpha: look, width: 2.5 });
   nameText(movedName(), NEW, ROW_NAMES, {
     valign: "top",
-    alpha: g * named(t, cueFrom(s, "往前走了", "moved on", c.movedOn))
+    alpha: g * named(t, cueFrom(s, "向前推进", "moved on", c.movedOn))
   });
   const stop = g * named(t, c.nothing);
   stopSign(GATE_X, Y - 6, 22, { color: P.ink, alpha: stop });
@@ -6072,7 +6077,10 @@ function oneStepStage(s, t, c, g) {
   ctx.restore();
 }
 function platformsStage(s, t, c, g) {
-  const VX = 540, LX = 1420, PW = 330, PX2 = (VX + LX) / 2 - PW / 2, ys = [Y - 130, Y, Y + 130], states = ["pass", "block", "none"], names2 = L(["成功", "失败", "还没推"], ["Succeeded", "Failed", "Still pending"]), ats = [c.succeeded, c.failed, c.pending], ends = rowNameTop([Y + 26, Y + 65]), versionName = L("一个版本", "A version"), recordName = L("照实记下", "All recorded"), left = Math.min(VX - 60 - 1.25, VX - measure(versionName) / 2), fanned = 960 - (left + PX2 + PW + 1.25) / 2, whole = 960 - (left + Math.max(LX + 50 + 1.25, LX + measure(recordName) / 2)) / 2, joined = glideShare(t, c.recorded - 0.15, fanned - whole, 0.8);
+  const VX = 540, LX = 1420, PW = 330, PX2 = (VX + LX) / 2 - PW / 2, ys = [Y - 165, Y - 55, Y + 55, Y + 165], states = ["pass", "block", "unknown", "none"], names2 = L(
+    ["成功", "失败", "结果未知", "还没推送"],
+    ["Succeeded", "Failed", "Result is unknown", "Still pending"]
+  ), ats = [c.succeeded, c.failed, c.unknown, c.pending], ends = rowNameTop([Y + 26, Y + 65]), versionName = L("一个版本", "A version"), recordName = L("照实记下", "All recorded"), left = Math.min(VX - 60 - 1.25, VX - measure(versionName) / 2), fanned = 960 - (left + PX2 + PW + 1.25) / 2, whole = 960 - (left + Math.max(LX + 50 + 1.25, LX + measure(recordName) / 2)) / 2, joined = glideShare(t, c.recorded - 0.15, fanned - whole, 0.8);
   ctx.save();
   ctx.translate(mix(fanned, whole, joined), 0);
   const version = g * named(t, c.version);
@@ -6115,7 +6123,7 @@ function platformsStage(s, t, c, g) {
   rejectedName(
     L("要么都成功，要么都失败", "All succeed or fail together"),
     PX2 + PW / 2,
-    ys[2] + 30 + 70,
+    ys[3] + 30 + 70,
     {
       alpha: g * named(t, c.together),
       mark: ramp(t, c.together + 0.35, 0.35)
@@ -6127,7 +6135,7 @@ function platformsStage(s, t, c, g) {
 // picture/film/scenes/p06/scene.js
 function cuesOf3(s) {
   const c = {
-    example: cue(s, "回到例子", "Back to the example"),
+    example: cue(s, "仍是那条行情数据管线", "On the market-data pipeline"),
     agent: cue(s, "另一个 Agent", "A second Agent"),
     remembers: cue(s, "它记得", "It remembers"),
     branch: cue(s, "分支", "the branch"),
@@ -6139,7 +6147,7 @@ function cuesOf3(s) {
     changed: cue(s, "别人可能已经改过了", "may have changed things"),
     first1b: cue(s, "就在它要写入的那一刻", "At the very moment"),
     checks: cue(s, "ETHOS 又核对了一遍", "ETHOS checks again"),
-    movedOn: cue(s, "分支已经往前走了", "the branch has moved on"),
+    movedOn: cue(s, "分支已经向前推进", "the branch has moved on"),
     expected: cue(s, "跟计划里预想的不一样", "what the plan expected"),
     nothing: cue(s, "什么都不写", "nothing is written"),
     // The clause that compiles the plan again from fresh facts, from its first word.
@@ -6150,11 +6158,12 @@ function cuesOf3(s) {
     afterwards: cue(s, "写完以后", "afterwards"),
     readBack: cue(s, "把结果读回来", "the result is read back"),
     confirm: cue(s, "确认", "to confirm"),
-    first2b: cue(s, "一个版本推到几个平台", "When a version is pushed"),
+    first2b: cue(s, "一个版本推送到几个平台", "When a version is pushed"),
     version: cue(s, "一个版本", "a version"),
     several: cue(s, "几个平台", "several platforms"),
     succeeded: cue(s, "成功", "succeeded"),
     failed: cue(s, "失败", "failed"),
+    unknown: cue(s, "结果未知", "whose result is unknown"),
     pending: cue(s, "还没推", "still pending"),
     recorded: cue(s, "都照实记下来", "are all recorded"),
     together: cue(s, "要么都成功", "succeed or fail together"),
@@ -6167,18 +6176,18 @@ function cuesOf3(s) {
     first4: cue(s, "摘要", "Summaries"),
     derived: cue(s, "派生", "derived"),
     areViews: cue(s, "给人看的视图", "are views"),
-    thatGreen: cue(s, "那片绿灯", "like that green dashboard"),
-    sentence: cue(s, "开头那句", "The sentence we began with"),
+    thatGreen: cue(s, "那片绿灯", "that green dashboard"),
+    sentence: cue(s, "开头那句", "The opening sentence"),
     suchReport: cue(s, "就是这样一份汇报", "just such a report"),
     first5: cue(s, "视图算出来以后", "Once a view has been computed"),
     computed: cue(s, "算出来", "has been computed"),
-    change: cue(s, "情况可能又变了", "things can change"),
+    change: cue(s, "情况可能又变了", "the facts can change"),
     notShown: cue(s, "视图上却看不出来", "without the view showing it"),
     turnedGreen: cue(s, "那片绿灯亮起来的时候", "that dashboard turned green"),
     first5b: cue(s, "视图能帮人看清楚", "A view helps people see"),
-    never: cue(s, "可它不是权威依据", "but it never counts as authority"),
+    never: cue(s, "但视图不是权威依据", "but it never counts as authority"),
     act: cue(s, "照着视图去改动", "Acting on what a view shows"),
-    overwrite: cue(s, "覆盖掉别人的工作", "overwrite someone else's work"),
+    overwrite: cue(s, "覆盖别人的工作", "overwrite someone else's work"),
     ambiguous: cue(s, "权威依据不明确", "When authority is ambiguous"),
     stale: cue(s, "或者预想的状态已经过时", "or an expected state has gone stale"),
     cannotPass: cue(s, "判断就不能通过", "the judgment cannot pass")
@@ -6301,8 +6310,8 @@ function makings(s, t, a) {
     ["仓库自己声明的检查", "declared check"],
     ["去重这项义务", "the obligation to deduplicate"],
     ["正式变更里的任务清单", "the official Change's task list"],
-    ["接住了进度", "carries the progress"],
-    ["撤掉", "are retired"],
+    ["接管了进度", "carries the progress"],
+    ["撤除", "are retired"],
     ["以防万一", "just in case"]
   ]);
   const owners = ownersShift(), settleWay = 1330 + owners - 1150, settleFrom = glideStart(caseAt + 0.05, settleWay, 0.6);
@@ -6449,14 +6458,14 @@ var nameWidth = (v, width = Infinity, size = LABEL) => Math.max(...wrapName(v, w
 function ghost(s, t, a) {
   if (a <= 0) return;
   const [backAt, monthsAt, foundAt, resultAt, differAt, trustAt] = cues(s, [
-    ["这个脚本要是留着", "If the script stays"],
+    ["这个脚本如果留着", "If the script stays"],
     ["过几个月", "months later"],
-    ["又被人翻出来用", "someone may find it"],
-    ["它算出的结果", "its results"],
+    ["又被人找出来用", "someone may find it"],
+    ["脚本算出的结果", "its results"],
     ["不一样", "differ"],
     ["该信哪一个", "which to trust"]
   ]);
-  const FOUND = L("又被人翻出来用", "Someone"), left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2), right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2), DX = 960 - (left + right) / 2, ALONE = 960 - (640 - SCRIPT[0] / 2 + right) / 2;
+  const FOUND = L("又被人找出来用", "Someone"), left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2), right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2), DX = 960 - (left + right) / 2, ALONE = 960 - (640 - SCRIPT[0] / 2 + right) / 2;
   const rise = glideShare(t, backAt + 0.2, Math.hypot(1310 + ALONE - 1150, 380 - R1), 0.9), off = mix(ALONE, DX, glideShare(t, foundAt + 0.05, DX - ALONE, 0.9)), CX = mix(1150, 1310 + off, rise), CY = mix(R1, 380, rise), GX2 = 640 + off, FX = 390 + off, QX = 975 + off, Y3 = 380, RY = 625;
   declaredCheck(CX, CY, a);
   nameText(CHECK_NAME(), CX, CY + OWNER[1] / 2 + NAME_GAP, { valign: "top", width: 300, alpha: a });
@@ -6484,14 +6493,17 @@ function ghost(s, t, a) {
   });
   const r1 = a * named(t, resultAt), r2 = a * named(t, differAt), q = a * named(t, trustAt);
   resultCard(GX2, RY, 3, { alpha: r1 });
-  nameText(L("它算出的结果", "Its results"), GX2, RY + 60 + NAME_GAP, { valign: "top", alpha: r1 });
+  nameText(L("脚本算出的结果", "Its results"), GX2, RY + 60 + NAME_GAP, {
+    valign: "top",
+    alpha: r1
+  });
   resultCard(CX, RY, 4, { alpha: r2 });
   nameText(L("不一样", "The check's results"), CX, RY + 60 + NAME_GAP, {
     valign: "top",
     alpha: r2
   });
   askIcon(QX, RY - 6, 30, { alpha: q, color: P.ink });
-  nameText(L("该信哪一个", "Which to trust?"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
+  nameText(L("该信哪一个", "Which to trust"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
 }
 
 // picture/film/scenes/p07/owners.js
@@ -6545,7 +6557,7 @@ function ruleFour(s, t, a) {
   if (a <= 0) return;
   const [kickAt, ruleAt, everyAt, oneAt, sharedAt, ethosAt, eachAt, ownAt] = cues(s, [
     ["第四条准则", "rule four"],
-    ["义务没了", "retire a mechanism"],
+    ["义务消失", "retire a mechanism"],
     ["每一项义务", "Every obligation"],
     ["只有一个归属", "exactly one owner"],
     ["对所有仓库都一样的义务", "the same for every repository"],
@@ -6556,7 +6568,7 @@ function ruleFour(s, t, a) {
   ruleHeading2(t, {
     kick: L("第四条准则", "Rule four"),
     kickAt,
-    rule: L("义务没了，让机制退场", ["Retire a mechanism when its obligation disappears"]),
+    rule: L("义务消失，就让机制退场", ["Retire a mechanism when its obligation disappears"]),
     ruleAt,
     settleAt: oneAt + 0.25,
     alpha: a
@@ -6830,7 +6842,7 @@ var PILE_WRAP = 460;
 function burden(s, t, a) {
   if (a <= 0) return;
   const [goneAt, govAt, burdenAt] = cues(s, [
-    ["已经没有义务的机制", "the ones whose obligation is gone"],
+    ["已经没有义务的机制", "mechanisms whose obligation is gone"],
     ["治理本身", "governance itself"],
     ["治理本身就成了负担", "becomes the burden"]
   ]);
@@ -6869,13 +6881,13 @@ function burden(s, t, a) {
 }
 scenes["07"] = function(s, t) {
   const [ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
-    ["这个脚本要是留着", "If the script stays"],
+    ["这个脚本如果留着", "If the script stays"],
     ["这就是第四条准则", "That is rule four"],
     ["ETHOS 判断", "ETHOS judges"],
     ["换上的新做法", "A replacement"],
     ["一项正式变更", "An official Change"],
     ["每个机制", "Every mechanism"],
-    ["已经没有义务的机制", "Keep the ones"]
+    ["已经没有义务的机制", "If mechanisms whose obligation"]
   ]);
   const a1 = stageOut(t, ghostAt), a2 = stageIn(t, ghostAt) * stageOut(t, ruleAt), b = stageIn(t, ruleAt) * stageOut(t, ownAt), c1 = stageIn(t, ownAt) * stageOut(t, replAt), c2 = stageIn(t, replAt) * stageOut(t, changeAt), c3 = stageIn(t, changeAt) * stageOut(t, mechAt), d1 = stageIn(t, mechAt) * stageOut(t, goneAt), d2 = stageIn(t, goneAt);
   illustrative(a1 + a2 + c2);
@@ -6908,18 +6920,18 @@ var STEP_R2 = 17;
 function droppedPush(s, t, a) {
   if (a <= 0) return;
   const [nameAt, dropAt, againAt, landedAt, writeAt, noteAt, afterAt, stillAt, writtenAt, nextAt] = cues(s, [
-    ["要是推到一半断了线", "the connection drops"],
-    ["断了线", "drops"],
-    ["顺手再推一遍", "Just push again"],
-    ["也许已经成了", "may already have landed"],
+    ["推送到一半断线", "the connection drops"],
+    ["断线", "drops"],
+    ["直接再推送", "simply pushing again"],
+    ["也许已经成功", "may already have succeeded"],
     ["耗时的写入", "a long write"],
     ["先记下要做什么", "first notes"],
     ["之后说清楚", "afterwards reports"],
-    ["还在不在写", "whether it is still running"],
-    ["写进去没有", "whether anything was written"],
+    ["是否仍在运行", "whether it is still running"],
+    ["是否已经写入", "whether anything was written"],
     ["下一步做什么才安全", "the one safe next action"]
   ]);
-  const whatAt = cueFrom(s, "要做什么", "what it is about to do", noteAt), firstAt = cueFrom(s, "上一次", "The first push", againAt);
+  const whatAt = cueFrom(s, "要做什么", "what it is about to do", noteAt), unsafeAt = cueFrom(s, "并不安全", "is not safe", againAt), firstAt = cueFrom(s, "上一次", "The first push", againAt);
   const dropped = ramp(t, dropAt - 0.1, 0.4), wx = mix(FROM, STOP, glideShare(t, nameAt, STOP - FROM, 0.9)), below = rowNameTop([RAIL_Y + PLATFORM[1] / 2, RAIL_Y + 19]), rowTop = rowNameTop([ROW_Y2 + DOC[1] / 2, ROW_Y2 + STEP_R2]);
   const end = mix(
     PX + PLATFORM[0] / 2,
@@ -6933,7 +6945,7 @@ function droppedPush(s, t, a) {
   railFlow(t, X0, STOP, { alpha: a * (1 - dropped) });
   cross(CUT, RAIL_Y, 22, { color: P.ink, alpha: a * dropped, width: 3.5 });
   work(wx, RAIL_Y, a);
-  nameText(L("推到一半，断了线", "The connection drops"), CUT, below, {
+  nameText(L("推送到一半，断线", "The connection drops"), CUT, below, {
     valign: "top",
     alpha: a * named(t, nameAt)
   });
@@ -6954,8 +6966,8 @@ function droppedPush(s, t, a) {
     dash: [8, 9],
     end: false
   });
-  askIcon(ASK[0], ASK[1], ASK_R, { alpha: a * named(t, againAt + 0.35), color: P.ink });
-  nameText(L("再推一遍？", "Push again?"), ASK[0], ASK[1] - ASK_R - NAME_GAP, {
+  stopSign(ASK[0], ASK[1], ASK_R, { alpha: a * named(t, unsafeAt), color: P.ink });
+  nameText(L("直接再推送", "Pushing again"), ASK[0], ASK[1] - ASK_R - NAME_GAP, {
     valign: "bottom",
     alpha: again
   });
@@ -6980,8 +6992,8 @@ function droppedPush(s, t, a) {
     { alpha: a, align: "center", inline: false }
   );
   const report = a * named(t, afterAt), reports = [
-    L("还在不在写", "whether it is still running"),
-    L("写进去没有", "whether anything was written")
+    L("是否仍在运行", "whether it is still running"),
+    L("是否已经写入", "whether anything was written")
   ];
   link(REPORT_X, ROW_Y2 - DOC[1] / 2 - 10, REPORT_X, RAIL_Y + 6, {
     alpha: report,
@@ -7047,7 +7059,7 @@ function lane(s, t, a) {
     ["持有到什么时候", "until when"],
     ["受版本管理的文件", "file under version control"],
     ["再查一次", "checks once more"],
-    ["能不能写", "whether the write may go ahead"]
+    ["能否写入", "whether the write may go ahead"]
   ]);
   const ats = [reqAt, changeAt, laneAt, checkAt, fileAt], lists = [
     [reqAt, changeAt],
@@ -7329,7 +7341,7 @@ function liveUse(s, t, a) {
   if (a <= 0) return;
   const [liveAt, worksAt, benefitAt, useAt, versionAt, envAt, baseAt, periodAt] = cues(s, [
     ["版本上线", "the version is live"],
-    ["管不管用", "whether it works"],
+    ["是否有效", "whether it works"],
     ["实际效益", "actual benefit"],
     ["实际使用", "real use"],
     ["上线的那个版本", "the version that went live"],
@@ -7352,7 +7364,7 @@ function liveUse(s, t, a) {
   link(UX, RAIL_Y - 30, UX, RAIL_Y - 10, { alpha: u, draw: { t, at: useAt + 0.05 } });
   nameText(L("实际使用", "Real use"), UX, NAMES, { alpha: u });
   askIcon(QX, QY, 30, { alpha: q, color: P.ink });
-  nameText(L("管不管用", "Whether it works"), QX, QY - 30 - NAME_GAP, {
+  nameText(L("是否有效", "Whether it works"), QX, QY - 30 - NAME_GAP, {
     valign: "bottom",
     alpha: q
   });
@@ -7390,9 +7402,9 @@ function overview(s, t, a) {
     ["从这里往后", "From here on"],
     ["设计要走通的一段路", "ETHOS is designed for"],
     ["它的文档也写明", "its own documents"],
-    ["换 Agent 接手", "the handover to another Agent"],
+    ["换 Agent 接手", "handover to another Agent"],
     ["断线再推", "the dropped push"],
-    ["都还没有完成验收", "has not yet completed acceptance"]
+    ["都还没有完成验收", "has not yet passed acceptance"]
   ]);
   const h = a * named(t, handoverAt), dp = a * named(t, droppedAt), acc = a * named(t, acceptAt), [A, B, C, E, D] = STRETCHES;
   const back = (at, [x0, x1]) => [x0, mix(x1, x0, ramp(t, at - 0.15, 0.4))];
@@ -7425,7 +7437,7 @@ function overview(s, t, a) {
     }
   );
   const hb = nameText(
-    L("换 Agent 接手那一段", "The handover to another Agent"),
+    L("换 Agent 接手那一段", "Handover to another Agent"),
     (B[0] + B[1]) / 2,
     RAIL_Y + 30,
     {
@@ -7433,7 +7445,7 @@ function overview(s, t, a) {
       alpha: h
     }
   );
-  const eb = nameText(L("断线再推那一段", "The dropped push"), (E[0] + E[1]) / 2, RAIL_Y + 30, {
+  const eb = nameText(L("断线再推送那一段", "The dropped push"), (E[0] + E[1]) / 2, RAIL_Y + 30, {
     valign: "top",
     alpha: dp
   });
@@ -7523,9 +7535,9 @@ function corrections(s, t, a) {
     ["原值", "an original value"],
     ["一次更正", "a single correction"],
     ["第二次更正", "the second correction"],
-    ["覆盖掉了", "overwrites the first"]
+    ["覆盖了", "overwrites the first"]
   ]);
-  const LATER = L("几天后", "Days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖掉了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN2 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
+  const LATER = L("几天后", "Days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN2 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
   const v = a * named(t, vendorAt), over = ramp(t, overAt - 0.15, 0.4), alone = 960 - (left + before) / 2, done = 960 - (left + after) / 2, off = mix(alone, done, glideShare(t, origAt - 0.45, alone - done, 0.8));
   ctx.save();
   ctx.translate(off, 0);
@@ -7590,7 +7602,7 @@ function judgement(s, t, a) {
   if (a <= 0) return;
   const [peopleAt, backAt, threeAt, obsAt, obsSays, infAt, infSays, remAt, remSays] = cues(s, [
     ["负责观察的人", "The people watching the pipeline"],
-    ["把情况报了回来", "report this back"],
+    ["反馈了这一情况", "report this back"],
     ["分开判断", "judged separately"],
     ["观察到的，是", "The observation is"],
     ["第一次更正不见了", "the first correction has disappeared"],
@@ -7963,7 +7975,7 @@ scenes["08"] = function(s, t) {
   const [halfAt, proofAt, dropAt, liveAt, hereAt, daysAt] = cues(s, [
     ["做到一半", "Halfway through"],
     ["改完以后", "When the work is committed"],
-    ["要是推到一半断了线", "Say the connection drops"],
+    ["推送到一半断线", "If the connection drops"],
     ["版本上线以后", "Once the version is live"],
     ["从这里往后", "From here on"],
     ["几天后", "A few days later"]
@@ -8011,17 +8023,17 @@ var boundShift = () => 960 - (2 * BOUND_X + boundLeft() + BOUND_RUN + FAN() + 30
 function bound(s, t, a) {
   if (a <= 0) return;
   const [beganAt, doneAt, wayAt, sealAt, commitAt, provedAt, openAt, lookAt, trustAt] = cues(s, [
-    ["回到开头那句", "back to where we began"],
+    ["回到开头那句", "The story returns to its opening sentence"],
     ["做完了", "Done"],
-    ["按 ETHOS 的做法", "In ETHOS"],
+    ["在 ETHOS 里", "In ETHOS"],
     ["存证", "attestations"],
     ["哪一次提交", "which commit it means"],
     ["核验了什么", "what the proof checked"],
     ["哪里还没有结果", "what still has no result"],
     ["都找得到", "can all be looked up"],
-    ["这句话能不能信", "can be trusted"]
+    ["这句话是否可信", "can be trusted"]
   ]);
-  const W = claimWidth(), alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2, wayRight = (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("ETHOS 的做法", "In ETHOS"), NOTE) / 2, sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2), chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4, off = mix(
+  const W = claimWidth(), alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2, wayRight = (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("在 ETHOS 里", "In ETHOS"), NOTE) / 2, sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2), chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4, off = mix(
     mix(alone, chain, glideShare(t, wayAt + 0.05, chain - alone, 0.9)),
     boundShift(),
     glideShare(t, commitAt + 0.05, boundShift() - chain, 0.9)
@@ -8043,13 +8055,13 @@ function bound(s, t, a) {
   const {
     datum: [dx, dy]
   } = claimPanel(t, PX2, Y3, { alpha: back, words: clear * named(t, doneAt) });
-  nameText(L("开头的那句话", "Where we began"), PX2, Y3 - CLAIM_H / 2 - 44, {
+  nameText(L("开头的那句话", "Opening sentence"), PX2, Y3 - CLAIM_H / 2 - 44, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
     alpha: back
   });
-  nameText(L("能不能信", "Can it be trusted?"), PX2, under, {
+  nameText(L("是否可信", "Whether it can be trusted"), PX2, under, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -8060,7 +8072,7 @@ function bound(s, t, a) {
     end - dx - 16
   );
   link(dx + 16, dy, end, dy, { alpha: way, upto: drawn, flow });
-  nameText(L("ETHOS 的做法", "In ETHOS"), (dx + end) / 2, dy - 22, {
+  nameText(L("在 ETHOS 里", "In ETHOS"), (dx + end) / 2, dy - 22, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -8100,22 +8112,22 @@ function bound(s, t, a) {
     alpha: look
   });
 }
-var REFUSED = () => [L("谁说的", "Who said it"), L("走了多少流程", "How much process")];
+var REFUSED = () => [L("谁说的", "Who said it"), L("经过多少流程", "How much process")];
 var CONDITIONS2 = () => [
   L("原意有一处可查", "Meaning found in one place"),
   L("结论不超出证据", "Claim within its evidence"),
-  L("出了错能恢复", "A way back after a mistake")
+  L("出错能恢复", "A way back after a mistake")
 ];
 function judged(s, t, a, cutAt2) {
   if (a <= 0) return;
   const [trustAt, whoAt, processAt, alsoAt, meaningAt, withinAt, backAt] = cues(s, [
-    ["这句话能不能信", "can be trusted"],
+    ["这句话是否可信", "can be trusted"],
     ["谁说的", "who said it"],
-    ["走了多少流程", "how much process"],
-    ["也不看走了多少流程", "how much process"],
-    ["原意是不是有一处可查", "the meaning can be found in one place"],
-    ["结论有没有超出证据", "stays within its evidence"],
-    ["能不能恢复", "you can get back after a mistake"]
+    ["经过多少流程", "how much process"],
+    ["也不在于经过多少流程", "how much process"],
+    ["原意是否有一处可查", "the meaning can be found in one place"],
+    ["结论是否超出证据", "stays within its evidence"],
+    ["能否恢复", "the result can be recovered after a mistake"]
   ]);
   const refused = REFUSED(), conditions = CONDITIONS2(), A = Math.max(...refused.map((v) => measure(v))) + 16 + 26, B = 36 + 20 + Math.max(...conditions.map((v) => measure(v))), GUTTER = 200, left = 960 - (A + GUTTER + B) / 2, axis = left + A + GUTTER / 2, alone = 960 - (left + axis + claimWidth() / 2 + CLAIM_DATUM) / 2, shift = mix(alone, 0, glideShare(t, meaningAt + 0.05, alone, 0.9)), RX = left + A - 42 + shift, BX2 = left + A + GUTTER + shift;
   const q = glideShare(
@@ -8126,7 +8138,7 @@ function judged(s, t, a, cutAt2) {
   ), PX2 = mix(BOUND_X + boundShift(), axis + shift, q), PY = mix(470, 380, q), conds = [meaningAt, withinAt, backAt], rows = [545, 630, 715];
   claimPanel(t, PX2, PY, { alpha: a });
   line(axis + shift, rows[0] - 30, axis + shift, rows[2] + 30, { alpha: a });
-  nameText(L("能不能信", "Can it be trusted?"), PX2, PY + CLAIM_H / 2 + 18, {
+  nameText(L("是否可信", "Whether it can be trusted"), PX2, PY + CLAIM_H / 2 + 18, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -8256,7 +8268,7 @@ function close(s, t, a) {
 }
 scenes["09"] = function(s, t) {
   const [judgeAt, markAt] = cues(s, [
-    ["能不能信", "can be trusted"],
+    ["是否可信", "can be trusted"],
     ["ETHOS 的标志", "The ETHOS mark"]
   ]);
   const a1 = stageOut(t, judgeAt), a2 = stageIn(t, judgeAt) * stageOut(t, markAt), a3 = stageIn(t, markAt);
