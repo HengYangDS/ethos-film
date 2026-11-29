@@ -155,7 +155,7 @@ text.
       decisions 5, 6 and 8). Done when `filmkit check --read-only` passes,
       `git grep -n -E "17 dB|multiple of five minutes|plain spoken" -- content/film.toml` prints
       nothing, and each of those clauses stands in its dimension.
-- [ ] 5.2 Reword `content/review/prompt.md`: cite `{register}`; `{editions}` and `{others}` in place
+- [x] 5.2 Reword `content/review/prompt.md`: cite `{register}`; `{editions}` and `{others}` in place
       of `{other}` and `{other_language}`; no edition's file named by path and no codes grouped in
       braces; "This edition" before `{duration}`; `player-check.json` as the players' readback; each
       edition's pronunciation in place of `content/voice-performance.json`; the "Every sentence"
@@ -164,7 +164,9 @@ text.
       one sentence the owner chose, item D-91, "The floor holds for the whole soundtrack and for
       each segment." (design decision 6); rejected pattern 9 removed and the list renumbered. Done
       when `filmkit check --read-only` loads the prompt without a refusal and the prompt holds those
-      sentences word for word.
+      sentences word for word. The check names no line of the prompt and no runtime line, and
+      the prompt holds those sentences word for word; each field it cites is one that 0.38.0's
+      round preparation fills.
 
 ## 6. Texts and cues
 

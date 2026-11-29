@@ -11,6 +11,11 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The review prompt cites the formal register, names each edition's files through the fields that
+  filmkit fills for every edition, and judges each sentence at each level by what the level asks
+  and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole
+  soundtrack and for each segment, as the owner chose on 29 November 2026, and the pattern of a
+  runtime that is not a whole multiple of five minutes goes, leaving thirteen.
 - The film declares the npm packages that filmkit 0.38.0 runs, which draw its pictures on a native
   canvas: @napi-rs/canvas 1.1.1, puppeteer-core 25.18.1 and @puppeteer/browsers 3.2.7, the last two
   in place of 25.19.0 and 3.3.0. The picture template loses the timeline library's script and
