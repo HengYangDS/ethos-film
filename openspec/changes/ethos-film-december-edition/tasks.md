@@ -251,12 +251,15 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       keyed by an offset that the edits move come with task 6.3's run. Done when
       `filmkit check --read-only` passes the readings, terms and listening plan; the moved readings
       wait on task 6.3.
-- [ ] 6.6 Record the runtime wording sheet with the owner's answer (D-89: the first sentence names
+- [x] 6.6 Record the runtime wording sheet with the owner's answer (D-89: the first sentence names
       no runtime) in `build/evidence/next-edition/2026-11-29-runtime-wording/`, and enter it into the
       first sentence of both synopses and both player summaries by `filmkit edit --sheets` with a
       second table: 「这部影片介绍 ETHOS。」 and "This film introduces ETHOS.". Done when the four
       sentences hold those words and the rest of each is D-11's approved text; waits on tasks 2.1.1
-      and 6.3, and is ordered before the first render, task 9.2 (design decision 5).
+      and 6.3, and is ordered before the first render, task 9.2 (design decision 5). The sheet
+      (`0ee6fc43…`) and `owner-approval.md` stand in that folder; the second table,
+      `build/evidence/next-edition/sheets-runtime-wording.toml`, enters its two quoted entries, and
+      each of the four texts differs from task 6.3's only in its first sentence, now those words.
 - [ ] 6.7 Bring the picture's cues, and its labels that quote changed words, to the approved words,
       as `proposal-2.md` lists them for D-9's sheet (about 150 cue or label changes) and the
       elegance proposals `2026-11-21-elegance/proposal.md` and `proposal-en.md` list them for

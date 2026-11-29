@@ -6,7 +6,7 @@
     "genre": "Education",
     "description": "An English introduction to ETHOS: a 2D film with narration only.",
     "comment": "English introduction film. The pipeline is illustrative; planned capabilities are described as design.",
-    "synopsis": "This 15-minute film introduces ETHOS. An Agent hands back one sentence: \"Done. All tests pass.\" How much does that sentence actually show? The film shows why relying on such a report is hard when people and interchangeable Agents change one repository, what ETHOS is, and why it is designed around four rules: preserve meaning with the smallest model, distinguish only what changes action, keep authority separate from views, and retire a mechanism when its obligation disappears. One market-data requirement carries the rules from request to real use, and the film returns to the opening sentence and the ETHOS mark. The pipeline is illustrative; planned capabilities are described as design.",
+    "synopsis": "This film introduces ETHOS. An Agent hands back one sentence: \"Done. All tests pass.\" How much does that sentence actually show? The film shows why relying on such a report is hard when people and interchangeable Agents change one repository, what ETHOS is, and why it is designed around four rules: preserve meaning with the smallest model, distinguish only what changes action, keep authority separate from views, and retire a mechanism when its obligation disappears. One market-data requirement carries the rules from request to real use, and the film returns to the opening sentence and the ETHOS mark. The pipeline is illustrative; planned capabilities are described as design.",
     "keywords": [
       "ETHOS",
       "human-Agent collaboration",
