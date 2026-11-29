@@ -213,11 +213,13 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    sound gate judge no single thought where the film declares no `clarity_thought_margin_db`
    (`src/filmkit/narration/judgment.py:481`, `src/filmkit/soundtrack/gates.py:90-92` at `v0.37.1`),
    and whose review measurement judges a thought only by a declared line once
-   `judge-a-thought-only-by-a-declared-line` lands in 0.39.0 (before it, `review/clarity.py:162-166`
-   and `:200-217` mark each thought against the floor and list those below, as round 21's
-   measurements do). Chosen: `clarity_minimum_db` en 18.0 beside zh 18.0, no margin and no
-   exceptions. Rejected pattern 4 of the prompt ends in the one sentence the owner chose on its own
-   sheet, item D-91: "The floor holds for the whole soundtrack and for each segment." The sentence
+   `judge-a-thought-only-by-a-declared-line` lands, which 0.39.0 does not carry and filmkit's
+   queue places in 0.40.0 (before it, `review/clarity.py:162-166` and `:200-217` mark each thought
+   against the floor and list those below, as round 21's measurements do, and at `v0.39.0`
+   `review/clarity.py:215` still lists them as `thoughts_below_floor`). Chosen:
+   `clarity_minimum_db` en 18.0 beside zh 18.0, no margin and no exceptions. Rejected pattern 4 of
+   the prompt ends in the one sentence the owner chose on its own sheet, item D-91: "The floor
+   holds for the whole soundtrack and for each segment." The sentence
    that judges a short thought and the sentence that judges a thought against the floor less 1.0 dB
    go with the one between them. The choice amends the sentence of the standard of 17 November,
    which returned a change of it to the owner. Task 5.2 writes the sentence, and the first review
