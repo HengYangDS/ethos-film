@@ -216,9 +216,10 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       Done when the dry run ends without a refusal and counts 43 Chinese and 23 English thoughts and
       this film's rows of D-11 in the scripts and the declaration, or design decision 4 states why a
       count differs; waits on task 2.1.1.
-- [ ] 6.2 Add to item 1 of `2026-11-21-formal-register/for-the-december-lane.md` a dated line that
+- [x] 6.2 Add to item 1 of `2026-11-21-formal-register/for-the-december-lane.md` a dated line that
       its module command is retired and `filmkit edit` is its verb. Done when the note carries that
-      line.
+      line. Item 1 carries it, dated 30 November 2026: 0.34.0 retired the module command, and
+      `filmkit edit` is its verb.
 - [ ] 6.3 Enter the approved texts by `filmkit edit --sheets <table>` with task 6.1's table,
       without `--dry-run`: the approved thoughts of both narrations, and this film's rows of D-11 in
       the scripts and the declaration: the titles of segments 07 and 08, and the synopses and player
