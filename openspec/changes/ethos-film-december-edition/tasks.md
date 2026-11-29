@@ -53,8 +53,10 @@ text.
       and `git grep -n Windows -- openspec/config.yaml` print nothing, and
       `mise run check:dependencies` passes. Both print nothing: the lock lost 174 Windows wheels,
       three markers and colorama; the dependency check passes.
-- [ ] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
-      models at their pinned digests below `build/runtime/tool-cache/`.
+- [x] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
+      models at their pinned digests below `build/runtime/tool-cache/`. Reported Chrome Headless
+      Shell 152.0.7977.30, CMUdict at `74790861` and the three speech models at their pinned
+      revisions.
 - [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
       decision 3's table (0.40.0 or later, as filmkit's queue proposes), add its notes
       and those of each release since task 2.1's pin to design decision 2's table, and carry each
