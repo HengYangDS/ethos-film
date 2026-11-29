@@ -205,7 +205,7 @@ and 3.6. No approved word changes without the owner's word on the exact text.
 
 ## 6. Texts and cues
 
-- [ ] 6.1 Write the sheets table `build/evidence/next-edition/sheets.toml` in the form
+- [x] 6.1 Write the sheets table `build/evidence/next-edition/sheets.toml` in the form
       `filmkit edit --sheets` reads: the three sheets of design decision 4 with their SHA-256; D-9's
       tables 四 and 五 by edition; D-17's three tables, section 六's first cells under `places`, and
       its three quoted entries (Chinese 07.3, English 05.1 and 09.1); D-11's tables 六 and 七 with
@@ -215,7 +215,11 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       states the edits in the edits file's form, in `build/evidence/next-edition/` as the record.
       Done when the dry run ends without a refusal and counts 43 Chinese and 23 English thoughts and
       this film's rows of D-11 in the scripts and the declaration, or design decision 4 states why a
-      count differs; waits on task 2.1.1.
+      count differs; waits on task 2.1.1. The dry run ends without a refusal on the 91 rows of the
+      three sheets: 43 Chinese thoughts in 9 segments and 23 English in 8; of D-11's 12 rows, 8
+      enter the titles of segments 07 and 08, both synopses and both player summaries, the English
+      segment 03's lines are held to their row and 3 labels are left to task 6.7. Its report is
+      `build/evidence/next-edition/sheets-dry-run.json`.
 - [x] 6.2 Add to item 1 of `2026-11-21-formal-register/for-the-december-lane.md` a dated line that
       its module command is retired and `filmkit edit` is its verb. Done when the note carries that
       line. Item 1 carries it, dated 30 November 2026: 0.34.0 retired the module command, and
