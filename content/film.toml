@@ -83,10 +83,10 @@ caption_terms = [
 
 # The fonts the picture stages below fonts/, in this order: Noto Sans CJK SC, subset to the
 # characters the film draws, for any text with a Chinese character, and IBM Plex Sans, unmodified,
-# for Latin-only text. Each frame is drawn in Chrome's software rasterizer, since its GPU
-# rasterizer drew random one-frame faults into pictures of both editions, most visibly into
-# Chinese glyphs.
+# for Latin-only text.
 [picture]
+# No render reads a capture: a native canvas draws the picture. `software` is the one capture
+# under which each edition's uncaptioned picture is derived from its captioned picture.
 capture = "software"
 fonts = [
   "assets/fonts/noto-sans-cjk-sc-subset-regular.otf",
@@ -100,6 +100,11 @@ fonts = [
 [picture.motion]
 pace_limit = 450
 
+# The space the frame audit reads around a label at rest, the row floor alone: two names on one
+# row read as one under 1.5 em of the smaller face.
+[picture.spacing]
+row = 1.5
+
 # The colours of each edition's player page: its ground, text, quieter text, rules and borders,
 # and the accent of a chosen or focused control.
 [player]
@@ -108,6 +113,32 @@ text = "#F6F1E8"
 muted = "#C8CED0"
 line = "#5F7680"
 accent = "#CF6A52"
+
+# The film-bound sources: each tracked file whose exact bytes the build of the published films
+# reads, which `filmkit release` records with its SHA-256 in content/release.json. The film's
+# tests hold the format policy's immutable carriers, which no formatter rewrites, to this list.
+[release]
+sources = [
+  "assets/audio/en/narration-reference.wav",
+  "assets/audio/zh/narration-reference.wav",
+  "assets/cover/ethos-cover-en.png",
+  "assets/cover/ethos-cover-zh.png",
+  "assets/fonts/ibm-plex-sans-bold.ttf",
+  "assets/fonts/ibm-plex-sans-regular.ttf",
+  "assets/fonts/noto-sans-cjk-sc-subset-bold.otf",
+  "assets/fonts/noto-sans-cjk-sc-subset-regular.otf",
+  "content/en/film-script.json",
+  "content/en/pronunciation.json",
+  "content/en/voice-reference.json",
+  "content/index.html",
+  "content/source-manifest.json",
+  "content/zh/film-script.json",
+  "content/zh/pronunciation.json",
+  "content/zh/voice-reference.json",
+  "picture/film.css",
+  "picture/film.js",
+  "picture/index.html",
+]
 
 # What every edition's pronunciation shares, which binds no recording: the schema version the
 # readings check holds the film to, the boundary of what the targets control, the criteria a

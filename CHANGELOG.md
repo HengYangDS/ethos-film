@@ -25,6 +25,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
   edition's pronunciation `embedded_names` and the normalization kind `name`.
 - The entry page states lang="mul" at its root, the tag of a page in several languages; each
   edition's link keeps its own language.
+- The declaration states the row floor the frame audit reads, 1.5 em, and the film-bound sources
+  that filmkit release records; the comment over its capture says what the capture decides under a
+  native canvas.
 - The review prompt cites the formal register, names each edition's files through the fields that
   filmkit fills for every edition, and judges each sentence at each level by what the level asks
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole

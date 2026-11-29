@@ -110,10 +110,14 @@ text.
       (task 6.5). The English cast's derivation holds the interim step of design decision 7, and
       the format policy's immutable carriers name each source at its new place, the two
       pronunciation parts among them.
-- [ ] 3.3 Declare `row = 1.5` in `[picture.spacing]`, the floor that 0.38.0 takes in place of
+- [x] 3.3 Declare `row = 1.5` in `[picture.spacing]`, the floor that 0.38.0 takes in place of
       `[picture] gate_row_gaps = true`, and `[release] sources` with the film-bound sources the
       release record lists, and restate the comment over `[picture] capture` for the native
-      canvas. Done when `filmkit check --read-only` passes the declaration.
+      canvas. Done when `filmkit check --read-only` passes the declaration. The check names no
+      fault of the declaration. `[release] sources` lists the record's 20 sources at their current
+      places, less the two narration copies, which are gone, and with each edition's pronunciation
+      in place of `content/voice-performance.json`: 19 sources, the format policy's immutable
+      carriers.
 - [x] 3.4 Give `content/index.html` the root `<html lang="mul">` and each edition's link in its own
       `lang`, in the declared order, each with its own edition's runtime. Done when
       `filmkit check --read-only` passes the entry page. The root alone changed: the links already
