@@ -18,14 +18,25 @@ build-backend = "hatchling.build"
 package = false
 prerelease = "disallow"
 exclude-newer = "24 hours"
+# The engine's runtime packages whose latest releases its record of what it was released on does
+# not yet carry stand at the record's versions, to which `filmkit check` holds the lock.
+constraint-dependencies = [
+  "annotated-doc==0.0.6",
+  "certifi==2026.10.23",
+  "charset-normalizer==3.5.2",
+  "filelock==4.2.11",
+  "huggingface-hub==2.4.0",
+  "packaging==26.3",
+  "pyyaml==6.0.3",
+  "regex==2026.11.15",
+  "transformers==5.23.0",
+  "typer==0.29.1",
+]
 
-# The film engine, at the release whose tag the lock pins to its commit. The film needs 0.21.2 or
-# later, which renders each edition's player from the declaration, gates the picture's motion as a
-# viewer sees it, judges the review by the owner's 信、达、雅, renders in Chrome's software
-# rasterizer when the film declares it, judges an English label by its inflected words and each
-# appearance of a label, and joins the keywords as Spotlight imports them.
+# The film engine, at the release whose tag the lock pins to its commit. `filmkit check` holds this
+# pin, the locks and the npm packages to the engine's record of what it was released on.
 [tool.uv.sources]
-filmkit = { git = "https://github.com/HengYangDS/filmkit", tag = "v0.22.3" }
+filmkit = { git = "https://github.com/HengYangDS/filmkit", tag = "v0.38.0" }
 
 # VERSION is the only version source, as ETHOS requires of a repository that tags releases.
 [tool.hatch.version]

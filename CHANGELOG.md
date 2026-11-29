@@ -6,6 +6,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The repository pins filmkit 0.38.0 instead of 0.22.3, the engine's latest release when the
+  December edition began, and with it mlx-audio 0.6.6 and numpy 2.5.5. Ten packages of the engine's
+  Python runtime stand at the versions of 0.38.0's record of what it was released on, below the
+  latest releases the supply took, until the film pins a filmkit release whose record carries
+  those: annotated-doc 0.0.6, certifi 2026.10.23, charset-normalizer 3.5.2, filelock 4.2.11,
+  huggingface-hub 2.4.0, packaging 26.3, pyyaml 6.0.3, regex 2026.11.15, transformers 5.23.0 and
+  typer 0.29.1.
 - The supply moves to the latest stable releases that are a day old, as the owner directed on 29
   November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
   7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of

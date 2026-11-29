@@ -48,11 +48,9 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    manifest moves. Applies to: tasks 1.1, 1.2, 3.5 and 3.6 alone.
 2. **The film adopts filmkit's latest release when the lane opens, 0.37.1 or later, taking what each
    release since 0.23.0 asks, and later the release that carries the commands of decision 3.**
-   Rests on: each release's Changelog section, read whole from 0.23.0 to 0.37.0; 0.34.0 states the
-   list for a film at 0.22.3 once. 0.37.1, which lets a caption follow the speech (decision 9), was
-   being released when this was drafted, and the lane pins it or a later release; task 2.1 adds the
-   notes of 0.37.1 and each later release to this table, and task 2.6 those of each release up to
-   the one it pins.
+   Rests on: each release's Changelog section, read whole from 0.23.0 to 0.38.0; 0.34.0 states the
+   list for a film at 0.22.3 once. The lane pins 0.38.0 (`813c056`), the latest release when it
+   opened (task 2.1), and task 2.6 adds the notes of each release up to the one it pins.
 
    | Release | What it asks of this film                                                                                                                                                                                                                                                                                     | Here                                     |
    | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
@@ -76,6 +74,20 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    | 0.35.0  | check-picture measures balance on content and refuses a stage it passed; a frame stroke may be declared                                                                                                                                                                                                       | 8.1                                      |
    | 0.36.0  | the engine's documentation in `docs/`; a film may take the same form                                                                                                                                                                                                                                          | none (non-goal)                          |
    | 0.37.0  | the film's levels and prompt cite the one definition, and the prompt judges each sentence by what each level asks and by the dimensions it holds; check-sound refuses a sentence whose voice starts late (4 Chinese sentences on 2.0.1's build); `lead_words` keyed by code, which this film does not declare | 5.1, 5.2, 7.3                            |
+   | 0.37.1  | `check-picture` lets a caption follow the speech: a label may repeat a caption's words, and a label or caption changed for the old refusal may return; nothing tracked changes                                                                                                                                | 8.3 (decision 9)                         |
+   | 0.38.0  | the film's packages at its record (below); `gate_row_gaps` withdrawn for `row = 1.5` in `[picture.spacing]`; label spacing read at rest by declared floors, each pair under one answered by a paint group, a recomposition or an exception; one rule for a run's length, which may change picture verdicts    | 2.1, 2.2; 3.3; 8.1, 9.2                  |
+
+   The film's packages follow the pinned release's record of what it was released on
+   (`src/filmkit/released.json` at `v0.38.0`), to which `filmkit check` holds the film's npm
+   manifest and lock and its Python lock (its questions `npm_packages` and `python_lock`). The
+   three npm packages the engine runs stand at its versions (task 2.2), puppeteer-core 25.18.1 and
+   @puppeteer/browsers 3.2.7 among them where the supply move took 25.19.0 and 3.3.0 (C-17). Ten
+   packages of its Python runtime stand at the record's versions as `constraint-dependencies` of
+   `[tool.uv]` (task 2.1): annotated-doc 0.0.6, certifi 2026.10.23, charset-normalizer 3.5.2,
+   filelock 4.2.11, huggingface-hub 2.4.0, packaging 26.3, pyyaml 6.0.3, regex 2026.11.15,
+   transformers 5.23.0 and typer 0.29.1. The engine's own move to the latest releases (C-17) lands
+   in its 0.39.0 record, and task 2.6 removes the constraints when it pins a release whose record
+   carries them. Decided by the maintainer under C-17 on 29 November 2026.
 
    No question of `filmkit check` reads `picture/film.css` (`src/filmkit/check.py:54-65`). The
    engine's face reader refuses an `@font-face` rule it cannot hold a canvas to

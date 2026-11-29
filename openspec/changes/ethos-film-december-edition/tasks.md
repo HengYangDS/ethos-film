@@ -25,11 +25,12 @@ text.
 
 ## 2. Engine and supply
 
-- [ ] 2.1 Pin filmkit's latest release, 0.37.1 or later, in `pyproject.toml` and lock it under the
+- [x] 2.1 Pin filmkit's latest release, 0.37.1 or later, in `pyproject.toml` and lock it under the
       repository's release age, and add the adoption notes of 0.37.1 and each later release to
       design decision 2's table. Done when `uv.lock` pins the tag's commit,
       `mise run check:dependencies` passes and the table names every release from 0.23.0 to the
-      pinned one.
+      pinned one. `uv.lock` pins `v0.38.0` at `813c056`, with ten packages held at its record
+      (design decision 2); the dependency check passes, and the table names 0.23.0 to 0.38.0.
 - [ ] 2.2 Bring `package.json` and `picture/index.html` to the native canvas: `hyperframes`, `gsap`
       and the `undici` override out; `@napi-rs/canvas`, `puppeteer-core` and `@puppeteer/browsers`
       at the versions the engine's `package.json` names; the timeline library's script, timeline
@@ -81,9 +82,10 @@ text.
       `delivery_folder` among them; state `author` and `credits_duration = 3` once in the
       declaration. Done when `filmkit check --read-only` names no withdrawn key, no file at a former
       place and no missing file.
-- [ ] 3.3 Declare `[picture] gate_row_gaps = true` and `[release] sources` with the film-bound
-      sources the release record lists, and restate the comment over `[picture] capture` for the
-      native canvas. Done when `filmkit check --read-only` passes the declaration.
+- [ ] 3.3 Declare `row = 1.5` in `[picture.spacing]`, the floor that 0.38.0 takes in place of
+      `[picture] gate_row_gaps = true`, and `[release] sources` with the film-bound sources the
+      release record lists, and restate the comment over `[picture] capture` for the native
+      canvas. Done when `filmkit check --read-only` passes the declaration.
 - [ ] 3.4 Give `content/index.html` the root `<html lang="mul">` and each edition's link in its own
       `lang`, in the declared order, each with its own edition's runtime. Done when
       `filmkit check --read-only` passes the entry page.
