@@ -65,11 +65,15 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       and `git grep -n Windows -- openspec/config.yaml` print nothing, and
       `mise run check:dependencies` passes. Both print nothing: the lock lost 174 Windows wheels,
       three markers and colorama; the dependency check passes.
-- [ ] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
+- [x] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
       models at their pinned digests below `build/runtime/tool-cache/`. On 0.38.0 it reported
       Chrome Headless Shell 152.0.7977.30, CMUdict at `74790861` and the three speech models at
       their pinned revisions; the pin of task 2.1.1 asks Chrome Headless Shell 158.0.8127.88 and
-      the source at the manifest's commit, so the supply runs again.
+      the source at the manifest's commit, so the supply runs again. On 0.39.0 at `52a50a0` it
+      reported the source at `ea72a93` (17 documents), Chrome Headless Shell 158.0.8127.88,
+      CMUdict at `74790861` (kept), the three speech models at their pinned revisions and no font,
+      the head declaring none; its report is
+      `build/evidence/next-edition/supply-task-2.5-52a50a0.log` (SHA-256 `120896bb…`).
 - [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
       decision 3's table (0.40.0 or later, as filmkit's queue proposes), add its notes
       and those of each release since task 2.1's pin to design decision 2's table, and carry each
