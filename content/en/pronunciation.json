@@ -16,19 +16,19 @@
     {
       "display": "ETHOS",
       "spoken": "Eethos",
-      "kind": "english-name",
+      "kind": "name",
       "source": "previous-film-normalization"
     },
     {
       "display": "OpenSpec",
       "spoken": "Open Spec",
-      "kind": "english-name",
+      "kind": "name",
       "source": "previous-film-normalization"
     },
     {
       "display": "TransitionPlan",
       "spoken": "Transition Plan",
-      "kind": "english-name",
+      "kind": "name",
       "source": "previous-film-normalization"
     }
   ],

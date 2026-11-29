@@ -22,19 +22,19 @@
     {
       "display": "ETHOS",
       "spoken": "Eethos",
-      "kind": "english-name",
+      "kind": "name",
       "source": "previous-film-normalization"
     },
     {
       "display": "OpenSpec",
       "spoken": "Open Spec",
-      "kind": "english-name",
+      "kind": "name",
       "source": "previous-film-normalization"
     },
     {
       "display": "TransitionPlan",
       "spoken": "Transition Plan",
-      "kind": "english-name",
+      "kind": "name",
       "source": "previous-film-normalization"
     },
     {
@@ -844,7 +844,7 @@
     }
   ],
   "sandhi": "Natural Mandarin connected-speech tone sandhi and weak grammatical syllables; never force isolated citation tones.",
-  "embedded_english_targets": [
+  "embedded_names": [
     "Eethos",
     "Agent",
     "GitLab",

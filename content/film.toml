@@ -8,7 +8,7 @@ slug = "ethos"
 author = "Yang HENG"
 # The name of the folder a delivery fills, below the host's delivery root or the user's videos
 # folder (`filmkit.delivery.folder`).
-documents_folder = "ethos-introduction-film"
+delivery_folder = "ethos-introduction-film"
 # The page that leads to each edition's player.
 entry = "content/index.html"
 # The commit and digests of the canonical documents the films explain.

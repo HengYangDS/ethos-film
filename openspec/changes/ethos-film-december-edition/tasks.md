@@ -51,10 +51,12 @@ text.
       packages at 0.38.0's versions and integrity, and the check names no npm package, Python lock
       or template text. The engine's face reader reads the four rules of `picture/film.css` as they
       stand and binds each to a declared font.
-- [ ] 2.3 Pin Vale at the version of the engine's record (3.27.0 at 0.37.0) under `[tools]` of
+- [x] 2.3 Pin Vale at the version of the engine's record (3.27.0 at 0.37.0) under `[tools]` of
       `.config/mise/config.toml` as `"github:vale-cli/vale"`, and lock it with native `mise lock`.
       Done when `mise run check:dependencies` passes and the register check reports that version.
-      The pin and lock are in; the report waits on task 3.2.
+      The pin and lock hold 3.29.0, 0.39.0's record (task 2.1.1), and the dependency check passes.
+      The Vale on the Mise path answers 3.29.0, and the register check, which refuses any other,
+      ran on it once the declaration loaded (task 3.2): its 23 findings are the film's forms.
 - [x] 2.4 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
       `pyproject.toml` and relock, and remove the commented example from `openspec/config.yaml`
       (design decision 13). Done when
@@ -94,13 +96,20 @@ text.
       (design decision 2). Done when the commit's diff lists renames alone, each at 100 %
       similarity. Its diff lists five renames, each at 100 % similarity, and nothing else; the
       English reference and cover stood at their places.
-- [ ] 3.2 Split `content/voice-performance.json` into each edition's
+- [x] 3.2 Split `content/voice-performance.json` into each edition's
       `content/<code>/pronunciation.json` and the declaration's `[pronunciation]`; move
       `content/review/readings.json` into each edition's `content/<code>/readings.json`; delete both
       `narration.md`; remove each key the engine withdrew or derives, `documents_folder` renamed
       `delivery_folder` among them; state `author` and `credits_duration = 3` once in the
       declaration. Done when `filmkit check --read-only` names no withdrawn key, no file at a former
-      place and no missing file.
+      place and no missing file. `filmkit edit --successors` wrote the three keys 0.39.0 renames
+      at their eight places, `delivery_folder`, `embedded_names` and the kind `name`. The check
+      names none of the three, and the declaration loads: of its 27 findings, one is task 3.4's
+      entry page, one asks for the source at the manifest's commit (task 2.5), 23 are the
+      register's, which task 6.3's texts answer, and two ask for ETHOS's respelling as a term
+      (task 6.5). The English cast's derivation holds the interim step of design decision 7, and
+      the format policy's immutable carriers name each source at its new place, the two
+      pronunciation parts among them.
 - [ ] 3.3 Declare `row = 1.5` in `[picture.spacing]`, the floor that 0.38.0 takes in place of
       `[picture] gate_row_gaps = true`, and `[release] sources` with the film-bound sources the
       release record lists, and restate the comment over `[picture] capture` for the native
