@@ -31,6 +31,15 @@ text.
       `mise run check:dependencies` passes and the table names every release from 0.23.0 to the
       pinned one. `uv.lock` pins `v0.38.0` at `813c056`, with ten packages held at its record
       (design decision 2); the dependency check passes, and the table names 0.23.0 to 0.38.0.
+  - [x] 2.1.1 Pin filmkit 0.39.0 in place of 0.38.0, whose release record at the film's root
+        ETHOS's lane prewrite refuses (`repository_paradigm_root_catalog`), as the pin until
+        task 2.6 (design decision 2); drop the constraints held at 0.38.0's record; move Vale,
+        `@napi-rs/canvas`, `puppeteer-core` and `@puppeteer/browsers` to 0.39.0's record; and
+        lock again. Done when `uv.lock` pins `v0.39.0` at `b0e9eb9` with every package of the
+        engine's runtime at its record, `mise run check:dependencies` passes and the table
+        names 0.39.0. `uv.lock` pins `b0e9eb9` and holds all 51 packages of the record at its
+        versions; Vale 3.29.0, @napi-rs/canvas 1.2.1, puppeteer-core 25.19.0 and
+        @puppeteer/browsers 3.3.0 are pinned and locked; the dependency check passes.
 - [x] 2.2 Bring `package.json` and `picture/index.html` to the native canvas: `hyperframes`, `gsap`
       and the `undici` override out; `@napi-rs/canvas`, `puppeteer-core` and `@puppeteer/browsers`
       at the versions the engine's `package.json` names; the timeline library's script, timeline
@@ -53,10 +62,11 @@ text.
       and `git grep -n Windows -- openspec/config.yaml` print nothing, and
       `mise run check:dependencies` passes. Both print nothing: the lock lost 174 Windows wheels,
       three markers and colorama; the dependency check passes.
-- [x] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
-      models at their pinned digests below `build/runtime/tool-cache/`. Reported Chrome Headless
-      Shell 152.0.7977.30, CMUdict at `74790861` and the three speech models at their pinned
-      revisions.
+- [ ] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
+      models at their pinned digests below `build/runtime/tool-cache/`. On 0.38.0 it reported
+      Chrome Headless Shell 152.0.7977.30, CMUdict at `74790861` and the three speech models at
+      their pinned revisions; the pin of task 2.1.1 asks Chrome Headless Shell 158.0.8127.88 and
+      the source at the manifest's commit, so the supply runs again.
 - [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
       decision 3's table (0.40.0 or later, as filmkit's queue proposes), add its notes
       and those of each release since task 2.1's pin to design decision 2's table, and carry each
@@ -80,8 +90,9 @@ text.
       alone: the Chinese script and cast into `content/zh/`; the identity recording to
       `assets/audio/narrator-identity.wav`; each reference recording to
       `assets/audio/<code>/narration-reference.wav`; each cover to
-      `assets/cover/ethos-cover-<code>.png`; `content/release.json` to `release.json`. Done when the
-      commit's diff lists renames alone, each at 100 % similarity.
+      `assets/cover/ethos-cover-<code>.png`; the release record stays at `content/release.json`
+      (design decision 2). Done when the commit's diff lists renames alone, each at 100 %
+      similarity.
 - [ ] 3.2 Split `content/voice-performance.json` into each edition's
       `content/<code>/pronunciation.json` and the declaration's `[pronunciation]`; move
       `content/review/readings.json` into each edition's `content/<code>/readings.json`; delete both
@@ -130,14 +141,14 @@ text.
 - [ ] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
       and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
       its test entry, delete the test of the removed timeline library, and read the release record
-      at `release.json`. Done when `mise run check` passes and `system/gates.toml` names no
+      at `content/release.json`. Done when `mise run check` passes and `system/gates.toml` names no
       `narration-mirrors`.
 - [ ] 4.5 Bring `README.md`, `CONTRIBUTING.md` and `NOTICE` to the edition: the runtime that follows
-      the narration, FFmpeg with libx264, the verbs, the delivery folder, `release.json`, the native
-      canvas, the release pages of design decision 11 in place of the sentence that all four films
-      of each edition are published, and the paths task 3.1 moved. Done when
+      the narration, FFmpeg with libx264, the verbs, the delivery folder, the native canvas, the
+      release pages of design decision 11 in place of the sentence that all four films of each
+      edition are published, and the paths task 3.1 moved. Done when
       `npm run format:markdown:check` passes and
-      `git grep -n -E "900 seconds|VideoToolbox|Documents folder|content/release.json|film:build|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
+      `git grep -n -E "900 seconds|VideoToolbox|Documents folder|film:build|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
       prints nothing.
 - [ ] 4.6 Name the three provider gates by their catalog IDs where that changes no gate's verdict
       (design decision 14). Done when each of the three gives the same verdict on the lane's head
@@ -286,9 +297,9 @@ text.
       (design decision 6).
 - [ ] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
       back with every digest matching.
-- [ ] 9.5 Record the release with `filmkit release`. Done when `release.json` records the edition's
-      assets and the sources `[release] sources` declares, and `filmkit verify --release` passes
-      against the staged release folder.
+- [ ] 9.5 Record the release with `filmkit release`. Done when `content/release.json` records the
+      edition's assets and the sources `[release] sources` declares, and `filmkit verify --release`
+      passes against the staged release folder.
 
 ## Workflow follow-up
 

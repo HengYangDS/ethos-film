@@ -6,8 +6,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Added
 
-- Vale 3.27.0 in the Mise supply, which applies filmkit's register check: the version that filmkit
-  0.38.0's record of what it was released on states, and the only one its register check runs.
+- Vale 3.29.0 in the Mise supply, which applies filmkit's register check: the version that filmkit
+  0.39.0's record of what it was released on states, and the only one its register check runs.
 
 ### Changed
 
@@ -16,18 +16,15 @@ All notable changes to the ETHOS introduction films and their build are recorded
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole
   soundtrack and for each segment, as the owner chose on 29 November 2026, and the pattern of a
   runtime that is not a whole multiple of five minutes goes, leaving thirteen.
-- The film declares the npm packages that filmkit 0.38.0 runs, which draw its pictures on a native
-  canvas: @napi-rs/canvas 1.1.1, puppeteer-core 25.18.1 and @puppeteer/browsers 3.2.7, the last two
-  in place of 25.19.0 and 3.3.0. The picture template loses the timeline library's script and
-  timeline and the clip attributes, states the runtime once, on the film element, and names no
-  language at its root, which staging gives each edition.
-- The repository pins filmkit 0.38.0 instead of 0.22.3, the engine's latest release when the
-  December edition began, and with it mlx-audio 0.6.6 and numpy 2.5.5. Ten packages of the engine's
-  Python runtime stand at the versions of 0.38.0's record of what it was released on, below the
-  latest releases the supply took, until the film pins a filmkit release whose record carries
-  those: annotated-doc 0.0.6, certifi 2026.10.23, charset-normalizer 3.5.2, filelock 4.2.11,
-  huggingface-hub 2.4.0, packaging 26.3, pyyaml 6.0.3, regex 2026.11.15, transformers 5.23.0 and
-  typer 0.29.1.
+- The film declares the npm packages that filmkit 0.39.0 runs, which draw its pictures on a native
+  canvas: @napi-rs/canvas 1.2.1, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0. The picture
+  template loses the timeline library's script and timeline and the clip attributes, states the
+  runtime once, on the film element, and names no language at its root, which staging gives each
+  edition.
+- The repository pins filmkit 0.39.0 instead of 0.22.3, the engine's latest release, and with it
+  mlx-audio 0.6.8, MLX 0.32.5 and numpy 2.5.5; every package of the engine's Python runtime stands
+  at the version of 0.39.0's record of what it was released on. The checks' browser is Chrome
+  Headless Shell 158.0.8127.88, which the engine's supply installs.
 - The supply moves to the latest stable releases that are a day old, as the owner directed on 29
   November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
   7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of
@@ -47,7 +44,7 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Removed
 
-- HyperFrames, GSAP and the override of undici, which filmkit 0.24.0 retired: the npm lock holds 66
+- HyperFrames, GSAP and the override of undici, which filmkit 0.24.0 retired: the npm lock holds 65
   packages where it held 128.
 - Windows from the Mise supply: ETHOS's pin loses its `windows-arm64` and `windows-x64` archives,
   and the Mise lock loses the `windows-x64` table of each of its four tools (ETHOS, Node, Python and

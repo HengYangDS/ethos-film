@@ -50,12 +50,13 @@ maintainer's record of the owner's words.
 - Both editions are narrated anew from the two shared voices, with no retake carried over, and the
   English floor rises from 17.0 to 18.0 dB for the soundtrack and each segment.
 - **BREAKING:** the film adopts filmkit's latest release. Each edition's files move to the places
-  the engine derives, the release record moves to `release.json`, the build tasks `film:*` give way
-  to the verbs `filmkit check`, `narrate`, `build`, `verify`, `review`, `deliver` and `release`, and
-  the gates `film-media` and `film-reproduction` call `filmkit verify`. Each step that no command
-  carries at 0.37.0 waits on the filmkit release that carries it, seven in all. The release pages
-  are ETHOS's (D-8); until ETHOS releases its page publishing (R-12), the maintainer's kit uploads
-  the release's assets, the one exception to the rule that no kit script runs (design decision 3).
+  the engine derives, the release record stays at `content/release.json`, the build tasks
+  `film:*` give way to the verbs `filmkit check`, `narrate`, `build`, `verify`, `review`,
+  `deliver` and `release`, and the gates `film-media` and `film-reproduction` call
+  `filmkit verify`. Each step that no command carries at 0.37.0 waits on the filmkit release that
+  carries it, seven in all. The release pages are ETHOS's (D-8); until ETHOS releases its page
+  publishing (R-12), the maintainer's kit uploads the release's assets, the one exception to the
+  rule that no kit script runs (design decision 3).
 - Hosted CI runs a source-only `filmkit supply` before the proof, so the gate `film-sources` checks
   the pinned source there as it does locally.
 - The review declaration and prompt ask the formal register and cite the one definition of 信、达、雅;
@@ -99,7 +100,8 @@ None.
   still run, and the template without the timeline library.
 - `pyproject.toml`, `uv.lock`, `package.json`, `package-lock.json`, `.config/mise/`, `.config/ci/`,
   `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `openspec/config.yaml`, `system/gates.toml`,
-  `tests/`, `README.md`, `CONTRIBUTING.md`, `NOTICE`, `VERSION`, `CHANGELOG.md` and `release.json`.
+  `tests/`, `README.md`, `CONTRIBUTING.md`, `NOTICE`, `VERSION`, `CHANGELOG.md` and
+  `content/release.json`.
 - Both editions are narrated, assembled, rendered, reviewed, delivered and released again; release
   2.0.1 stays published, its page keeping its record.
 
