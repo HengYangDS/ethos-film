@@ -140,7 +140,12 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    (its Changelog); filmkit's queue proposes the last two for 0.40.0, by 7 December (an estimate),
    a minor release because binding a reference recording changes the cast's form. Task 2.6 pins
    the release that carries every row, 0.40.0 or later, and every task that waits on one of them
-   waits on task 2.6.
+   waits on task 2.6 but tasks 6.1, 6.3, 6.5, 6.6, 6.7 and 6.8, which wait on task 2.1.1: 0.39.0
+   carries `filmkit edit --sheets` with the caption lines and readings it moves and
+   `filmkit subset`, and the rows filmkit's queue proposes for 0.40.0 touch nothing those tasks
+   read, so the engine's maintainer decided on 30 November 2026 that the approved texts enter
+   before 0.40.0's release, and task 2.6 then re-pins to 0.40.0 and runs
+   `filmkit check --read-only` again.
 
    The one declared exception is the release-asset upload. D-8 gives the forges' release pages to
    ETHOS, whose page publishing, its R-12, has no version or date: G-1's record places it after

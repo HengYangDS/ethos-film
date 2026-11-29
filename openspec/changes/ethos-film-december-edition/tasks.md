@@ -7,10 +7,11 @@ release-asset upload, the one exception design decision 3 declares; a step that 
 yet waits on the release that carries it. Tasks 1.1, 1.2, 3.5 and 3.6 carry the scope sheet as the
 owner approved it, item D-88 of the maintainer's record of the owner's words (design decision 1),
 and task 6.6 the runtime wording as he chose it, item D-89 (design decision 5).
-Tasks 7.4 and 8.3 wait on the owner; tasks 2.7, 3.5, 3.6, 6.1, 6.3 to 6.6, 6.8, 7.1 and
-7.3 wait on task 2.6, which pins the filmkit release that carries the commands they need, and task
-4.3 waits on tasks 2.7, 3.5 and 3.6. No approved word changes without the owner's word on the exact
-text.
+Tasks 7.4 and 8.3 wait on the owner; tasks 2.7, 3.5, 3.6, 7.1 and 7.3 wait on task 2.6, which pins
+the filmkit release that carries the commands they need; tasks 6.1, 6.3, 6.5, 6.6, 6.7 and 6.8 wait
+on task 2.1.1, whose filmkit 0.39.0 carries the commands they need (design decision 3); task 6.4
+waits on task 6.3, its done condition on task 7.3's assembly; and task 4.3 waits on tasks 2.7, 3.5
+and 3.6. No approved word changes without the owner's word on the exact text.
 
 ## 1. Scope
 
@@ -72,9 +73,10 @@ text.
 - [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
       decision 3's table (0.40.0 or later, as filmkit's queue proposes), add its notes
       and those of each release since task 2.1's pin to design decision 2's table, and carry each
-      ask in the task its row names. Done when `uv.lock` pins that tag's commit,
-      `mise run check:dependencies` passes and the table names every release to it, each ask with
-      its task.
+      ask in the task its row names, then run `filmkit check --read-only` again on the texts that
+      tasks 6.1 to 6.8 entered on 0.39.0 (design decision 3). Done when `uv.lock` pins that tag's
+      commit, `mise run check:dependencies` passes, that check passes each question it passed on
+      0.39.0, and the table names every release to it, each ask with its task.
 - [ ] 2.7 Run the source-only `filmkit supply` of the release task 2.6 pins on hosted CI before the
       proof (design decision 3): add it after `mise run bootstrap` to `supply.checks.github` and
       `supply.checks.gitlab` of `.config/ci/verification.toml`, from which ETHOS compiles
@@ -154,13 +156,15 @@ text.
       the lane's head, its check reading the fetched source with every digest, heading and quotation
       of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5 and 3.6. The hosted runs are read with
       the proposal, after the archive (workflow follow-up).
-- [ ] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
+- [x] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
       and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
       its test entry, delete the test of the removed timeline library, and read the release record
       at `content/release.json`, holding the format policy's carriers to `[release] sources` and
       leaving the comparison with the record to `filmkit verify --release` (design decision 17);
       pass each edition's code to `typeset(text, code)`. Done when `mise run check` passes and
-      `system/gates.toml` names no `narration-mirrors`.
+      `system/gates.toml` names no `narration-mirrors`. `mise run check` passes at `52a50a0`: 26 of
+      26 Node tests, 11 Python tests, Prettier and the dependency check; `system/gates.toml` names
+      no `narration-mirrors`.
 - [ ] 4.5 Bring `README.md`, `CONTRIBUTING.md` and `NOTICE` to the edition: the runtime that follows
       the narration, FFmpeg with libx264, the verbs, the delivery folder, the native canvas, the
       release pages of design decision 11 in place of the sentence that all four films of each
@@ -211,7 +215,7 @@ text.
       states the edits in the edits file's form, in `build/evidence/next-edition/` as the record.
       Done when the dry run ends without a refusal and counts 43 Chinese and 23 English thoughts and
       this film's rows of D-11 in the scripts and the declaration, or design decision 4 states why a
-      count differs; waits on task 2.6.
+      count differs; waits on task 2.1.1.
 - [ ] 6.2 Add to item 1 of `2026-11-21-formal-register/for-the-december-lane.md` a dated line that
       its module command is retired and `filmkit edit` is its verb. Done when the note carries that
       line.
@@ -222,8 +226,8 @@ text.
       The same run carries the caption lines of task 6.4 and the moved readings of task 6.5. Done
       when the run reports the segments and fields task 6.1's dry run reported, each script holds
       every approved thought, each of those rows reads as the sheet's bytes, and
-      `filmkit check --read-only` passes the concept and register questions; waits on task 2.6,
-      whose `filmkit edit` carries those fields (design decision 3).
+      `filmkit check --read-only` passes the concept and register questions; waits on task
+      2.1.1, whose `filmkit edit` carries those fields (design decision 3).
 - [ ] 6.4 Read the English segment 03's caption lines that task 6.3's run carried over the changed
       03.4 and 03.7, the five lines of 03.7 held to D-11's row under `lines`. Done when the
       assembly's check of authored lines accepts them and the lines of 03.7 equal D-11's row; waits
@@ -238,8 +242,8 @@ text.
       no runtime) in `build/evidence/next-edition/2026-11-29-runtime-wording/`, and enter it into the
       first sentence of both synopses and both player summaries by `filmkit edit --sheets` with a
       second table: 「这部影片介绍 ETHOS。」 and "This film introduces ETHOS.". Done when the four
-      sentences hold those words and the rest of each is D-11's approved text; waits on tasks 2.6 and
-      6.3, and is ordered before the first render, task 9.2 (design decision 5).
+      sentences hold those words and the rest of each is D-11's approved text; waits on tasks 2.1.1
+      and 6.3, and is ordered before the first render, task 9.2 (design decision 5).
 - [ ] 6.7 Bring the picture's cues, and its labels that quote changed words, to the approved words,
       as `proposal-2.md` lists them for D-9's sheet (about 150 cue or label changes) and the
       elegance proposals `2026-11-21-elegance/proposal.md` and `proposal-en.md` list them for
@@ -253,7 +257,7 @@ text.
 - [ ] 6.8 Declare both Chinese font subsets in `[[picture.subsets]]` with the whole font pinned as
       the Change `cut-a-films-font-subsets` gives it, run `filmkit supply`, then `filmkit subset`,
       once tasks 6.3, 6.4 and 6.7 have set the characters the film draws. Done when
-      `filmkit check --read-only` finds nothing under `subsets`; waits on task 2.6, and tasks 8.1
+      `filmkit check --read-only` finds nothing under `subsets`; waits on task 2.1.1, and tasks 8.1
       and 9.2 are done only after it (design decision 3).
 
 ## 7. Voices and narration
