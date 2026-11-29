@@ -31,14 +31,17 @@ text.
       `mise run check:dependencies` passes and the table names every release from 0.23.0 to the
       pinned one. `uv.lock` pins `v0.38.0` at `813c056`, with ten packages held at its record
       (design decision 2); the dependency check passes, and the table names 0.23.0 to 0.38.0.
-- [ ] 2.2 Bring `package.json` and `picture/index.html` to the native canvas: `hyperframes`, `gsap`
+- [x] 2.2 Bring `package.json` and `picture/index.html` to the native canvas: `hyperframes`, `gsap`
       and the `undici` override out; `@napi-rs/canvas`, `puppeteer-core` and `@puppeteer/browsers`
       at the versions the engine's `package.json` names; the timeline library's script, timeline
       block and clip attributes out of the template; `data-duration` once, on the film element; the
       template's root `<html lang="und">` (0.31.0); each `@font-face` rule of `picture/film.css` in
       the one form the engine's face reader takes. Done when `npm ls --all --include=dev` passes on
       the new lock and `filmkit check --read-only` names no package or template text; the faces are
-      first read by task 8.1's audit (design decision 2).
+      first read by task 8.1's audit (design decision 2). `npm ls` passes; the lock holds the three
+      packages at 0.38.0's versions and integrity, and the check names no npm package, Python lock
+      or template text. The engine's face reader reads the four rules of `picture/film.css` as they
+      stand and binds each to a declared font.
 - [ ] 2.3 Pin Vale at the version of the engine's record (3.27.0 at 0.37.0) under `[tools]` of
       `.config/mise/config.toml` as `"github:vale-cli/vale"`, and lock it with native `mise lock`.
       Done when `mise run check:dependencies` passes and the register check reports that version.

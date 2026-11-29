@@ -35,12 +35,15 @@ their own licenses, which the licenses above do not cover:
 
 - filmkit 0.38.0, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
-- HyperFrames 0.9.46, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0, from npm,
-  under the Apache License 2.0, and undici 7.30.2, which `package.json` selects for
-  HyperFrames, from npm, under the MIT License;
-- GSAP 3.15.1, from npm, under its standard no-charge license
-  (https://gsap.com/standard-license); the build copies its minified script into each
-  staged picture document;
+- @napi-rs/canvas 1.1.1 and the binary package it loads on the host,
+  @napi-rs/canvas-darwin-arm64 1.1.1, from npm, which draw the pictures. The first ships
+  the MIT License as its LICENSE; the second states MIT in its manifest, ships no license
+  text, and describes itself as a canvas with a Skia backend. Its bill of materials
+  (sbom.cdx.json) lists 138 components and states a license for 129 of them; it states
+  none for the native library itself and lists no component for Skia, so this notice
+  names no license for Skia;
+- puppeteer-core 25.18.1 and @puppeteer/browsers 3.2.7, from npm, under the Apache
+  License 2.0, which run the checks that paint a picture or a player in a browser;
 - esbuild 0.28.2, from npm, under the MIT License, which bundles the composition's
   modules under picture/film/ into picture/film.js;
 - Prettier 3.10.1, from npm, under the MIT License, for the Markdown format check;

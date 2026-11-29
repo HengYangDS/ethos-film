@@ -6,6 +6,11 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The film declares the npm packages that filmkit 0.38.0 runs, which draw its pictures on a native
+  canvas: @napi-rs/canvas 1.1.1, puppeteer-core 25.18.1 and @puppeteer/browsers 3.2.7, the last two
+  in place of 25.19.0 and 3.3.0. The picture template loses the timeline library's script and
+  timeline and the clip attributes, states the runtime once, on the film element, and names no
+  language at its root, which staging gives each edition.
 - The repository pins filmkit 0.38.0 instead of 0.22.3, the engine's latest release when the
   December edition began, and with it mlx-audio 0.6.6 and numpy 2.5.5. Ten packages of the engine's
   Python runtime stand at the versions of 0.38.0's record of what it was released on, below the
@@ -32,6 +37,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Removed
 
+- HyperFrames, GSAP and the override of undici, which filmkit 0.24.0 retired: the npm lock holds 66
+  packages where it held 128.
 - Windows from the Mise supply: ETHOS's pin loses its `windows-arm64` and `windows-x64` archives,
   and the Mise lock loses the `windows-x64` table of each of its four tools (ETHOS, Node, Python and
   uv). Its Linux tables stay.
