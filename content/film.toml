@@ -23,10 +23,10 @@ concepts = "content/concepts.toml"
 # assets/audio/<code>/narration-reference.wav and its 16:9 cover at
 # assets/cover/ethos-cover-<code>.png.
 [editions.zh]
-summary = "这部 15 分钟的影片介绍 ETHOS。一个 Agent 交回一句“做完了，测试全过”，这句话到底说明了多少？影片先说人和可以互相替换的 Agent 一起改代码时难在哪里，再说 ETHOS 是什么、为什么这样设计，用一项行情数据需求讲它的四条准则：留住原意，只区分会改变行动的，把权威依据和视图分开，义务没了就让机制退场；最后回到开头那句话和 ETHOS 的标志。片中的行情数据管线是假设的例子；规划中的能力按设计说明。"
+summary = "这部 15 分钟的影片介绍 ETHOS。一个 Agent 交回一句“做完了，测试全过”，这句话究竟说明了多少？影片先说人和可以互相替换的 Agent 一起改代码时难在哪里，再说 ETHOS 是什么、为什么这样设计，用一项行情数据需求讲它的四条准则：留住原意，只区分会改变行动的，把权威依据和视图分开，义务消失就让机制退场；最后回到开头那句话和 ETHOS 的标志。片中的行情数据管线是假设的例子；规划中的能力按设计说明。"
 
 [editions.en]
-summary = "A 15-minute introduction to ETHOS. An Agent reports “Done. All tests pass.” How much does that establish? The film shows why relying on such a report is hard when people and interchangeable Agents change one repository, what ETHOS is, and why it is designed around four rules: preserve meaning with the smallest model, distinguish only what changes action, keep authority separate from views, and retire a mechanism when its obligation disappears. One market-data requirement carries the rules from request to real use, and the film returns to the opening sentence and the ETHOS mark. The pipeline is illustrative; planned capabilities are described as design."
+summary = "This 15-minute film introduces ETHOS. An Agent hands back one sentence: “Done. All tests pass.” How much does that sentence actually show? The film shows why relying on such a report is hard when people and interchangeable Agents change one repository, what ETHOS is, and why it is designed around four rules: preserve meaning with the smallest model, distinguish only what changes action, keep authority separate from views, and retire a mechanism when its obligation disappears. One market-data requirement carries the rules from request to real use, and the film returns to the opening sentence and the ETHOS mark. The pipeline is illustrative; planned capabilities are described as design."
 # A term that reads as one name stays on one caption line, as does a modifier and the noun it
 # qualifies, or a phrase whose parts would leave a caption too short to read. The engine matches each
 # term whatever its case.
@@ -62,8 +62,6 @@ caption_terms = [
   "own declared check",
   "an original value",
   "single correction",
-  "for everything else turns first to mature tools",
-  "and a distinction that would not change any action",
   "evidence-grounded trust for human-agent operational stewardship",
   "the same for every repository",
   "mean the model is wrong",
@@ -73,7 +71,6 @@ caption_terms = [
   "is now changed",
   "takes the place of",
   "a record kept in the repository",
-  "stored away as truth",
   "the concepts and structure",
   "everyone who picks up the work later",
   "the original words",

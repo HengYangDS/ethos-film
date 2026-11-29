@@ -228,7 +228,7 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       its module command is retired and `filmkit edit` is its verb. Done when the note carries that
       line. Item 1 carries it, dated 30 November 2026: 0.34.0 retired the module command, and
       `filmkit edit` is its verb.
-- [ ] 6.3 Enter the approved texts by `filmkit edit --sheets <table>` with task 6.1's table,
+- [x] 6.3 Enter the approved texts by `filmkit edit --sheets <table>` with task 6.1's table,
       without `--dry-run`: the approved thoughts of both narrations, and this film's rows of D-11 in
       the scripts and the declaration: the titles of segments 07 and 08, and the synopses and player
       summaries as D-11's rows give them, the English row 播放页摘要第一句和第二句 entered whole.
@@ -236,7 +236,11 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       when the run reports the segments and fields task 6.1's dry run reported, each script holds
       every approved thought, each of those rows reads as the sheet's bytes, and
       `filmkit check --read-only` passes the concept and register questions; waits on task
-      2.1.1, whose `filmkit edit` carries those fields (design decision 3).
+      2.1.1, whose `filmkit edit` carries those fields (design decision 3). The run's report equals
+      the dry run's but for `dry_run`; the scripts and the declaration hold the derived texts; the
+      check names no concept or register finding, its 17 findings being task 6.5's readings. The
+      run carried the English segment 03's six lines over 03.4 and 03.7, moved 18 English readings
+      and released the retakes of the changed thoughts.
 - [ ] 6.4 Read the English segment 03's caption lines that task 6.3's run carried over the changed
       03.4 and 03.7, the five lines of 03.7 held to D-11's row under `lines`. Done when the
       assembly's check of authored lines accepts them and the lines of 03.7 equal D-11's row; waits
