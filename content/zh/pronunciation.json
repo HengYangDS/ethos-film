@@ -9,6 +9,11 @@
         "Simplified Chinese-English"
       ],
       "qualification": "First returned single-character sense is not a universal reading."
+    },
+    {
+      "id": "measured-misreading",
+      "provider": "This film's minimal-pair occurrence check of 3 November 2026, which narrated each flagged reading from the same thought",
+      "qualification": "The narration said 重 as zhòng in three of the four 去重 and 当 as dāng in the first 就当, and no auditioned seed said every occurrence as declared; the homophones carry the declared readings in the spoken text only."
     }
   ],
   "normalization": [

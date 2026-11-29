@@ -77,6 +77,12 @@ All notable changes to the ETHOS introduction films and their build are recorded
   `[tool.uv]`: its 174 Windows wheels, its three markers for Windows and colorama, which only
   Windows needs; and the commented example of the OpenSpec configuration that named Windows.
 
+### Fixed
+
+- The Chinese pronunciation lists the source its two homophones cite, measured-misreading: the
+  minimal-pair check of 3 November 2026 that adopted 去虫 for 去重 and 就荡 for 就当. No list held
+  it, and the check of each normalization's source did not refuse it.
+
 ## [2.0.1] - 2026-11-16
 
 ### Added
