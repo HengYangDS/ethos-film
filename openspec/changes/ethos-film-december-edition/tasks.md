@@ -86,13 +86,14 @@ text.
 
 ## 3. Layout, declaration and sources
 
-- [ ] 3.1 Move each edition's files to the places the engine derives, in one commit of `git mv`
+- [x] 3.1 Move each edition's files to the places the engine derives, in one commit of `git mv`
       alone: the Chinese script and cast into `content/zh/`; the identity recording to
       `assets/audio/narrator-identity.wav`; each reference recording to
       `assets/audio/<code>/narration-reference.wav`; each cover to
       `assets/cover/ethos-cover-<code>.png`; the release record stays at `content/release.json`
       (design decision 2). Done when the commit's diff lists renames alone, each at 100 %
-      similarity.
+      similarity. Its diff lists five renames, each at 100 % similarity, and nothing else; the
+      English reference and cover stood at their places.
 - [ ] 3.2 Split `content/voice-performance.json` into each edition's
       `content/<code>/pronunciation.json` and the declaration's `[pronunciation]`; move
       `content/review/readings.json` into each edition's `content/<code>/readings.json`; delete both
@@ -243,7 +244,8 @@ text.
 - [ ] 7.1 With `filmkit edit`'s kind `reference`, bind each edition's reference from the fused
       film's record of it at the commit that repairs both records (design decision 7),
       `zh-direct-55849` (SHA-256 `289d4486…`) and the English take 03.1 (`d0dc2a65…`), each cast
-      holding its derivation from the identity recording and no retake; `NOTICE` names both. Done
+      holding its derivation from the identity recording and no retake, the English binding
+      replacing the interim derivation of task 3.2; `NOTICE` names both. Done
       when `filmkit check --read-only` verifies each reference's SHA-256 and derivation, and the
       binding's report names that commit and each record's SHA-256; waits on task 2.6 and on that
       commit of the fused film.

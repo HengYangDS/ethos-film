@@ -1,28 +1,32 @@
 # The film this repository builds. The filmkit engine takes every film-specific value from this
-# declaration and the files it names; each edition's script declares its title, author,
-# language, duration, frame rate and chapters. Paths are below the repository root.
+# declaration and the files it names; each edition's script declares its title and chapters, and
+# each edition lasts as long as its narration. Paths are below the repository root.
 
 # The prefix of every delivered file.
 slug = "ethos"
-# The folder in ~/Documents that receives the delivery.
+# The films' author, artist and copyright holder, which every edition's metadata names.
+author = "Yang HENG"
+# The name of the folder a delivery fills, below the host's delivery root or the user's videos
+# folder (`filmkit.delivery.folder`).
 documents_folder = "ethos-introduction-film"
 # The page that leads to each edition's player.
 entry = "content/index.html"
 # The commit and digests of the canonical documents the films explain.
 source_manifest = "content/source-manifest.json"
+# The credits' length in whole seconds, which both editions draw from one composition.
+credits_duration = 3
 # What each concept the film names means in those documents, and each edition's words for it.
 concepts = "content/concepts.toml"
 
-# Each edition's folder of script and cast, its 16:9 cover, and the summary its player shows.
+# Each edition's summary, which its player shows under the film. Its script, cast, pronunciation
+# and analyst readings stand in content/<code>/, its reference recording at
+# assets/audio/<code>/narration-reference.wav and its 16:9 cover at
+# assets/cover/ethos-cover-<code>.png.
 [editions.zh]
-sources = "content"
 summary = "这部 15 分钟的影片介绍 ETHOS。一个 Agent 交回一句“做完了，测试全过”，这句话到底说明了多少？影片先说人和可以互相替换的 Agent 一起改代码时难在哪里，再说 ETHOS 是什么、为什么这样设计，用一项行情数据需求讲它的四条准则：留住原意，只区分会改变行动的，把权威依据和视图分开，义务没了就让机制退场；最后回到开头那句话和 ETHOS 的标志。片中的行情数据管线是假设的例子；规划中的能力按设计说明。"
-cover = "assets/cover/ethos-cover.png"
 
 [editions.en]
-sources = "content/en"
 summary = "A 15-minute introduction to ETHOS. An Agent reports “Done. All tests pass.” How much does that establish? The film shows why relying on such a report is hard when people and interchangeable Agents change one repository, what ETHOS is, and why it is designed around four rules: preserve meaning with the smallest model, distinguish only what changes action, keep authority separate from views, and retire a mechanism when its obligation disappears. One market-data requirement carries the rules from request to real use, and the film returns to the opening sentence and the ETHOS mark. The pipeline is illustrative; planned capabilities are described as design."
-cover = "assets/cover/ethos-cover-en.png"
 # A term that reads as one name stays on one caption line, as does a modifier and the noun it
 # qualifies, or a phrase whose parts would leave a caption too short to read. The engine matches each
 # term whatever its case.
@@ -105,12 +109,29 @@ muted = "#C8CED0"
 line = "#5F7680"
 accent = "#CF6A52"
 
+# What every edition's pronunciation shares, which binds no recording: the schema version the
+# readings check holds the film to, the boundary of what the targets control, the criteria a
+# listening accepts a reading by, and the source both editions cite. Each edition's normalization,
+# targets, status and the sources it alone cites stand in content/<code>/pronunciation.json.
+[pronunciation]
+schema_version = 2
+control_boundary = "Dictionary and occurrence targets are acceptance criteria. Native Qwen Base does not consume IPA or SSML. Each edition's normalization carries the spoken forms the previous ETHOS film adopted after heard errors, and two homophones adopted on 2026-11-03 after minimal pairs showed the narration saying 重 as zhòng in 去重 and 当 as dāng in 就当 (a third, for 当真相, left with those words on 2026-11-09); no further normalization is proposed without an observed error."
+acceptance = [
+  "Listen to every listed occurrence in its complete clause and a short waveform window, including the connected lead-in and natural phrase tail.",
+  "Bind actual script and spoken-text hashes, selected reference, generated WAV hash, exact time window, target, observation, listener/modality and decision.",
+  "ASR spelling, alignment, F0, dictionary targets and model praise alone cannot certify pronunciation or natural flow.",
+  "Qualify raw complete paragraphs, assembled within-chapter joins and chapter boundaries separately. No isolated-word splice or forced overall speed.",
+  "Full-film bilingual listening remains required after a pilot; targets are not a claim that all words were heard.",
+]
+
+[[pronunciation.sources]]
+id = "previous-film-normalization"
+provider = "ethos-introduction-film content/voice-performance.json"
+qualification = "Spoken forms the previous ETHOS film adopted for the same narrator family; 行情 as 航情 follows a direct user correction recorded there."
+
 [review]
 # The reviewer prompt: a str.format template that each round fills for each edition.
 prompt = "content/review/prompt.md"
-# The listening plan's analyst readings: context readings of Chinese words and the part of speech
-# of each English heteronym occurrence, keyed by segment and offset in the script.
-readings = "content/review/readings.json"
 # The verifier's floor: the overall score and every dimension at least this.
 overall_minimum = 95
 dimension_minimum = 95

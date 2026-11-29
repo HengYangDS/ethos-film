@@ -1,6 +1,5 @@
 {
   "title": "ETHOS · 让信任建立在证据上",
-  "author": "Yang HENG",
   "release": {
     "year": 2026,
     "collection": "ETHOS · 让信任建立在证据上",
@@ -21,9 +20,6 @@
       "narration": "中文旁白"
     }
   },
-  "language": "Chinese",
-  "duration": 900,
-  "fps": 60,
   "source": "content/source-manifest.json",
   "chapters": [
     {
@@ -47,15 +43,11 @@
       "title": "回到开头"
     }
   ],
-  "credits_duration": 3,
   "editorial_intent": {
     "purpose": "Explain ETHOS to a first-time listener in spoken Chinese, essence first: what one \"done\" from an Agent establishes, why relying on it is hard, what ETHOS is and why it is designed around four rules, each shown in one illustrative requirement; source conditions, modalities and actors preserved; planned capabilities stated as design; the illustration marked as illustrative."
   },
   "voice_performance": {
-    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
-    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
     "assembly_mode": "native-speech-designed-pauses",
-    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root, with the settings of the revision-7 samples the user approved. Speech is never time-stretched or pitch-shifted, and the native pauses inside a thought are kept as recorded; only one longer than the declared inner cap, which lies above every pause the samples hold, is shortened, and each one lasts at least the floor of its punctuation, so a sentence end inside a thought is heard as a longer break than a clause mark and a clause mark as a longer one than a comma. Designed quiet separates complete thoughts, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least a fifth, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between parts and chapters within declared bounds.",
     "designed_pauses": {
       "thought": 1.22,
       "question": 1.72,
@@ -87,9 +79,6 @@
       "chapter": 1.0
     },
     "tail_guard_seconds": 0.3,
-    "provider_notes": {
-      "native": "Unmodified identity root and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
-    },
     "coda_thought_pause_seconds": 1.9,
     "inner_pause_cap_seconds": 0.5,
     "inner_pause_floors_seconds": {
@@ -103,16 +92,12 @@
     "tail_seconds": 0.25,
     "short_cue_lead_seconds": 0.1
   },
-  "pronunciation_contract": "content/voice-performance.json",
   "timing_state": "Unrecorded ear-first script; timing is derived after narration.",
   "segments": [
     {
       "id": "01",
       "chapter": "question",
-      "chapter_index": 0,
-      "chapter_title": "问题",
       "title": "一句“做完了”",
-      "language": "Chinese",
       "source_sections": [
         "README:opening",
         "product-design-contract:Product"
@@ -134,10 +119,7 @@
     {
       "id": "02",
       "chapter": "question",
-      "chapter_index": 0,
-      "chapter_title": "问题",
       "title": "难在哪里",
-      "language": "Chinese",
       "source_sections": [
         "product-design-contract:Feedback Intent Preservation",
         "product-design-contract:Evidence Planes And Completion Claims",
@@ -167,10 +149,7 @@
     {
       "id": "03",
       "chapter": "what-ethos-is",
-      "chapter_index": 1,
-      "chapter_title": "ETHOS 是什么",
       "title": "一条路，一个小内核",
-      "language": "Chinese",
       "source_sections": [
         "README:opening",
         "product-design-contract:Product",
@@ -211,10 +190,7 @@
     {
       "id": "04",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "为什么这样设计",
       "title": "留住原意",
-      "language": "Chinese",
       "source_sections": [
         "product-design-contract:Root Constraint",
         "product-design-contract:Construction And Evolution Discipline",
@@ -243,10 +219,7 @@
     {
       "id": "05",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "为什么这样设计",
       "title": "只区分会改变行动的",
-      "language": "Chinese",
       "source_sections": [
         "product-design-contract:Root Constraint",
         "product-design-contract:Evidence Planes And Completion Claims",
@@ -279,10 +252,7 @@
     {
       "id": "06",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "为什么这样设计",
       "title": "权威依据与视图",
-      "language": "Chinese",
       "source_sections": [
         "glossary:Authority",
         "glossary:Projection",
@@ -316,10 +286,7 @@
     {
       "id": "07",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "为什么这样设计",
       "title": "义务没了，机制退场",
-      "language": "Chinese",
       "source_sections": [
         "product-design-contract:Root Constraint",
         "product-design-contract:Construction And Evolution Discipline",
@@ -349,10 +316,7 @@
     {
       "id": "08",
       "chapter": "one-requirement",
-      "chapter_index": 3,
-      "chapter_title": "一项需求的一生",
       "title": "从需求到真正用上",
-      "language": "Chinese",
       "source_sections": [
         "glossary:Work Lane",
         "glossary:Lease",
@@ -404,10 +368,7 @@
     {
       "id": "09",
       "chapter": "back-to-the-beginning",
-      "chapter_index": 4,
-      "chapter_title": "回到开头",
       "title": "一个起点，两条路径，一道边界",
-      "language": "Chinese",
       "source_sections": [
         "brand-kit:Mark Rationale",
         "product-design-contract:Root Constraint",

@@ -1,6 +1,5 @@
 {
   "title": "ETHOS · Evidence-grounded Trust",
-  "author": "Yang HENG",
   "release": {
     "year": 2026,
     "collection": "ETHOS · Evidence-grounded Trust",
@@ -21,9 +20,6 @@
       "narration": "English narration"
     }
   },
-  "language": "English",
-  "duration": 900,
-  "fps": 60,
   "source": "content/source-manifest.json",
   "chapters": [
     {
@@ -47,15 +43,11 @@
       "title": "Back to the beginning"
     }
   ],
-  "credits_duration": 3,
   "editorial_intent": {
     "purpose": "Explain ETHOS to a first-time listener in natively authored spoken English, essence first: what one \"done\" from an Agent establishes, why relying on it is hard, what ETHOS is and why it is designed around four rules, each shown in one illustrative requirement; source conditions, modalities and actors preserved; planned capabilities stated as design; the illustration marked as illustrative."
   },
   "voice_performance": {
-    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
-    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
     "assembly_mode": "native-speech-designed-pauses",
-    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified English reference, with the settings of the revision-7 samples the user approved. Speech is never time-stretched or pitch-shifted, and the native pauses inside a thought are kept as recorded; only one longer than the declared inner cap, which lies above every pause the samples hold, is shortened. Designed quiet separates complete thoughts, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between parts and chapters within declared bounds.",
     "designed_pauses": {
       "thought": 1.61,
       "question": 1.75,
@@ -87,9 +79,6 @@
       "chapter": 1.0
     },
     "tail_guard_seconds": 0.3,
-    "provider_notes": {
-      "native": "Unmodified English reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
-    },
     "coda_thought_pause_seconds": 1.9,
     "inner_pause_cap_seconds": 0.7
   },
@@ -98,16 +87,12 @@
     "short_cue_lead_seconds": 0.1,
     "hold_mode": "full-interval"
   },
-  "pronunciation_contract": "content/voice-performance.json",
   "timing_state": "Unrecorded ear-first script; timing is derived after narration.",
   "segments": [
     {
       "id": "01",
       "chapter": "question",
-      "chapter_index": 0,
-      "chapter_title": "The question",
       "title": "\"Done\"",
-      "language": "English",
       "source_sections": [
         "README:opening",
         "product-design-contract:Product"
@@ -129,10 +114,7 @@
     {
       "id": "02",
       "chapter": "question",
-      "chapter_index": 0,
-      "chapter_title": "The question",
       "title": "Where it is hard",
-      "language": "English",
       "source_sections": [
         "product-design-contract:Feedback Intent Preservation",
         "product-design-contract:Evidence Planes And Completion Claims",
@@ -162,10 +144,7 @@
     {
       "id": "03",
       "chapter": "what-ethos-is",
-      "chapter_index": 1,
-      "chapter_title": "What ETHOS is",
       "title": "A path and a small kernel",
-      "language": "English",
       "source_sections": [
         "README:opening",
         "product-design-contract:Product",
@@ -262,10 +241,7 @@
     {
       "id": "04",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "Why it is designed this way",
       "title": "Keep the meaning",
-      "language": "English",
       "source_sections": [
         "product-design-contract:Root Constraint",
         "product-design-contract:Construction And Evolution Discipline",
@@ -294,10 +270,7 @@
     {
       "id": "05",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "Why it is designed this way",
       "title": "Distinguish only what changes action",
-      "language": "English",
       "source_sections": [
         "product-design-contract:Root Constraint",
         "product-design-contract:Evidence Planes And Completion Claims",
@@ -330,10 +303,7 @@
     {
       "id": "06",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "Why it is designed this way",
       "title": "Authority and views",
-      "language": "English",
       "source_sections": [
         "glossary:Authority",
         "glossary:Projection",
@@ -367,10 +337,7 @@
     {
       "id": "07",
       "chapter": "why-this-design",
-      "chapter_index": 2,
-      "chapter_title": "Why it is designed this way",
       "title": "Retire what has no obligation",
-      "language": "English",
       "source_sections": [
         "product-design-contract:Root Constraint",
         "product-design-contract:Construction And Evolution Discipline",
@@ -400,10 +367,7 @@
     {
       "id": "08",
       "chapter": "one-requirement",
-      "chapter_index": 3,
-      "chapter_title": "One request's life",
       "title": "From request to real use",
-      "language": "English",
       "source_sections": [
         "glossary:Work Lane",
         "glossary:Lease",
@@ -455,10 +419,7 @@
     {
       "id": "09",
       "chapter": "back-to-the-beginning",
-      "chapter_index": 4,
-      "chapter_title": "Back to the beginning",
       "title": "One origin, two passages, one boundary",
-      "language": "English",
       "source_sections": [
         "brand-kit:Mark Rationale",
         "product-design-contract:Root Constraint",

@@ -1,23 +1,29 @@
 {
   "reference_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
-  "reference_text_sha256": "0f118f128cd637c293eca6f215eeb3f8eeed34f60029dae64cd4ed350ece65fa",
-  "reference_mode": "icl",
-  "narration_language": "English",
   "full_narration_seed": 4677,
   "full_narration_temperature": 0.46,
   "full_narration_max_tokens": 1900,
-  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-  "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-  "reference_language": "English",
-  "language": "English",
-  "provider": "mlx",
-  "reference_audio": "assets/audio/en/narration-reference.wav",
   "reference_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786",
-  "scope": "Approved synthetic narrator identity root used unmodified, with the temperature and in-context repetition penalty that the revision-7 samples the user approved on 2026-11-02 were narrated with: no time-stretch, pitch shift or recast. Pronunciation and listening quality are qualified separately from this input binding.",
   "icl_repetition_penalty": 1.05,
-  "performance_recording": {
-    "receipt": "build/evidence/editions/en/ear-first/narration-receipt.json",
-    "alignment": "build/evidence/editions/en/ear-first/alignment.json"
+  "derivation": {
+    "identity_root": {
+      "path": "assets/audio/narrator-identity.wav",
+      "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25"
+    },
+    "steps": [
+      {
+        "made": "the released English reference, spoken in the identity recording's voice",
+        "made_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786",
+        "approved": "as the reference of every English edition the film released, 1.0.0 to 2.0.1, which the release record content/release.json binds by this SHA-256"
+      }
+    ],
+    "scope": "Approved synthetic narrator identity root used unmodified, with the temperature and in-context repetition penalty that the revision-7 samples the user approved on 2026-11-02 were narrated with: no time-stretch, pitch shift or recast. Pronunciation and listening quality are qualified separately from this input binding.",
+    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified English reference, with the settings of the revision-7 samples the user approved. Speech is never time-stretched or pitch-shifted, and the native pauses inside a thought are kept as recorded; only one longer than the declared inner cap, which lies above every pause the samples hold, is shortened. Designed quiet separates complete thoughts, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between parts and chapters within declared bounds.",
+    "provider_notes": {
+      "native": "Unmodified English reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+    }
   },
   "retakes": {
     "08": {

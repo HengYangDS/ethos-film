@@ -11,6 +11,15 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- Each edition's files stand where filmkit 0.39.0 derives them: the Chinese script and cast in
+  content/zh/, each reference recording at assets/audio/<code>/narration-reference.wav, the
+  identity recording at assets/audio/narrator-identity.wav and each cover at
+  assets/cover/ethos-cover-<code>.png; the release record stays at content/release.json. The
+  pronunciation contract is split into each edition's content/<code>/pronunciation.json and the
+  declaration's [pronunciation], and the analyst readings into each edition's
+  content/<code>/readings.json. The declaration states the author and the credits' length once;
+  the scripts and casts lose every key the engine withdrew, each cast's derivation taking its scope
+  and the voice's performance notes, and the copies of the narration beside the scripts are gone.
 - The review prompt cites the formal register, names each edition's files through the fields that
   filmkit fills for every edition, and judges each sentence at each level by what the level asks
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole

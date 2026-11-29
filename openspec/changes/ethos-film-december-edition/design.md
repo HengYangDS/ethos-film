@@ -245,10 +245,14 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    gaining `made_sha256`, the digests their `made` writes in prose, `a763e48e…` and `d0dc2a65…`.
    This film binds from the records at that commit, whose SHA-256 the binding's report records, so
    both films carry the same record bytes and this film's sources cite a commit, not a work folder.
-   The
-   narrator requirement asks every step's mode, text, seed and settings, which that step cannot
-   give; the requirement is amended to that form. No retake is carried over. Applies to: tasks 7.1,
-   7.2; the requirement "Both editions speak with one narrator".
+   Until that binding, the English cast's derivation holds that first step alone, as the
+   maintainer's interim step of 29 November 2026: the recording it made, `made_sha256`
+   `a763e48e…`, and where it was approved, as the reference of every English edition the film
+   released, 1.0.0 to 2.0.1, which the release record `content/release.json` binds by that
+   SHA-256. Its exit is task 7.1, whose binding replaces it. The narrator requirement asks every
+   step's mode, text, seed and settings, which that step cannot give; the requirement is amended
+   to that form. No retake is carried over. Applies to: tasks 3.2, 7.1, 7.2; the requirement "Both
+   editions speak with one narrator".
 8. **The review declaration asks the formal register and cites the one definition.** Rests on: C-4
    (the formal register, its standard R1 to R6 in the engine); C-6 (one definition of 信、达、雅 in
    the shared rules, cited and never reworded); filmkit 0.27.0 and 0.37.0, whose sample film shows
