@@ -6,6 +6,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The supply moves to the latest stable releases that are a day old, as the owner directed on 29
+  November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
+  7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of
+  25.17.0 and @puppeteer/browsers 3.3.0 instead of 3.2.7. The uv and npm locks take the newest
+  releases their declarations admit, Transformers 5.24.1 and huggingface-hub 2.5.0 among them.
+  filmkit stays at 0.22.3, and with it HyperFrames 0.9.46 and the undici override. The December
+  edition builds its films on this supply.
 - The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
   Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
