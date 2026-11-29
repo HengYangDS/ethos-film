@@ -1,0 +1,295 @@
+Every command named here is light, except those the engine's plan classes heavy, the narration, the
+renders and packaging among them, and the full proof at the archived head: each of those runs as the
+child of a host ticket, `ethos host run --wait <seconds> --root <lane> -- <command>`, queued under
+the host rules; a GitLab pipeline on the macOS guest's runners holds one such ticket until its
+last job ends. Every build step is one of filmkit's verbs (a release's rebuild adds Git and the film's bootstrap, design decision 3), and no script of the maintainer's kit runs but its
+release-asset upload, the one exception design decision 3 declares; a step that no command carries
+yet waits on the release that carries it. Tasks 1.1, 1.2, 3.5 and 3.6 carry the scope sheet as the
+owner approved it, item D-88 of the maintainer's record of the owner's words (design decision 1),
+and task 6.6 the runtime wording as he chose it, item D-89 (design decision 5).
+Tasks 7.4 and 8.3 wait on the owner; tasks 2.7, 3.5, 3.6, 6.1, 6.3 to 6.6, 6.8, 7.1 and
+7.3 wait on task 2.6, which pins the filmkit release that carries the commands they need, and task
+4.3 waits on tasks 2.7, 3.5 and 3.6. No approved word changes without the owner's word on the exact
+text.
+
+## 1. Scope
+
+- [ ] 1.1 Read ETHOS's release tags when the lane opens. Done when design decision 1 names the
+      latest tag and its commit, and, where that tag is later than `v0.2.0-beta.12`, its changes to
+      the 17 cited documents and to every quotation of `content/concepts.toml` are read and any new
+      row has gone to the owner as one scope sheet, tasks 3.5 and 3.6 waiting for his answer.
+- [ ] 1.2 Record the scope sheet as put and the owner's answer in
+      `build/evidence/next-edition/2026-11-29-scope/`: the sheet and `owner-approval.md`, which
+      states D-88's words and the owner's confirmation that they approve the sheet as put. Done when
+      the recorded sheet's SHA-256 equals the bytes sent to the owner.
+
+## 2. Engine and supply
+
+- [ ] 2.1 Pin filmkit's latest release, 0.37.1 or later, in `pyproject.toml` and lock it under the
+      repository's release age, and add the adoption notes of 0.37.1 and each later release to
+      design decision 2's table. Done when `uv.lock` pins the tag's commit,
+      `mise run check:dependencies` passes and the table names every release from 0.23.0 to the
+      pinned one.
+- [ ] 2.2 Bring `package.json` and `picture/index.html` to the native canvas: `hyperframes`, `gsap`
+      and the `undici` override out; `@napi-rs/canvas`, `puppeteer-core` and `@puppeteer/browsers`
+      at the versions the engine's `package.json` names; the timeline library's script, timeline
+      block and clip attributes out of the template; `data-duration` once, on the film element; the
+      template's root `<html lang="und">` (0.31.0); each `@font-face` rule of `picture/film.css` in
+      the one form the engine's face reader takes. Done when `npm ls --all --include=dev` passes on
+      the new lock and `filmkit check --read-only` names no package or template text; the faces are
+      first read by task 8.1's audit (design decision 2).
+- [ ] 2.3 Pin Vale at the version of the engine's record (3.27.0 at 0.37.0) under `[tools]` of
+      `.config/mise/config.toml` as `"github:vale-cli/vale"`, and lock it with native `mise lock`.
+      Done when `mise run check:dependencies` passes and the register check reports that version.
+- [ ] 2.4 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
+      `pyproject.toml` and relock, and remove the commented example from `openspec/config.yaml`
+      (design decision 13). Done when
+      `git grep -n -E "win32\.whl|win_amd64\.whl|win_arm64\.whl|sys_platform == 'win32'" -- uv.lock`
+      and `git grep -n Windows -- openspec/config.yaml` print nothing, and
+      `mise run check:dependencies` passes.
+- [ ] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
+      models at their pinned digests below `build/runtime/tool-cache/`.
+- [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
+      decision 3's table (0.40.0 or later, as filmkit's queue proposes), add its notes
+      and those of each release since task 2.1's pin to design decision 2's table, and carry each
+      ask in the task its row names. Done when `uv.lock` pins that tag's commit,
+      `mise run check:dependencies` passes and the table names every release to it, each ask with
+      its task.
+- [ ] 2.7 Run the source-only `filmkit supply` of the release task 2.6 pins on hosted CI before the
+      proof (design decision 3): add it after `mise run bootstrap` to `supply.checks.github` and
+      `supply.checks.gitlab` of `.config/ci/verification.toml`, from which ETHOS compiles
+      `.github/workflows/ci.yml` and `.gitlab-ci.yml`; preview both with `ethos lane project --json`
+      and apply that patch with `--patch <file> --apply --authorize --expect-head <head>`; and
+      restate the comment of `.config/ci/pipeline.cue` for the source the hosted run supplies. Done
+      when `ethos lane project --check` reports no drift, both CI files run the supply before
+      `ethos prove --host --execute --full`, and a hosted run of each forge on the lane's head,
+      published as its proposal ref, shows the supply step passing before the proof; waits on task
+      2.6.
+
+## 3. Layout, declaration and sources
+
+- [ ] 3.1 Move each edition's files to the places the engine derives, in one commit of `git mv`
+      alone: the Chinese script and cast into `content/zh/`; the identity recording to
+      `assets/audio/narrator-identity.wav`; each reference recording to
+      `assets/audio/<code>/narration-reference.wav`; each cover to
+      `assets/cover/ethos-cover-<code>.png`; `content/release.json` to `release.json`. Done when the
+      commit's diff lists renames alone, each at 100 % similarity.
+- [ ] 3.2 Split `content/voice-performance.json` into each edition's
+      `content/<code>/pronunciation.json` and the declaration's `[pronunciation]`; move
+      `content/review/readings.json` into each edition's `content/<code>/readings.json`; delete both
+      `narration.md`; remove each key the engine withdrew or derives, `documents_folder` renamed
+      `delivery_folder` among them; state `author` and `credits_duration = 3` once in the
+      declaration. Done when `filmkit check --read-only` names no withdrawn key, no file at a former
+      place and no missing file.
+- [ ] 3.3 Declare `[picture] gate_row_gaps = true` and `[release] sources` with the film-bound
+      sources the release record lists, and restate the comment over `[picture] capture` for the
+      native canvas. Done when `filmkit check --read-only` passes the declaration.
+- [ ] 3.4 Give `content/index.html` the root `<html lang="mul">` and each edition's link in its own
+      `lang`, in the declared order, each with its own edition's runtime. Done when
+      `filmkit check --read-only` passes the entry page.
+- [ ] 3.5 Move `content/source-manifest.json` to the commit of the tag task 1.1 names
+      (`cdb51d469930a57771d9729713b7ec979938ce50` for `v0.2.0-beta.12`), keeping its 17 members and
+      renewing each member's SHA-256 at that commit. Done when `filmkit check --read-only`, after
+      `filmkit supply` has fetched ETHOS at that commit, passes its source question and its verdict
+      states that commit, 17 documents and the number of `source_sections` headings both scripts
+      name, refusing none; waits on
+      task 2.6, whose release carries that fetch and that check (design decision 3).
+- [ ] 3.6 Replace the `work-lane` concept's quotation by the first sentence of the glossary's Work
+      Lane entry at the pinned commit and restate its essence by that definition, keeping both
+      renderings. Done when the same check, on the same fetched source, passes its concept question
+      and its verdict counts as many quotations as `content/concepts.toml` holds, refusing none, and
+      no word of
+      either edition's narration, captions or picture changes; waits on task 2.6.
+
+## 4. Build, gates, tests and guides
+
+- [ ] 4.1 Delete the tasks `film:supply`, `film:narrate`, `film:sound`, `film:picture`,
+      `film:package`, `film:verify`, `film:build`, `film:deliver` and `film:compare`, keeping
+      `bootstrap`, `check:dependencies`, `check` and `fix`. Done when `.config/mise/config.toml`
+      names no `python -m filmkit` module and `mise tasks` lists those four tasks alone.
+- [ ] 4.2 Change the gate `film-media` to `filmkit verify --technical-only` and `film-reproduction`
+      to `filmkit verify --release`, and declare the gate `film-sources` as
+      `filmkit check --read-only` outside the proof sets. Done when
+      `ethos prove --readiness --execute --json` on the lane's head reports every declared gate
+      resolved.
+- [ ] 4.3 Add `film-sources` to the proof sets `default` and `full`, and restate the comment over
+      `[proof_sets]` in `system/gates.toml` for the source a hosted run supplies. Done when both
+      sets list it and `ethos prove --execute --gate film-sources --expect-head <head> --json` passes on
+      the lane's head, its check reading the fetched source with every digest, heading and quotation
+      of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5 and 3.6. The hosted runs are read with
+      the proposal, after the archive (workflow follow-up).
+- [ ] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
+      and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
+      its test entry, delete the test of the removed timeline library, and read the release record
+      at `release.json`. Done when `mise run check` passes and `system/gates.toml` names no
+      `narration-mirrors`.
+- [ ] 4.5 Bring `README.md`, `CONTRIBUTING.md` and `NOTICE` to the edition: the runtime that follows
+      the narration, FFmpeg with libx264, the verbs, the delivery folder, `release.json`, the native
+      canvas, the release pages of design decision 11 in place of the sentence that all four films
+      of each edition are published, and the paths task 3.1 moved. Done when
+      `npm run format:markdown:check` passes and
+      `git grep -n -E "900 seconds|VideoToolbox|Documents folder|content/release.json|film:build|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
+      prints nothing.
+- [ ] 4.6 Name the three provider gates by their catalog IDs where that changes no gate's verdict
+      (design decision 14). Done when each of the three gives the same verdict on the lane's head
+      under its catalog ID as under its legacy name, each run by
+      `ethos prove --execute --gate <id> --expect-head <head> --json`, with no
+      `gate_provider_legacy_name` note, or, where one differs, the legacy names stay and design
+      decision 14 says why.
+
+## 5. Review declaration and prompt
+
+- [ ] 5.1 In `content/film.toml`: the English clarity floor 18.0 beside the Chinese 18.0, with no
+      `clarity_thought_margin_db` and a comment that cites D-79; `voice_quality` at 18 dB in both
+      languages; `credits_and_deliverable_craft` asking a runtime that follows the narration, in
+      whole seconds; `language_quality` asking formal standard written language; each level's `asks`
+      the first sentence of its item of the one definition's English text, word for word, and each
+      other clause of its present `asks` in the dimension design decision 8 names for it (design
+      decisions 5, 6 and 8). Done when `filmkit check --read-only` passes,
+      `git grep -n -E "17 dB|multiple of five minutes|plain spoken" -- content/film.toml` prints
+      nothing, and each of those clauses stands in its dimension.
+- [ ] 5.2 Reword `content/review/prompt.md`: cite `{register}`; `{editions}` and `{others}` in place
+      of `{other}` and `{other_language}`; no edition's file named by path and no codes grouped in
+      braces; "This edition" before `{duration}`; `player-check.json` as the players' readback; each
+      edition's pronunciation in place of `content/voice-performance.json`; the "Every sentence"
+      line judging each sentence "at each level by what the level asks and by the dimensions it
+      holds, as the levels above state them" (design decision 8); rejected pattern 4 ending with the
+      one sentence the owner chose, item D-91, "The floor holds for the whole soundtrack and for
+      each segment." (design decision 6); rejected pattern 9 removed and the list renumbered. Done
+      when `filmkit check --read-only` loads the prompt without a refusal and the prompt holds those
+      sentences word for word.
+
+## 6. Texts and cues
+
+- [ ] 6.1 Write the sheets table `build/evidence/next-edition/sheets.toml` in the form
+      `filmkit edit --sheets` reads: the three sheets of design decision 4 with their SHA-256; D-9's
+      tables 四 and 五 by edition; D-17's three tables, section 六's first cells under `places`, and
+      its three quoted entries (Chinese 07.3, English 05.1 and 09.1); D-11's tables 六 and 七 with
+      `places`, the English segment 03's caption row under `lines` and the label rows under `left`.
+      Derive the edits from it by `filmkit edit --sheets <table> --dry-run`, which refuses an entry whose current text is not the
+      script's or whose proposed text is not the sheet's bytes, and keep its report, whose `derived`
+      states the edits in the edits file's form, in `build/evidence/next-edition/` as the record.
+      Done when the dry run ends without a refusal and counts 43 Chinese and 23 English thoughts and
+      this film's rows of D-11 in the scripts and the declaration, or design decision 4 states why a
+      count differs; waits on task 2.6.
+- [ ] 6.2 Add to item 1 of `2026-11-21-formal-register/for-the-december-lane.md` a dated line that
+      its module command is retired and `filmkit edit` is its verb. Done when the note carries that
+      line.
+- [ ] 6.3 Enter the approved texts by `filmkit edit --sheets <table>` with task 6.1's table,
+      without `--dry-run`: the approved thoughts of both narrations, and this film's rows of D-11 in
+      the scripts and the declaration: the titles of segments 07 and 08, and the synopses and player
+      summaries as D-11's rows give them, the English row 播放页摘要第一句和第二句 entered whole.
+      The same run carries the caption lines of task 6.4 and the moved readings of task 6.5. Done
+      when the run reports the segments and fields task 6.1's dry run reported, each script holds
+      every approved thought, each of those rows reads as the sheet's bytes, and
+      `filmkit check --read-only` passes the concept and register questions; waits on task 2.6,
+      whose `filmkit edit` carries those fields (design decision 3).
+- [ ] 6.4 Read the English segment 03's caption lines that task 6.3's run carried over the changed
+      03.4 and 03.7, the five lines of 03.7 held to D-11's row under `lines`. Done when the
+      assembly's check of authored lines accepts them and the lines of 03.7 equal D-11's row; waits
+      on task 6.3.
+- [ ] 6.5 Declare the readings the readings check proposes and remove those it names as never said;
+      declare a term for each Latin name respelled in other letters, ETHOS's 「Eethos」 among them,
+      with its spoken form, IPA and a reference occurrence in each edition; the analyst readings
+      keyed by an offset that the edits move come with task 6.3's run. Done when
+      `filmkit check --read-only` passes the readings, terms and listening plan; the moved readings
+      wait on task 6.3.
+- [ ] 6.6 Record the runtime wording sheet with the owner's answer (D-89: the first sentence names
+      no runtime) in `build/evidence/next-edition/2026-11-29-runtime-wording/`, and enter it into the
+      first sentence of both synopses and both player summaries by `filmkit edit --sheets` with a
+      second table: 「这部影片介绍 ETHOS。」 and "This film introduces ETHOS.". Done when the four
+      sentences hold those words and the rest of each is D-11's approved text; waits on tasks 2.6 and
+      6.3, and is ordered before the first render, task 9.2 (design decision 5).
+- [ ] 6.7 Bring the picture's cues, and its labels that quote changed words, to the approved words,
+      as `proposal-2.md` lists them for D-9's sheet (about 150 cue or label changes) and the
+      elegance proposals `2026-11-21-elegance/proposal.md` and `proposal-en.md` list them for
+      D-17's, the fourth platform state that the approved 06.2 adds in both editions among them (a
+      cue after "failed" and a place in `p06/example.js`); and set this film's four label rows of
+      D-11 (`还没推送` in `picture/film/scenes/p06/example.js`; the English "Which to trust" in
+      segment 07 and "Whether it can be trusted" twice in segment 09). Done when each label row
+      reads as its sheet's bytes, the picture tests pass on the timelines the engine derives from
+      the edited scripts, and `filmkit check --read-only` finds no anchor the picture reads unmarked
+      (0.30.0).
+- [ ] 6.8 Declare both Chinese font subsets in `[[picture.subsets]]` with the whole font pinned as
+      the Change `cut-a-films-font-subsets` gives it, run `filmkit supply`, then `filmkit subset`,
+      once tasks 6.3, 6.4 and 6.7 have set the characters the film draws. Done when
+      `filmkit check --read-only` finds nothing under `subsets`; waits on task 2.6, and tasks 8.1
+      and 9.2 are done only after it (design decision 3).
+
+## 7. Voices and narration
+
+- [ ] 7.1 With `filmkit edit`'s kind `reference`, bind each edition's reference from the fused
+      film's record of it at the commit that repairs both records (design decision 7),
+      `zh-direct-55849` (SHA-256 `289d4486…`) and the English take 03.1 (`d0dc2a65…`), each cast
+      holding its derivation from the identity recording and no retake; `NOTICE` names both. Done
+      when `filmkit check --read-only` verifies each reference's SHA-256 and derivation, and the
+      binding's report names that commit and each record's SHA-256; waits on task 2.6 and on that
+      commit of the fused film.
+- [ ] 7.2 Narrate both editions with `filmkit narrate --edition all`. Done when each edition's
+      `convergence.json` records the edition settled, every thought holding an accepted take.
+- [ ] 7.3 Assemble both soundtracks and pass the sound gate with `filmkit build sound`, answering
+      each sentence that `check-sound` refuses for its onset by a retake, and each caption cue it
+      refuses as fast by re-splitting the cue at a phrase boundary inside the rate, with the
+      authored caption lines of `filmkit edit` or the engine's caption-breaking command if the
+      release task 2.6 pins carries it, or, where a split cannot slow the cue, by a calmer take of
+      its thought with `filmkit narrate` (EN-R21-02). Done when the sound gate passes both
+      editions, each soundtrack and each segment at 18.0 dB or more, the declaration holds no
+      `[[captions.rate_exceptions]]`, and each edition's assembly receipt records its designed
+      pauses and gaps as the requirement "The narration keeps an unhurried pace" states them
+      (design decision 16); waits on task 2.6.
+- [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
+      each edition's narration; waits on the owner.
+
+## 8. Picture
+
+- [ ] 8.1 After the owner's acceptance in task 7.4, recompose each stage the picture gate refuses on
+      the narrated timelines, declaring a finding only with its reason where the composition keeps
+      it. Done when `filmkit build audit` passes both editions.
+- [ ] 8.2 Change the Chinese picture on a word inside the still run that 2.0.1 holds over
+      「目标和标准要改……不能为了让结果通过，就悄悄放宽。」. Done when the stage over that sentence
+      changes its picture on one of its words on the narrated timeline and `filmkit build audit`
+      passes the Chinese edition; the still scan of task 9.2 judges the run.
+- [ ] 8.3 Read the four places of design decision 9 on the pinned release, which lets a caption
+      follow the speech (0.37.1), and put their fuller picture words to the owner as one sheet with
+      a recommendation. Done when his answer is recorded and the words he approved are drawn, or the
+      current words stand by his answer; waits on the owner.
+- [ ] 8.4 Repair each note of design decision 10 at its cause on the new picture and sound; a note
+      whose cause is the source's goes to the source's owner first (C-5). Done when design decision
+      10 names each note's repair, or the source fault it was sent as; round 22's reviewers, whom
+      the prompt asks to verify each repair on the packaged films, judge them in task 9.3.
+
+## 9. Edition
+
+- [ ] 9.1 Set `VERSION` to 2.1.0 (design decision 15) and record the edition in the Changelog. Done
+      when `mise run check` passes.
+- [ ] 9.2 Build both editions with `filmkit build all`. Done when `filmkit verify --technical-only`
+      passes both editions, its still scan of each packaged film listing no still run with 3.5 s of
+      speech or more, the Chinese run of 2.0.1 that task 8.2 answers included.
+- [ ] 9.3 Prepare review round 22 with `filmkit review prepare`, have each edition reviewed by an
+      independent reviewer, and record both reviews with `filmkit review record`; where a repair
+      changes the films, build them again as task 9.2 does and hold a further round the same way.
+      Done when, in the last round, every dimension and each overall score is 95 or more, each of
+      the three levels passes and no material or minor finding stands, and every note of round 21,
+      of round 22 and of each further round is repaired by design decision 10's rule; waits on task
+      5.2 and on the filmkit release that carries `judge-a-thought-only-by-a-declared-line`
+      (design decision 6).
+- [ ] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
+      back with every digest matching.
+- [ ] 9.5 Record the release with `filmkit release`. Done when `release.json` records the edition's
+      assets and the sources `[release] sources` declares, and `filmkit verify --release` passes
+      against the staged release folder.
+
+## Workflow follow-up
+
+- Archive this Change and prove the archived head once; then publish the proposal, read both forges'
+  review runs, the source-only supply (task 2.7) and `film-sources` (task 4.3) among their steps,
+  land, tag and publish `dev` and `main`.
+- Publish the release pages as design decision 11 states, with the kit's release-asset upload,
+  design decision 3's one declared exception until ETHOS's R-12 is released: the new page with the
+  record and each edition's 1080p captioned film; 2.0.1's page keeps its record, gains its clean-clone rebuild's
+  `report.json` (`build/evidence/reproduction/v2.0.1-clean-clone/`) and loses its two films.
+- Rebuild the tag from a clean clone by the engine's rebuild guide and compare it under the
+  reproduction standard with `filmkit verify --release <staged folder> --clean-clone --report <file>`;
+  add the report to the release's page beside its record on both forges; the owner's own listening of the delivered films
+  is a separate acceptance.
+- Retire the lane and the proposal ref under the owner's standing words for release closeouts.
