@@ -4,6 +4,11 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Added
+
+- Vale 3.27.0 in the Mise supply, which applies filmkit's register check: the version that filmkit
+  0.38.0's record of what it was released on states, and the only one its register check runs.
+
 ### Changed
 
 - The film declares the npm packages that filmkit 0.38.0 runs, which draw its pictures on a native

@@ -45,6 +45,7 @@ text.
 - [ ] 2.3 Pin Vale at the version of the engine's record (3.27.0 at 0.37.0) under `[tools]` of
       `.config/mise/config.toml` as `"github:vale-cli/vale"`, and lock it with native `mise lock`.
       Done when `mise run check:dependencies` passes and the register check reports that version.
+      The pin and lock are in; the report waits on task 3.2.
 - [ ] 2.4 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
       `pyproject.toml` and relock, and remove the commented example from `openspec/config.yaml`
       (design decision 13). Done when
