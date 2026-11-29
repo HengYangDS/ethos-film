@@ -114,9 +114,11 @@ text.
       `[picture] gate_row_gaps = true`, and `[release] sources` with the film-bound sources the
       release record lists, and restate the comment over `[picture] capture` for the native
       canvas. Done when `filmkit check --read-only` passes the declaration.
-- [ ] 3.4 Give `content/index.html` the root `<html lang="mul">` and each edition's link in its own
+- [x] 3.4 Give `content/index.html` the root `<html lang="mul">` and each edition's link in its own
       `lang`, in the declared order, each with its own edition's runtime. Done when
-      `filmkit check --read-only` passes the entry page.
+      `filmkit check --read-only` passes the entry page. The root alone changed: the links already
+      stood in their own `lang`, Chinese then English, each with its own runtime's placeholder;
+      the check names no fault of the page, and its declaration question none at all.
 - [ ] 3.5 Move `content/source-manifest.json` to the commit of the tag task 1.1 names
       (`cdb51d469930a57771d9729713b7ec979938ce50` for `v0.2.0-beta.12`), keeping its 17 members and
       renewing each member's SHA-256 at that commit. Done when `filmkit check --read-only`, after

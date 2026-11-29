@@ -23,6 +23,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
   `filmkit edit --successors` wrote the names that 0.39.0 renames: the declaration's
   `delivery_folder`, the folder a delivery fills below the user's videos folder, and in each
   edition's pronunciation `embedded_names` and the normalization kind `name`.
+- The entry page states lang="mul" at its root, the tag of a page in several languages; each
+  edition's link keeps its own language.
 - The review prompt cites the formal register, names each edition's files through the fields that
   filmkit fills for every edition, and judges each sentence at each level by what the level asks
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole
