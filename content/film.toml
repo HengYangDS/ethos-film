@@ -157,6 +157,16 @@ id = "previous-film-normalization"
 provider = "ethos-introduction-film content/voice-performance.json"
 qualification = "Spoken forms the previous ETHOS film adopted for the same narrator family; 行情 as 航情 follows a direct user correction recorded there."
 
+# The Latin name that the normalization respells in other letters, one form in both editions. Each
+# edition's reference is the name's first occurrence after a sentence's end inside a thought, not at
+# the thought's start: it stands within the thought, as most of the name's occurrences do, and after
+# a stop, so that no word before it takes the name's first vowel.
+[[narration.terms]]
+term = "ETHOS"
+spoken = "Eethos"
+ipa = "ˈiːθɒs"
+reference = { zh = { thought = "03.7", index = 1 }, en = { thought = "03.7", index = 1 } }
+
 [review]
 # The reviewer prompt: a str.format template that each round fills for each edition.
 prompt = "content/review/prompt.md"

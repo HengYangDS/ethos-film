@@ -245,12 +245,15 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       03.4 and 03.7, the five lines of 03.7 held to D-11's row under `lines`. Done when the
       assembly's check of authored lines accepts them and the lines of 03.7 equal D-11's row; waits
       on task 6.3.
-- [ ] 6.5 Declare the readings the readings check proposes and remove those it names as never said;
+- [x] 6.5 Declare the readings the readings check proposes and remove those it names as never said;
       declare a term for each Latin name respelled in other letters, ETHOS's 「Eethos」 among them,
       with its spoken form, IPA and a reference occurrence in each edition; the analyst readings
       keyed by an offset that the edits move come with task 6.3's run. Done when
       `filmkit check --read-only` passes the readings, terms and listening plan; the moved readings
-      wait on task 6.3.
+      wait on task 6.3. The Chinese part declares 分析 and 应当, which the check proposed, and drops
+      the eight it named as never said; `[[narration.terms]]` declares ETHOS, spoken Eethos, IPA
+      /ˈiːθɒs/, its reference the second occurrence of 03.7 in each edition; task 6.3's run moved 18
+      English readings. The check passes every question it judges, the readings among them.
 - [x] 6.6 Record the runtime wording sheet with the owner's answer (D-89: the first sentence names
       no runtime) in `build/evidence/next-edition/2026-11-29-runtime-wording/`, and enter it into the
       first sentence of both synopses and both player summaries by `filmkit edit --sheets` with a
@@ -299,7 +302,8 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       pauses and gaps as the requirement "The narration keeps an unhurried pace" states them
       (design decision 16); waits on task 2.6.
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
-      each edition's narration; waits on the owner.
+      each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
+      reference occurrence (task 6.5), heard correct in each edition; waits on the owner.
 
 ## 8. Picture
 

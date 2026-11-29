@@ -121,12 +121,6 @@
       "target_reading": "wèishénme"
     },
     {
-      "term": "也得",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "yě děi",
-      "dictionary_disagreement": "得 is děi, must, in 也得有人维护; the dictionary reads dé."
-    },
-    {
       "term": "了",
       "kind": "contextual-mandarin-word",
       "target_reading": "le"
@@ -234,6 +228,11 @@
       "target_reading": "fēn zhī"
     },
     {
+      "term": "分析",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fēn xī"
+    },
+    {
       "term": "分清",
       "kind": "contextual-mandarin-word",
       "target_reading": "fēn qīng"
@@ -244,11 +243,6 @@
       "target_reading": "huà qīng"
     },
     {
-      "term": "刚好",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "gāng hǎo"
-    },
-    {
       "term": "到了",
       "kind": "contextual-mandarin-word",
       "target_reading": "dào le"
@@ -257,11 +251,6 @@
       "term": "区分",
       "kind": "contextual-mandarin-word",
       "target_reading": "qū fēn"
-    },
-    {
-      "term": "反倒",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "fǎn dào"
     },
     {
       "term": "发",
@@ -410,6 +399,11 @@
       "target_reading": "shǎo"
     },
     {
+      "term": "应当",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yīng dāng"
+    },
+    {
       "term": "应用",
       "kind": "contextual-mandarin-word",
       "target_reading": "yìng yòng"
@@ -433,12 +427,6 @@
       "term": "得到",
       "kind": "contextual-mandarin-word",
       "target_reading": "dé dào"
-    },
-    {
-      "term": "得由",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "děi yóu",
-      "dictionary_disagreement": "得 is děi, must, in 得由另一个独立控制的身份重跑一遍; the dictionary reads dé."
     },
     {
       "term": "总结",
@@ -651,11 +639,6 @@
       "target_reading": "yào me"
     },
     {
-      "term": "要是",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "yào shì"
-    },
-    {
       "term": "要求",
       "kind": "contextual-mandarin-word",
       "target_reading": "yāoqiú"
@@ -789,12 +772,6 @@
       "dictionary_disagreement": "重新 is chóng xīn; the dictionary's segmenter takes 权重 in 授权重新 and reads 重 as zhòng."
     },
     {
-      "term": "重跑",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "chóng pǎo",
-      "dictionary_disagreement": "重 is chóng, again, in 重跑一遍; the dictionary reads zhòng."
-    },
-    {
       "term": "长期",
       "kind": "contextual-mandarin-word",
       "target_reading": "chángqī"
@@ -819,17 +796,6 @@
       "term": "需要",
       "kind": "contextual-mandarin-word",
       "target_reading": "xū yào"
-    },
-    {
-      "term": "靠得住",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "kào de zhù"
-    },
-    {
-      "term": "信得过",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "xìn de guò",
-      "dictionary_disagreement": "得 is the potential-complement particle de in 信得过; the dictionary reads 得 alone as dé."
     },
     {
       "term": "正是为",
