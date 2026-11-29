@@ -46,12 +46,13 @@ text.
       `.config/mise/config.toml` as `"github:vale-cli/vale"`, and lock it with native `mise lock`.
       Done when `mise run check:dependencies` passes and the register check reports that version.
       The pin and lock are in; the report waits on task 3.2.
-- [ ] 2.4 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
+- [x] 2.4 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
       `pyproject.toml` and relock, and remove the commented example from `openspec/config.yaml`
       (design decision 13). Done when
       `git grep -n -E "win32\.whl|win_amd64\.whl|win_arm64\.whl|sys_platform == 'win32'" -- uv.lock`
       and `git grep -n Windows -- openspec/config.yaml` print nothing, and
-      `mise run check:dependencies` passes.
+      `mise run check:dependencies` passes. Both print nothing: the lock lost 174 Windows wheels,
+      three markers and colorama; the dependency check passes.
 - [ ] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
       models at their pinned digests below `build/runtime/tool-cache/`.
 - [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design

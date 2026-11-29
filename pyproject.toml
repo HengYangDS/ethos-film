@@ -18,6 +18,8 @@ build-backend = "hatchling.build"
 package = false
 prerelease = "disallow"
 exclude-newer = "24 hours"
+# The lock solves for every platform but win32, which the owner removed on 25 November 2026.
+environments = ["sys_platform != 'win32'"]
 # The engine's runtime packages whose latest releases its record of what it was released on does
 # not yet carry stand at the record's versions, to which `filmkit check` holds the lock.
 constraint-dependencies = [
