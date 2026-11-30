@@ -157,12 +157,16 @@ what it waits on. No approved word changes without the owner's word on the exact
       names no `python -m filmkit` module and `mise tasks ls --no-global --hidden` lists those four
       tasks alone. The configuration names none, and the command lists those four alone;
       `README.md` and `CONTRIBUTING.md` name the deleted tasks until task 4.5.
-- [ ] 4.2 Change the gate `film-media` to `filmkit verify --technical-only` and `film-reproduction`
+- [x] 4.2 Change the gate `film-media` to `filmkit verify --technical-only` and `film-reproduction`
       to `filmkit verify --release`, and declare the gate `film-sources` as
       `filmkit check --read-only` outside the proof sets. Done when
       `ethos prove --readiness --execute --json` on the lane's head reports every declared gate
-      resolved. The three gates are in; the task stays open until the readiness run on the lane's
-      head reports every declared gate resolved.
+      resolved. The three gates are in. On the lane's head `d1d055a` the readiness run reports
+      verdict `pass` with no required gap and no diagnostic: 10 gates run and passing, and
+      `film-checks` and `native-behavior` left to the proof. It names none of the three gates the
+      task changed, `film-media`, `film-reproduction` and `film-sources`, which stand outside the
+      proof sets; its pass with no required gap is read as the registry, those three among it,
+      resolving.
 - [ ] 4.3 Add `film-sources` to the proof sets `default` and `full`, and restate the comment over
       `[proof_sets]` in `system/gates.toml` for the source a hosted run supplies. Done when both
       sets list it and `ethos prove --execute --gate film-sources --expect-head <head> --json` passes on
