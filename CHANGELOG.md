@@ -75,6 +75,10 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Removed
 
+- The Mise tasks film:supply, film:narrate, film:sound, film:picture, film:package, film:verify,
+  film:build, film:deliver and film:compare, which called the engine's module commands that
+  filmkit 0.34.0 retired; filmkit's verbs take their place. The tasks bootstrap,
+  check:dependencies, check and fix stay.
 - HyperFrames, GSAP and the override of undici, which filmkit 0.24.0 retired: the npm lock holds 65
   packages where it held 128.
 - Windows from the Mise supply: ETHOS's pin loses its `windows-arm64` and `windows-x64` archives,

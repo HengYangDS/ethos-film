@@ -146,10 +146,12 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 4. Build, gates, tests and guides
 
-- [ ] 4.1 Delete the tasks `film:supply`, `film:narrate`, `film:sound`, `film:picture`,
+- [x] 4.1 Delete the tasks `film:supply`, `film:narrate`, `film:sound`, `film:picture`,
       `film:package`, `film:verify`, `film:build`, `film:deliver` and `film:compare`, keeping
       `bootstrap`, `check:dependencies`, `check` and `fix`. Done when `.config/mise/config.toml`
-      names no `python -m filmkit` module and `mise tasks` lists those four tasks alone.
+      names no `python -m filmkit` module and `mise tasks ls --no-global --hidden` lists those four
+      tasks alone. The configuration names none, and the command lists those four alone;
+      `README.md` and `CONTRIBUTING.md` name the deleted tasks until task 4.5.
 - [ ] 4.2 Change the gate `film-media` to `filmkit verify --technical-only` and `film-reproduction`
       to `filmkit verify --release`, and declare the gate `film-sources` as
       `filmkit check --read-only` outside the proof sets. Done when
@@ -175,7 +177,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       release pages of design decision 11 in place of the sentence that all four films of each
       edition are published, and the paths task 3.1 moved. Done when
       `npm run format:markdown:check` passes and
-      `git grep -n -E "900 seconds|VideoToolbox|Documents folder|film:build|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
+      `git grep -n -E "900 seconds|VideoToolbox|Documents folder|film:[a-z]|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
       prints nothing.
 - [ ] 4.6 Name the three provider gates by their catalog IDs where that changes no gate's verdict
       (design decision 14). Done when each of the three gives the same verdict on the lane's head
