@@ -57,6 +57,10 @@ All notable changes to the ETHOS introduction films and their build are recorded
   mlx-audio 0.6.8, MLX 0.32.5 and numpy 2.5.5; every package of the engine's Python runtime stands
   at the version of 0.40.0's record of what it was released on. The checks' browser is Chrome
   Headless Shell 158.0.8127.88, which the engine's supply installs.
+- The gates film-media and film-reproduction call filmkit verify --technical-only and filmkit
+  verify --release, where they called the engine's module commands that filmkit 0.34.0 retired,
+  and the gate film-sources asks every question of filmkit check --read-only; it joins the proof
+  sets by task 4.3 of the edition's Change.
 - The supply moves to the latest stable releases that are a day old, as the owner directed on 29
   November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
   7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of

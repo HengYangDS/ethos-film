@@ -2,9 +2,10 @@ schema_version = 1
 id = "ethos-film-gate-registry"
 source_refs = ["system/gates.toml"]
 
-# The proof sets hold the portable gates that hosted CI also runs. The film gates need Apple
-# silicon, the supplied models, a rebuild and the published release; they run locally as a host
-# observation through `ethos prove --host --gate film-media --gate film-reproduction --execute`.
+# The proof sets hold the portable gates that hosted CI also runs. The gates film-media and
+# film-reproduction need Apple silicon, the supplied models, a rebuild and the published release;
+# they run locally as a host observation through
+# `ethos prove --host --gate film-media --gate film-reproduction --execute`.
 [proof_sets]
 default = ["native-static", "native-behavior", "film-checks", "source-integrity"]
 full = ["native-static", "native-behavior", "film-checks", "source-integrity"]
@@ -87,13 +88,9 @@ command = [
   "3.12",
   "--frozen",
   "--offline",
-  "python",
-  "-m",
-  "filmkit.delivery.verification",
-  "--read-only",
+  "filmkit",
+  "verify",
   "--technical-only",
-  "--language",
-  "all",
 ]
 policy = "required"
 profile = "repository"
@@ -118,10 +115,9 @@ command = [
   "3.12",
   "--frozen",
   "--offline",
-  "python",
-  "-m",
-  "filmkit.delivery.reproduction",
-  "--read-only",
+  "filmkit",
+  "verify",
+  "--release",
 ]
 policy = "required"
 profile = "repository"
@@ -132,6 +128,50 @@ execution_mode = "adapter"
 evidence_class = "proof"
 trust_bearing = true
 tool_adapter = "compare-ethos-film"
+writes_files = false
+network_policy = "offline"
+version_source = "locked-toolchain"
+
+# Every question that `filmkit check` asks of the film's sources, the pinned source as
+# `filmkit supply` placed it among them, asked without writing. It joins the proof sets by task 4.3
+# of the December edition's Change.
+[[gates]]
+id = "film-sources"
+kind = "lint"
+command = [
+  "uv",
+  "run",
+  "--python",
+  "3.12",
+  "--frozen",
+  "--offline",
+  "filmkit",
+  "check",
+  "--read-only",
+]
+policy = "required"
+profile = "repository"
+toolchain = "uv-python"
+asset_classes = ["film-sources"]
+dimensions = [
+  "declaration",
+  "source",
+  "concepts",
+  "register",
+  "readings",
+  "references",
+  "anchors",
+  "picture-reads",
+  "subsets",
+  "npm-packages",
+  "python-lock",
+  "template",
+  "runtime",
+]
+execution_mode = "adapter"
+evidence_class = "proof"
+trust_bearing = true
+tool_adapter = "check-ethos-film-sources"
 writes_files = false
 network_policy = "offline"
 version_source = "locked-toolchain"

@@ -156,13 +156,14 @@ what it waits on. No approved word changes without the owner's word on the exact
       to `filmkit verify --release`, and declare the gate `film-sources` as
       `filmkit check --read-only` outside the proof sets. Done when
       `ethos prove --readiness --execute --json` on the lane's head reports every declared gate
-      resolved.
+      resolved. The three gates are in; the task stays open until the readiness run on the lane's
+      head reports every declared gate resolved.
 - [ ] 4.3 Add `film-sources` to the proof sets `default` and `full`, and restate the comment over
       `[proof_sets]` in `system/gates.toml` for the source a hosted run supplies. Done when both
       sets list it and `ethos prove --execute --gate film-sources --expect-head <head> --json` passes on
       the lane's head, its check reading the fetched source with every digest, heading and quotation
-      of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5 and 3.6. The hosted runs are read with
-      the proposal, after the archive (workflow follow-up).
+      of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5, 3.6 and 7.1. The hosted runs are read
+      with the proposal, after the archive (workflow follow-up).
 - [x] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
       and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
       its test entry, delete the test of the removed timeline library, and read the release record
