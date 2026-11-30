@@ -24,11 +24,11 @@ maintainer's record of the owner's words.
   replaced it on 23 November 2026). The specification, the review declaration and the contributing
   guide still require exactly 900 seconds; first trial takes measured about 864 s in Chinese and
   883 s in English.
-- **filmkit's latest release when the lane opens, 0.37.1 or later, then the release that carries
-  the commands the lane waits on (0.40.0 or later).** A film at 0.22.3 takes what each release
-  since 0.23.0 asks: among it the native canvas, the verbs, the places each edition's files stand,
-  the register check, the derived runtime, the still scan of each packaged film and the balance
-  measured on content. The design lists every release with what it asks of this film.
+- **filmkit's latest release when the lane opens, 0.37.1 or later, then the releases that carry the
+  commands the lane waits on (0.40.0, then the one planned as 0.41.0).** A film at 0.22.3 takes what
+  each release since 0.23.0 asks: among it the native canvas, the verbs, the places each edition's
+  files stand, the register check, the derived runtime, the still scan of each packaged film and the
+  balance measured on content. The design lists every release with what it asks of this film.
 - **The rules set for every film since 2.0.1:** the formal register (C-4) and the one definition of
   信、达、雅 (C-6) in the review declaration; the delivery folder outside iCloud; and release pages that
   carry the record and the current edition's two 1080p captioned films (the owner's rule of 16
@@ -54,7 +54,7 @@ maintainer's record of the owner's words.
   `film:*` give way to the verbs `filmkit check`, `narrate`, `build`, `verify`, `review`,
   `deliver` and `release`, and the gates `film-media` and `film-reproduction` call
   `filmkit verify`. Each step that no command carries at 0.37.0 waits on the filmkit release that
-  carries it, seven in all. The release pages are ETHOS's (D-8); until ETHOS releases its page
+  carries it, eight in all. The release pages are ETHOS's (D-8); until ETHOS releases its page
   publishing (R-12), the maintainer's kit uploads the release's assets, the one exception to the
   rule that no kit script runs (design decision 3).
 - Hosted CI runs a source-only `filmkit supply` before the proof, so the gate `film-sources` checks

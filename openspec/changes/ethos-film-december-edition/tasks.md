@@ -75,7 +75,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       CMUdict at `74790861` (kept), the three speech models at their pinned revisions and no font,
       the head declaring none; its report is
       `build/evidence/next-edition/supply-task-2.5-52a50a0.log` (SHA-256 `120896bb…`).
-- [x] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
+- [x] 2.6 Pin, as task 2.1 does, the filmkit release that carries the first seven rows of design
       decision 3's table (0.40.0), add its notes and those of each release since task 2.1's pin to
       design decision 2's table, and carry each ask in the task its row names, then run
       `filmkit check --read-only` again on the texts that tasks 6.1 to 6.8 entered on 0.39.0
@@ -102,6 +102,14 @@ what it waits on. No approved word changes without the owner's word on the exact
       in GitHub's run 46389638403 and GitLab's pipeline 19627 the supply passed after
       `mise run bootstrap` and before the full proof, reporting ETHOS's source at `ea72a93` with 17
       documents (`build/evidence/next-edition/2026-11-30-hosted-supply-runs/`).
+- [ ] 2.8 Pin, as task 2.6 does, the filmkit release that carries the Change
+      `refuse-a-take-whose-captions-read-too-fast` (planned as 0.41.0), the last row of design
+      decision 3's table, add its notes and those of each release since 0.40.0 to design decision
+      2's table with each ask's task, and run `filmkit check --read-only` again (design decision
+      10). Done when `uv.lock` pins that tag's commit, the release's Changelog names the caption
+      rate among the lines by which `filmkit narrate` judges a take, `mise run check:dependencies`
+      passes, the check passes each question it passed on 0.40.0, and the table names every release
+      to it, each ask with its task; waits on that release.
 
 ## 3. Layout, declaration and sources
 
@@ -366,21 +374,35 @@ what it waits on. No approved word changes without the owner's word on the exact
       each cast none, and names ETHOS's term reference at 03.7 in each edition under
       `term_references`. `NOTICE` names both voices, and `filmkit check --read-only` finds nothing
       under any question, `references` among them.
-- [ ] 7.2 Narrate both editions with `filmkit narrate --edition all`. Done when each edition's
-      `convergence.json` records the edition settled, every thought holding an accepted take.
+- [x] 7.2 Narrate both editions with `filmkit narrate --edition all`. Done when each edition's
+      `convergence.json` records the edition settled, every thought holding an accepted take. On
+      0.40.0 each edition's record (`build/evidence/editions/<edition>/ear-first/convergence.json`)
+      ends with no thought unsettled and none left for the ear, bound to the script and the cast
+      that the lane holds at `526fb4d`, at a fitting runtime of 866 s in Chinese and 883 s in
+      English; task 7.3 narrates the English edition again on the release task 2.8 pins.
 - [ ] 7.3 Assemble both soundtracks and pass the sound gate with `filmkit build sound`, answering
       each sentence that `check-sound` refuses for its onset by a retake, and each caption cue it
       refuses as fast by re-splitting the cue at a phrase boundary inside the rate, with the
-      authored caption lines of `filmkit edit` or the engine's caption-breaking command if the
-      release task 2.6 pins carries it, or, where a split cannot slow the cue, by a calmer take of
-      its thought with `filmkit narrate` (EN-R21-02). Done when the sound gate passes both
-      editions, each soundtrack and each segment at 18.0 dB or more, the declaration holds no
-      `[[captions.rate_exceptions]]`, and each edition's assembly receipt records its designed
-      pauses and gaps as the requirement "The narration keeps an unhurried pace" states them
-      (design decision 16); waits on task 2.6.
+      authored caption lines of `filmkit edit` or the engine's caption-breaking command where the
+      release the lane pins carries it, or, where no split at a phrase boundary brings the cue
+      inside the rate, by a calmer take of its thought, which `filmkit narrate --edition en` takes
+      on the release task 2.8 pins (EN-R21-02, design decision 10). 08.8's split enters with
+      `filmkit edit`'s kind `captions` before `filmkit narrate --edition en` runs on that release,
+      since its convergence times a take's cues on the edition's caption lines and would otherwise
+      take 08.8 again. Done when the sound gate passes both editions, each soundtrack and each
+      segment at 18.0 dB or more, the declaration holds no `[[captions.rate_exceptions]]`, the
+      English edition's `convergence.json`, written after task 2.8's pin, records it settled, and
+      each edition's assembly receipt records its designed pauses and gaps as the requirement "The
+      narration keeps an unhurried pace" states them (design decision 16); waits on tasks 2.6 and
+      2.8. On 0.40.0 the sound gate passes the Chinese edition and refuses five English cues, in
+      03.7, 04.2, 04.3, 08.8 and 09.3, at 25.8 to 26.7 characters per second: the cue in 08.8 splits
+      at a phrase boundary into two cues that read 25.0 and 11.7, no split at a phrase boundary
+      brings any of the other four inside the rate, and that release's narration judges no caption
+      rate (`build/evidence/next-edition/2026-11-30-fast-cues/`).
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
       each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
-      reference occurrence (task 6.5), heard correct in each edition; waits on the owner.
+      reference occurrence (task 6.5), heard correct in each edition; waits on task 7.3, whose
+      English calmer takes include 03.7, and on the owner.
 
 ## 8. Picture
 

@@ -47,18 +47,20 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    stands when the lane opens, its changes are read and any new row goes to the owner before the
    manifest moves. Applies to: tasks 1.1, 1.2, 3.5 and 3.6 alone.
 2. **The film adopts filmkit's latest release when the lane opens, 0.37.1 or later, taking what each
-   release since 0.23.0 asks, and later the release that carries the commands of decision 3.**
-   Rests on: each release's Changelog section, read whole from 0.23.0 to 0.40.0; 0.34.0 states the
-   list for a film at 0.22.3 once. The lane pinned 0.38.0 (`813c056`), the latest release when it
-   opened (task 2.1), and then 0.39.0 (`b0e9eb9`, released on 30 November 2026) in its place: since
-   0.34.0 the engine had asked for the release record at the film's root, where ETHOS's repository
-   paradigm admits only its catalogued entries and the lane's prewrite refuses the record
+   release since 0.23.0 asks, and later the releases that carry the commands of decision 3.** Rests
+   on: each release's Changelog section, read whole from 0.23.0 to 0.40.0; 0.34.0 states the list
+   for a film at 0.22.3 once. The lane pinned 0.38.0 (`813c056`), the latest release when it opened
+   (task 2.1), and then 0.39.0 (`b0e9eb9`, released on 30 November 2026) in its place: since 0.34.0
+   the engine had asked for the release record at the film's root, where ETHOS's repository paradigm
+   admits only its catalogued entries and the lane's prewrite refuses the record
    (`repository_paradigm_root_catalog`), and 0.39.0 reads it at `content/release.json` again
-   (`keep-the-release-record-in-content`). The maintainer chose 0.39.0 as the pin until task 2.6
-   on 30 November 2026 (task 2.1.1). Task 2.6 adds the notes of each release up to the one it pins:
-   it pins 0.40.0 (`fd7388b`, released on 30 November 2026), which carries every row of decision
-   3's table and whose record of what it was released on is 0.39.0's unchanged, so no other pin
-   moves.
+   (`keep-the-release-record-in-content`). The maintainer chose 0.39.0 as the pin until task 2.6 on
+   30 November 2026 (task 2.1.1). Task 2.6 adds the notes of each release up to the one it pins: it
+   pins 0.40.0 (`fd7388b`, released on 30 November 2026), which carries the first seven rows of
+   decision 3's table and whose record of what it was released on is 0.39.0's unchanged, so no other
+   pin moves. Task 2.8 pins the release that carries the last row of decision 3's table (planned as
+   0.41.0), and adds its row, with those of each release since 0.40.0, to the table below once it is
+   released.
 
    | Release | What it asks of this film                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Here                                                                                        |
    | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -138,18 +140,20 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    | `filmkit check` verifying the manifest's digests and each `source_sections` heading at the pinned commit, reading the source that `filmkit supply`, the one step that reaches the network, fetched at the manifest's commit, and refusing when it is absent; a source-only supply, without the speech models, runs on hosted CI before the proof; `FILM_SOURCE_CHECKOUT` is withdrawn | the source move and the concept quotation, checked before narration, locally and on hosted runs                                                          | 2.7, 3.5, 3.6, then 4.3 |
    | binding an edition's reference recording, with its SHA-256 and its derivation                                                                                                                                                                                                                                                                                                         | the two shared voices in the casts                                                                                                                       | 7.1, then 7.2           |
    | the engine's rebuild guide (Git clones the tag; the film's bootstrap and the verbs supply and rebuild it) with `filmkit verify --release <staged folder> --clean-clone --report <file>`, which refuses a rebuild whose clone was not clean or held output from before its first run, and writes the report the film keeps                                                             | the rebuild that keeps 2.1.0's films while its page carries only the 1080p captioned ones (decision 11)                                                  | the workflow follow-up  |
+   | `filmkit narrate` judging a take's caption cues against the language's rate, refusing a take whose cues read above it and taking its thought again (the engine's draft Change `refuse-a-take-whose-captions-read-too-fast`)                                                                                                                                                           | the English cues that no split at a phrase boundary brings inside the rate: 03.7, 04.2, 04.3 and 09.3 (decision 10)                                      | 2.8, then 7.3           |
 
    filmkit 0.39.0, released on 30 November 2026, carries the first five rows, by the Changes
-   `cut-a-films-font-subsets`, `edit-from-an-approved-sheet` and `check-the-source-at-its-pin`
-   (its Changelog), and 0.40.0, released the same day, carries the last two, by the Changes
-   `bind-a-reference-recording` and `rebuild-a-release-from-a-clean-clone`, a minor release
-   because binding a reference recording changes the cast's form. Task 2.6 pins 0.40.0, and every
-   task that waits on one of the rows waits on task 2.6 but tasks 6.1, 6.3, 6.5, 6.6, 6.7 and 6.8,
+   `cut-a-films-font-subsets`, `edit-from-an-approved-sheet` and `check-the-source-at-its-pin` (its
+   Changelog), and 0.40.0, released the same day, carries the sixth and seventh, by the Changes
+   `bind-a-reference-recording` and `rebuild-a-release-from-a-clean-clone`, a minor release because
+   binding a reference recording changes the cast's form. Task 2.6 pins 0.40.0, and every task that
+   waits on one of those seven rows waits on task 2.6 but tasks 6.1, 6.3, 6.5, 6.6, 6.7 and 6.8,
    which wait on task 2.1.1: 0.39.0 carries `filmkit edit --sheets` with the caption lines and
-   readings it moves and `filmkit subset`, and the last two rows touch nothing those tasks read,
-   so the engine's maintainer decided on 30 November 2026 that the approved texts enter before
-   0.40.0's release, and task 2.6 then re-pins to 0.40.0 and runs `filmkit check --read-only`
-   again.
+   readings it moves and `filmkit subset`, and the sixth and seventh rows touch nothing those tasks
+   read, so the engine's maintainer decided on 30 November 2026 that the approved texts enter before
+   0.40.0's release, and task 2.6 then re-pins to 0.40.0 and runs `filmkit check --read-only` again.
+   The last row is the engine's draft Change `refuse-a-take-whose-captions-read-too-fast`, planned
+   for 0.41.0; task 2.8 pins the release that carries it, and task 7.3 waits on task 2.8.
 
    The one declared exception is the release-asset upload. D-8 gives the forges' release pages to
    ETHOS, whose page publishing, its R-12, has no version or date: G-1's record places it after
@@ -322,11 +326,21 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
     goes to the source's owner first, and the edition follows the fixed source. The rule holds for
     round 21's notes, through task 8.4, and for each later round's, through task 9.3. zh-R21-02 is
     answered by filmkit 0.37.0 (words after an inserted pause move with their voice); EN-R21-02's
-    fast caption cues are re-split at a phrase boundary or, where a split cannot slow a cue, taken
-    again more calmly, with no rate exception (task 7.3); and
-    EN-R21-01, on the English 08.1's clarity, falls with decision 6, which judges no single
-    thought. The seven notes the 2.0.1 Change declared (its design decision 13) are that edition's
-    history. Applies to: tasks 7.3, 8.4, 9.3.
+    fast caption cues are re-split at a phrase boundary or, where no such split brings a cue inside
+    the rate, taken again more calmly, with no rate exception (task 7.3); and EN-R21-01, on the
+    English 08.1's clarity, falls with decision 6, which judges no single thought. The December
+    edition's English narration on 0.40.0 has five fast cues of its own, under the same rule: the
+    cue in 08.8 splits at a phrase boundary into two cues inside the rate, none of the other four
+    (03.7, 04.2, 04.3 and 09.3) has such a split, and 0.40.0's `filmkit narrate` judges no caption
+    rate, so their calmer takes wait on the release task 2.8 pins. A phrase boundary here is a break
+    between two clauses or between two of a clause's parts, its subject, its verb with the words the
+    verb requires, or an adjunct, and never between a word and a phrase it requires: "correct a
+    value | more than once" breaks before an adjunct, while "connecting a system | to it" and
+    "depending | on any one vendor" part a verb from its complement. The engine's English grammar,
+    which places the language's own lines, reads this break before an adjunct as inside a phrase;
+    authored lines are held to the caption rules alone, which accept it. The seven notes the 2.0.1
+    Change declared (its design decision 13) are that edition's history. Applies to: tasks 2.8, 7.3,
+    8.4, 9.3.
 11. **The release record names every film, and a release page carries the record and the current
     edition's two 1080p captioned films.** Rests on: the owner's rule of 16 November 2026 for both
     forges (each page carries the release's record; the current edition's page also each edition's
@@ -431,11 +445,17 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
   into decision 2 before any edit it asks.
 - [A release that a task waits on (decision 3) comes late] → the tasks that do not wait on it go on,
   and the edition's render waits for it.
+- [A thought that task 7.3 takes again more calmly has no take whose caption cues read inside the
+  rate, which the engine's draft names not narratable as written] → the film admits no rate
+  exception, so that thought's wording goes to the owner as one sheet with a recommendation; the
+  English sound gate waits on that one answer, and every task that does not wait on the English
+  sound gate goes on.
 - [filmkit moves to Python 3.14 while this lane is open: its Change follows ETHOS 0.2.0-beta.13,
   planned for 5 December 2026 (C-13), after 0.40.0, which task 2.6 pins and which runs on Python
-  3.12, as the film does] → the film's 3.14 timing goes to the owner with filmkit's 3.14 result
-  before 6 December 2026; the film's supply moves to Python 3.14 in a Change of its own, not in
-  this lane.
+  3.12, as the film does; the release task 2.8 pins is planned on Python 3.12 too] → the film's 3.14
+  timing goes to the owner with filmkit's 3.14 result before 6 December 2026; the film's supply
+  moves to Python 3.14 in a Change of its own, not in this lane, and if the release task 2.8 pins
+  runs only on Python 3.14, task 2.8 waits on that Change.
 - [ETHOS's page publishing, its R-12, comes after ETHOS 0.2.0 and not before 2 January 2027 (G-1's
   record)] → the kit's release-asset upload publishes 2.1.0's pages, decision 3's one declared
   exception, owned by filmkit's maintainer and removed when R-12 is released.
@@ -445,7 +465,7 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
 ## Migration Plan
 
 Read the latest tag and record the scope; pin the engine and its supply; move the files, then
-rewrite the declaration, tasks, gates, tests and guides; re-pin the engine when the commands of
+rewrite the declaration, tasks, gates, tests and guides; re-pin the engine as the commands of
 decision 3 are released, supply the source on hosted CI and move the sources; apply the approved
 texts, the cues and the readings; bind the voices and narrate; assemble and pass the sound gate;
 hear the narrations; recompose and audit the picture; build, review, deliver and record the
@@ -455,9 +475,9 @@ tag, which its clean-clone rebuild has proven.
 
 ## Open Questions
 
-- The English runtime is an estimate until its narration settles and the assembly counts it; the
-  Chinese narration, settled whole on the pinned engine, counts 866 s, which a retake in task 7.3
-  can still change.
-- Whether every segment of this film's English edition reaches 18.0 dB on take 03.1 is not measured;
-  a trial of twelve thoughts of the DDWG films on that reference read every one at 18.0 dB or more.
+- Both narrations settled on 0.40.0 and count 866 s in Chinese and 883 s in English (task 7.2); the
+  English calmer takes of task 7.3 can still change the English count.
+- On 0.40.0 the English sound gate measured the soundtrack at 20.0 dB and its nine segments at 19.28
+  to 20.21 dB; whether the calmer takes of task 7.3 keep each at 18.0 dB or more is measured when
+  they are taken.
 - Whether ETHOS's S14 and S22 change the contract before the edition is released.
