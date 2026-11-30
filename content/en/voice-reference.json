@@ -33,5 +33,56 @@
     ],
     "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference."
   },
-  "retakes": {}
+  "retakes": {
+    "01": {
+      "groups": {
+        "6": {
+          "seed": 99706,
+          "text_sha256": "19e1b5e3f6996515f5412b5a3ea5565be093e45f2d1751fffd769f2eee7f65f8",
+          "spoken_sha256": "bb5979e019f137d38c263b1064b476c31fe4380fe68a73c5b425d7176f69d98a"
+        }
+      }
+    },
+    "03": {
+      "groups": {
+        "3": {
+          "seed": 107627,
+          "text_sha256": "072cbfa291717fb11bb22f5a2a2cdf6850b06ff1ce012f6b9033f2cc5360f9f2",
+          "spoken_sha256": "072cbfa291717fb11bb22f5a2a2cdf6850b06ff1ce012f6b9033f2cc5360f9f2"
+        }
+      }
+    },
+    "04": {
+      "groups": {
+        "5": {
+          "seed": 99709,
+          "text_sha256": "01c72d88551082063cb43070d746eaf801470c0368e4ae3db551b850961c9b99",
+          "spoken_sha256": "01c72d88551082063cb43070d746eaf801470c0368e4ae3db551b850961c9b99"
+        }
+      }
+    },
+    "06": {
+      "groups": {
+        "1": {
+          "seed": 91792,
+          "text_sha256": "2c3c088ec0efa8239dc72d516dc681f9289990397717d33af438c4bf0027628e",
+          "spoken_sha256": "4c772f32d475bd456d8087f5f3d6e67223a8cf60e505f73722e90040e132155c"
+        },
+        "5": {
+          "seed": 91792,
+          "text_sha256": "8c9a5275cd56d21f3be901f92ecd5e5724337beda10c33a97860d90905418b33",
+          "spoken_sha256": "8c9a5275cd56d21f3be901f92ecd5e5724337beda10c33a97860d90905418b33"
+        }
+      }
+    },
+    "08": {
+      "groups": {
+        "9": {
+          "seed": 99713,
+          "text_sha256": "755a804bf5cc5f44d243eba437fefff6c089b7c42e6a769669011f975dccff3b",
+          "spoken_sha256": "755a804bf5cc5f44d243eba437fefff6c089b7c42e6a769669011f975dccff3b"
+        }
+      }
+    }
+  }
 }
