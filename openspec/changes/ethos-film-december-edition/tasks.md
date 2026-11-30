@@ -386,19 +386,22 @@ what it waits on. No approved word changes without the owner's word on the exact
       authored caption lines of `filmkit edit` or the engine's caption-breaking command where the
       release the lane pins carries it, or, where no split at a phrase boundary brings the cue
       inside the rate, by a calmer take of its thought, which `filmkit narrate --edition en` takes
-      on the release task 2.8 pins (EN-R21-02, design decision 10). 08.8's split enters with
-      `filmkit edit`'s kind `captions` before `filmkit narrate --edition en` runs on that release,
-      since its convergence times a take's cues on the edition's caption lines and would otherwise
-      take 08.8 again. Done when the sound gate passes both editions, each soundtrack and each
-      segment at 18.0 dB or more, the declaration holds no `[[captions.rate_exceptions]]`, the
-      English edition's `convergence.json`, written after task 2.8's pin, records it settled, and
-      each edition's assembly receipt records its designed pauses and gaps as the requirement "The
-      narration keeps an unhurried pace" states them (design decision 16); waits on tasks 2.6 and
-      2.8. On 0.40.0 the sound gate passes the Chinese edition and refuses five English cues, in
-      03.7, 04.2, 04.3, 08.8 and 09.3, at 25.8 to 26.7 characters per second: the cue in 08.8 splits
-      at a phrase boundary into two cues that read 25.0 and 11.7, no split at a phrase boundary
-      brings any of the other four inside the rate, and that release's narration judges no caption
-      rate (`build/evidence/next-edition/2026-11-30-fast-cues/`).
+      on the release task 2.8 pins (EN-R21-02, design decision 10). 08.8's split entered at
+      `f9af606` with the `captions` kind of `filmkit edit`, ahead of that release's
+      `filmkit narrate --edition en`, since its convergence times a take's cues on the edition's
+      caption lines and would otherwise take 08.8 again. Done when the sound gate passes both
+      editions, each soundtrack and each segment at 18.0 dB or more, the declaration holds no
+      `[[captions.rate_exceptions]]`, the English edition's `convergence.json`, written after task
+      2.8's pin, records it settled, and each edition's assembly receipt records its designed pauses
+      and gaps as the requirement "The narration keeps an unhurried pace" states them (design
+      decision 16); waits on tasks 2.6 and 2.8. On 0.40.0 the sound gate passes the Chinese edition;
+      in English it refused five cues, in 03.7, 04.2, 04.3, 08.8 and 09.3, at 25.8 to 26.7
+      characters per second, and since 08.8's split, whose cues read 25.0 and 11.7, it refuses only
+      the other four, none of which a split at a phrase boundary brings inside the rate; that
+      release's narration judges no caption rate
+      (`build/evidence/next-edition/2026-11-30-fast-cues/`). The split's first cue reads exactly
+      25.0, with no margin, so a new take of 08.8 on the release task 2.8 pins can bring it above
+      the rate again; the gate then refuses it like any other fast cue.
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
       each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
       reference occurrence (task 6.5), heard correct in each edition; waits on task 7.3, whose
