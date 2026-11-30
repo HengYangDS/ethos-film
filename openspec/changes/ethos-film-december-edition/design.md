@@ -396,8 +396,10 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
     (`src/filmkit/film.py:555-559` at `v0.39.0`), which task 3.3 declares. Chosen by the
     maintainer on 29 November 2026: one owner for the release comparison,
     `filmkit verify --release`, so the film's own test of it is deleted; the declaration as the
-    one source of the film-bound sources, to which a test holds the format policy's immutable
-    carriers; and a test that `filmkit.api.release()` reads the record at `content/release.json`,
+    one source of the film-bound sources, to which a test holds the format policy's increment
+    `film-media-bound-sources`, selected by its `id`, since the policy's increment
+    `engine-written-readings` leaves each edition's readings, which are no film-bound source, to
+    the engine; and a test that `filmkit.api.release()` reads the record at `content/release.json`,
     where filmkit 0.39.0 keeps it (decision 2). Applies to: tasks 3.3, 4.4.
 
 ## Risks / Trade-offs

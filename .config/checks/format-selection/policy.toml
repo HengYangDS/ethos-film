@@ -31,3 +31,19 @@ format_check = "ethos prove --full --execute --json"
 validation_owner = "film-checks"
 validation_command = "ethos prove --full --execute --json"
 mutation_policy = "forbidden"
+
+# Each edition's readings, which the engine's edit writes as two-space JSON and its listening
+# plan reads as written: the engine owns their bytes, as it owns the sample film's in its own
+# repository.
+[[ownership]]
+id = "engine-written-readings"
+paths = [
+  "content/en/readings.json",
+  "content/zh/readings.json",
+]
+format_owner = "immutable-carrier"
+format_command = "not-applicable:engine-written-source"
+format_check = "ethos prove --full --execute --json"
+validation_owner = "film-checks"
+validation_command = "ethos prove --full --execute --json"
+mutation_policy = "forbidden"

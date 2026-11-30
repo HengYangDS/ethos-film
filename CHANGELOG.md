@@ -33,8 +33,12 @@ All notable changes to the ETHOS introduction films and their build are recorded
   the listening-plan test and the test of the removed timeline library go, and with them the gate
   film-checks' dimension narration-mirrors. The font test sets each script's text in the marks of
   its edition's language, `typeset(text, code)`. The release tests read the record at
-  content/release.json and hold the format policy's immutable carriers to the declaration's
-  film-bound sources; filmkit verify --release compares the sources with the record.
+  content/release.json and hold the format policy's increment film-media-bound-sources, selected
+  by its id, to the declaration's film-bound sources; filmkit verify --release compares the
+  sources with the record.
+- The format policy leaves each edition's readings, content/en/readings.json and
+  content/zh/readings.json, to the engine, whose edit writes them as two-space JSON: no formatter
+  rewrites them, and ETHOS's source format no longer reports them as drifting.
 - The review prompt cites the formal register, names each edition's files through the fields that
   filmkit fills for every edition, and judges each sentence at each level by what the level asks
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole
