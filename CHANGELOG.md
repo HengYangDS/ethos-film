@@ -40,6 +40,14 @@ All notable changes to the ETHOS introduction films and their build are recorded
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole
   soundtrack and for each segment, as the owner chose on 29 November 2026, and the pattern of a
   runtime that is not a whole multiple of five minutes goes, leaving thirteen.
+- The review declaration holds the English voice to the clarity floor of 18 dB, as it holds the
+  Chinese, the standard the owner set on 17 November 2026, for the whole soundtrack and for each
+  segment; a single thought's clarity is recorded and not judged, as the owner decided on 27
+  November 2026. Each of the review's levels, 信, 达 and 雅, asks the first sentence of its item in
+  the one definition of the shared rules, word for word; each other clause the levels asked before
+  stands in a dimension of its level, and none asks plain spoken words. Language quality asks
+  formal standard written language where it asked plain spoken language, and the deliverable's
+  craft a runtime that follows the narration, in whole seconds.
 - The film declares the npm packages that filmkit 0.40.0 runs, which draw its pictures on a native
   canvas: @napi-rs/canvas 1.2.1, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0. The picture
   template loses the timeline library's script and timeline and the clip attributes, states the

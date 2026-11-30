@@ -194,8 +194,10 @@ overall_minimum = 95
 dimension_minimum = 95
 # The voice-clarity floors: the median cepstral peak prominence, in dB, that each edition's voice
 # should reach over its loud speech frames. The review's measurement records each soundtrack's
-# and each segment's clarity against them.
-clarity_minimum_db = { zh = 18.0, en = 17.0 }
+# and each segment's clarity against them. Both editions' floor is 18.0 dB, for the whole
+# soundtrack and for each segment; the film declares no line for a single thought, so a thought's
+# clarity is recorded and not judged (D-79).
+clarity_minimum_db = { zh = 18.0, en = 18.0 }
 
 # The scored dimensions in record order, with what each one asks reviewers to judge. Each states what an
 # excellent film shows; the verifier refuses a review that scores any of them below dimension_minimum.
@@ -204,65 +206,69 @@ subject_and_faithfulness = """\
   ETHOS remains the subject; what it is and why it is built as it is come before how, and the \
   most important ideas of the pinned release are present; every claim follows its cited sections \
   with their conditions, modalities and scope; planned capabilities are stated as design; the \
-  pipeline example stays illustrative; human and Agent roles accurate."""
+  pipeline example stays illustrative; human and Agent roles accurate; both editions say the \
+  same things in the same order, and the picture names what the voice says, in its words."""
 concept_fidelity = """\
   each concept the film names keeps its source meaning as the concept contract quotes it, in \
   the edition's one rendering through narration, captions, titles and picture; no rendering \
-  narrows, personifies, substitutes or literally translates a concept."""
+  narrows, personifies, substitutes or literally translates a concept; the Chinese carries a \
+  Latin term's number in the noun's own clause."""
 narrative_and_clarity = """\
-  the real problem before the response; one running story carries the mechanisms; terms defined \
-  before use; connected argument; clear chapter boundaries; the ending returns to the opening; \
-  the edition stands alone for a first-time viewer."""
+  a newcomer understands each sentence the first time it is heard, with a clear subject, \
+  familiar collocations and every term explained where it first appears; the real problem \
+  before the response; one running story carries the mechanisms; the argument moves step by \
+  step; clear chapter boundaries; the ending returns to the opening; the edition stands alone \
+  for a first-time viewer."""
 language_quality = """\
-  faithful, clear and elegant (信、达、雅): plain spoken language a person would say, with no \
-  staged contrasts, one-line closers, forced triads, run-ups, translationese or stock phrases; the \
-  Chinese reads as spoken Chinese, not a translation of the English."""
+  formal standard written language (规范书面语) in each edition, concise and exact, by the \
+  rules R1 to R6 of the formal register as the prompt states them; Chinese that is not a \
+  translation of the English, and no machine tells: no staged contrasts, one-line closers, \
+  forced triads, run-ups, translationese or stock phrases."""
 voice_quality = """\
   a clear, warm and present voice, neither hoarse, breathy, strained, muffled nor metallic: \
-  cepstral peak prominence over the loud speech frames at least 18 dB in Chinese and 17 dB in \
-  English, near the clear reference narrations; one voice identity across both editions."""
+  cepstral peak prominence over the loud speech frames at least 18 dB in both languages, near \
+  the clear reference narrations; one voice identity across both editions."""
 narration_performance = """\
-  delivery natural, neither sleepy, rushed nor theatrical; distinct thought pauses, paragraph \
-  boundaries and audible phrase tails, with no swallowed ending; continuous and idiomatic \
-  phrasing."""
+  delivery natural, neither sleepy, rushed nor theatrical; the voice speaks in thought groups, \
+  with no pause inside a phrase; distinct thought pauses, paragraph boundaries and audible \
+  phrase tails, with no swallowed ending; continuous and idiomatic phrasing."""
 pronunciation = """\
-  tones and polyphones in context, English vowels and stress, and each name's declared spoken \
-  form; one consistent term for each concept."""
+  tones and polyphones in context, English vowels and stress, and names and readings said as \
+  declared; one consistent term for each concept."""
 visual_explanation_and_motion = """\
   pictures explain relationships, operations, comparisons and consequences as the narration \
-  develops; restrained but varied, intentional 2D motion; text supports the visual argument."""
+  develops; restrained but varied, intentional 2D motion; every movement eases in and out, and \
+  nothing halts, sets off, pops, jumps or races outside a stage cut; text supports the visual \
+  argument."""
 composition_and_typography = """\
   the text on screen aligned, tidy and beautiful (文字的对齐、工整和美感): alignment guides, \
-  even pitch, hierarchy, margins, density and modest single-line captions; collisions or clipping \
-  with timecodes."""
+  even pitch, hierarchy, margins, density and modest single-line captions; frames balanced; \
+  collisions or clipping with timecodes."""
 visual_aesthetics_and_color = """\
   an elegant, coherent whole with taste: a calm ground without a colour cast, accents that carry \
   meaning only, every text at least 4.5:1 against the ground, one palette from cover to credits."""
 sound_picture_continuity = """\
-  speech, captions, diagrams and scene changes synchronized; complete thoughts survive the \
-  edit; image stays purposeful through transitions and pauses."""
+  the picture shows what is said as it is said; speech, captions, diagrams and scene changes \
+  synchronized; complete thoughts survive the edit; image stays purposeful through transitions \
+  and pauses."""
 credits_and_deliverable_craft = """\
   the film opens on its title card and closes on its signature; covers match the title card; \
-  Yang HENG metadata; subtitles and transcript match the speech; chapters; player; a runtime that \
-  is a whole multiple of five minutes; opening, ending, covers and entry form one edition."""
+  Yang HENG metadata; subtitles and transcript match the speech; chapters; the player, transcript \
+  and files work as a viewer expects; a runtime that follows the narration, in whole seconds; \
+  opening, ending, covers and entry form one edition."""
 
-# The review's three levels, the owner's 信、达、雅, by which a first-time viewer judges the whole film: each asks one
-# thing of the film and holds some of the dimensions, every dimension in one level. A review passes only when each
-# level does, with every dimension it holds at the floor and no material finding in it.
+# The review's three levels, which a first-time viewer judges the whole film by: 信, 达 and 雅 as the shared rules
+# define them (section 「信、达、雅与外部状态核验」), each asking the first sentence of its item there, word for word,
+# and holding some of the dimensions, every dimension in one level. A review passes only when each level does, with
+# every dimension it holds at the floor and no material finding in it.
 [review.levels."信"]
 asks = """\
-  faithful: every statement says what its cited source says, with its conditions, modality and scope; each concept \
-  keeps its contract rendering and one name, and the Chinese carries a Latin term's number in the noun's own clause; \
-  names and readings are said as declared; both editions say the same things in the same order, and the picture names \
-  what the voice says, in its words."""
+  Fidelity (信): meaning, facts, conditions and limits, who does the work and who is \
+  responsible, and what is uncertain all stay intact."""
 dimensions = ["subject_and_faithfulness", "concept_fidelity", "pronunciation"]
 
 [review.levels."达"]
-asks = """\
-  conveyed: a newcomer understands each sentence the first time it is heard, with a clear subject, familiar \
-  collocations and every term explained where it first appears; the argument moves step by step and the ending \
-  returns to the opening; the voice speaks in thought groups, with no pause inside a phrase and no swallowed ending; \
-  the picture shows what is said as it is said; the player, transcript and files work as a viewer expects."""
+asks = "Clarity (达): the reader understands the text and can judge and act on it."
 dimensions = [
   "narrative_and_clarity",
   "narration_performance",
@@ -271,10 +277,7 @@ dimensions = [
 ]
 
 [review.levels."雅"]
-asks = """\
-  graceful: plain spoken words a fluent speaker would say, Chinese that is not a translation of the English, and no \
-  machine tells; a clear, warm voice; every movement eases in and out, and nothing halts, sets off, pops, jumps or \
-  races outside a stage cut; text aligned, even and tidy, frames balanced, one palette."""
+asks = "Elegance (雅): on top of fidelity and clarity, the writing is fitting and beautiful."
 dimensions = [
   "language_quality",
   "voice_quality",

@@ -186,15 +186,19 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 5. Review declaration and prompt
 
-- [ ] 5.1 In `content/film.toml`: the English clarity floor 18.0 beside the Chinese 18.0, with no
+- [x] 5.1 In `content/film.toml`: the English clarity floor 18.0 beside the Chinese 18.0, with no
       `clarity_thought_margin_db` and a comment that cites D-79; `voice_quality` at 18 dB in both
       languages; `credits_and_deliverable_craft` asking a runtime that follows the narration, in
       whole seconds; `language_quality` asking formal standard written language; each level's `asks`
       the first sentence of its item of the one definition's English text, word for word, and each
       other clause of its present `asks` in the dimension design decision 8 names for it (design
-      decisions 5, 6 and 8). Done when `filmkit check --read-only` passes,
+      decisions 5, 6 and 8). Done when `filmkit check --read-only` finds nothing under any question
+      but `references`, which task 7.1 answers,
       `git grep -n -E "17 dB|multiple of five minutes|plain spoken" -- content/film.toml` prints
-      nothing, and each of those clauses stands in its dimension.
+      nothing, and each of those clauses stands in its dimension. Each level asks its item's first
+      sentence, the same as the shared rules' English text, and each other clause of the levels
+      stands in the dimension that decision 8 names; the grep prints nothing. The check finds
+      nothing under its twelve other questions, and under `references` it refuses both casts.
 - [x] 5.2 Reword `content/review/prompt.md`: cite `{register}`; `{editions}` and `{others}` in place
       of `{other}` and `{other_language}`; no edition's file named by path and no codes grouped in
       braces; "This edition" before `{duration}`; `player-check.json` as the players' readback; each
