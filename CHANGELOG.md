@@ -36,6 +36,11 @@ All notable changes to the ETHOS introduction films and their build are recorded
   content/release.json and hold the format policy's increment film-media-bound-sources, selected
   by its id, to the declaration's film-bound sources; filmkit verify --release compares the
   sources with the record.
+- Each edition's cast names the voice it will speak from, the voice the owner chose for every film
+  from the December editions on: the Chinese zh-direct-55849 and the English take 03.1 of the full
+  DDWG film in the released voice. filmkit edit bound each from the record of its voice that the
+  films' maintainer wrote for both films, so each cast holds its derivation from the identity
+  recording, step by step, and no retake; NOTICE names both voices.
 - The format policy leaves each edition's readings, content/en/readings.json and
   content/zh/readings.json, to the engine, whose edit writes them as two-space JSON: no formatter
   rewrites them, and ETHOS's source format no longer reports them as drifting.

@@ -242,8 +242,8 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    every film), D-21 and D-24 (`zh-direct-55849`, the search for a lower voice stopped), D-30 and
    D-31 (the English reference made of the released voice's take 03.1, its timbre accepted by ear),
    filmkit 0.23.1 (every take narrated anew). The recordings: `zh-direct-55849`, SHA-256
-   `289d4486…`, an in-context rendition from the present Chinese reference, and the English take
-   03.1, SHA-256 `d0dc2a65…`, kept in filmkit's
+   `289d4486…`, an in-context rendition from the Chinese reference it replaces, `8b50cf9a…`, and
+   the English take 03.1, SHA-256 `d0dc2a65…`, kept in filmkit's
    `build/evidence/faster-films-less-by-hand/edition-trial-0-26-0/`. Chosen: each cast cites
    `assets/audio/narrator-identity.wav` as its identity recording and records each step; the English
    reference's first step, the released English reference spoken in the identity's voice, has no

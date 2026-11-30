@@ -317,7 +317,7 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 7. Voices and narration
 
-- [ ] 7.1 With `filmkit edit`'s kind `reference`, bind each edition's reference from the record of
+- [x] 7.1 With `filmkit edit`'s kind `reference`, bind each edition's reference from the record of
       its voice that the films' maintainer wrote for both films (design decision 7),
       `zh-direct-55849` (SHA-256 `289d4486…`) and the English take 03.1 (`d0dc2a65…`), each cast
       holding its derivation from the identity recording and no retake, the English binding
@@ -330,6 +330,13 @@ what it waits on. No approved word changes without the owner's word on the exact
       independent reading. Until the binding, 0.40.0's check refuses at `references` for both casts:
       the Chinese derivation's last step states no `made_sha256` for the reference that stands
       (`8b50cf9a…`), and the English interim step states neither its request nor `recorded`.
+      `filmkit edit` bound both from the records in
+      `build/evidence/next-edition/2026-11-30-voice-records/`: its report names `zh.json`
+      (`a7ac9a93…`) and `en.json` (`d34db184…`), equal to the folder's `SHA256SUMS`, writes the
+      references `289d4486…` and `d0dc2a65…`, releases 13 Chinese and 26 English retakes, leaving
+      each cast none, and names ETHOS's term reference at 03.7 in each edition under
+      `term_references`. `NOTICE` names both voices, and `filmkit check --read-only` finds nothing
+      under any question, `references` among them.
 - [ ] 7.2 Narrate both editions with `filmkit narrate --edition all`. Done when each edition's
       `convergence.json` records the edition settled, every thought holding an accepted take.
 - [ ] 7.3 Assemble both soundtracks and pass the sound gate with `filmkit build sound`, answering

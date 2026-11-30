@@ -1,9 +1,9 @@
 {
-  "reference_text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
+  "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
   "full_narration_seed": 4677,
   "full_narration_temperature": 0.46,
   "full_narration_max_tokens": 1900,
-  "reference_sha256": "8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42",
+  "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
   "icl_repetition_penalty": 1.05,
   "derivation": {
     "identity_root": {
@@ -15,142 +15,47 @@
         "mode": "speaker-embedding",
         "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
         "seed": 86770,
+        "language": "Chinese",
         "temperature": 0.46,
         "top_k": 50,
         "top_p": 0.9,
         "repetition_penalty": 1.05,
-        "max_tokens": 1900
+        "max_tokens": 1900,
+        "made_sha256": "1f7740154ec409455c4ee45d9fd93c23592019aac6f6ed1dbf27a0566e44eae4"
       },
       {
         "mode": "icl",
         "text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
         "prompt_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
         "seed": 55849,
+        "language": "Chinese",
         "temperature": 0.46,
         "top_k": 50,
         "top_p": 0.9,
-        "icl_repetition_penalty": 1.05,
-        "max_tokens": 1900
+        "repetition_penalty": 1.05,
+        "max_tokens": 1900,
+        "made_sha256": "8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42",
+        "recorded": "accepted by the owner by ear on 5 November 2026, offered beside the identity recording and the clear Chinese reference of the full DDWG film and the ETHOS film's first edition (SHA-256 7ff6347ed4231943944ef27bfc708cfcf796619b3988b2b99bc21be71ae338da), speaking the same text",
+        "reason": "the identity recording is breathy and holds two codebook-0 zero frames; under mlx-audio 0.6.4, 35 of 54 first takes narrated from it ended inside their last syllable (3 November 2026), against 54 of 54 natural endings from this reference, which is clearer and has none"
+      },
+      {
+        "mode": "icl",
+        "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+        "prompt_text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
+        "seed": 55849,
+        "language": "Chinese",
+        "temperature": 0.46,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.05,
+        "max_tokens": 1900,
+        "candidate": "zh-direct-55849",
+        "made_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+        "recorded": "chosen by the owner by ear on 22 November 2026 from three recordings of one passage, and preferred by him the same day to six designed voice samples; on 23 November 2026 the owner made it the one Chinese voice of every film from the December editions on and accepted its timbre by ear on a narrated segment"
       }
     ],
-    "silence_treatment": "After each step, only the edges are trimmed to 0.1 s around the first and last 10 ms frame above -45 dBFS; inner quiet is kept, so the narration copies the root's thought pauses.",
-    "selection": "Of the second step's seeds 55847-55861, the takes with no codebook-0 zero frame (55849, 55852, 55853, 55856, 55858, 55861) were compared; 55849 was narrated in full.",
-    "objective_comparison": {
-      "clarity": "Median cepstral peak prominence over frames within 18 dB of the 95th-percentile energy: identity root 16.9 dB, DDWG clear reference 7ff6347e 20.0 dB, this reference 18.6 dB; narrations: current Chinese 15.9 dB, this voice 19.1 dB on segment 01, DDWG Chinese 20.3 dB.",
-      "pauses": "In-take pauses at least 0.12 s and 30 dB below the take's level: 36 per minute in the current narration, 15 with the DDWG clear reference, 39 with this reference.",
-      "speaker_embedding_cosine_to_root": 0.9914,
-      "endings": "54 of 54 first takes of the nine Chinese segments end naturally by filmkit's ending check; the current reference's first takes left 35 of 54 inside their last syllable (2026-11-03).",
-      "pace": "At a 0.6 s inner cap the nine segments take 781.1 s against the current 751.0 s (x1.040)."
-    },
-    "reason": "The approved root is breathy, and its two codebook-0 zero frames cut every take's end under mlx-audio 0.6.4; this reference keeps the narrator's identity and pauses, is clearer and has no zero frame.",
-    "scope": "Synthetic narrator derived from the approved identity root through the two recorded official steps of its derivation, with only the edges trimmed so that the root's pauses stay; clearer voicing and no codebook-0 zero frame; no time-stretch, pitch shift or recast. Pronunciation and listening quality are qualified separately from this input binding.",
-    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
-    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
-    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root, with the settings of the revision-7 samples the user approved. Speech is never time-stretched or pitch-shifted, and the native pauses inside a thought are kept as recorded; only one longer than the declared inner cap, which lies above every pause the samples hold, is shortened, and each one lasts at least the floor of its punctuation, so a sentence end inside a thought is heard as a longer break than a clause mark and a clause mark as a longer one than a comma. Designed quiet separates complete thoughts, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least a fifth, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between parts and chapters within declared bounds.",
-    "provider_notes": {
-      "native": "Unmodified identity root and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
-    }
+    "silence_treatment": "After each step, only the edges were trimmed, to 0.1 s around the first and last 10 ms frame above -45 dBFS; inner quiet was kept and nothing else changed: no time-stretch, pitch shift or recast.",
+    "scope": "The Chinese narrator of every film from the December editions on: zh-direct-55849, one in-context rendition from the recording that step 2 made, SHA-256 8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42, which two steps derived from the identity recording."
   },
-  "retakes": {
-    "02": {
-      "groups": {
-        "1": {
-          "seed": 1089582,
-          "text_sha256": "bd3f84f7ef1a4f80c57a55d63100ec252507893fae15e06f06442307f503e209",
-          "spoken_sha256": "bd3f84f7ef1a4f80c57a55d63100ec252507893fae15e06f06442307f503e209"
-        },
-        "2": {
-          "seed": 2119052,
-          "text_sha256": "24b51797c58744f95d7c22ca1c58d76129a9168e3e09efba7ec80a81e961fd98",
-          "spoken_sha256": "24b51797c58744f95d7c22ca1c58d76129a9168e3e09efba7ec80a81e961fd98"
-        }
-      }
-    },
-    "03": {
-      "groups": {
-        "1": {
-          "seed": 1255882,
-          "text_sha256": "cbea7725a3da5fd94b038433cefd6e79d45dc84ea10fec3fcb78cafb213bb2f9",
-          "spoken_sha256": "7cdad536391adcde551e1421b8d62a3704b2503888003b0dce8825a52a9ec911"
-        }
-      }
-    },
-    "05": {
-      "groups": {
-        "1": {
-          "seed": 1097504,
-          "text_sha256": "95fce9a1f3acd90740a2fff99ee59db4fa21ed2911755ab85109a0643b5d5ca1",
-          "spoken_sha256": "95fce9a1f3acd90740a2fff99ee59db4fa21ed2911755ab85109a0643b5d5ca1"
-        }
-      }
-    },
-    "06": {
-      "groups": {
-        "3": {
-          "seed": 2063623,
-          "text_sha256": "71e2ddfc63496435f92af9f81e499de411e4d6ce723b4aa31eb017b95a546786",
-          "spoken_sha256": "67b0fe1585f5fdd97e2b710749ea0fce7c741ac7a94e3455348035e6a5099c71"
-        },
-        "4": {
-          "seed": 2134894,
-          "text_sha256": "987bf92d4784606271c53f418652d945c70d03cbcd9575a45e446f6c04f8a132",
-          "spoken_sha256": "987bf92d4784606271c53f418652d945c70d03cbcd9575a45e446f6c04f8a132"
-        }
-      }
-    },
-    "07": {
-      "groups": {
-        "5": {
-          "seed": 2079462,
-          "text_sha256": "cd61a4f64806dceece8b771271bbc3c7639af2d0cf08ca15f92e610f4edff7c9",
-          "spoken_sha256": "cd61a4f64806dceece8b771271bbc3c7639af2d0cf08ca15f92e610f4edff7c9"
-        }
-      }
-    },
-    "08": {
-      "groups": {
-        "1": {
-          "seed": 424392,
-          "text_sha256": "658d83477d606174773337f951e207a6eff78ce904820eec8dc1d4e0a6e4767f",
-          "spoken_sha256": "658d83477d606174773337f951e207a6eff78ce904820eec8dc1d4e0a6e4767f"
-        },
-        "10": {
-          "seed": 2134896,
-          "text_sha256": "57d354786b612ed1b147256891e7abbb3881bdd442531b2ee6c72e1b4f11d0d8",
-          "spoken_sha256": "57d354786b612ed1b147256891e7abbb3881bdd442531b2ee6c72e1b4f11d0d8"
-        }
-      }
-    },
-    "09": {
-      "groups": {
-        "1": {
-          "seed": 1271726,
-          "text_sha256": "faef6f66e804d1350f77b0bf4ea83ea60bd9741cad89061cd575f4d009ef9368",
-          "spoken_sha256": "faef6f66e804d1350f77b0bf4ea83ea60bd9741cad89061cd575f4d009ef9368"
-        },
-        "4": {
-          "seed": 2126978,
-          "text_sha256": "c93157ac724deaea9f165e30168926294026edf88254b1000f58b36688d55846",
-          "spoken_sha256": "33a9e2c2055a67a4fb21d1e18ed5ac02b5b672446fb17fbafccb4785af49b9fb"
-        }
-      }
-    },
-    "04": {
-      "groups": {}
-    },
-    "01": {
-      "groups": {
-        "1": {
-          "seed": 4874863,
-          "text_sha256": "e42b61d403853b79d2e488e309c2f58c8ca9d37b6e1ac8b23076f9c9d331558c",
-          "spoken_sha256": "e42b61d403853b79d2e488e309c2f58c8ca9d37b6e1ac8b23076f9c9d331558c"
-        },
-        "6": {
-          "seed": 2063618,
-          "text_sha256": "d2ce1a9359e20f3ef10175767e4181c57d63d69c2a9af7c9e0b392d86608de6c",
-          "spoken_sha256": "8232b69e41af98a5d40843a1848cdd7a136642b01e498d66a4b69818d2ea50f3"
-        }
-      }
-    }
-  }
+  "retakes": {}
 }
