@@ -2,13 +2,14 @@ schema_version = 1
 id = "ethos-film-gate-registry"
 source_refs = ["system/gates.toml"]
 
-# The proof sets hold the portable gates that hosted CI also runs. The gates film-media and
-# film-reproduction need Apple silicon, the supplied models, a rebuild and the published release;
-# they run locally as a host observation through
+# The proof sets hold the portable gates that hosted CI also runs, the film's source check among
+# them, after each job supplies the film's pinned source (`filmkit supply --source-only`). The
+# gates film-media and film-reproduction need the supplied models, a rebuild and the published
+# release; they run locally as a host observation through
 # `ethos prove --host --gate film-media --gate film-reproduction --execute`.
 [proof_sets]
-default = ["native-static", "native-behavior", "film-checks", "source-integrity"]
-full = ["native-static", "native-behavior", "film-checks", "source-integrity"]
+default = ["native-static", "native-behavior", "film-checks", "source-integrity", "film-sources"]
+full = ["native-static", "native-behavior", "film-checks", "source-integrity", "film-sources"]
 
 [[gates]]
 id = "native-static"
@@ -133,8 +134,7 @@ network_policy = "offline"
 version_source = "locked-toolchain"
 
 # Every question that `filmkit check` asks of the film's sources, the pinned source as
-# `filmkit supply` placed it among them, asked without writing. It joins the proof sets by task 4.3
-# of the December edition's Change.
+# `filmkit supply` placed it among them, asked without writing.
 [[gates]]
 id = "film-sources"
 kind = "lint"
