@@ -75,6 +75,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
 - Windows from uv's lock, through `environments = ["sys_platform != 'win32'"]` under
   `[tool.uv]`: its 174 Windows wheels, its three markers for Windows and colorama, which only
   Windows needs; and the commented example of the OpenSpec configuration that named Windows.
+- The English readings' key for leads at 04:1941, which filmkit 0.40.0's check refuses: the lexical
+  target leads reads that occurrence, so no heteronym reading reached it. The engine derives the
+  English edition's readings the same without it.
 
 ### Fixed
 

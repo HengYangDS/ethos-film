@@ -70,13 +70,18 @@ what it waits on. No approved word changes without the owner's word on the exact
       CMUdict at `74790861` (kept), the three speech models at their pinned revisions and no font,
       the head declaring none; its report is
       `build/evidence/next-edition/supply-task-2.5-52a50a0.log` (SHA-256 `120896bb…`).
-- [ ] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
-      decision 3's table (0.40.0 or later, as filmkit's queue proposes), add its notes
-      and those of each release since task 2.1's pin to design decision 2's table, and carry each
-      ask in the task its row names, then run `filmkit check --read-only` again on the texts that
-      tasks 6.1 to 6.8 entered on 0.39.0 (design decision 3). Done when `uv.lock` pins that tag's
-      commit, `mise run check:dependencies` passes, that check passes each question it passed on
-      0.39.0, and the table names every release to it, each ask with its task.
+- [x] 2.6 Pin, as task 2.1 does, the filmkit release that carries every row of design
+      decision 3's table (0.40.0), add its notes and those of each release since task 2.1's pin to
+      design decision 2's table, and carry each ask in the task its row names, then run
+      `filmkit check --read-only` again on the texts that tasks 6.1 to 6.8 entered on 0.39.0
+      (design decision 3). Done when `uv.lock` pins that tag's commit,
+      `mise run check:dependencies` passes, that check passes each question it passed on 0.39.0,
+      and the table names every release to it, each ask with its task. `uv.lock` pins `v0.40.0` at
+      `fd7388b`, whose record of what it was released on is 0.39.0's, so no other pin moved; the
+      dependency check passes, and the table names 0.40.0, each ask with its task. The check passed
+      all twelve questions on 0.39.0 at `674a96c` and passes the same twelve on 0.40.0, once task
+      6.5 removed the key `leads`; its new question `references` refuses both casts until task 7.1.
+      Both verdicts are in `build/evidence/next-edition/2026-11-30-filmkit-0.40.0/`.
 - [ ] 2.7 Run the source-only `filmkit supply` of the release task 2.6 pins on hosted CI before the
       proof (design decision 3): add it after `mise run bootstrap` to `supply.checks.github` and
       `supply.checks.gitlab` of `.config/ci/verification.toml`, from which ETHOS compiles
@@ -250,7 +255,10 @@ what it waits on. No approved word changes without the owner's word on the exact
       proposed, and drops the eight it named as never said; `[[narration.terms]]` declares ETHOS,
       spoken Eethos, IPA /ˈiːθɒs/, its reference the second occurrence of 03.7 in each edition; task
       6.3's run moved 18 English readings. On 0.39.0 the check passed every question it judges, the
-      readings among them.
+      readings among them. On 0.40.0 it refused the English key `leads` at `04:1941`, an occurrence
+      that the lexical target `leads` reads; the key is removed, and the engine derives that
+      edition's readings the same, byte for byte, with it and without it (117 entries, SHA-256
+      `5568b38f…`, both derivations in `build/evidence/next-edition/2026-11-30-filmkit-0.40.0/`).
 - [x] 6.6 Record the runtime wording sheet with the owner's answer (D-89: the first sentence names
       no runtime) in `build/evidence/next-edition/2026-11-29-runtime-wording/`, and enter it into the
       first sentence of both synopses and both player summaries by `filmkit edit --sheets` with a
