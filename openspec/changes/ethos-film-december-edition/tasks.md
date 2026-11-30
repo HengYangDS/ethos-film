@@ -6,12 +6,8 @@ last job ends. Every build step is one of filmkit's verbs (a release's rebuild a
 release-asset upload, the one exception design decision 3 declares; a step that no command carries
 yet waits on the release that carries it. Tasks 1.1, 1.2, 3.5 and 3.6 carry the scope sheet as the
 owner approved it, item D-88 of the maintainer's record of the owner's words (design decision 1),
-and task 6.6 the runtime wording as he chose it, item D-89 (design decision 5).
-Tasks 7.4 and 8.3 wait on the owner; tasks 2.7, 3.5, 3.6, 7.1 and 7.3 wait on task 2.6, which pins
-the filmkit release that carries the commands they need; tasks 6.1, 6.3, 6.5, 6.6, 6.7 and 6.8 wait
-on task 2.1.1, whose filmkit 0.39.0 carries the commands they need (design decision 3); task 6.4
-waits on task 6.3, its done condition on task 7.3's assembly; and task 4.3 waits on tasks 2.7, 3.5
-and 3.6. No approved word changes without the owner's word on the exact text.
+and task 6.6 the runtime wording as he chose it, item D-89 (design decision 5). Each task states
+what it waits on. No approved word changes without the owner's word on the exact text.
 
 ## 1. Scope
 
@@ -244,16 +240,17 @@ and 3.6. No approved word changes without the owner's word on the exact text.
 - [ ] 6.4 Read the English segment 03's caption lines that task 6.3's run carried over the changed
       03.4 and 03.7, the five lines of 03.7 held to D-11's row under `lines`. Done when the
       assembly's check of authored lines accepts them and the lines of 03.7 equal D-11's row; waits
-      on task 6.3.
+      on task 6.3, its done condition on task 7.3's assembly.
 - [x] 6.5 Declare the readings the readings check proposes and remove those it names as never said;
       declare a term for each Latin name respelled in other letters, ETHOS's 「Eethos」 among them,
       with its spoken form, IPA and a reference occurrence in each edition; the analyst readings
       keyed by an offset that the edits move come with task 6.3's run. Done when
-      `filmkit check --read-only` passes the readings, terms and listening plan; the moved readings
-      wait on task 6.3. The Chinese part declares 分析 and 应当, which the check proposed, and drops
-      the eight it named as never said; `[[narration.terms]]` declares ETHOS, spoken Eethos, IPA
-      /ˈiːθɒs/, its reference the second occurrence of 03.7 in each edition; task 6.3's run moved 18
-      English readings. The check passes every question it judges, the readings among them.
+      `filmkit check --read-only` passes the readings, terms and listening plan; waits on task
+      2.1.1, the moved readings on task 6.3. The Chinese part declares 分析 and 应当, which the check
+      proposed, and drops the eight it named as never said; `[[narration.terms]]` declares ETHOS,
+      spoken Eethos, IPA /ˈiːθɒs/, its reference the second occurrence of 03.7 in each edition; task
+      6.3's run moved 18 English readings. On 0.39.0 the check passed every question it judges, the
+      readings among them.
 - [x] 6.6 Record the runtime wording sheet with the owner's answer (D-89: the first sentence names
       no runtime) in `build/evidence/next-edition/2026-11-29-runtime-wording/`, and enter it into the
       first sentence of both synopses and both player summaries by `filmkit edit --sheets` with a
@@ -272,15 +269,15 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       segment 07 and "Whether it can be trusted" twice in segment 09). Done when each label row
       reads as its sheet's bytes, the picture tests pass on the timelines the engine derives from
       the edited scripts, and `filmkit check --read-only` finds no anchor the picture reads unmarked
-      (0.30.0). 169 cues and labels in 28 modules follow the approved words, the four label rows
-      among them, and 06.2's fourth platform takes its cue and its place in both editions. Each
-      label changed takes its new words from the approved narration at its thought or from its
-      D-11 row; the English "A way back after a mistake" (09) stays as released, since the approved
-      09.3 gives this condition as a clause, "the result can be recovered after a mistake", not as
-      a short name like its two siblings ("Meaning found in one place", "Claim within its evidence").
-      Each changed label stands inside the frame, clear of every other text, on the timelines the
-      engine derives from the edited scripts; the 26 picture tests pass, and the check finds nothing
-      in any question.
+      (0.30.0); waits on task 2.1.1. 169 cues and labels in 28 modules follow the approved words,
+      the four label rows among them, and 06.2's fourth platform takes its cue and its place in both
+      editions. Each label changed takes its new words from the approved narration at its thought or
+      from its D-11 row; the English "A way back after a mistake" (09) stays as released, since the
+      approved 09.3 gives this condition as a clause, "the result can be recovered after a mistake",
+      not as a short name like its two siblings ("Meaning found in one place", "Claim within its
+      evidence"). Each changed label stands inside the frame, clear of every other text, on the
+      timelines the engine derives from the edited scripts; the 26 picture tests pass, and on 0.39.0
+      the check found nothing in any question.
 - [x] 6.8 Declare both Chinese font subsets in `[[picture.subsets]]` with the whole font pinned as
       the Change `cut-a-films-font-subsets` gives it, run `filmkit supply`, then `filmkit subset`,
       once tasks 6.3 and 6.7 have set the characters the film draws (task 6.4 reads English
@@ -292,18 +289,23 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       `filmkit supply`. The cut ran in the builder's clone, whose supply holds both whole fonts at
       their pinned SHA-256, and reproduces from them. It added the 13 characters
       举仅但向尚析添竟继足较送馈 and dropped 14 the film no longer draws, 643 mapped in each weight.
-      The check finds nothing.
+      On 0.39.0 the check found nothing.
 
 ## 7. Voices and narration
 
-- [ ] 7.1 With `filmkit edit`'s kind `reference`, bind each edition's reference from the fused
-      film's record of it at the commit that repairs both records (design decision 7),
+- [ ] 7.1 With `filmkit edit`'s kind `reference`, bind each edition's reference from the record of
+      its voice that the films' maintainer wrote for both films (design decision 7),
       `zh-direct-55849` (SHA-256 `289d4486…`) and the English take 03.1 (`d0dc2a65…`), each cast
       holding its derivation from the identity recording and no retake, the English binding
-      replacing the interim derivation of task 3.2; `NOTICE` names both. Done
-      when `filmkit check --read-only` verifies each reference's SHA-256 and derivation, and the
-      binding's report names that commit and each record's SHA-256; waits on task 2.6 and on that
-      commit of the fused film.
+      replacing the interim derivation of task 3.2; `NOTICE` names both. The records' bytes stand in
+      `build/evidence/next-edition/<date>-voice-records/` with a `SHA256SUMS`. Done when
+      `filmkit check --read-only` verifies each reference's SHA-256 and derivation, and the
+      binding's report names each record's path and SHA-256, equal to that folder's `SHA256SUMS`;
+      the report also names ETHOS's term reference at 03.7 in each edition under
+      `term_references`, heard again in task 7.4. Waits on task 2.6 and on the records'
+      independent reading. Until the binding, 0.40.0's check refuses at `references` for both casts:
+      the Chinese derivation's last step states no `made_sha256` for the reference that stands
+      (`8b50cf9a…`), and the English interim step states neither its request nor `recorded`.
 - [ ] 7.2 Narrate both editions with `filmkit narrate --edition all`. Done when each edition's
       `convergence.json` records the edition settled, every thought holding an accepted take.
 - [ ] 7.3 Assemble both soundtracks and pass the sound gate with `filmkit build sound`, answering
@@ -351,7 +353,7 @@ and 3.6. No approved word changes without the owner's word on the exact text.
       Done when, in the last round, every dimension and each overall score is 95 or more, each of
       the three levels passes and no material or minor finding stands, and every note of round 21,
       of round 22 and of each further round is repaired by design decision 10's rule; waits on task
-      5.2 and on the filmkit release that carries `judge-a-thought-only-by-a-declared-line`
+      5.2 and on task 2.6, whose filmkit 0.40.0 carries `judge-a-thought-only-by-a-declared-line`
       (design decision 6).
 - [ ] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
       back with every digest matching.

@@ -33,7 +33,7 @@ THIRD-PARTY SOFTWARE AND MODELS
 The repository includes no third-party code. The build installs the following under
 their own licenses, which the licenses above do not cover:
 
-- filmkit 0.39.0, the film engine, from https://github.com/HengYangDS/filmkit, under the
+- filmkit 0.40.0, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
 - @napi-rs/canvas 1.2.1 and the binary package it loads on the host,
   @napi-rs/canvas-darwin-arm64 1.2.1, from npm, which draw the pictures. The first ships
