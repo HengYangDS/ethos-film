@@ -447,5 +447,4 @@ tag, which its clean-clone rebuild has proven.
   measured them, and no whole edition of this film has been narrated on the pinned engine.
 - Whether every segment of this film's English edition reaches 18.0 dB on take 03.1 is not measured;
   a trial of twelve thoughts of the DDWG films on that reference read every one at 18.0 dB or more.
-- Whether the bytes recorded by task 1.2 equal the sheet sent to the owner.
 - Whether ETHOS's S14 and S22 change the contract before the edition is released.

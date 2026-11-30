@@ -11,14 +11,19 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 1. Scope
 
-- [ ] 1.1 Read ETHOS's release tags when the lane opens. Done when design decision 1 names the
+- [x] 1.1 Read ETHOS's release tags when the lane opens. Done when design decision 1 names the
       latest tag and its commit, and, where that tag is later than `v0.2.0-beta.12`, its changes to
       the 17 cited documents and to every quotation of `content/concepts.toml` are read and any new
-      row has gone to the owner as one scope sheet, tasks 3.5 and 3.6 waiting for his answer.
-- [ ] 1.2 Record the scope sheet as put and the owner's answer in
+      row has gone to the owner as one scope sheet, tasks 3.5 and 3.6 waiting for his answer. Read
+      on 30 November 2026, a day after the lane opened, ETHOS's latest tag is `v0.2.0-beta.12` at
+      `cdb51d4`, the tag and commit design decision 1 names; no later tag stands, so no new row went
+      to the owner.
+- [x] 1.2 Record the scope sheet as put and the owner's answer in
       `build/evidence/next-edition/2026-11-29-scope/`: the sheet and `owner-approval.md`, which
       states D-88's words and the owner's confirmation that they approve the sheet as put. Done when
-      the recorded sheet's SHA-256 equals the bytes sent to the owner.
+      the recorded sheet's SHA-256 equals the bytes sent to the owner. The sheet and
+      `owner-approval.md` stand in that folder with a `SHA256SUMS`; the sheet's SHA-256 is
+      `4ca512e5…`, the digest design decision 1 recorded on 29 November 2026 for the sheet as sent.
 
 ## 2. Engine and supply
 
