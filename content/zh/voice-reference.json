@@ -57,5 +57,74 @@
     "silence_treatment": "After each step, only the edges were trimmed, to 0.1 s around the first and last 10 ms frame above -45 dBFS; inner quiet was kept and nothing else changed: no time-stretch, pitch shift or recast.",
     "scope": "The Chinese narrator of every film from the December editions on: zh-direct-55849, one in-context rendition from the recording that step 2 made, SHA-256 8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42, which two steps derived from the identity recording."
   },
-  "retakes": {}
+  "retakes": {
+    "02": {
+      "groups": {
+        "5": {
+          "seed": 91788,
+          "text_sha256": "402a680d736cb05daf6886b07b0debccf505c2a0fdadc799353c482811c7857c",
+          "spoken_sha256": "402a680d736cb05daf6886b07b0debccf505c2a0fdadc799353c482811c7857c"
+        }
+      }
+    },
+    "03": {
+      "groups": {
+        "1": {
+          "seed": 99708,
+          "text_sha256": "cbea7725a3da5fd94b038433cefd6e79d45dc84ea10fec3fcb78cafb213bb2f9",
+          "spoken_sha256": "7cdad536391adcde551e1421b8d62a3704b2503888003b0dce8825a52a9ec911"
+        },
+        "2": {
+          "seed": 107627,
+          "text_sha256": "9e912e56dc92deb37898d880eed9dfb48b7b72a3f20e87cc746a51e06b3397d1",
+          "spoken_sha256": "9e912e56dc92deb37898d880eed9dfb48b7b72a3f20e87cc746a51e06b3397d1"
+        }
+      }
+    },
+    "04": {
+      "groups": {
+        "5": {
+          "seed": 91790,
+          "text_sha256": "8823e75b83989b307fcc2f3b7830b79a518aad072596219b549733f98f959950",
+          "spoken_sha256": "69fb8c5cba207073268febf2ba66300a771f90e95e8ffb6a26f5218fa463138b"
+        }
+      }
+    },
+    "05": {
+      "groups": {
+        "2": {
+          "seed": 107629,
+          "text_sha256": "f616d8c3cc8dcb1aed971b7fc03b24f324d60c65e963d8b9ae414c034748860d",
+          "spoken_sha256": "984228969f5f138402adc8a97a8ac68c6e90aa10825be3d658509015233f415d"
+        }
+      }
+    },
+    "06": {
+      "groups": {
+        "3": {
+          "seed": 107630,
+          "text_sha256": "71e2ddfc63496435f92af9f81e499de411e4d6ce723b4aa31eb017b95a546786",
+          "spoken_sha256": "67b0fe1585f5fdd97e2b710749ea0fce7c741ac7a94e3455348035e6a5099c71"
+        }
+      }
+    },
+    "07": {
+      "groups": {
+        "1": {
+          "seed": 107631,
+          "text_sha256": "9af86f74e843a973b298cedc17473b11b8acfdb5a5ea70a5ff043e9acc9c4409",
+          "spoken_sha256": "3164ee418f30a08edc8f995ee845203b5ff7db87125bd020460733c177caa4e8"
+        }
+      }
+    },
+    "08": {
+      "groups": {
+        "3": {
+          "seed": 99713,
+          "text_sha256": "1adf68bbd576db2e838eddfcdd81d9b5e2b668a59432783c959fa4a80c971260",
+          "spoken_sha256": "3d372a38debee2248dfd76458cb99fe40986f073dbf0088ed6affaf6d288e273"
+        }
+      }
+    }
+  }
 }
