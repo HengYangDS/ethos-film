@@ -178,12 +178,17 @@ what it waits on. No approved word changes without the owner's word on the exact
       task changed, `film-media`, `film-reproduction` and `film-sources`, which stand outside the
       proof sets; its pass with no required gap is read as the registry, those three among it,
       resolving.
-- [ ] 4.3 Add `film-sources` to the proof sets `default` and `full`, and restate the comment over
+- [x] 4.3 Add `film-sources` to the proof sets `default` and `full`, and restate the comment over
       `[proof_sets]` in `system/gates.toml` for the source a hosted run supplies. Done when both
-      sets list it and `ethos prove --execute --gate film-sources --expect-head <head> --json` passes on
-      the lane's head, its check reading the fetched source with every digest, heading and quotation
-      of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5, 3.6 and 7.1. The hosted runs are read
-      with the proposal, after the archive (workflow follow-up).
+      sets list it and `ethos prove --execute --gate film-sources --expect-head <head> --json`
+      passes on the lane's head, its check reading the fetched source with every digest, heading and
+      quotation of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5, 3.6 and 7.1. The hosted runs
+      are read with the proposal, after the archive (workflow follow-up). Both sets list it from
+      `bb8ea8a`. At that head, after `filmkit supply --source-only` placed the source at `cdb51d4`,
+      `film-sources` passed in one focused proof with the three provider gates
+      (`ethos prove --execute --gate film-sources --gate native-static --gate native-behavior --gate source-integrity --expect-head <head> --json`),
+      and at `338bd47` `filmkit check --read-only` reads that source's 17 documents, 41 section
+      names and 23 quotations (`build/evidence/next-edition/2026-11-30-gates-4-3-4-6/`).
 - [x] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
       and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
       its test entry, delete the test of the removed timeline library, and read the release record
@@ -201,12 +206,16 @@ what it waits on. No approved word changes without the owner's word on the exact
       `git grep -n -E "900 seconds|VideoToolbox|Documents folder|film:[a-z]|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
       prints nothing. With the three files brought to the edition, Prettier reports every matched
       file in its style and the `git grep` prints no line.
-- [ ] 4.6 Name the three provider gates by their catalog IDs where that changes no gate's verdict
+- [x] 4.6 Name the three provider gates by their catalog IDs where that changes no gate's verdict
       (design decision 14). Done when each of the three gives the same verdict on the lane's head
       under its catalog ID as under its legacy name, each run by
       `ethos prove --execute --gate <id> --expect-head <head> --json`, with no
       `gate_provider_legacy_name` note, or, where one differs, the legacy names stay and design
-      decision 14 says why.
+      decision 14 says why. Each of the three passed under its legacy module path at `bb8ea8a` and
+      under its catalog ID at `338bd47`, each head's three in one focused proof by that command with
+      their `--gate` options together; under its legacy path each carried one
+      `gate_provider_legacy_name` note naming that catalog ID, and under its catalog ID none carries
+      a note or any other diagnostic (`build/evidence/next-edition/2026-11-30-gates-4-3-4-6/`).
 
 ## 5. Review declaration and prompt
 
