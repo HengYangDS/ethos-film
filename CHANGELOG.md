@@ -61,6 +61,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
   verify --release, where they called the engine's module commands that filmkit 0.34.0 retired,
   and the gate film-sources asks every question of filmkit check --read-only; it joins the proof
   sets by task 4.3 of the edition's Change.
+- The hosted jobs of both forges run filmkit supply --source-only after the bootstrap and before
+  the proof: it places the source that the film's manifest pins, the source alone and no model,
+  where filmkit check reads it. ETHOS compiles both CI files from .config/ci/ as before.
 - The supply moves to the latest stable releases that are a day old, as the owner directed on 29
   November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
   7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of

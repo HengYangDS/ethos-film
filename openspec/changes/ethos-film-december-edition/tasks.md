@@ -91,7 +91,12 @@ what it waits on. No approved word changes without the owner's word on the exact
       when `ethos lane project --check` reports no drift, both CI files run the supply before
       `ethos prove --host --execute --full`, and a hosted run of each forge on the lane's head,
       published as its proposal ref, shows the supply step passing before the proof; waits on task
-      2.6.
+      2.6 and on task 4.2: at `4019ca1`, `ethos lane project --patch <file> --apply --authorize`
+      refused this projection with `product_reference_not_admitted_at_baseline:executable:filmkit`,
+      while its preview, `ethos lane project --json`, and `ethos lane project --check` refused
+      nothing (`build/evidence/next-edition/2026-11-30-hosted-supply-admission/`). The tracked part
+      is in: both CI files, as ETHOS projects them, run the supply after the bootstrap, and
+      `ethos lane project --check` reports no drift.
 
 ## 3. Layout, declaration and sources
 

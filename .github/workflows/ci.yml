@@ -37,6 +37,8 @@ jobs:
         run: mise install --locked --jobs=1
       - name: Check locked supply
         run: mise run bootstrap
+      - name: Check locked supply
+        run: mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply --source-only
       - name: Prepare owned evidence directory
         shell: bash
         run: mkdir -p build/evidence/ci
