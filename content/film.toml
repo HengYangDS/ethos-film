@@ -186,6 +186,17 @@ spoken = "Eethos"
 ipa = "ˈiːθɒs"
 reference = { zh = { thought = "03.7", index = 1 }, en = { thought = "03.7", index = 1 } }
 
+# The owner's hearings of takes, each settling the lines it names for that one take alone
+# (`filmkit.narration.hearings`).
+[[narration.heard]]
+edition = "en"
+thought = "04.4"
+take = "4875514dc71448c3f154452c7bb0fce0f34aa5c67c87758b256e1b3ee006c36a"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-11-30"
+note = "Its listener hears the take of seed 91790 say \"what counts as solved\", the approved words; the recognizer hears \"counts is\" in it and in every other candidate of the thought."
+
 [review]
 # The reviewer prompt: a str.format template that each round fills for each edition.
 prompt = "content/review/prompt.md"
