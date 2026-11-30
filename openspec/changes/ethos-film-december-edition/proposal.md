@@ -65,7 +65,8 @@ maintainer's record of the owner's words.
   2.0.1 changes on a word, and round 21's notes are repaired.
 - The requirements state the source at the latest tag, the derived runtime, the pace by the declared
   pause policy, the narrator's derivation record, the still scan of each packaged film, the delivery
-  folder and what a release page carries.
+  folder, what a release page carries, the whole set a rebuild is compared with, how it is compared
+  under another FFmpeg and where the film-bound sources are named.
 - The result is the next edition, cut, delivered and published after review.
 
 Out of scope: the nine capabilities of the scope sheet's table two, which the approved sheet leaves
@@ -87,8 +88,13 @@ None.
   pass the still scan; the delivery goes to the delivery folder.
 - `film-publication`: the release record names every film, and a release page carries the record and
   only the current edition's two 1080p captioned films.
-
-`film-reproduction` is unchanged: a rebuild is compared with the release record as before.
+- `film-reproduction`: as the pinned engine records a release and compares a rebuild, the
+  comparison reads the release's whole set, the films no release page carries among them; the
+  release record states each film's FFmpeg and each drawn UHD picture's drawn-frame digest, and a
+  film rebuilt by another FFmpeg is compared before encoding, its audio through the soundtrack's
+  recorded bytes and a drawn picture through its digest; the PSNR floor binds the pictures the
+  comparison decodes; the declaration names the film-bound sources, and `filmkit verify --release`
+  alone holds them to the record (design decision 17).
 
 ## Impact
 

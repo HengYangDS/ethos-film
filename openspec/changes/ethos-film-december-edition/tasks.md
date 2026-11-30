@@ -216,6 +216,14 @@ what it waits on. No approved word changes without the owner's word on the exact
       their `--gate` options together; under its legacy path each carried one
       `gate_provider_legacy_name` note naming that catalog ID, and under its catalog ID none carries
       a note or any other diagnostic (`build/evidence/next-edition/2026-11-30-gates-4-3-4-6/`).
+- [ ] 4.7 State `film-reproduction` as the pinned engine records a release and compares a rebuild,
+      and as design decision 17 holds the film-bound sources, in the Change's delta
+      `specs/film-reproduction/spec.md`, and list the capability among those the proposal
+      modifies. Done when each requirement and scenario of the delta agrees with
+      `src/filmkit/delivery/reproduction.py` and `release.py` at `v0.40.0`, those of the
+      film-bound sources also with `tests/delivery/test_release.py` and the proof sets of
+      `system/gates.toml`, and `openspec validate ethos-film-december-edition --strict` and
+      `npm run format:markdown:check` pass; waits on tasks 2.6 and 4.4.
 
 ## 5. Review declaration and prompt
 
