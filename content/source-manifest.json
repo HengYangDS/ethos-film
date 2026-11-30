@@ -1,14 +1,14 @@
 {
   "repository": "https://github.com/HengYangDS/ethos",
-  "commit": "ea72a93bbf05a2e2ac9da11daf8804857fb3971a",
+  "commit": "cdb51d469930a57771d9729713b7ec979938ce50",
   "members": [
     {
       "path": "README.md",
-      "sha256": "818ae3979859052397f7a9d6a364301cafe881066790a28f92a71ca744e4043d"
+      "sha256": "b419d95e209fa34a0ba4f17419c7f0e1d2ceaa7183001bfab7203c1409367422"
     },
     {
       "path": "docs/governance/product-design-contract.md",
-      "sha256": "67d20e225acaf8b743fe4d66ace58c9bd7d04b1499fc628502af59a4f28ed3ae"
+      "sha256": "88c9c789db11f0f84e171849b83cc1f4eb991e781c47eebf90b98cd408c73e3c"
     },
     {
       "path": "docs/concepts/kernel-model.md",
@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/reference/glossary.md",
-      "sha256": "1aeab7b672fdda9260b493a002168d36afb5645baa0a38a6d56dc5ad38ee0170"
+      "sha256": "ab388700f32fa58fac4b91912df598a0d38931d6d52fe8cf5cb62306a533c975"
     },
     {
       "path": "docs/architecture/transition-plan.md",
@@ -24,31 +24,31 @@
     },
     {
       "path": "docs/architecture/runner-and-mutation.md",
-      "sha256": "ef37ee14c6912e780985282a78f9c974eb5c0565e0adde4b6aedd44472a83442"
+      "sha256": "52801d1d0b9fa60565408d51c9daef879bb572b6d1594a0213f27ef5657e903e"
     },
     {
       "path": "docs/decisions/dr-0006-proof-trust-boundary.md",
-      "sha256": "912fcad278f15f946bbf966e9c28cd8c62a02a3c392d8c619572f309bc1762c7"
+      "sha256": "894f17b6fb3f6195531d861da4ef5909f6d682795547725f921310b627ae0a5d"
     },
     {
       "path": "docs/decisions/dr-0010-source-budget-non-compensation.md",
-      "sha256": "78224be845800611072a5e44a664e2c602d02a9793ec5ab52d90bd026e101db6"
+      "sha256": "9dcd7ab312c9412d9890071491f6d8cc8a630fbcf317d2acf03de82c46bbee08"
     },
     {
       "path": "docs/decisions/dr-0014-comparative-correction.md",
-      "sha256": "5d4a42041842884ec0c4661eafd5f831aaabad09adcbd78924f3afbfb6190948"
+      "sha256": "53034f493e1a97f9e3ccffb169104c8a60bf8fe16cb617c5fbc643f3e2903e6f"
     },
     {
       "path": "docs/decisions/dr-0016-change-closure-scope.md",
-      "sha256": "cf33d0369d215e72900675926cf959ad5c3a8006a131ee4e7e1d5ed25bbaeb5a"
+      "sha256": "0cbf0c8b3028da8882f898a56de54ce3ae56cc975a54047f64161ce717f43754"
     },
     {
       "path": "docs/decisions/dr-0017-one-obligation-one-owner.md",
-      "sha256": "862f93ca4516af32d483f215048c11025a56650bb23d65c833f98a42c16a5f70"
+      "sha256": "5047f0bd9d9f5fdcf3345e3c73e3f807a8c7392c40037f956d9b98fa8843a98a"
     },
     {
       "path": "docs/reference/command-plane.md",
-      "sha256": "fec31e4d82638387b5f5672f0364643af6a62aa9ac998bba85307c1bae287e0e"
+      "sha256": "3f2114a51c71177fe9278e2ab95bce74e9dfea2c0d3d4fa1c28c4fcb865759e6"
     },
     {
       "path": "docs/research/modern-engineering-foundations.md",
@@ -56,7 +56,7 @@
     },
     {
       "path": "docs/reference/brand-kit.md",
-      "sha256": "e0369584383aff08641ac2b088473db612836f9fadd04bad6e55eabc9aa311df"
+      "sha256": "a346968905df5d6ab6d9ef605c2345e690a19f30215d68ff65cf47e5ee66e248"
     },
     {
       "path": "rules/agents.md",
@@ -64,11 +64,11 @@
     },
     {
       "path": "docs/governance/evolution-campaign.md",
-      "sha256": "f9edeaa443facc69e10e8827fcbd3e13174e41d539041b13b82e19cb04bb17f4"
+      "sha256": "ca77c938b7039fe6d0d558341cec239ae13127fc055b3c366b3cf318493284d3"
     },
     {
       "path": "docs/plans/terminal-governance-product-design.md",
-      "sha256": "ef94d0e5ccddb8b2e439e75ef3f8883693d6f9dda9b855f7196cc4e1efabe9da"
+      "sha256": "365351caf583ace358a055af9d1ecc52b47b90d01bd60182dd62ec201d4c270a"
     }
   ]
 }

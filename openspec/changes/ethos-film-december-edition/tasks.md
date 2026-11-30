@@ -140,19 +140,25 @@ what it waits on. No approved word changes without the owner's word on the exact
       `filmkit check --read-only` passes the entry page. The root alone changed: the links already
       stood in their own `lang`, Chinese then English, each with its own runtime's placeholder;
       the check names no fault of the page, and its declaration question none at all.
-- [ ] 3.5 Move `content/source-manifest.json` to the commit of the tag task 1.1 names
+- [x] 3.5 Move `content/source-manifest.json` to the commit of the tag task 1.1 names
       (`cdb51d469930a57771d9729713b7ec979938ce50` for `v0.2.0-beta.12`), keeping its 17 members and
       renewing each member's SHA-256 at that commit. Done when `filmkit check --read-only`, after
       `filmkit supply` has fetched ETHOS at that commit, passes its source question and its verdict
       states that commit, 17 documents and the number of `source_sections` headings both scripts
-      name, refusing none; waits on
-      task 2.6, whose release carries that fetch and that check (design decision 3).
-- [ ] 3.6 Replace the `work-lane` concept's quotation by the first sentence of the glossary's Work
+      name, refusing none; waits on task 2.6, whose release carries that fetch and that check
+      (design decision 3). The manifest names that commit, its 17 members kept and 13 of their
+      digests renewed; after `filmkit supply --source-only` fetched ETHOS at that commit,
+      `filmkit check --read-only` passes and states that commit, 17 documents and 41 section names,
+      refusing none (`build/evidence/next-edition/2026-11-30-source-beta-12/`).
+- [x] 3.6 Replace the `work-lane` concept's quotation by the first sentence of the glossary's Work
       Lane entry at the pinned commit and restate its essence by that definition, keeping both
       renderings. Done when the same check, on the same fetched source, passes its concept question
       and its verdict counts as many quotations as `content/concepts.toml` holds, refusing none, and
-      no word of
-      either edition's narration, captions or picture changes; waits on task 2.6.
+      no word of either edition's narration, captions or picture changes; waits on task 2.6. The
+      quotation is the entry's first sentence and the essence restates that definition
+      (`content/concepts.toml`); on the same fetched source the check passes its concept question
+      with 23 quotations, as many as that file holds, refusing none, and the commit changes no file
+      but the manifest, the concept contract and this list.
 
 ## 4. Build, gates, tests and guides
 

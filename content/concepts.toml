@@ -97,8 +97,8 @@ en = { rendering = "separate planes of evidence" }
 [[concept]]
 id = "work-lane"
 term = "Work Lane"
-essence = "An isolated, held place for one change."
-source = { path = "docs/reference/glossary.md", quote = "An isolated lane for tracked mutation." }
+essence = "A branch bound to its own worktree and held through one Lease."
+source = { path = "docs/reference/glossary.md", quote = "A branch under the configured work prefix, bound to its own linked worktree and held through one Lease, in which tracked files are changed." }
 zh = { rendering = "工作通道", forms = ["通道"] }
 en = { rendering = "Work Lane" }
 
