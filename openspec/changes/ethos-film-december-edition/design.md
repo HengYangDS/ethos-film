@@ -405,7 +405,9 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
 ## Risks / Trade-offs
 
 - [An approved thought does not narrate cleanly: a late onset, a unit that differs by reading] → a
-  retake by the engine's audition first; a wording only on the owner's word for the exact text.
+  retake by the engine's convergence or audition first; where the recognizer alone hears other
+  words in every candidate, the owner's hearing of one take (`[[narration.heard]]`, line `units`);
+  a wording only on the owner's word for the exact text.
 - [The runtime estimates rest on first trial takes] → the assembly derives the runtime, and only the
   engine writes it, from the built film; the synopses and player summaries name no figure (D-89).
 - [The owner's answers (rejected pattern 4, both narrations) arrive late] →
@@ -443,8 +445,9 @@ tag, which its clean-clone rebuild has proven.
 
 ## Open Questions
 
-- The runtimes are estimates: 23 Chinese and 24 English thoughts were not final in the trial that
-  measured them, and no whole edition of this film has been narrated on the pinned engine.
+- The English runtime is an estimate until its narration settles and the assembly counts it; the
+  Chinese narration, settled whole on the pinned engine, counts 866 s, which a retake in task 7.3
+  can still change.
 - Whether every segment of this film's English edition reaches 18.0 dB on take 03.1 is not measured;
   a trial of twelve thoughts of the DDWG films on that reference read every one at 18.0 dB or more.
 - Whether ETHOS's S14 and S22 change the contract before the edition is released.
