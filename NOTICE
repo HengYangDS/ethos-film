@@ -9,14 +9,13 @@ Every tracked file is code unless it is named below.
 The films' content is licensed under the Creative Commons Attribution 4.0 International
 License (SPDX-License-Identifier: CC-BY-4.0); see LICENSES/CC-BY-4.0.txt. It comprises:
 
-- the scripts, narration texts, casts and pronunciation contract:
-  content/film-script.json, content/narration.md, content/voice-reference.json,
-  content/voice-performance.json, content/en/film-script.json, content/en/narration.md
-  and content/en/voice-reference.json;
-- the narrator's reference recordings in assets/audio/;
+- each edition's script, cast and pronunciation:
+  content/zh/film-script.json, content/zh/voice-reference.json,
+  content/zh/pronunciation.json, content/en/film-script.json,
+  content/en/voice-reference.json and content/en/pronunciation.json;
+- the narrator's identity and reference recordings in assets/audio/;
 - the covers in assets/cover/, which the composition paints;
-- the films, captions, transcripts, chapters and covers that the build makes from them
-  and that the releases publish.
+- the films, captions, transcripts, chapters and covers that the build makes from them.
 
 Attribute the content as "ETHOS introduction films by Yang HENG, licensed under
 CC BY 4.0", with a link to https://github.com/HengYangDS/ethos-film.
@@ -28,7 +27,7 @@ Copyright 2017 IBM Corp., with Reserved Font Name "Plex", unmodified
 subset to the characters the films draw with its copyright notice kept in each file
 (assets/fonts/noto-sans-cjk-ofl.txt).
 
-THIRD-PARTY SOFTWARE AND MODELS
+THIRD-PARTY SOFTWARE, MODELS AND DATA
 
 The repository includes no third-party code. The build installs the following under
 their own licenses, which the licenses above do not cover:
@@ -47,14 +46,19 @@ their own licenses, which the licenses above do not cover:
 - esbuild 0.28.2, from npm, under the MIT License, which bundles the composition's
   modules under picture/film/ into picture/film.js;
 - Prettier 3.10.1, from npm, under the MIT License, for the Markdown format check;
-- Chrome Headless Shell 158.0.8127.88, which the supply task installs, under the
+- Chrome Headless Shell 158.0.8127.88, which filmkit supply installs, under the
   licenses of Chromium and its components;
 - mlx-audio 0.6.8 and MLX 0.32.5 under the MIT License, with the other Python packages
   that uv.lock pins, each under its own license;
-- the speech models that the supply task downloads, each under the Apache License 2.0:
+- the speech models that filmkit supply downloads, each under the Apache License 2.0:
   mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16 at revision a6eb4f68,
   mlx-community/Qwen3-ASR-0.6B-bf16 at revision eae2b51f and
   mlx-community/Qwen3-ForcedAligner-0.6B-bf16 at revision 53c8c0e4;
+- what filmkit supply also places for the build: the documents of ETHOS, from
+  https://github.com/HengYangDS/ethos at the commit that content/source-manifest.json
+  pins, under the MIT License; CMUdict at commit 74790861, under the license named
+  below; and the whole fonts of Noto Sans CJK SC 2.004, from which filmkit subset cuts
+  the subsets in assets/fonts/, under the SIL Open Font License 1.1;
 - FFmpeg, ExifTool and rsync, host tools that Homebrew installs and the build runs as
   separate programs.
 
@@ -75,7 +79,8 @@ in that voice, in the steps that the edition's cast lists:
   reference of the released films, which was spoken in the identity recording's voice
   and whose request was not kept (content/en/voice-reference.json).
 
-The pronunciation contract records, as listening targets, English stress from CMUdict at
-commit 74790861, Copyright (C) 1993-2015 Carnegie Mellon University, under its
+The editions' pronunciations, content/zh/pronunciation.json and
+content/en/pronunciation.json, record, as listening targets, English stress from CMUdict
+at commit 74790861, Copyright (C) 1993-2015 Carnegie Mellon University, under its
 BSD-style license, Chinese readings from the macOS dictionaries, and the spoken forms
 that the previous ETHOS introduction film adopted for the same narrator.

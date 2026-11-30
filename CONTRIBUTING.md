@@ -13,13 +13,13 @@ This guide is for maintainers who change, rebuild or release the films. Watching
 
 ## What the repository owns
 
-The repository holds the two introduction films' sources: the scripts, casts, narration texts, the picture composition and the assets; the engine renders each edition's player from the declaration. The engine is the [filmkit](https://github.com/HengYangDS/filmkit) release that `pyproject.toml` and `uv.lock` pin. Never patch the installed engine or copy it here: an engine change goes through filmkit's own Change and release, and then a lock update here.
+The repository holds the two introduction films' sources: the scripts, casts, pronunciations, the picture composition and the assets; the engine renders each edition's player from the declaration. The engine is the [filmkit](https://github.com/HengYangDS/filmkit) release that `pyproject.toml` and `uv.lock` pin. Never patch the installed engine or copy it here: an engine change goes through filmkit's own Change and release, and then a lock update here.
 
-The scripts, casts and composition are the reviewed films. Each edition is exactly 900 seconds of native 60 fps 2D picture with the selected narrator, small single-line captions and no music, and natural phrase tails and thought-group pauses are kept; a runtime is never reached by deleting necessary punctuation or forcing a uniform pace. The films explain ETHOS as the documents that [`content/source-manifest.json`](content/source-manifest.json) pins state it, and describe planned capabilities as design.
+The scripts, casts and composition are the reviewed films. Each edition is native 60 fps 2D picture with the selected narrator, small single-line captions and no music, and lasts as long as its narration, rounded up to a whole second; natural phrase tails and thought-group pauses are kept, and a runtime is never reached by deleting necessary punctuation or forcing a uniform pace. The films explain ETHOS as the documents that [`content/source-manifest.json`](content/source-manifest.json) pins state it, and describe planned capabilities as design.
 
 ## Prepare the tools
 
-The films build on an Apple-silicon Mac. [Mise](https://mise.jdx.dev) installs the locked Node, CPython, uv and ETHOS that the [project configuration](.config/mise/config.toml) and its [lock](.config/mise/mise.lock) declare, and Homebrew supplies Mise itself, FFmpeg with VideoToolbox, ExifTool and rsync 3:
+The films build on an Apple-silicon Mac. [Mise](https://mise.jdx.dev) installs the locked Node, CPython, uv, Vale and ETHOS that the [project configuration](.config/mise/config.toml) and its [lock](.config/mise/mise.lock) declare, and Homebrew supplies Mise itself, FFmpeg with libx264, ExifTool and rsync 3:
 
 ```bash
 brew install mise ffmpeg exiftool rsync
@@ -27,7 +27,13 @@ mise install --locked
 mise run bootstrap
 ```
 
-`bootstrap` prepares the frozen Python environment and the locked npm packages. Run ETHOS through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation.
+`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.12 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins:
+
+```bash
+uv run --python 3.12 --frozen --offline filmkit supply --source-only
+```
+
+It places the pinned source alone, which `filmkit check` and the proof's gate `film-sources` read; run it again whenever the manifest's pin moves. Without it, `filmkit check` refuses and names `filmkit supply`.
 
 ## Change the films
 
@@ -39,7 +45,7 @@ Every change is an OpenSpec Change, worked in its own ETHOS Work Lane:
 4. Adopt the complete bilingual text of a script change before any narration, qualify the new recordings before the picture follows them, and rebuild, review and accept the films before release. A change to a script, cast or the composition reopens the independent review; a rebuild inherits the published films' review only by meeting the reproduction standard in [`openspec/specs/film-reproduction`](openspec/specs/film-reproduction).
 5. When the tasks are done, archive the Change, prove the archived head once, then land it and close out as `ethos status` directs.
 
-The picture's source is the modules under `picture/film/`; `npm run compose` bundles them into `picture/film.js`, which the engine reads. Edit the modules, never the bundle. Generated output belongs under the ignored `build/`; the tracked tree holds sources only, and the films are published as release assets.
+The narration and the texts a viewer reads outside it, the titles, synopses and player summaries among them, change through `filmkit edit`, from an edits file or from the sheets the author approved, and `filmkit subset` then cuts the Chinese font subsets again to the characters the film draws. The picture's source is the modules under `picture/film/`; `npm run compose` bundles them into `picture/film.js`, which the engine reads. Edit the modules, never the bundle. Generated output belongs under the ignored `build/`; the tracked tree holds sources only, and the release pages carry the films as the README's [The films](README.md#the-films) states.
 
 ## Verify a change
 
@@ -47,31 +53,27 @@ The picture's source is the modules under `picture/film/`; `npm run compose` bun
 mise run check
 ```
 
-The check confirms that the locks are current, runs the picture and Python suites and checks the Markdown format without writing; `mise run fix` applies the Markdown formatter. A committed head must then pass the full proof, which runs every gate the repository declares in [`system/gates.toml`](system/gates.toml), the film's own checks included:
+The check confirms that the locks are current, runs the picture and Python suites and checks the Markdown format without writing; `mise run fix` applies the Markdown formatter. `filmkit check --read-only` asks every question of the film's sources, the pinned source that `filmkit supply` placed among them, and writes no file; the proof's gate `film-sources` runs it. A committed head must then pass the full proof, which runs every gate the repository declares in [`system/gates.toml`](system/gates.toml), the film's own checks included:
 
 ```bash
 ethos prove --host --execute --full --json
 ```
 
-GitHub Actions and GitLab CI run the same portable proof.
+GitHub Actions and GitLab CI run the same portable proof, each after `filmkit supply --source-only` has placed the pinned source alone.
 
 ## Rebuild the films
 
-`film:supply` is the only step that reaches the network; `film:build` then narrates, assembles, renders, packages and verifies both editions offline, writing only below `build/`:
+Rebuild both editions as the README's [Rebuilding the films](README.md#rebuilding-the-films) sets out: `filmkit supply` is the only step that reaches the network; `filmkit check`, `filmkit narrate --edition all` and `filmkit build all` then check the sources, narrate both editions and assemble, draw and package them offline, writing only below `build/`, each heavy command through `ethos host run`, which runs it once the host admits it; and `filmkit verify --technical-only` verifies the films.
+
+`filmkit review prepare` prepares a review round, and `filmkit review record` records its reviews. `filmkit deliver` then fills the film's delivery folder with the reviewed editions, once the records, the films and the reviews verify: `ethos-introduction-film` below the root that `FILMKIT_DELIVERY_ROOT` names, else below your videos folder (`~/Movies` on macOS), unless `--to` names another folder. It reads every delivered file back.
+
+`filmkit release` stages a release's assets in `build/artifacts/release/`, its one full set. With them there, the host gates verify the films and compare a rebuild with the release under the reproduction standard:
 
 ```bash
-mise run film:supply
-mise run film:build
-```
-
-With the published release assets in `build/artifacts/release/`, as the README describes, compare the rebuild under the reproduction standard, then verify the films and their reproduction with the host gates:
-
-```bash
-mise run film:compare
 ethos prove --host --gate film-media --gate film-reproduction --execute
 ```
 
-A reviewed edition is delivered to its Documents folder with `mise run film:deliver`, which reads every delivered file back.
+A release is rebuilt from its tag in a clean clone and compared with those assets by `filmkit verify --release <assets> --clean-clone --report <file>`, as the README's [Rebuilding a release](README.md#rebuilding-a-release) describes; the report goes on the release's page beside its record.
 
 ## Commit
 
@@ -79,8 +81,8 @@ Sign every commit with your own SSH key; ETHOS's hooks check each commit's signa
 
 ## Release
 
-`VERSION` holds the version, and `CHANGELOG.md` follows Keep a Changelog: record each change under `Unreleased` as it lands, and date its heading only when the release is cut. [`content/release.json`](content/release.json) records every published asset and the sources each film was made from. A release is a signed `v*` tag that `ethos land --release` cuts from the accepted head, and `ethos publish` sends the branches and the tag to each peer that [`.ethos/release.toml`](.ethos/release.toml) declares, GitHub and GitLab. A release that changes the films publishes them as GitHub release assets with their captions, transcripts, covers, review records and `SHA256SUMS`, and the GitLab release points to those assets; one that changes only how they are built publishes none and names the release whose films it rebuilds.
+`VERSION` holds the version, and `CHANGELOG.md` follows Keep a Changelog: record each change under `Unreleased` as it lands, and date its heading only when the release is cut. `filmkit release` records the delivered build's release in [`content/release.json`](content/release.json), every asset and the sources that the declaration's `[release] sources` lists, and stages its assets. A release is a signed `v*` tag that `ethos land --release` cuts from the accepted head, and `ethos publish` sends the branches and the tag to each peer that [`.ethos/release.toml`](.ethos/release.toml) declares, GitHub and GitLab. Each release's page on both forges carries what the README's [The films](README.md#the-films) states; until ETHOS publishes release pages itself, filmkit's maintainer uploads each page's assets. A release that changes only how the films are built publishes no film and names the release whose films it rebuilds.
 
 ## License
 
-Code contributions are licensed under the [MIT License](LICENSE), and contributions to the films' content under [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt). [NOTICE](NOTICE) names the content's paths, the fonts and the software and models a build installs.
+Code contributions are licensed under the [MIT License](LICENSE), and contributions to the films' content under [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt). [NOTICE](NOTICE) names the content's paths, the fonts and the software, models and data a build installs.

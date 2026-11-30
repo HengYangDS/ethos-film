@@ -193,13 +193,14 @@ what it waits on. No approved word changes without the owner's word on the exact
       `system/gates.toml` names no `narration-mirrors`. `mise run check` passes at `52a50a0`: 26 of
       26 Node tests, 11 Python tests, Prettier and the dependency check; `system/gates.toml` names
       no `narration-mirrors`.
-- [ ] 4.5 Bring `README.md`, `CONTRIBUTING.md` and `NOTICE` to the edition: the runtime that follows
+- [x] 4.5 Bring `README.md`, `CONTRIBUTING.md` and `NOTICE` to the edition: the runtime that follows
       the narration, FFmpeg with libx264, the verbs, the delivery folder, the native canvas, the
       release pages of design decision 11 in place of the sentence that all four films of each
-      edition are published, and the paths task 3.1 moved. Done when
-      `npm run format:markdown:check` passes and
+      edition are published, and the paths task 3.1 moved. Done when `npm run format:markdown:check`
+      passes and
       `git grep -n -E "900 seconds|VideoToolbox|Documents folder|film:[a-z]|software rasterizer|All four films" -- README.md CONTRIBUTING.md NOTICE`
-      prints nothing.
+      prints nothing. With the three files brought to the edition, Prettier reports every matched
+      file in its style and the `git grep` prints no line.
 - [ ] 4.6 Name the three provider gates by their catalog IDs where that changes no gate's verdict
       (design decision 14). Done when each of the three gives the same verdict on the lane's head
       under its catalog ID as under its legacy name, each run by
