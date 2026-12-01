@@ -431,8 +431,9 @@ what it waits on. No approved word changes without the owner's word on the exact
       each designed pause and gap: every paragraph gap within its range, every opening and chapter
       gap its declared pause lengthened only by rounding, every statement pause within the thought
       range but those of the closing segment 09, which the coda pause lengthens (Chinese about
-      1.95 s; English 09.3's join 3.26 s, the coda's 1.9 s heard as quiet, plus 1.27 s of its
-      native quiet not heard as quiet and the boundary margin), and every take at its native tempo
+      1.95 s; English 3.26 s between 09.3 and 09.4, the coda's 1.9 s heard as quiet, plus 1.27 s
+      of that join's native quiet not heard as quiet and the boundary margin), and every take at its
+      native tempo
       (`build/evidence/next-edition/2026-12-01-sound-gate/`).
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
       each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
