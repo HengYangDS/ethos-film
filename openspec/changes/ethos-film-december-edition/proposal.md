@@ -25,7 +25,7 @@ maintainer's record of the owner's words.
   guide still require exactly 900 seconds; first trial takes measured about 864 s in Chinese and
   883 s in English.
 - **filmkit's latest release when the lane opens, 0.37.1 or later, then the releases that carry the
-  commands the lane waits on (0.40.0, then the one planned as 0.41.0).** A film at 0.22.3 takes what
+  commands the lane waits on (0.40.0, then 0.41.0).** A film at 0.22.3 takes what
   each release since 0.23.0 asks: among it the native canvas, the verbs, the places each edition's
   files stand, the register check, the derived runtime, the still scan of each packaged film and the
   balance measured on content. The design lists every release with what it asks of this film.

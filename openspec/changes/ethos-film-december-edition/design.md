@@ -48,7 +48,7 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    manifest moves. Applies to: tasks 1.1, 1.2, 3.5 and 3.6 alone.
 2. **The film adopts filmkit's latest release when the lane opens, 0.37.1 or later, taking what each
    release since 0.23.0 asks, and later the releases that carry the commands of decision 3.** Rests
-   on: each release's Changelog section, read whole from 0.23.0 to 0.40.0; 0.34.0 states the list
+   on: each release's Changelog section, read whole from 0.23.0 to 0.41.0; 0.34.0 states the list
    for a film at 0.22.3 once. The lane pinned 0.38.0 (`813c056`), the latest release when it opened
    (task 2.1), and then 0.39.0 (`b0e9eb9`, released on 30 November 2026) in its place: since 0.34.0
    the engine had asked for the release record at the film's root, where ETHOS's repository paradigm
@@ -58,9 +58,9 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    30 November 2026 (task 2.1.1). Task 2.6 adds the notes of each release up to the one it pins: it
    pins 0.40.0 (`fd7388b`, released on 30 November 2026), which carries the first seven rows of
    decision 3's table and whose record of what it was released on is 0.39.0's unchanged, so no other
-   pin moves. Task 2.8 pins the release that carries the last row of decision 3's table (planned as
-   0.41.0), and adds its row, with those of each release since 0.40.0, to the table below once it is
-   released.
+   pin moves. Task 2.8 pins 0.41.0 (`792be19`, released on 1 December 2026), the one release since
+   0.40.0, which carries the last row of decision 3's table and whose record of what it was released
+   on is 0.40.0's unchanged, so no other pin moves; its row names what it asks.
 
    | Release | What it asks of this film                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Here                                                                                        |
    | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -88,6 +88,7 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    | 0.38.0  | the film's packages at its record (below); `gate_row_gaps` withdrawn for `row = 1.5` in `[picture.spacing]`; label spacing read at rest by declared floors, each pair under one answered by a paint group, a recomposition or an exception; one rule for a run's length, which may change picture verdicts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 2.1, 2.2; 3.3; 8.1, 9.2                                                                     |
    | 0.39.0  | `filmkit edit --successors` writing `embedded_names` for `embedded_english_targets`, the kind `name` for `english-name` and `delivery_folder` for `documents_folder`; `typeset(text, code)` given the edition's code in `tests/picture/test_fonts.py`; the release record kept at `content/release.json`, 0.34.0's move to the root skipped; `filmkit check` reading the source at the manifest's pin, fetched by `filmkit supply` or its `--source-only` step, which the hosted runs take before the proof once the proof sets hold `film-sources`; Vale 3.29.0, Chrome Headless Shell 158.0.8127.88 by `filmkit supply`, the npm packages at its record and no constraint at 0.38.0's record; `filmkit edit --sheets`, its kinds `text` and `captions`, and the caption lines and readings an edit carries; `filmkit subset` for the subsets declared in `[[picture.subsets]]`; no take carried across the renames, since every take is narrated anew | 3.2; 4.4; 3.1, 4.4, 4.5; 2.7, 3.5, 3.6, 4.3; 2.1, 2.3, 2.5; 6.1, 6.3 to 6.6; 6.8; none: 7.2 |
    | 0.40.0  | `filmkit check` asking `references`: each edition's reference recording held to its cast's `reference_sha256` and each cast's derivation to the chain from the identity recording, refused until each cast states it, which `filmkit edit`'s kind `reference` binds from a voice's record; each normalization's `source` found as a target's is, `measured-misreading` in the Chinese pronunciation; each heteronym occurrence held at check to the part of speech its edition's readings record, and a key at an occurrence that another target reads refused, the English `leads` at `04:1941`; a single thought judged for clarity only where the film declares a line, which this film does not; `filmkit verify --release DIR` with `--clean-clone` and `--report`, and the engine's rebuild guide; the engine's release proved once on its archived head                                                                                          | 7.1, 7.4; none: done (`8c033b5`); 6.5; 9.3; the workflow follow-up; none                    |
+   | 0.41.0  | `filmkit supply source` for the withdrawn `--source-only` in the supply checks, both projected CI files, `system/gates.toml` and the guides; `filmkit check` asking `captions`, each English caption term said by the narration, and `written`, each source the engine writes in its form, the format policy's readings increment widened to the film layout's `engine-written-sources`, the release record added, validated by `film-sources`; `filmkit narrate` judging each English take by its cues' reading rate, `rate`, and captions taking their lines and times by the reading rate, the enumeration mark and the two-frame gap, authored lines kept; each term reference's take heard by a hearing that names `reference`, and held to its edition's other occurrences; `check-picture` judging each line and part of a name, `[picture.sync]` and `[picture.lit]` where a stage needs them; its fixes, which change no film file             | 2.8; 2.8; 7.3, 9.2; 7.4, 7.3; 8.1; none                                                     |
 
    The film's packages follow the pinned release's record of what it was released on
    (`src/filmkit/released.json` at the pinned tag), to which `filmkit check` holds the film's npm
@@ -152,8 +153,9 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    readings it moves and `filmkit subset`, and the sixth and seventh rows touch nothing those tasks
    read, so the engine's maintainer decided on 30 November 2026 that the approved texts enter before
    0.40.0's release, and task 2.6 then re-pins to 0.40.0 and runs `filmkit check --read-only` again.
-   The last row is the engine's draft Change `refuse-a-take-whose-captions-read-too-fast`, planned
-   for 0.41.0; task 2.8 pins the release that carries it, and task 7.3 waits on task 2.8.
+   0.41.0, released on 1 December 2026, carries the last row by the Change
+   `refuse-a-take-whose-captions-read-too-fast` (its Changelog); task 2.8 pins it, and task 7.3
+   waits on task 2.8.
 
    The one declared exception is the release-asset upload. D-8 gives the forges' release pages to
    ETHOS, whose page publishing, its R-12, has no version or date: G-1's record places it after
@@ -451,11 +453,10 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
   English sound gate waits on that one answer, and every task that does not wait on the English
   sound gate goes on.
 - [filmkit moves to Python 3.14 while this lane is open: its Change follows ETHOS 0.2.0-beta.13,
-  planned for 5 December 2026 (C-13), after 0.40.0, which task 2.6 pins and which runs on Python
-  3.12, as the film does; the release task 2.8 pins is planned on Python 3.12 too] → the film's 3.14
-  timing goes to the owner with filmkit's 3.14 result before 6 December 2026; the film's supply
-  moves to Python 3.14 in a Change of its own, not in this lane, and if the release task 2.8 pins
-  runs only on Python 3.14, task 2.8 waits on that Change.
+  planned for 5 December 2026 (C-13), after 0.41.0, which task 2.8 pins and which runs on Python
+  3.12, as the film does] → the film's 3.14 timing goes to the owner with filmkit's 3.14 result
+  before 6 December 2026; the film's supply moves to Python 3.14 in a Change of its own, not in this
+  lane.
 - [ETHOS's page publishing, its R-12, comes after ETHOS 0.2.0 and not before 2 January 2027 (G-1's
   record)] → the kit's release-asset upload publishes 2.1.0's pages, decision 3's one declared
   exception, owned by filmkit's maintainer and removed when R-12 is released.

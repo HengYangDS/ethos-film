@@ -3,7 +3,7 @@ id = "ethos-film-gate-registry"
 source_refs = ["system/gates.toml"]
 
 # The proof sets hold the portable gates that hosted CI also runs, the film's source check among
-# them, after each job supplies the film's pinned source (`filmkit supply --source-only`). The
+# them, after each job supplies the film's pinned source (`filmkit supply source`). The
 # gates film-media and film-reproduction need the supplied models, a rebuild and the published
 # release; they run locally as a host observation through
 # `ethos prove --host --gate film-media --gate film-reproduction --execute`.

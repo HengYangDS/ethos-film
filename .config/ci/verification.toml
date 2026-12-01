@@ -9,8 +9,8 @@ mise_version = "2026.11.14"
 # After the bootstrap, each hosted job places the source that the film's manifest pins, the source
 # alone and no model, where `filmkit check` reads it.
 [supply.checks]
-github = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply --source-only"]
-gitlab = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply --source-only"]
+github = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source"]
+gitlab = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source"]
 
 [github]
 runners = ["macos-latest"]

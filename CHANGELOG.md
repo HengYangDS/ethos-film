@@ -7,11 +7,11 @@ All notable changes to the ETHOS introduction films and their build are recorded
 ### Added
 
 - Vale 3.29.0 in the Mise supply, which applies filmkit's register check: the version that filmkit
-  0.40.0's record of what it was released on states, and the only one its register check runs.
+  0.41.0's record of what it was released on states, and the only one its register check runs.
 
 ### Changed
 
-- Each edition's files stand where filmkit 0.40.0 derives them: the Chinese script and cast in
+- Each edition's files stand where filmkit 0.41.0 derives them: the Chinese script and cast in
   content/zh/, each reference recording at assets/audio/<code>/narration-reference.wav, the
   identity recording at assets/audio/narrator-identity.wav and each cover at
   assets/cover/ethos-cover-<code>.png; the release record stays at content/release.json. The
@@ -57,22 +57,22 @@ All notable changes to the ETHOS introduction films and their build are recorded
   stands in a dimension of its level, and none asks plain spoken words. Language quality asks
   formal standard written language where it asked plain spoken language, and the deliverable's
   craft a runtime that follows the narration, in whole seconds.
-- The film declares the npm packages that filmkit 0.40.0 runs, which draw its pictures on a native
+- The film declares the npm packages that filmkit 0.41.0 runs, which draw its pictures on a native
   canvas: @napi-rs/canvas 1.2.1, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0. The picture
   template loses the timeline library's script and timeline and the clip attributes, states the
   runtime once, on the film element, and names no language at its root, which staging gives each
   edition.
-- The repository pins filmkit 0.40.0, the engine's latest release, instead of 0.22.3, and with it
+- The repository pins filmkit 0.41.0, the engine's latest release, instead of 0.22.3, and with it
   mlx-audio 0.6.8, MLX 0.32.5 and numpy 2.5.5; every package of the engine's Python runtime stands
-  at the version of 0.40.0's record of what it was released on. The checks' browser is Chrome
+  at the version of 0.41.0's record of what it was released on. The checks' browser is Chrome
   Headless Shell 158.0.8127.88, which the engine's supply installs.
 - The gates film-media and film-reproduction call filmkit verify --technical-only and filmkit
   verify --release, where they called the engine's module commands that filmkit 0.34.0 retired,
   and the gate film-sources asks every question of filmkit check --read-only; it joins the proof
   sets by task 4.3 of the edition's Change.
-- The hosted jobs of both forges run filmkit supply --source-only after the bootstrap and before
-  the proof: it places the source that the film's manifest pins, the source alone and no model,
-  where filmkit check reads it. ETHOS compiles both CI files from .config/ci/ as before.
+- The hosted jobs of both forges run filmkit supply source after the bootstrap and before the
+  proof: it places the source that the film's manifest pins, the source alone and no model, where
+  filmkit check reads it. ETHOS compiles both CI files from .config/ci/ as before.
 - The supply moves to the latest stable releases that are a day old, as the owner directed on 29
   November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
   7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of

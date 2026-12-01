@@ -13,7 +13,7 @@ verify:macos:review:
   before_script:
     - mise install --locked --jobs=1
     - mise run bootstrap
-    - mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply --source-only
+    - mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source
     - mkdir -p build/evidence/ci
   rules:
     - if: $ETHOS_OFFLINE_CANDIDATE
@@ -42,7 +42,7 @@ verify:macos:protected:
   before_script:
     - mise install --locked --jobs=1
     - mise run bootstrap
-    - mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply --source-only
+    - mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source
     - mkdir -p build/evidence/ci
   rules:
     - if: $ETHOS_OFFLINE_CANDIDATE

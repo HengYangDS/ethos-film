@@ -30,7 +30,7 @@ mise run bootstrap
 `bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.12 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins:
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit supply --source-only
+uv run --python 3.12 --frozen --offline filmkit supply source
 ```
 
 It places the pinned source alone, which `filmkit check` and the proof's gate `film-sources` read; run it again whenever the manifest's pin moves. Without it, `filmkit check` refuses and names `filmkit supply`.
@@ -59,7 +59,7 @@ The check confirms that the locks are current, runs the picture and Python suite
 ethos prove --host --execute --full --json
 ```
 
-GitHub Actions and GitLab CI run the same portable proof, each after `filmkit supply --source-only` has placed the pinned source alone.
+GitHub Actions and GitLab CI run the same portable proof, each after `filmkit supply source` has placed the pinned source alone.
 
 ## Rebuild the films
 
