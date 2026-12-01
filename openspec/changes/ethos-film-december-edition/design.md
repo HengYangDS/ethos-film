@@ -318,9 +318,10 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    the engine's refusal of a caption cue echoed by a label; D-87 removes the premise, and filmkit's
    Change `let-a-caption-follow-the-speech` removes the refusal in 0.37.1, the least release the
    lane pins. A sweep of the commits that made those cuts finds 30 places whose names lost the
-   narration's words, or took others, where the drawing does not carry them; one sheet puts them to
+   narration's words, or took others, where the drawing does not carry them; one sheet put them to
    the owner with a recommendation
-   (`build/evidence/next-edition/2026-12-01-names-cut-for-captions/`). By thought and edition: cut
+   (`build/evidence/next-edition/2026-12-01-names-cut-for-captions/`), and he chose, on 1 December
+   2026, to write all 30 in full as its rows give them. By thought and edition: cut
    to pass the refusal, 03.6's conditions (both, the Chinese gaining a name for the sentence's end),
    06.2's qualifier (both) and 06.5's view (both); cut short of the narration's sense, 02.5 (both),
    04.2's request (Chinese), 06.5's change (both), 07.3's key (both), 08.3's three notes (both),
@@ -331,12 +332,14 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    09.2's first row (English) and predicate (Chinese), and 09.4's passages and boundary (Chinese);
    no longer the narration's words, 04.3's line (English), 04.4's fields (both) and 08.9's waiting
    lane (both). The moment of 04.5's summary (`p04/accounting.js`) keeps its words and its time.
-   Each place's words wait on the owner's answer to the sheet; the current words stand until it.
-   Four of the fuller English names take a wrapping exception, each with the lines the sheet gives
-   it: 02.5's name, 08.3's Change note and 09.4's origin where they do not fit one line, and 07.2's
-   two parts. The owner grants these in his answer; the lane declares under `[picture.wrapping]`
-   only those he grants and only where a frame paints them, and a further place the picture gate
-   would refuse goes to him before any exception is declared. Applies to: tasks 6.7, 8.1 to 8.3.
+   Each place draws the narration's words as the sheet's row gives them, with the stages'
+   recomposition after the owner's acceptance of both narrations (task 8.1); a place whose words do
+   not fit, or that the picture gate would refuse, keeps its current words and goes back to him as
+   its own row. Four of the fuller English names take a wrapping exception, each with the lines the
+   sheet gives it: 02.5's name, 08.3's Change note and 09.4's origin where they do not fit one line,
+   and 07.2's two parts. The owner granted these four with his answer; the lane declares them under
+   `[picture.wrapping]` only where a frame paints them, and a further place the picture gate would
+   refuse goes to him before any exception is declared. Applies to: tasks 6.7, 8.1 to 8.3.
 10. **Every review note is repaired.** Rests on: C-14 (the owner wants no blemish, every fault
     repaired in full); C-5 (a fault of the source is repaired at the source first, and the film
     follows); the review records of release 2.0.1, which hold zh-R21-01 to zh-R21-03 and EN-R21-01
