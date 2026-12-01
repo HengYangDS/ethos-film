@@ -49,6 +49,15 @@
           "seed": 107627,
           "text_sha256": "072cbfa291717fb11bb22f5a2a2cdf6850b06ff1ce012f6b9033f2cc5360f9f2",
           "spoken_sha256": "072cbfa291717fb11bb22f5a2a2cdf6850b06ff1ce012f6b9033f2cc5360f9f2"
+        },
+        "7": {
+          "seed": 147222,
+          "text_sha256": "a5ad3e7798797750a3db088aa6cef89e2c4699c06d671267023a096515af0ca6",
+          "spoken_sha256": "61373a204e3f9f0459535beb738e5095cf45d2a25f68276a04f9081e2806ac9a",
+          "run_on": {
+            "spoken_text": "The whole path is Eethos's design aim. Its own documents say plainly that the kernel alone does not prove the whole path has been delivered.",
+            "cut_sample": 557520
+          }
         }
       }
     },
@@ -63,6 +72,16 @@
           "seed": 91790,
           "text_sha256": "ef457286b75e6d7046ff97181c2897756d286b9c1a8d736bebba58e44a551b83",
           "spoken_sha256": "ef457286b75e6d7046ff97181c2897756d286b9c1a8d736bebba58e44a551b83"
+        },
+        "2": {
+          "seed": 99709,
+          "text_sha256": "fc32601c995d42e803322ee87f2e1649e633cd89b4fe564d9119d866c799cde9",
+          "spoken_sha256": "fc32601c995d42e803322ee87f2e1649e633cd89b4fe564d9119d866c799cde9"
+        },
+        "3": {
+          "seed": 115547,
+          "text_sha256": "0491dd73eb2382ec2cd82096eb420ac5f4d9bc221054be7f06687e9201a229fe",
+          "spoken_sha256": "0491dd73eb2382ec2cd82096eb420ac5f4d9bc221054be7f06687e9201a229fe"
         }
       }
     },
@@ -86,6 +105,20 @@
           "seed": 99713,
           "text_sha256": "755a804bf5cc5f44d243eba437fefff6c089b7c42e6a769669011f975dccff3b",
           "spoken_sha256": "755a804bf5cc5f44d243eba437fefff6c089b7c42e6a769669011f975dccff3b"
+        },
+        "1": {
+          "seed": 107632,
+          "text_sha256": "c913ae770072aab5e7acaa53359bf6f8e514767f78087566461c0a48f2d5ef4e",
+          "spoken_sha256": "c913ae770072aab5e7acaa53359bf6f8e514767f78087566461c0a48f2d5ef4e"
+        }
+      }
+    },
+    "09": {
+      "groups": {
+        "3": {
+          "seed": 131390,
+          "text_sha256": "35f4a5f663be4d8033bd4c9942ddfad2f7aacd039df4855fcbf3f2e5c983cc72",
+          "spoken_sha256": "35f4a5f663be4d8033bd4c9942ddfad2f7aacd039df4855fcbf3f2e5c983cc72"
         }
       }
     }
