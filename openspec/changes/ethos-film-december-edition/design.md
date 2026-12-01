@@ -415,8 +415,9 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
     `filmkit verify --release`, so the film's own test of it is deleted; the declaration as the
     one source of the film-bound sources, to which a test holds the format policy's increment
     `film-media-bound-sources`, selected by its `id`, since the policy's increment
-    `engine-written-readings` leaves each edition's readings, which are no film-bound source, to
-    the engine; and a test that `filmkit.api.release()` reads the record at `content/release.json`,
+    `engine-written-sources` leaves each edition's readings and the release record, which are no
+    film-bound sources, to the engine, as filmkit 0.41.0's film layout declares them (task 2.8);
+    and a test that `filmkit.api.release()` reads the record at `content/release.json`,
     where filmkit 0.39.0 keeps it (decision 2). Chosen by the maintainer on 30 November 2026:
     `film-reproduction` states the comparison as filmkit 0.40.0 makes it, since the engine's
     changes are filmkit's, a non-goal of this Change, and no command holds the film's earlier

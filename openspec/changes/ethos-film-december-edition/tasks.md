@@ -102,14 +102,26 @@ what it waits on. No approved word changes without the owner's word on the exact
       in GitHub's run 46389638403 and GitLab's pipeline 19627 the supply passed after
       `mise run bootstrap` and before the full proof, reporting ETHOS's source at `ea72a93` with 17
       documents (`build/evidence/next-edition/2026-11-30-hosted-supply-runs/`).
-- [ ] 2.8 Pin, as task 2.6 does, the filmkit release that carries the Change
+- [x] 2.8 Pin, as task 2.6 does, the filmkit release that carries the Change
       `refuse-a-take-whose-captions-read-too-fast` (planned as 0.41.0), the last row of design
       decision 3's table, add its notes and those of each release since 0.40.0 to design decision
       2's table with each ask's task, and run `filmkit check --read-only` again (design decision
       10). Done when `uv.lock` pins that tag's commit, the release's Changelog names the caption
       rate among the lines by which `filmkit narrate` judges a take, `mise run check:dependencies`
       passes, the check passes each question it passed on 0.40.0, and the table names every release
-      to it, each ask with its task; waits on that release.
+      to it, each ask with its task; waits on that release. `uv.lock` pins `v0.41.0` at `792be19`,
+      whose record of what it was released on is 0.40.0's, so no other pin moved; its Changelog
+      names `rate`, after `clarity`, the ninth line by which `filmkit narrate` judges a take; the
+      dependency check passes, and the table names 0.41.0, the one release since 0.40.0, each ask
+      with its task. The supply checks, both CI files as ETHOS projects them, the comments and the
+      guides name `filmkit supply source`, which places the pinned source, and
+      `ethos lane project --check` reports no drift; the format policy's increment
+      `engine-written-sources` holds each edition's readings and the release record, validated by
+      `film-sources` (design decision 17). On 0.41.0 the check passes the thirteen questions it
+      passed on 0.40.0 at `413959f`, the twelve of task 2.6's record among them, and its two new
+      ones: `captions` names none of the 45 English caption terms, the Chinese edition declaring
+      none, and `written` none of the seven sources the engine writes
+      (`build/evidence/next-edition/2026-12-01-filmkit-0.41.0/`).
 
 ## 3. Layout, declaration and sources
 

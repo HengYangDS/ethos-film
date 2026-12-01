@@ -41,9 +41,12 @@ All notable changes to the ETHOS introduction films and their build are recorded
   DDWG film in the released voice. filmkit edit bound each from the record of its voice that the
   films' maintainer wrote for both films, so each cast holds its derivation from the identity
   recording, step by step, and no retake; NOTICE names both voices.
-- The format policy leaves each edition's readings, content/en/readings.json and
-  content/zh/readings.json, to the engine, whose edit writes them as two-space JSON: no formatter
-  rewrites them, and ETHOS's source format no longer reports them as drifting.
+- The format policy leaves to the engine the sources it writes whole, as filmkit 0.41.0's film
+  layout declares them: each edition's readings, content/en/readings.json and
+  content/zh/readings.json, which its edit writes, and the release record, content/release.json,
+  which filmkit release writes, each as two-space JSON. No formatter rewrites them, ETHOS's source
+  format no longer reports the readings as drifting, and the gate film-sources holds each to the
+  engine's form through the question written of filmkit check.
 - The review prompt cites the formal register, names each edition's files through the fields that
   filmkit fills for every edition, and judges each sentence at each level by what the level asks
   and by the dimensions it holds. Its rejected pattern 4 holds the clarity floor for the whole

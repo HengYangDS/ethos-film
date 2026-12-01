@@ -32,18 +32,21 @@ validation_owner = "film-checks"
 validation_command = "ethos prove --full --execute --json"
 mutation_policy = "forbidden"
 
-# Each edition's readings, which the engine's edit writes as two-space JSON and its listening
-# plan reads as written: the engine owns their bytes, as it owns the sample film's in its own
-# repository.
+# The sources the engine writes whole, as filmkit's film layout declares them: each edition's
+# readings, which its edit writes, and the release record, which `filmkit release` writes, each as
+# two-space JSON with characters outside ASCII as themselves. The gate film-sources runs
+# `filmkit check --read-only`, whose question `written` holds each to that form. Each edition's
+# script and cast, which the engine writes too, stand in film-media-bound-sources above, the one
+# carrier that selects them.
 [[ownership]]
-id = "engine-written-readings"
+id = "engine-written-sources"
 paths = [
-  "content/en/readings.json",
-  "content/zh/readings.json",
+  "content/*/readings.json",
+  "content/release.json",
 ]
 format_owner = "immutable-carrier"
 format_command = "not-applicable:engine-written-source"
 format_check = "ethos prove --full --execute --json"
-validation_owner = "film-checks"
+validation_owner = "film-sources"
 validation_command = "ethos prove --full --execute --json"
 mutation_policy = "forbidden"
