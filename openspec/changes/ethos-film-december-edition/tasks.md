@@ -449,10 +449,10 @@ what it waits on. No approved word changes without the owner's word on the exact
       「目标和标准要改……不能为了让结果通过，就悄悄放宽。」. Done when the stage over that sentence
       changes its picture on one of its words on the narrated timeline and `filmkit build audit`
       passes the Chinese edition; the still scan of task 9.2 judges the run.
-- [ ] 8.3 Read the four places of design decision 9 on the pinned release, which lets a caption
-      follow the speech (0.37.1), and put their fuller picture words to the owner as one sheet with
-      a recommendation. Done when his answer is recorded and the words he approved are drawn, or the
-      current words stand by his answer; waits on the owner.
+- [ ] 8.3 Put the 30 places of design decision 9 to the owner as one sheet with a recommendation, on
+      the pinned release, which lets a caption follow the speech (0.37.1). Done when his answer is
+      recorded and each place draws the words he approved or keeps its current words by his answer,
+      with only the wrapping exceptions he grants declared; waits on the owner.
 - [ ] 8.4 Repair each note of design decision 10 at its cause on the new picture and sound; a note
       whose cause is the source's goes to the source's owner first (C-5). Done when design decision
       10 names each note's repair, or the source fault it was sent as; round 22's reviewers, whom

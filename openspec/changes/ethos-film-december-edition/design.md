@@ -313,12 +313,30 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    content, the detail audit, the pace limit of 450 px/s, row gaps) comes after the owner's
    acceptance of both narrations (tasks 7.4, 8.1). The Chinese still run of 2.0.1 over
    「目标和标准要改……不能为了让结果通过，就悄悄放宽。」 gets a change of picture on a word inside it (the finding of 18
-   November, `2026-11-18-still-run/`). Four scenes cut or shaped picture names only to keep clear of
-   the engine's refusal of a caption cue echoed by a label (`p03/tools.js`, `p04/accounting.js`,
-   `p06/example.js`, `p06/authority.js`); D-87 removes the premise, and filmkit's Change
-   `let-a-caption-follow-the-speech` removes the refusal in 0.37.1, the least release the lane pins.
-   The fuller words go to the owner as one sheet with a recommendation; the current words stand
-   until his answer. Applies to: tasks 6.7, 8.1 to 8.3.
+   November, `2026-11-18-still-run/`). Picture names were cut or shaped to keep clear of the
+   caption, under review round 4's rule that a label restates no clause the caption shows and under
+   the engine's refusal of a caption cue echoed by a label; D-87 removes the premise, and filmkit's
+   Change `let-a-caption-follow-the-speech` removes the refusal in 0.37.1, the least release the
+   lane pins. A sweep of the commits that made those cuts finds 30 places whose names lost the
+   narration's words, or took others, where the drawing does not carry them; one sheet puts them to
+   the owner with a recommendation
+   (`build/evidence/next-edition/2026-12-01-names-cut-for-captions/`). By thought and edition: cut
+   to pass the refusal, 03.6's conditions (both, the Chinese gaining a name for the sentence's end),
+   06.2's qualifier (both) and 06.5's view (both); cut short of the narration's sense, 02.5 (both),
+   04.2's request (Chinese), 06.5's change (both), 07.3's key (both), 08.3's three notes (both),
+   08.5's first push (both), 08.8's inference (Chinese) and remedy (both), 08.9's boundary (both)
+   and 09.4's origin and point (both); words one edition lost while the other says them, 03.6's code
+   (Chinese), 04.3's summary (Chinese), 07.1's check (English), 07.2's finder (both), 07.4's
+   qualifier and delivered rows (English), 08.4's work, 08.6's version and 08.7's clock (English),
+   09.2's first row (English) and predicate (Chinese), and 09.4's passages and boundary (Chinese);
+   no longer the narration's words, 04.3's line (English), 04.4's fields (both) and 08.9's waiting
+   lane (both). The moment of 04.5's summary (`p04/accounting.js`) keeps its words and its time.
+   Each place's words wait on the owner's answer to the sheet; the current words stand until it.
+   Four of the fuller English names take a wrapping exception, each with the lines the sheet gives
+   it: 02.5's name, 08.3's Change note and 09.4's origin where they do not fit one line, and 07.2's
+   two parts. The owner grants these in his answer; the lane declares under `[picture.wrapping]`
+   only those he grants and only where a frame paints them, and a further place the picture gate
+   would refuse goes to him before any exception is declared. Applies to: tasks 6.7, 8.1 to 8.3.
 10. **Every review note is repaired.** Rests on: C-14 (the owner wants no blemish, every fault
     repaired in full); C-5 (a fault of the source is repaired at the source first, and the film
     follows); the review records of release 2.0.1, which hold zh-R21-01 to zh-R21-03 and EN-R21-01
