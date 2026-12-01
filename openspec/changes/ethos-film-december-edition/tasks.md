@@ -400,7 +400,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       ends with no thought unsettled and none left for the ear, bound to the script and the cast
       that the lane holds at `526fb4d`, at a fitting runtime of 866 s in Chinese and 883 s in
       English; task 7.3 narrates the English edition again on the release task 2.8 pins.
-- [ ] 7.3 Assemble both soundtracks and pass the sound gate with `filmkit build sound`, answering
+- [x] 7.3 Assemble both soundtracks and pass the sound gate with `filmkit build sound`, answering
       each sentence that `check-sound` refuses for its onset by a retake, and each caption cue it
       refuses as fast by re-splitting the cue at a phrase boundary inside the rate, with the
       authored caption lines of `filmkit edit` or the engine's caption-breaking command where the
@@ -422,6 +422,18 @@ what it waits on. No approved word changes without the owner's word on the exact
       (`build/evidence/next-edition/2026-11-30-fast-cues/`). The split's first cue reads exactly
       25.0, with no margin, so a new take of 08.8 on the release task 2.8 pins can bring it above
       the rate again; the gate then refuses it like any other fast cue.
+      On 0.41.0 the sound gate passes both editions with no gated finding. The English narration
+      took 03.7, 04.2, 04.3, 08.1 and 09.3 again, bound at `df22a0e`, and its `convergence.json`
+      records the edition settled, no thought unsettled and none for the ear; the Chinese narration,
+      recorded on 0.40.0, was judged again on 0.41.0 and kept every take. Clarity: the Chinese
+      soundtrack 19.03 dB and each segment 18.83 dB or more, the English 20.06 dB and 19.54 dB or
+      more. The declaration holds no `[[captions.rate_exceptions]]`. Both assembly receipts record
+      each designed pause and gap: every paragraph gap within its range, every opening and chapter
+      gap its declared pause lengthened only by rounding, every statement pause within the thought
+      range but those of the closing segment 09, which the coda pause lengthens (Chinese about
+      1.95 s; English 09.3's join 3.26 s, the coda's 1.9 s heard as quiet, plus 1.27 s of its
+      native quiet not heard as quiet and the boundary margin), and every take at its native tempo
+      (`build/evidence/next-edition/2026-12-01-sound-gate/`).
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
       each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
       reference occurrence (task 6.5), heard correct in each edition; waits on task 7.3, whose
