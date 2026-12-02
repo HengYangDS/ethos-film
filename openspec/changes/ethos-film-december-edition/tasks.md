@@ -325,7 +325,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       check names no concept or register finding, its 17 findings being task 6.5's readings. The
       run carried the English segment 03's six lines over 03.4 and 03.7, moved 18 English readings
       and released the retakes of the changed thoughts.
-- [ ] 6.4 Read the English segment 03's caption lines that task 6.3's run carried over the changed
+- [x] 6.4 Read the English segment 03's caption lines that task 6.3's run carried over the changed
       03.4 and 03.7, the five lines of 03.7 held to D-11's row under `lines`. Done when the
       assembly's check of authored lines accepts them and the lines of 03.7 equal D-11's row; waits
       on task 6.3, its done condition on task 7.3's assembly.
