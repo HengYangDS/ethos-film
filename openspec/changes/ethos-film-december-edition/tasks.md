@@ -122,7 +122,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       ones: `captions` names none of the 45 English caption terms, the Chinese edition declaring
       none, and `written` none of the seven sources the engine writes
       (`build/evidence/next-edition/2026-12-01-filmkit-0.41.0/`).
-- [ ] 2.9 Pin, as task 2.8 does, filmkit 0.42.0, whose narration refuses a take that the voice model
+- [x] 2.9 Pin, as task 2.8 does, filmkit 0.42.0, whose narration refuses a take that the voice model
       runs on after its last word, where it makes a sound (the English 09.3 on disk, read with that
       segment's alignment); add its row to design decision 2's table with each ask's task; and adopt
       what its Changelog asks of a film: `filmkit edit --successors` removes each segment's declared
@@ -445,7 +445,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       of that join's native quiet not heard as quiet and the boundary margin), and every take at its
       native tempo
       (`build/evidence/next-edition/2026-12-01-sound-gate/`).
-  - [ ] 7.3.1 Narrate both editions with `filmkit narrate` on the release task 2.9 pins, which
+  - [x] 7.3.1 Narrate both editions with `filmkit narrate` on the release task 2.9 pins, which
         judges every take again on its decode and reads each take's own alignment for a sound
         after its last word. Done when the sound gate passes both editions, each soundtrack and
         each segment at 18.0 dB or more, each edition's `convergence.json` written after task
