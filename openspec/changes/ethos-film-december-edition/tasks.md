@@ -122,6 +122,16 @@ what it waits on. No approved word changes without the owner's word on the exact
       ones: `captions` names none of the 45 English caption terms, the Chinese edition declaring
       none, and `written` none of the seven sources the engine writes
       (`build/evidence/next-edition/2026-12-01-filmkit-0.41.0/`).
+- [ ] 2.9 Pin, as task 2.8 does, filmkit 0.42.0, whose narration refuses a take that the voice model
+      runs on after its last word, where it makes a sound (the English 09.3 on disk, read with that
+      segment's alignment); add its row to design decision 2's table with each ask's task; and adopt
+      what its Changelog asks of a film: `filmkit edit --successors` removes each segment's declared
+      `spoken_text`, which the engine derives from the text and the edition's pronunciation, and
+      each line of the review prompt that names a place below `build/evidence` names its file, the
+      places listed through `{outputs}`. Done when `uv.lock` pins that tag's commit,
+      `mise run check:dependencies` passes, `filmkit check --read-only` passes each question it
+      passed on 0.41.0 and names no declaration, and the table names 0.42.0 with each ask's task;
+      waits on that release.
 
 ## 3. Layout, declaration and sources
 
@@ -435,10 +445,16 @@ what it waits on. No approved word changes without the owner's word on the exact
       of that join's native quiet not heard as quiet and the boundary margin), and every take at its
       native tempo
       (`build/evidence/next-edition/2026-12-01-sound-gate/`).
+  - [ ] 7.3.1 Narrate both editions with `filmkit narrate` on the release task 2.9 pins, which
+        judges every take again on its decode and reads each take's own alignment for a sound
+        after its last word. Done when the sound gate passes both editions, each soundtrack and
+        each segment at 18.0 dB or more, each edition's `convergence.json` written after task
+        2.9's pin records it settled with no thought unsettled, and the English 09.3's take in
+        use has no sound after its last word by that line; waits on task 2.9.
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
       each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
       reference occurrence (task 6.5), heard correct in each edition; waits on task 7.3, whose
-      English calmer takes include 03.7, and on the owner.
+      English calmer takes include 03.7, on task 7.3.1 and on the owner.
 
 ## 8. Picture
 

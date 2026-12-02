@@ -7,11 +7,15 @@ All notable changes to the ETHOS introduction films and their build are recorded
 ### Added
 
 - Vale 3.29.0 in the Mise supply, which applies filmkit's register check: the version that filmkit
-  0.41.0's record of what it was released on states, and the only one its register check runs.
+  0.42.0's record of what it was released on states, and the only one its register check runs.
 
 ### Changed
 
-- Each edition's files stand where filmkit 0.41.0 derives them: the Chinese script and cast in
+- The scripts declare no spoken text: filmkit 0.42.0 derives each segment's spoken text from its
+  text and its edition's pronunciation, and filmkit edit --successors removed the copies the
+  scripts held, each equal to the derived text. The review prompt names each record it cites by
+  its file and lists their places through the engine's {outputs}.
+- Each edition's files stand where filmkit 0.42.0 derives them: the Chinese script and cast in
   content/zh/, each reference recording at assets/audio/<code>/narration-reference.wav, the
   identity recording at assets/audio/narrator-identity.wav and each cover at
   assets/cover/ethos-cover-<code>.png; the release record stays at content/release.json. The
@@ -41,7 +45,7 @@ All notable changes to the ETHOS introduction films and their build are recorded
   DDWG film in the released voice. filmkit edit bound each from the record of its voice that the
   films' maintainer wrote for both films, so each cast holds its derivation from the identity
   recording, step by step, and no retake; NOTICE names both voices.
-- The format policy leaves to the engine the sources it writes whole, as filmkit 0.41.0's film
+- The format policy leaves to the engine the sources it writes whole, as filmkit 0.42.0's film
   layout declares them: each edition's readings, content/en/readings.json and
   content/zh/readings.json, which its edit writes, and the release record, content/release.json,
   which filmkit release writes, each as two-space JSON. No formatter rewrites them, ETHOS's source
@@ -60,14 +64,14 @@ All notable changes to the ETHOS introduction films and their build are recorded
   stands in a dimension of its level, and none asks plain spoken words. Language quality asks
   formal standard written language where it asked plain spoken language, and the deliverable's
   craft a runtime that follows the narration, in whole seconds.
-- The film declares the npm packages that filmkit 0.41.0 runs, which draw its pictures on a native
+- The film declares the npm packages that filmkit 0.42.0 runs, which draw its pictures on a native
   canvas: @napi-rs/canvas 1.2.1, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0. The picture
   template loses the timeline library's script and timeline and the clip attributes, states the
   runtime once, on the film element, and names no language at its root, which staging gives each
   edition.
-- The repository pins filmkit 0.41.0, the engine's latest release, instead of 0.22.3, and with it
+- The repository pins filmkit 0.42.0, the engine's latest release, instead of 0.22.3, and with it
   mlx-audio 0.6.8, MLX 0.32.5 and numpy 2.5.5; every package of the engine's Python runtime stands
-  at the version of 0.41.0's record of what it was released on. The checks' browser is Chrome
+  at the version of 0.42.0's record of what it was released on. The checks' browser is Chrome
   Headless Shell 158.0.8127.88, which the engine's supply installs.
 - The gates film-media and film-reproduction call filmkit verify --technical-only and filmkit
   verify --release, where they called the engine's module commands that filmkit 0.34.0 retired,
