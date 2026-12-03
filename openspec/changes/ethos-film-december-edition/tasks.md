@@ -132,6 +132,10 @@ what it waits on. No approved word changes without the owner's word on the exact
       `mise run check:dependencies` passes, `filmkit check --read-only` passes each question it
       passed on 0.41.0 and names no declaration, and the table names 0.42.0 with each ask's task;
       waits on that release.
+- [ ] 2.10 Pin filmkit 0.43.0, add its row to design decision 2's table, and adopt what its Changelog
+      asks: declare each word a `homophone` rule respells, remove the rule's `reading`, and supply
+      `tokenizer` in both CI files. Done when `uv.lock` pins the tag's commit, the dependency check and
+      `filmkit check --read-only` pass, and neither narration's dry run names a segment `generate`.
 
 ## 3. Layout, declaration and sources
 
@@ -451,10 +455,13 @@ what it waits on. No approved word changes without the owner's word on the exact
         each segment at 18.0 dB or more, each edition's `convergence.json` written after task
         2.9's pin records it settled with no thought unsettled, and the English 09.3's take in
         use has no sound after its last word by that line; waits on task 2.9.
+  - [ ] 7.3.2 Narrate both editions with `filmkit narrate` on the release task 2.10 pins. Done when
+        every take is kept and judged again, each Chinese one carried to its new request, each
+        soundtrack equals 7.3.1's byte for byte, and the sound gate passes both; waits on task 2.10.
 - [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
-      each edition's narration, and the owner's listening list holds 03.7's second ETHOS, the term's
-      reference occurrence (task 6.5), heard correct in each edition; waits on task 7.3, whose
-      English calmer takes include 03.7, on task 7.3.1 and on the owner.
+      each edition's narration, his listening list holds 03.7's second ETHOS, the term's reference
+      occurrence (task 6.5), heard correct in each edition, and each reading the listening plan lists
+      under `disputed` is heard and recorded with its `readings_sha256`; waits on task 7.3.2 and the owner.
 
 ## 8. Picture
 
