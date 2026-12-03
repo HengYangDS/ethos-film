@@ -27,13 +27,13 @@ mise install --locked
 mise run bootstrap
 ```
 
-`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.12 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins:
+`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.12 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins and the voice's tokenizer files:
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit supply source
+uv run --python 3.12 --frozen --offline filmkit supply source tokenizer
 ```
 
-It places the pinned source alone, which `filmkit check` and the proof's gate `film-sources` read; run it again whenever the manifest's pin moves. Without it, `filmkit check` refuses and names `filmkit supply`.
+It places the pinned source and the voice's three tokenizer files alone, which `filmkit check` and the proof's gate `film-sources` read; run it again whenever the manifest's pin moves. Without it, `filmkit check` refuses and names `filmkit supply`.
 
 ## Change the films
 
@@ -53,13 +53,13 @@ The narration and the texts a viewer reads outside it, the titles, synopses and 
 mise run check
 ```
 
-The check confirms that the locks are current, runs the picture and Python suites and checks the Markdown format without writing; `mise run fix` applies the Markdown formatter. `filmkit check --read-only` asks every question of the film's sources, the pinned source that `filmkit supply` placed among them, and writes no file; the proof's gate `film-sources` runs it. A committed head must then pass the full proof, which runs every gate the repository declares in [`system/gates.toml`](system/gates.toml), the film's own checks included:
+The check confirms that the locks are current, runs the picture and Python suites and checks the Markdown format without writing; `mise run fix` applies the Markdown formatter. `filmkit check --read-only` asks every question of the film's sources, the pinned source and the voice's tokenizer that `filmkit supply` placed among them, and writes no file; the proof's gate `film-sources` runs it. A committed head must then pass the full proof, which runs every gate the repository declares in [`system/gates.toml`](system/gates.toml), the film's own checks included:
 
 ```bash
 ethos prove --host --execute --full --json
 ```
 
-GitHub Actions and GitLab CI run the same portable proof, each after `filmkit supply source` has placed the pinned source alone.
+GitHub Actions and GitLab CI run the same portable proof, each after `filmkit supply source tokenizer` has placed the pinned source and the voice's tokenizer files alone.
 
 ## Rebuild the films
 

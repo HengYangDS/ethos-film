@@ -21,7 +21,6 @@
       "display": "行情",
       "spoken": "航情",
       "kind": "homophone",
-      "reading": "háng qíng",
       "source": "previous-film-normalization"
     },
     {
@@ -46,14 +45,12 @@
       "display": "去重",
       "spoken": "去虫",
       "kind": "homophone",
-      "reading": "qù chóng",
       "source": "measured-misreading"
     },
     {
       "display": "就当",
       "spoken": "就荡",
       "kind": "homophone",
-      "reading": "jiù dàng",
       "source": "measured-misreading"
     }
   ],
@@ -253,6 +250,12 @@
       "target_reading": "qū fēn"
     },
     {
+      "term": "去重",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "qù chóng",
+      "dictionary_disagreement": "重 is chóng in 去重, removing duplicates; the dictionary reads zhòng."
+    },
+    {
       "term": "发",
       "kind": "contextual-mandarin-word",
       "target_reading": "fā"
@@ -397,6 +400,12 @@
       "term": "少",
       "kind": "contextual-mandarin-word",
       "target_reading": "shǎo"
+    },
+    {
+      "term": "就当",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiù dàng",
+      "dictionary_disagreement": "当 is dàng in 就当, to treat as; the dictionary reads dāng."
     },
     {
       "term": "应当",
@@ -627,6 +636,11 @@
       "term": "行动",
       "kind": "contextual-mandarin-word",
       "target_reading": "xíngdòng"
+    },
+    {
+      "term": "行情",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "háng qíng"
     },
     {
       "term": "要",
