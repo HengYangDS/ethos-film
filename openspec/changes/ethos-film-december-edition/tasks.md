@@ -458,10 +458,10 @@ what it waits on. No approved word changes without the owner's word on the exact
   - [x] 7.3.2 Narrate both editions with `filmkit narrate` on the release task 2.10 pins. Done when
         every take is kept and judged again, each Chinese one carried to its new request, each
         soundtrack equals 7.3.1's byte for byte, and the sound gate passes both; waits on task 2.10. Held: on 0.43.0 every take was kept and judged again with none refused, each of the nine Chinese segments carried to its new request, no take generated; each soundtrack, assembled anew on 0.43.0 and read through the engine's edition, equals 7.3.1's byte for byte (zh `332fe8a3…`, en `36bed488…`), and the sound gate passes both.
-- [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts
-      each edition's narration, his listening list holds 03.7's second ETHOS, the term's reference
-      occurrence (task 6.5), heard correct in each edition, and each reading the listening plan lists
-      under `disputed` is heard and recorded with its `readings_sha256`; waits on task 7.3.2 and the owner.
+- [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts each edition's narration,
+      his listening list holds 03.7's second ETHOS, the term's reference occurrence (task 6.5), heard correct in each edition,
+      each reading the listening plan lists under `disputed` is heard and recorded with its `readings_sha256`, and each of
+      decision 2's 23 Chinese readings is heard correct or respelled and narrated anew; waits on task 7.3.2 and the owner.
 
 ## 8. Picture
 
