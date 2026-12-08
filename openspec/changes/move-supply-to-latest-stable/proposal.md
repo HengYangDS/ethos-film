@@ -10,8 +10,9 @@ alone, as the hosted Mise move of 26 November did, and the December edition buil
 ## What Changes
 
 - Move the exactly pinned npm packages to their latest stable releases at the 24-hour age:
-  HyperFrames 0.10.17, Prettier 3.10.2, `puppeteer-core` 25.19.0 and `@puppeteer/browsers` 3.3.0,
-  and the `undici` override to 8.14.1; re-resolve `package-lock.json` with npm.
+  Prettier 3.10.2, `puppeteer-core` 25.19.0 and `@puppeteer/browsers` 3.3.0, and the `undici`
+  override to 7.30.5, the newest release of the 7 line that HyperFrames 0.9.46 pins; re-resolve
+  `package-lock.json` with npm.
 - Move the development pins `coverage` 7.18.0 and `fontTools` 4.69.1 and re-resolve `uv.lock` with
   `uv lock --upgrade`.
 - Move Node to 26.14.0 and uv to 0.13.13 in the Mise configuration and its lock.
@@ -22,9 +23,13 @@ alone, as the hosted Mise move of 26 November did, and the December edition buil
 
 Held, each with the condition that lifts it:
 
-- `puppeteer-core` 26.0.0 and `@puppeteer/browsers` 3.3.1: HyperFrames 0.10.17 requires
+- HyperFrames 0.9.46, with `undici` on its 7 line: the engine v0.22.3 refuses to render a film
+  that installs another HyperFrames (`require_renderer`), and a build with 0.10.17 stopped there.
+  HyperFrames moves with the engine, which filmkit's own releases have since moved to a native
+  canvas with no HyperFrames.
+- `puppeteer-core` 26.0.0 and `@puppeteer/browsers` 3.3.1: HyperFrames 0.9.46 requires
   `puppeteer-core` ^25.10.0, and `puppeteer-core` 25.19.0 pins `@puppeteer/browsers` 3.3.0. Both move
-  when a HyperFrames release accepts `puppeteer-core` 26.
+  with HyperFrames, that is with the engine.
 - Python stays at 3.12.16, the newest patch of the line the repository declares.
 - The `filmkit` engine stays at its tag v0.22.3: it is this project's own engine, not third-party
   supply, and the December edition moves it.
