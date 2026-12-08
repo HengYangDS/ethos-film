@@ -22,12 +22,23 @@
 - [x] 2.1 Run `mise install --locked`, `mise run bootstrap` and `mise run check` in the lane. Done
       when each passes. `mise run check`'s parts pass: 27 picture tests, the Markdown format check
       and 13 Python tests.
-- [ ] 2.2 **Heavy.** Build both editions with `mise run film:build` on the lane's head as the child
+- [x] 2.2 **Heavy.** Build both editions with `mise run film:build` on the lane's head as the child
       of one host ticket, then run `mise run film:compare`. Done when the build and its
-      verification pass and the comparison with the released 2.0.1 is recorded.
-- [ ] 2.3 Record the move under Changed in the Changelog's Unreleased section, with the holds and
+      verification pass and the comparison with the released 2.0.1 is recorded. Build 12:28:09
+      exit=0 at 75f7966a with technical verification pass for zh and en; the comparison is recorded
+      in `build/evidence/reproduction/report.json` and fails on the audio layer of all eight films
+      while every other layer holds: both editions' narration WAVs match `content/release.json`,
+      the containers are identical and every frame is at or above the 45 dB floor (lowest 50.07 dB;
+      three films are frame-identical). The audio difference is the host FFmpeg: the rebuild ran
+      9.1, and the 2.0.1 clean-clone reproduction records 9.0.2
+      (`~/projects/ethos-film/build/evidence/reproduction/v2.0.1-clean-clone/report.json`); FFmpeg
+      9.1 was installed 2026-11-24 11:53, after the 2.0.1 release. The narration chain is not
+      exercised by this build: every take was carried (narration zh 0.6 s, en 0.5 s), so the uv
+      move of `transformers` 5.26.0 and the arrival of `kernels` and `tomlkit` is unproven by the
+      film build; `mise run check` runs them, the film does not narrate again.
+- [x] 2.3 Record the move under Changed in the Changelog's Unreleased section, with the holds and
       the result of task 2.2. Done when `npm run format:markdown:check` and
-      `openspec validate move-supply-to-latest-stable --strict` pass.
+      `openspec validate move-supply-to-latest-stable --strict` pass. Both pass at 14:0x.
 
 ## Workflow follow-up
 
