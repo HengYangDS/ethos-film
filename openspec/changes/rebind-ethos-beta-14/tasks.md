@@ -8,7 +8,7 @@ day before this lane began.
 
 ## 1. Supply
 
-- [ ] 1.1 Replace the 0.2.0-beta.12 declaration in `.config/mise/config.toml` with the rows of
+- [x] 1.1 Replace the 0.2.0-beta.12 declaration in `.config/mise/config.toml` with the rows of
       `ethos-0.2.0-beta.14.mise.toml`, keeping the `linux-arm64`, `linux-x64` and `macos-arm64`
       platforms and each row's `bin_path`, under a comment that names the release and the rows it
       takes; then lock again with native `mise lock`. Done when each row equals the published row,
