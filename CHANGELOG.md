@@ -18,7 +18,7 @@ All notable changes to the ETHOS introduction films and their build are recorded
   identical and every frame is at or above the 45 dB floor; the audio encoded differently because
   the host FFmpeg moved from 9.0.2, which the 2.0.1 reproduction records, to 9.1 on 24 November 2026. The build carried every narration take (zh 0.6 s, en 0.5 s), so the `transformers` move is
   exercised by `mise run check` and not by the film build. The films of 2.0.1 are unchanged.
-- The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
+- The repository runs ETHOS 0.2.0-beta.14 instead of 0.2.0-beta.10, the hosted GitHub job installs
   Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
   hours, npm reads `min-release-age=1` from the repository's own `.config/npm/npmrc`, and uv's

@@ -1,0 +1,60 @@
+Every command named here is light, except the repository's check and the full proof: each of those
+runs as the child of one host ticket, `ethos host run --wait 14400 --root <lane> -- <command>`,
+queued under host rules 2, 8 and 9, with its START and DONE lines kept in
+`build/evidence/rebind-ethos-beta-14/host-ticket-lines.md`. No task changes a film source, script,
+cast, manifest, picture, test, gate or declared command. The tasks start once the release is
+published and read back: 0.2.0-beta.14 was published on 7 December 2026 at 06:06 UTC, more than a
+day before this lane began.
+
+## 1. Supply
+
+- [ ] 1.1 Replace the 0.2.0-beta.12 declaration in `.config/mise/config.toml` with the rows of
+      `ethos-0.2.0-beta.14.mise.toml`, keeping the `linux-arm64`, `linux-x64` and `macos-arm64`
+      platforms and each row's `bin_path`, under a comment that names the release and the rows it
+      takes; then lock again with native `mise lock`. Done when each row equals the published row,
+      each checksum equals the release's `SHA256SUMS` and its archive's published digest, the lock
+      holds 0.2.0-beta.14 for every platform entry it holds for ETHOS with no 0.2.0-beta.12 entry,
+      and it keeps `lockfile_version = 3`.
+
+## 2. Runtime
+
+- [x] 2.1 Install the locked supply with byte-code writing off, compare the installed runtime's
+      files with its manifest's inventory, and bind the repository to the 0.2.0-beta.14 runtime
+      with the locked console's `hook install`, keeping 0.2.0-beta.12 as the rollback. Done when
+      the selection names 0.2.0-beta.14 as current and 0.2.0-beta.12 as rollback, and
+      `ethos status --json` reports the lane ready under the 0.2.0-beta.14 runtime.
+      Met on 9 December 2026 at 21:00: `mise install --locked` found `http:ethos@0.2.0-beta.14`
+      installed and checked its five lock targets; the installed runtime's 13,786 file names equal
+      its manifest's inventory with none extra and none missing, and the `hook install` payload
+      check passed; `hook install` set CURRENT to the 0.2.0b14 runtime `c9abff8d…` and ROLLBACK to
+      the 0.2.0b12 runtime `3e6b10f2…`, and `ethos status` in the lane reports `pass` under
+      0.2.0-beta.14.
+- [x] 2.2 Check both pipelines with `ethos lane project --check --json` under the 0.2.0-beta.14
+      runtime, applying the previewed projection only for the drift it reports. Done when the check
+      reports both projections conforming.
+      Met on 9 December 2026 at 21:02: the check reported
+      `generated_projection_drift:.github/workflows/ci.yml`, one line moving `jdx/mise-action` from
+      `b44d12e7` to `924e7c58`; the preview's patch (sha256 `49fb9d72…`) was read and applied with
+      `--authorize --expect-head c865d69`, and the check then reports both projections conforming.
+      `.gitlab-ci.yml` is unchanged.
+- [x] 2.3 Read what the `changelog-preamble` and `agents-entry` obligations report on the lane head
+      under the 0.2.0-beta.14 runtime. Done when each gap, or its absence, is recorded here.
+      Met on 9 December 2026 at 21:05: the 0.2.0b14 paradigm report over the tracked paths gives
+      `verdict` pass with no required gap, and reports `repository_paradigm_agents_entry:AGENTS.md`
+      — the entry's opening lacks the declared paragraph. `changelog-preamble` reports nothing.
+
+## 3. Record and verify
+
+- [ ] 3.1 Change the `Unreleased` Changelog entry that names the ETHOS release the repository runs
+      so that it names 0.2.0-beta.14. Done when the entry names no other release as the one the
+      repository runs and `npm run format:markdown:check` passes.
+- [ ] 3.2 Run the repository's check on the lane head as the child of one host ticket. Done when
+      `mise run check` passes and its counts are recorded here.
+- [ ] 3.3 Run the full proof on the archived head as the child of one host ticket, launched as the
+      generated hosted job does with `mise exec --locked --`. Done when it reports `proven`.
+
+## Workflow follow-up
+
+- Publish `refs/heads/proposal/20261209-rebind-ethos-beta-14` to both Forges, wait for each run to
+  its end, then land the archive on `dev`, publish `dev` and `main`, and retire the proposal ref
+  after the accepted ref's own run passes.
