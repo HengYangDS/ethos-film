@@ -53,8 +53,8 @@ Out of scope: the changelog preamble and the `AGENTS.md` opening that the new ob
 which a later Change takes up from this Change's reading; every film source, script, cast, manifest,
 picture, test, gate and declared command; the films' content, picture and sound, an edition, a tag or
 a release; the repository's own Node, Python and uv declarations and the hosted job's Mise, which
-the supply move of 8 December 2026 set; and the legacy gate-provider names, which both releases
-still resolve.
+the supply move of 8 December 2026 set and the Python 3.14 Change of 9 December 2026 moved on; and
+the legacy gate-provider names, which both releases still resolve.
 
 ## Capabilities
 

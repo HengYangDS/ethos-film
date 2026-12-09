@@ -24,7 +24,7 @@ new paradigm obligations report on its files and whether its pipelines drift fro
 - Answering the new obligations here: each changes a file that readers or Agents read first, the
   Changelog's preamble and `AGENTS.md`, and is its own reviewed Change.
 - Moving the repository's own Node, Python and uv declarations or the hosted job's Mise, which the
-  supply move of 8 December 2026 set.
+  supply move of 8 December 2026 set and the Python 3.14 Change of 9 December 2026 moved on.
 - Renaming the gate providers to catalog IDs: both releases still resolve the legacy name, and each
   proof carries the note `gate_provider_legacy_name`, which is expected and not a gap.
 
