@@ -13,9 +13,9 @@ What 0.2.0-beta.14, and 0.2.0-beta.13 before it, ask of a repository that 0.2.0-
 selection; each release's own Changelog entry is the full list):
 
 - **BREAKING** in 0.2.0-beta.14: ETHOS no longer runs on Python 3.12 or 3.13, and the distribution
-  declares `requires-python` `>=3.14,<3.15`. The repository's own Python declaration, 3.12.16, is
-  its toolchain; the released archive carries the runtime its console launches, so no declaration of
-  this repository moves.
+  declares `requires-python` `>=3.14,<3.15`. The repository declares Python 3.14.10 of its own, and
+  the released archive carries the runtime the console launches, so no declaration of this
+  repository moves.
 - **BREAKING** in 0.2.0-beta.14: `ethos land --release` derives its tag from the committed version.
   The release steps in `CONTRIBUTING.md` cut a release with `ethos land --release`, and this
   repository's tags are `v` followed by the version `VERSION` holds, which is the derived name.
