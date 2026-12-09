@@ -1,13 +1,22 @@
 ## Why
 
-The repository declares and runs ETHOS 0.2.0-beta.12 (`.config/mise/config.toml` and
-`.config/mise/mise.lock`, read on 9 December 2026 at 20:44). The department head asked on
-9 December 2026 that every governed repository still bound to an older release be rebound, and
-seven governed repositories already bind 0.2.0-beta.14. 0.2.0-beta.14, tagged `v0.2.0-beta.14` and
-published on 7 December 2026 at 06:06 UTC, is the latest (`gh release view`, read on 9 December
-2026 at 20:48). It publishes its own Mise declaration, `ethos-0.2.0-beta.14.mise.toml`, whose bytes
-equal the asset's published digest, and whose three platform checksums equal the release's
-`SHA256SUMS` and each archive's published digest (read on 9 December 2026 at 20:52).
+The repository answered ETHOS 0.2.0-beta.12 when this lane began: `.config/mise/config.toml` and
+`.config/mise/mise.lock` declared that release, and `ethos status` reported the running runtime as
+0.2.0-beta.12 (read on 9 December 2026 at 20:44). The department head asked on 9 December 2026 that
+every governed repository still bound to an older release be rebound, and seven governed
+repositories already bind 0.2.0-beta.14. 0.2.0-beta.14, tagged `v0.2.0-beta.14` and published on
+7 December 2026 at 06:06 UTC, is the latest (`gh release view`, read on 9 December 2026 at 20:48).
+It publishes its own Mise declaration, `ethos-0.2.0-beta.14.mise.toml`, whose bytes equal the
+asset's published digest, and whose three platform checksums equal the release's `SHA256SUMS` and
+each archive's published digest (read on 9 December 2026 at 20:52).
+
+While this lane was open, the Python 3.14 Change landed on the accepted branch and moved the pin and
+the lock to 0.2.0-beta.14 itself (`84edef7`, read on 9 December 2026 at 21:19). The runtime still
+answered 0.2.0-beta.12, the generated GitHub workflow still pinned the action of the older common
+model, and the Changelog still named 0.2.0-beta.12 as the release the repository runs. This Change
+therefore binds the runtime, aligns the workflow and the Changelog, and proves the head under
+0.2.0-beta.14; the pin and the lock it would otherwise have written are already the accepted
+branch's.
 
 What 0.2.0-beta.14, and 0.2.0-beta.13 before it, ask of a repository that 0.2.0-beta.12 did not (a
 selection; each release's own Changelog entry is the full list):
@@ -36,18 +45,19 @@ selection; each release's own Changelog entry is the full list):
 
 ## What Changes
 
-- Replace the 0.2.0-beta.12 declaration in `.config/mise/config.toml` with the declaration
-  published with 0.2.0-beta.14, keeping the `http:ethos` table form and its three platforms
-  (`linux-arm64`, `linux-x64`, `macos-arm64`), each row carrying `bin_path = "ethos/bin"`, and lock
-  it again with native `mise lock`; the lock stays at version 3.
+- Keep the declaration the accepted branch now holds — the rows of `ethos-0.2.0-beta.14.mise.toml`
+  in the `http:ethos` table, its three platforms (`linux-arm64`, `linux-x64`, `macos-arm64`) and
+  each row's `bin_path = "ethos/bin"` — and confirm it with `mise install --locked`, since this
+  lane wrote those rows before the accepted branch carried them and the lock already agrees.
 - Bind the repository to the 0.2.0-beta.14 runtime through the locked console's `hook install`,
   keeping the 0.2.0-beta.12 runtime as the rollback.
 - Check both generated pipelines with `ethos lane project --check`, and apply the previewed
-  projection only for the drift it reports.
+  projection for the drift it reports: the GitHub job's `jdx/mise-action` pin, which the
+  0.2.0-beta.14 common model moves from `b44d12e7` to `924e7c58`.
 - Read what the `changelog-preamble` and `agents-entry` obligations report on this repository, for
   the Change that answers them.
 - Change the `Unreleased` Changelog entry that names the ETHOS release the repository runs, which
-  this move makes untrue, so that it names 0.2.0-beta.14.
+  the accepted branch's own move left at 0.2.0-beta.12, so that it names 0.2.0-beta.14.
 
 Out of scope: the changelog preamble and the `AGENTS.md` opening that the new obligations report,
 which a later Change takes up from this Change's reading; every film source, script, cast, manifest,
@@ -69,7 +79,7 @@ None. The films, their build and their checks behave as before, so `.openspec.ya
 
 ## Impact
 
-`.config/mise/config.toml`, `.config/mise/mise.lock`, `CHANGELOG.md`, the generated pipelines only
-where the projection check reports drift, and the repository's runtime selection. The films of 2.0.1
-stay as they are. The Change lands on `dev`, `main` follows as its mirror, and it cuts no release.
-`tasks.md` is the sole progress ledger.
+`.github/workflows/ci.yml`, `CHANGELOG.md`, and the repository's runtime selection. The pin and the
+Mise lock stay as the accepted branch declares them, at 0.2.0-beta.14, and `.gitlab-ci.yml` is
+unchanged. The films of 2.0.1 stay as they are. The Change lands on `dev`, `main` follows as its
+mirror, and it cuts no release. `tasks.md` is the sole progress ledger.

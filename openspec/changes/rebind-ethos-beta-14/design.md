@@ -8,6 +8,12 @@ repository in the 0.2.0-beta.12 rebind, and the derived release tag meets a comm
 name this repository already uses. What only this repository's own reading can show is what the two
 new paradigm obligations report on its files and whether its pipelines drift from the common model.
 
+The accepted branch moved the pin and the lock itself while this lane was open: the Python 3.14
+Change carries the same declaration (`84edef7`). That landing leaves this Change the runtime
+binding, the workflow projection and the Changelog entry, which the accepted branch did not take
+with it. The lane first wrote those rows alone, at 20:52, and the refresh at 21:18 kept them
+identical to the ones the branch now holds.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -30,13 +36,15 @@ new paradigm obligations report on its files and whether its pipelines drift fro
 
 ## Decisions
 
-1. **The pin takes the published rows unchanged.** The three rows go into the
+1. **The pin keeps the published rows unchanged.** The three rows sit in the
    `[tools."http:ethos"]` table, the form the repository holds, after each checksum is checked
    against the release's `SHA256SUMS` and each archive's digest is checked against the digest the
-   release page publishes. Alternative considered: the rows another governed repository already
-   binds; used only as a cross-check, since a copy of a copy carries its errors. The lock holds one
-   entry per platform of `lockfile_platforms`, so the two musl entries take the same archive and
-   checksum as their non-musl platform, as they do today.
+   release page publishes. This lane wrote them first and the accepted branch now carries them, so
+   the lane confirms them with `mise install --locked` instead of writing a second diff.
+   Alternative considered: the rows another governed repository already binds; used only as a
+   cross-check, since a copy of a copy carries its errors. The lock holds one entry per platform of
+   `lockfile_platforms`, so the two musl entries take the same archive and checksum as their
+   non-musl platform, as they do today.
 2. **The runtime is bound through the locked console's `hook install`**, which keeps the selection
    it replaces as the rollback. One installed runtime decides every lane of the family, and a
    rollback is an activation of the held runtime, not a second declaration.
