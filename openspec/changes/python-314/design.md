@@ -1,6 +1,6 @@
 ## Context
 
-- ethos-film declares `requires-python = ">=3.12,<3.15"`, pins Python 3.12.16 in the Mise toolchain,
+- The film repository declares `requires-python = ">=3.12,<3.15"`, pins Python 3.12.16 in the Mise toolchain,
   and names `--python 3.12` in its tasks and in three gate commands.
 - It installs the filmkit engine from a release tag; that release declares `>=3.12,<3.15`, so 3.14
   lies inside it, and its dependencies publish cp314 wheels or pure-Python ones.

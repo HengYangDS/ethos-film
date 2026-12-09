@@ -1,6 +1,6 @@
 ## Why
 
-ethos-film declares Python `>=3.12,<3.15` and pins 3.12.16. On 2026-12-09 the owner asked that the
+The film repository declares Python `>=3.12,<3.15` and pins 3.12.16. On 2026-12-09 the owner asked that the
 repositories still on 3.12 follow Symphron to 3.14, with dmgr alone staying at 3.12. The film
 installs the filmkit engine by its release tag, so it moves on its own lock, apart from the engine's
 own Change.
