@@ -5,9 +5,11 @@
 
 ## 2. The runtime
 
-- [ ] 2.1 Install the locked supply and bind the repository family to the 0.2.0-beta.14 runtime with the locked console's `hook install`, keeping 0.2.0-beta.12 as the rollback; done when CURRENT names the 0.2.0-beta.14 runtime and ROLLBACK names the 0.2.0-beta.12 runtime, and `ethos status --json` reports the lane ready once the invocation actor is given.
-- [ ] 2.2 Prove the lane head; done when `ethos prove --full` reports that head proven.
+- [x] 2.1 Install the locked supply and bind the repository family to the 0.2.0-beta.14 runtime with the locked console's `hook install`, keeping 0.2.0-beta.12 as the rollback; done when CURRENT names the 0.2.0-beta.14 runtime and ROLLBACK names the 0.2.0-beta.12 runtime, and `ethos status --json` reports the lane ready once the invocation actor is given.
+      `hook install` bound the family: CURRENT names `c9abff8d…` and ROLLBACK `3e6b10f2…`; `ethos status --json` reports 0.2.0-beta.14, `verdict: pass` and no gap.
+- [x] 2.2 Prove the lane head; done when `ethos prove --full` reports that head proven.
+      At `03cb7d7`, as the child of one host ticket, `ethos prove --full` reports the head proven.
 
 ## 3. Close
 
-- [ ] 3.1 `openspec validate --all --strict` passes and the change is archived into `openspec/specs/`.
+- [x] 3.1 `openspec validate --all --strict` passes and the change is archived into `openspec/specs/`.
