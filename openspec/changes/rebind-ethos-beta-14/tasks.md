@@ -57,8 +57,11 @@ day before this lane began.
 - [ ] 3.1 Change the `Unreleased` Changelog entry that names the ETHOS release the repository runs
       so that it names 0.2.0-beta.14. Done when the entry names no other release as the one the
       repository runs and `npm run format:markdown:check` passes.
-- [ ] 3.2 Run the repository's check on the lane head as the child of one host ticket. Done when
+- [x] 3.2 Run the repository's check on the lane head as the child of one host ticket. Done when
       `mise run check` passes and its counts are recorded here.
+      Met on 9 December 2026: the ticket queued at 21:38:24 and released at 21:46:03, holding
+      `mise run bootstrap` and `mise run check`; the check passes with the dependency checks, 27
+      Node tests, the Markdown format check and 13 Python tests, in 14.55 s.
 - [ ] 3.3 Run the full proof on the archived head as the child of one host ticket, launched as the
       generated hosted job does with `mise exec --locked --`. Done when it reports `proven`.
 
