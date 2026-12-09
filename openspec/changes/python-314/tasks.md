@@ -1,6 +1,6 @@
 ## 1. The floor
 
-- [ ] 1.1 Set the range, pin Python 3.14.10, point the tasks and the gates at 3.14, and regenerate `uv.lock` and `mise.lock`; done when `uv lock --check` passes and no live tracked file names the Python 3.12 line.
+- [ ] 1.1 Set the range, pin Python 3.14.10, point the tasks and the gates at 3.14, pin ETHOS 0.2.0-beta.14, and regenerate `uv.lock` and `mise.lock`; done when `uv lock --check` passes and no live tracked file names the Python 3.12 line.
 - [ ] 1.2 Run the repository's `check` on 3.14; done when every task in it passes.
 
 ## 2. Close

@@ -1,3 +1,8 @@
+## Purpose
+
+Declares the supported Python range once, so the manifest, the toolchain pin and every command agree
+on the interpreter.
+
 ## ADDED Requirements
 
 ### Requirement: The repository declares one supported interpreter range

@@ -19,6 +19,13 @@
 - **Why**: 3.14.11's tag was created 2026-12-08T12:24:15Z, less than 24 hours before this change,
   and Mise lists no build for it yet; 3.14.10 is the release the other repositories pin.
 
+### The ETHOS pin moves with the floor
+
+- **Decision**: pin ETHOS 0.2.0-beta.14 and take its platform checksums from the release assets.
+- **Why**: beta.12's paradigm contract declares the Python module's floor as 3.12 and the proof
+  refuses any other floor; beta.14 dropped that row. The 24-hour release rule is met, and
+  ddwg-essentials-film already pins beta.14.
+
 ### The tasks and gates keep naming the interpreter
 
 - **Decision**: replace `--python 3.12` with `--python 3.14` and keep the flag.

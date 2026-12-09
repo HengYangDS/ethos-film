@@ -7,6 +7,8 @@ own Change.
 
 ## What Changes
 
+- The ETHOS pin moves from 0.2.0-beta.12 to 0.2.0-beta.14, published 2026-12-07, whose
+  paradigm contract no longer fixes the Python floor at 3.12.
 - `pyproject.toml` declares `requires-python = ">=3.14,<3.15"`, and `uv.lock` is regenerated for it.
 - The Mise toolchain pins Python 3.14.10 and `mise.lock` is regenerated; every task calls
   `uv … --python 3.14` where it called 3.12.
