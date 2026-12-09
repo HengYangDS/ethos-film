@@ -36,6 +36,18 @@
 - **Decision**: regenerate the lock without upgrading.
 - **Why**: this Change moves the interpreter, not the supply.
 
+### The bind carries the repository family to beta.14
+
+- **Decision**: install the locked supply and run the locked console's `hook install` in this lane,
+  so CURRENT names the 0.2.0-beta.14 runtime and ROLLBACK the 0.2.0-beta.12 runtime.
+- **Why**: beta.12's paradigm contract pins the Python module's floor at 3.12, so the proof of this
+  Change cannot pass until the runtime that reads the paradigm is beta.14. The selection lives in
+  the Git common directory and moves every worktree of the repository at once, so it waits for the
+  film maintainer's agreement; the films session gave it on 9 December 2026, after reading that its
+  own December lane had no uncommitted work and nothing running.
+- **Trade-off**: that December lane must refresh its base onto the accepted head before it opens its
+  next task, and its `pyproject.toml` and `uv.lock` will conflict with this Change's.
+
 ## Risks / Trade-offs
 
 - The film's suite and gates must pass on 3.14; the proof runs them.
