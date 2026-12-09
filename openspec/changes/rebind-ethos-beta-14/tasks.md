@@ -15,6 +15,15 @@ day before this lane began.
       each checksum equals the release's `SHA256SUMS` and its archive's published digest, the lock
       holds 0.2.0-beta.14 for every platform entry it holds for ETHOS with no 0.2.0-beta.12 entry,
       and it keeps `lockfile_version = 3`.
+      Met on 9 December 2026 at 20:52 to 21:02: the three rows equal those of the published
+      declaration (sha256 `f37efc90…`), each archive's digest equals the release page's, and
+      `mise lock http:ethos` holds 0.2.0-beta.14 for the five platform entries (`linux-arm64`,
+      `linux-arm64-musl`, `linux-x64`, `linux-x64-musl`, `macos-arm64`), the two musl ones taking
+      the same archive and checksum as their platform, with no 0.2.0-beta.12 entry and
+      `lockfile_version = 3`. The Python 3.14 Change landed on the accepted branch while this lane
+      was open, so the lane refreshed its base onto `4193421` at 21:18 and kept this declaration:
+      the configuration then reads Python 3.14.10, and `mise install --locked` checks the same five
+      `http:ethos` entries at 0.2.0-beta.14.
 
 ## 2. Runtime
 
