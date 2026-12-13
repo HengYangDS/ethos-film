@@ -11,6 +11,37 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- Both editions speak the texts the owner approved on 21 and 22 November 2026, in the formal
+  register and for elegance: 43 Chinese thoughts in nine segments and 23 English thoughts in eight
+  change, with the titles of the Chinese segments 07 and 08 and both editions' synopses and player
+  summaries. `filmkit edit --sheets` entered each from the bytes of the sheets as they were put to
+  him. The first sentence of each synopsis and player summary names no runtime, as he chose on 29
+  November 2026: 「这部影片介绍 ETHOS。」 and "This film introduces ETHOS."
+- Each edition's runtime follows its settled narration, rounded up to a whole second, where 2.0.1
+  fitted each soundtrack to exactly 900 seconds with designed pauses. The length is stated where
+  filmkit writes it from the built film: the player's byline, the language page and the transcript.
+- The film's source is ETHOS v0.2.0-beta.12, where 2.0.1 read v0.2.0-beta.1: the manifest keeps
+  its 17 members and renews 13 of their digests, and the work-lane concept quotes the first
+  sentence of the glossary's Work Lane entry, its essence restated by that definition. No word of
+  either edition changes with it.
+- Both editions are narrated anew from the two shared voices. The English thoughts 03.7, 04.2,
+  04.3, 08.1 and 09.3 are taken again so that each caption cue reads at 25 characters per second or
+  less, and 09.3 once more so that it ends on its last word. The owner heard both narrations and
+  accepted them on 13 December 2026.
+- The English caption of 08.8 breaks before its adverbial, "more than once", so that its two cues
+  read at 25.0 and 11.7 characters per second; segment 08 authors its caption lines.
+- The picture's cues and labels follow the approved words, 169 of them in 28 scene modules, and
+  the Chinese font subsets are cut again to the characters the film draws, 13 added and 14 dropped.
+- The picture names that earlier rounds had cut short to keep clear of the captions are drawn in
+  full, the 51 rows of the sheet the owner chose on 1 December 2026, 26 Chinese and 25 English.
+- Each stage stands on the frame's centre. The new module `picture/film/framing/standing.js` seats
+  it once from its cut, measured from its own drawing, and where a state that arrives later needs
+  room, the stage settles before that state arrives, in steps under 96 px. The title signature is
+  drawn outside scene 01, a claim panel builds each part on its own words, a flow's clock yields to
+  the glide that carries it, and a glide peaks at 435 px/s, where it peaked at 440 px/s.
+- In 02.3 the chain's names stay until the words that say a summary takes their place and leave as
+  the summaries arrive, where they left together on the sentence's first words (review round 21's
+  note EN-R21-06).
 - The Chinese pronunciation declares the three words that its homophone rules respell, 行情
   háng qíng, 去重 qù chóng and 就当 jiù dàng, the last two with why the dictionary reads their
   written 重 and 当 otherwise, and the rules no longer state the reading that filmkit 0.43.0's
@@ -136,6 +167,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Fixed
 
+- 02's index of the problem's three parts stands at full ink as a whole: on the first words of
+  02.6, the usual answer, all three parts stand at full ink together while that answer is told, as
+  they never did in 2.0.1 (review round 21's note EN-R21-04).
 - The Chinese pronunciation lists the source its two homophones cite, measured-misreading: the
   minimal-pair check of 3 November 2026 that adopted 去虫 for 去重 and 就荡 for 就当. No list held
   it, and the check of each normalization's source did not refuse it.
