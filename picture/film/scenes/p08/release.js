@@ -52,7 +52,7 @@ export function release(s, t, a) {
       ["单独确认", "confirmed on its own"],
     ],
   );
-  const DONE = L("改完以后", "The work"),
+  const DONE = L("改完以后", "When the work is committed"),
     OWN = L("单独确认", "Confirmed on its own"),
     EACH = L("每一个平台", "Each platform"),
     left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2),
@@ -231,7 +231,7 @@ export function liveUse(s, t, a) {
   journeyRail(QX + 40, mix(NEEDS_END - 20, QX + 40, back), { alpha: a });
   railFlow(t, 220, QX - 40, { alpha: a });
   tagIcon(TX - 30, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
-  nameText(L("版本上线", "The version"), TX, NAMES, { alpha: v });
+  nameText(L("版本上线", "The version is live"), TX, NAMES, { alpha: v });
   person(UX, RAIL_Y - 66, { size: 1.15, alpha: u });
   link(UX, RAIL_Y - 30, UX, RAIL_Y - 10, { alpha: u, draw: { t, at: useAt + 0.05 } });
   nameText(L("实际使用", "Real use"), UX, NAMES, { alpha: u });

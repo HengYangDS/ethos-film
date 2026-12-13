@@ -2820,7 +2820,7 @@ function stageBranch(t, a, c) {
 function stagePlatforms(t, a, c) {
   if (a <= 0) return;
   const VX = 470, VY = 600 + 40 * (1 - glideShare(t, c.github + 0.05, 40, 0.7)), PX2 = 1100, ys = [VY - 140, VY + 140], W = 220, H = 84, q = flowClock(t);
-  const versionName = L("同一个版本", "The same version"), resultNames = L(["一边成功", "一边报错"], ["Succeeds on one", "Reports an error on the other"]), unclearName = L("谁也说不清", "Nobody can say");
+  const versionName = L("同一个版本", "The same version"), resultNames = L(["一边成功", "一边报错"], ["Succeeds on one", "Reports an error on the other"]), unclearName = L("谁也说不清现在是什么状态", "Nobody can say what state things are in");
   const come = [c.gitlab, c.github], results = [c.ok, c.fail];
   const from = Math.min(VX, VX + 70 - measure(versionName) / 2), after = PX2 + W / 2 + 76;
   ctx.save();
@@ -3472,7 +3472,7 @@ function stageTools(t, a, c) {
     { color: P.muted, alpha: code * 0.8, width: 2.5 }
   );
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
-  nameText(L("ETHOS 的代码", "Its own code"), KX, KY - Math.max(PH / 2, KR) - NAME_GAP, {
+  nameText(L("ETHOS 自己的代码", "Its own code"), KX, KY - Math.max(PH / 2, KR) - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.tCut + 0.15)
   });
@@ -3563,10 +3563,10 @@ function gapTool(t, a, c) {
       ["确实划算", c.benefit]
     ],
     [
-      ["Its own tools", c.ownTools],
-      ["a demonstrated gap", c.gap],
-      ["a bounded responsibility", c.bounded],
-      ["a net benefit", c.benefit]
+      ["It writes its own tools", c.ownTools],
+      ["only to fill a demonstrated gap", c.gap],
+      ["within a bounded responsibility", c.bounded],
+      ["only when that brings a net benefit", c.benefit]
     ]
   ), size = en ? NOTE : LABEL, wide = Math.max(measure(term), ...quals.map(([v]) => measure(v, size))), left = 960 - (GAP_W + NAME_GAP + wide) / 2, step = labelSize(size) * LEADING, height = en ? labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + step * (quals.length - 1) : labelSize(LABEL) + step * quals.length;
   box(left, GAP_Y - GAP_H / 2, GAP_W, GAP_H, {
@@ -4046,7 +4046,7 @@ function verdictMark(kind, x, y, r = 22, { alpha = 1, color = P.ink } = {}) {
 }
 
 // picture/film/scenes/p04/example.js
-var REQUEST = () => L(["不能多出重复记录", "更正过的数据一定留下"], ["No duplicate records", "Corrections stay"]);
+var REQUEST = () => L(["不能多出重复记录", "更正过的数据一定要留下"], ["No duplicate records", "Corrections stay"]);
 var QUOTE = () => L("按股票代码和日期去重", "Deduplicate by stock code and date");
 function contractStage(s, t, c, g) {
   const W = 520, H = 250, x = 960 - W / 2, y = 470 - H / 2, a = g;
@@ -4132,7 +4132,7 @@ function quoteCard(x, y, { alpha = 1, words = alpha } = {}) {
   return w;
 }
 function handoffStage(s, t, c, g) {
-  const cw = requestWidth(), qw = quoteWidth(), SUMMARY = L("总结", "An Agent's summary"), first = cw + 323.25, named2 = cw + 322 + NAME_GAP + measure(SUMMARY), whole = cw + 421.25 + qw, halfway = (at, from, to) => Math.max(c.handoffs + 0.05, at - 0.05 - glideTime(Math.abs(to - from) / 2, 0.9) / 2), reach = reachAt(
+  const cw = requestWidth(), qw = quoteWidth(), SUMMARY = L("一个 Agent 写的总结", "An Agent's summary"), first = cw + 323.25, named2 = cw + 322 + NAME_GAP + measure(SUMMARY), whole = cw + 421.25 + qw, halfway = (at, from, to) => Math.max(c.handoffs + 0.05, at - 0.05 - glideTime(Math.abs(to - from) / 2, 0.9) / 2), reach = reachAt(
     t,
     first,
     [
@@ -4179,7 +4179,7 @@ function handoffStage(s, t, c, g) {
   const q = g * named(t, c.single);
   link(a2, Y22 + 22, qx, Y3, { route: "vh", alpha: q, draw: { t, at: c.single + 0.05 } });
   quoteCard(qx, Y3, { alpha: q, words: g * named(t, c.quote) });
-  nameText(L("一句", "One line"), qx + qw / 2, Y3 + 32 + NAME_GAP, {
+  nameText(L("一句", "A single line"), qx + qw / 2, Y3 + 32 + NAME_GAP, {
     valign: "top",
     alpha: g * named(t, c.oneLine)
   });
@@ -4441,7 +4441,10 @@ function modelStage(s, t, c, g) {
 var rowHalf = (term, qual = []) => Math.max(measure(term.join("")), qual.length ? measure(qual.join(""), NOTE) : 0) / 2;
 var CHANGE_W = 150;
 var CHANGE_H = 240;
-var fieldNames = () => L(["解决什么", "为什么", "怎样算解决"], ["What to solve", "Why", "What counts as solved"]);
+var fieldNames = () => L(
+  ["要解决什么", "为什么要解决", "做到什么样才算解决"],
+  ["What is to be solved", "Why", "What counts as solved"]
+);
 var fieldY = (y, i) => y + CHANGE_H * (0.42 + i * 0.19);
 function changeDocument(x, y, { alpha = 1, fields = [1, 1, 1], intent = 1 } = {}) {
   documentIcon(x, y, CHANGE_W, CHANGE_H, { alpha, rows: 0 });
@@ -5580,7 +5583,7 @@ var VIEWS = () => L(
 var GREEN = () => L(["那片绿灯"], ["that green dashboard"]);
 var VIEWS_NAME = () => L("给人看的视图", "Views");
 var openingOf = (size) => 0.82 * 164 * (size / 512);
-var KEPT = () => L("看板", "View");
+var KEPT = () => L("视图", "A view");
 var ROLE = () => L(["帮人看清楚"], ["helps people see"]);
 var JUDGMENT = () => L(["判断就不能通过"], ["The judgment cannot pass"]);
 var CONDITIONS = () => L(["不明确", "，或者预想的状态已经过时"], ["ambiguous", " or stale"]);
@@ -5772,7 +5775,7 @@ function staleViewStage(s, t, c, g) {
     g * named(t, c.changes),
     place,
     drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, BSTEP - 18),
-    L("又变了", "Things change"),
+    L("情况可能又变了", "The facts can change"),
     ramp(t, c.changes + 0.35, 0.45)
   );
   beats(t, v.vx, v.ys[1], 36, [c.notShown, c.turnedGreen], { alpha: g });
@@ -6047,7 +6050,10 @@ function oneStepStage(s, t, c, g) {
     single: true,
     open: glideShare(t, c.afterwards + 0.05, 110, 0.6)
   });
-  termRow(t, step, [c.first2], [], [], GX, names2, { alpha: g, align: "center" });
+  termRow(t, step, [c.first2], L(["一步完成"], ["as one step"]), [c.oneStep], GX, names2, {
+    alpha: g,
+    align: "center"
+  });
   commitRow(BX, BSTEP2, Y, 5, { alpha: g, single: true });
   link(GX + 70, Y, BX - 9, Y, { alpha: g });
   nameText(L("分支", "The branch"), BX + 2 * BSTEP2, names2, { valign: "top", alpha: g });
@@ -6155,6 +6161,7 @@ function cuesOf3(s) {
     fresh: cue(s, "刚观察到的事实", "from fresh facts"),
     again: cue(s, "重新编译计划", "compiled again"),
     first2: cue(s, "核对和写入", "Checking and writing"),
+    oneStep: cue(s, "一步完成", "as one step"),
     afterwards: cue(s, "写完以后", "afterwards"),
     readBack: cue(s, "把结果读回来", "the result is read back"),
     confirm: cue(s, "确认", "to confirm"),
@@ -6278,7 +6285,7 @@ function declaredCheck(x, y, alpha) {
   repoIcon(x, y, OWNER[0], OWNER[1], { alpha });
   check(x + 24, y + 10, 46, { alpha, width: 4 });
 }
-var CHECK_NAME = () => L("仓库自己声明的检查", "Declared check");
+var CHECK_NAME = () => L("仓库自己声明的检查", "The repository's own declared check");
 var NAME_WRAP = 420;
 var CONTEXT_W = 400;
 var CONTEXT_Y = 250;
@@ -6457,15 +6464,17 @@ function ghostScript(x, y, alpha) {
 var nameWidth = (v, width = Infinity, size = LABEL) => Math.max(...wrapName(v, width, size).map((line2) => measure(line2, size)));
 function ghost(s, t, a) {
   if (a <= 0) return;
-  const [backAt, monthsAt, foundAt, resultAt, differAt, trustAt] = cues(s, [
+  const [backAt, monthsAt, foundAt, useAt, resultAt, differAt, trustAt] = cues(s, [
     ["这个脚本如果留着", "If the script stays"],
     ["过几个月", "months later"],
     ["又被人找出来用", "someone may find it"],
+    // English says what the finder does with it after "months later"; Chinese says it in the finder's clause.
+    ["又被人找出来用", "and use it"],
     ["脚本算出的结果", "its results"],
     ["不一样", "differ"],
     ["该信哪一个", "which to trust"]
   ]);
-  const FOUND = L("又被人找出来用", "Someone"), left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2), right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2), DX = 960 - (left + right) / 2, ALONE = 960 - (640 - SCRIPT[0] / 2 + right) / 2;
+  const FOUND = L("可能又被人找出来用", ["Someone may find it", " and use it"]), left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2), right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2), DX = 960 - (left + right) / 2, ALONE = 960 - (640 - SCRIPT[0] / 2 + right) / 2;
   const rise = glideShare(t, backAt + 0.2, Math.hypot(1310 + ALONE - 1150, 380 - R1), 0.9), off = mix(ALONE, DX, glideShare(t, foundAt + 0.05, DX - ALONE, 0.9)), CX = mix(1150, 1310 + off, rise), CY = mix(R1, 380, rise), GX2 = 640 + off, FX = 390 + off, QX = 975 + off, Y3 = 380, RY = 625;
   declaredCheck(CX, CY, a);
   nameText(CHECK_NAME(), CX, CY + OWNER[1] / 2 + NAME_GAP, { valign: "top", width: 300, alpha: a });
@@ -6486,11 +6495,19 @@ function ghost(s, t, a) {
   const f = a * named(t, foundAt);
   person(FX, Y3 + 8, { size: 1.3, alpha: f });
   link(FX + 40, Y3, GX2 - SCRIPT[0] / 2 - 10, Y3, { alpha: f, draw: { t, at: foundAt + 0.05 } });
-  nameText(FOUND, FX, Y3 + 60 + NAME_GAP, {
-    valign: "top",
-    width: 220,
-    alpha: f
-  });
+  if (en)
+    growName(t, FOUND, [foundAt, useAt], FX, Y3 + 60 + NAME_GAP, {
+      align: "center",
+      width: 220,
+      alpha: a,
+      build: true
+    });
+  else
+    nameText(FOUND, FX, Y3 + 60 + NAME_GAP, {
+      valign: "top",
+      width: 220,
+      alpha: f
+    });
   const r1 = a * named(t, resultAt), r2 = a * named(t, differAt), q = a * named(t, trustAt);
   resultCard(GX2, RY, 3, { alpha: r1 });
   nameText(L("脚本算出的结果", "Its results"), GX2, RY + 60 + NAME_GAP, {
@@ -6574,7 +6591,7 @@ function ruleFour(s, t, a) {
     alpha: a
   });
   const heads = [everyAt, oneAt], duties = [sharedAt, ownAt], owners = [ethosAt, eachAt], flow = flowClock(t), LEG = 770, DUTY = 410, OWN = 580, shift = mix(960 - 690, 0, glideShare(t, eachAt + 0.05, 960 - 690, 0.9)), C1 = 690 + shift, C2 = 1230 + shift, G = [C2 - 110, C2, C2 + 110], KERNEL2 = 34, REPO = [96, 76], ownerTop = rowNameTop([OWN + KERNEL2, OWN + REPO[1] / 2]), e = a * named(t, ethosAt), r = a * named(t, eachAt), o = a * named(t, ownAt);
-  const every = L("义务", "Obligation"), one = L("一个归属", "One owner"), KEY_GAP = 12, KEY_RUN = 96, keyWidth = measure(every) + 2 * KEY_GAP + KEY_RUN + measure(one), kx = 960 - keyWidth / 2, ky = LEG;
+  const every = L("义务", "Obligation"), one = L("只有一个归属", "Exactly one owner"), KEY_GAP = 12, KEY_RUN = 96, keyWidth = measure(every) + 2 * KEY_GAP + KEY_RUN + measure(one), kx = 960 - keyWidth / 2, ky = LEG;
   nameText(every, kx, ky, {
     align: "left",
     alpha: a * named(t, heads[0]),
@@ -6696,7 +6713,7 @@ function replacement(s, t, a) {
     ["声明的检查都要查出来", "the declared check"],
     ["都要查出来", "must catch every duplicate"]
   ]);
-  const term = [L("新做法", "A replacement")], qual = [L("不能比旧的弱", "never weaker")], em = labelSize(LABEL), ruleHeight = termRowLayout(term, qual, Infinity, false).height, first = ruleHeight + NAME_GAP + CHECK[1], height = first + NAME_GAP + em + ROW_GAP + SCRIPT[1] + NAME_GAP + em, top = Math.min(FRAME_CY - (first + height) / 4, ROW_NAMES_BOTTOM - height), CY = top + ruleHeight + NAME_GAP + CHECK[1] / 2, RY = CY + CHECK[1] / 2 + NAME_GAP + em + ROW_GAP + SCRIPT[1] / 2, SX = 960 - 260, DX = 960 + 260, rowTop = rowNameTop([RY + SCRIPT[1] / 2, RY + DUPLICATES[1] / 2]), n = a * named(t, cutAt2), sIn = a * named(t, scriptAt), dIn = a * named(t, dupAt);
+  const term = [L("新做法", "A replacement")], qual = [L("不能比旧的弱", "may never be weaker")], em = labelSize(LABEL), ruleHeight = termRowLayout(term, qual, Infinity, false).height, first = ruleHeight + NAME_GAP + CHECK[1], height = first + NAME_GAP + em + ROW_GAP + SCRIPT[1] + NAME_GAP + em, top = Math.min(FRAME_CY - (first + height) / 4, ROW_NAMES_BOTTOM - height), CY = top + ruleHeight + NAME_GAP + CHECK[1] / 2, RY = CY + CHECK[1] / 2 + NAME_GAP + em + ROW_GAP + SCRIPT[1] / 2, SX = 960 - 260, DX = 960 + 260, rowTop = rowNameTop([RY + SCRIPT[1] / 2, RY + DUPLICATES[1] / 2]), n = a * named(t, cutAt2), sIn = a * named(t, scriptAt), dIn = a * named(t, dupAt);
   termRow(t, term, [cutAt2], qual, [weakAt], 960, top, { alpha: a, align: "center" });
   replacementCheck(960, CY, n);
   nameText(L("声明的检查", "The declared check"), 960, CY + CHECK[1] / 2 + NAME_GAP, {
@@ -6729,7 +6746,7 @@ function closing(s, t, a) {
     ["没做完的留下记录", "unfinished work stays on the record"],
     ["冒充做完了", "passing for done"]
   ]);
-  const DELIVERED = L("交付了什么", "Delivered"), RECORD = L("没做完的", "Unfinished work"), DY = 440, W = 400, H = 340, ROWS3 = { first: 0.24, span: 0.62, reach: 0.4 }, rowsY = listRows(DY, H, 4, ROWS3.first, ROWS3.span), BX2 = W / 2 + 18, left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2), DELIVERED_WIDTH = L(330, 300), delivered = 700 + BX2 + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH), RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55), right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered), centred = 960 - (left + delivered) / 2, alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2, first = mix(
+  const DELIVERED = L("交付了什么", "What it delivered"), RECORD = L("没做完的", "Unfinished work"), DY = 440, W = 400, H = 340, ROWS3 = { first: 0.24, span: 0.62, reach: 0.4 }, rowsY = listRows(DY, H, 4, ROWS3.first, ROWS3.span), BX2 = W / 2 + 18, left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2), DELIVERED_WIDTH = L(330, 300), delivered = 700 + BX2 + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH), RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55), right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered), centred = 960 - (left + delivered) / 2, alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2, first = mix(
     L(centred, alone),
     centred,
     glideShare(t, deliveredAt + 0.05, L(0, centred - alone), 0.7)
@@ -6951,7 +6968,16 @@ function droppedPush(s, t, a) {
   });
   const first = a * named(t, firstAt);
   platforms(PX, [RAIL_Y], { alpha: first, w: PLATFORM[0], h: PLATFORM[1] });
-  nameText(L("上一次", "The first push"), PX, below, { valign: "top", alpha: first });
+  termRow(
+    t,
+    [L("上一次", "The first push")],
+    [firstAt],
+    [L("也许已经成功", "may already have succeeded")],
+    [landedAt],
+    PX,
+    below,
+    { alpha: a, align: "center", inline: false }
+  );
   verdictMark("unknown", PX, RAIL_Y + 13, 15, { alpha: a * named(t, landedAt) });
   const again = a * named(t, againAt);
   link(STOP, RAIL_Y - 26, ASK[0] - ASK_R - 8, ASK[1], {
@@ -7129,9 +7155,15 @@ function lane(s, t, a) {
   ctx.restore();
 }
 var SOURCES2 = () => [
-  [L("刚观察到的事实", "Fresh facts"), L("现在是什么样子", "as it is now")],
-  [L("正式变更", "The Change"), L("做到什么样才算完", "what counts as done")],
-  [L("已有的存证", "Attestations"), L("哪些核验已经通过", "which proofs have passed")]
+  [L("刚观察到的事实", "Fresh facts"), L("仓库现在是什么样子", "the repository as it is now")],
+  [
+    L("正式变更", "The Change"),
+    L("要做什么、做到什么样才算完", "what is to be done and what counts as done")
+  ],
+  [
+    L("已有的存证", "Attestations"),
+    L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed")
+  ]
 ];
 var ROWS2 = [360, 500, 640];
 var ORDER_X = 1140;
@@ -7247,7 +7279,7 @@ function release(s, t, a) {
       ["单独确认", "confirmed on its own"]
     ]
   );
-  const DONE = L("改完以后", "The work"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2), right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2), S = 960 - (left + right) / 2;
+  const DONE = L("改完以后", "When the work is committed"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2), right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2), S = 960 - (left + right) / 2;
   const WX = 260 + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, PX2 = 1680 + S, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
   const back = 1760 + S - BX2 - 90, end = mix(1760 + S, BX2 + 90, glideShare(t, eachAt - 0.6, back, 0.5));
   journeyRail(220 + S, end, { alpha: a });
@@ -7359,7 +7391,7 @@ function liveUse(s, t, a) {
   journeyRail(QX + 40, mix(NEEDS_END - 20, QX + 40, back), { alpha: a });
   railFlow(t, 220, QX - 40, { alpha: a });
   tagIcon(TX - 30, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
-  nameText(L("版本上线", "The version"), TX, NAMES, { alpha: v });
+  nameText(L("版本上线", "The version is live"), TX, NAMES, { alpha: v });
   person(UX, RAIL_Y - 66, { size: 1.15, alpha: u });
   link(UX, RAIL_Y - 30, UX, RAIL_Y - 10, { alpha: u, draw: { t, at: useAt + 0.05 } });
   nameText(L("实际使用", "Real use"), UX, NAMES, { alpha: u });
@@ -7537,7 +7569,7 @@ function corrections(s, t, a) {
     ["第二次更正", "the second correction"],
     ["覆盖了", "overwrites the first"]
   ]);
-  const LATER = L("几天后", "Days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN2 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
+  const LATER = L("几天后", "A few days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN2 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
   const v = a * named(t, vendorAt), over = ramp(t, overAt - 0.15, 0.4), alone = 960 - (left + before) / 2, done = 960 - (left + after) / 2, off = mix(alone, done, glideShare(t, origAt - 0.45, alone - done, 0.8));
   ctx.save();
   ctx.translate(off, 0);
@@ -7582,11 +7614,18 @@ function corrections(s, t, a) {
 }
 var JUDGED = () => [
   [L("观察到的", "Observation"), L("第一次更正不见了", "the first correction has disappeared")],
-  [L("推断的原因", "Inference"), L("多次更正", "the vendor can correct a value more than once")],
+  [
+    L("推断的原因", "Inference"),
+    L("厂商会多次更正", "the vendor can correct a value more than once")
+  ],
   [
     L("提出的补救办法", "Proposed remedy"),
-    // Authored as its lines in English, the narration's words, so its first line does not end on "by".
-    L("按修订编号区分记录", ["to tell records apart", "by the revision number"])
+    // Authored as its parts: one line in Chinese, whose break would split 修订编号, and in English the narration's
+    // words in three, each joining on its own words, so no line ends on "by".
+    L(
+      ["按厂商给的修订编号来区分记录"],
+      ["to tell records apart", " by the revision number", " the vendor supplies"]
+    )
   ]
 ];
 var PANEL_W = 400;
@@ -7607,7 +7646,7 @@ function judgement(s, t, a) {
     ["观察到的，是", "The observation is"],
     ["第一次更正不见了", "the first correction has disappeared"],
     ["推断的原因", "The inference"],
-    ["多次更正", "the vendor can correct"],
+    ["厂商会多次更正", "the vendor can correct"],
     ["提出的补救办法", "the proposed remedy"],
     ["按厂商给的修订编号", "to tell records apart"]
   ]);
@@ -7618,6 +7657,13 @@ function judgement(s, t, a) {
     ["依然存在", "the problem go away"]
   ]);
   const apartAt = cueFrom(s, "要分开", "They stay apart", remSays);
+  const remedyAts = en ? [
+    remSays,
+    ...cues(s, [
+      ["修订编号", "by the revision number"],
+      ["厂商给的", "the vendor supplies"]
+    ])
+  ] : [remSays];
   const p = a * named(t, peopleAt), b = a * named(t, backAt), TOP2 = mix(450, 300, glideShare(t, obsAt - 0.5, 150, 0.8)), [PX2, , DX] = PANEL_X, DOC2 = [84, 108], PY = TOP2 + DOC2[1] / 2 - 22.7 * 1.5, names2 = rowNameTop([PY + 22.7 * 1.5, TOP2 + DOC2[1] / 2]);
   person(PX2, PY, { size: 1.5, alpha: p });
   termRow(
@@ -7658,15 +7704,25 @@ function judgement(s, t, a) {
       alpha: a * listIn(t, terms, i),
       set: "08.7:three"
     });
-    nameText(said, left, PANEL_Y - 8, {
-      align: "left",
-      valign: "top",
-      width: PANEL_W - 90,
-      size: NOTE,
-      color: P.muted,
-      alpha: a * listIn(t, says, i),
-      set: "08.7:says"
-    });
+    if (i === 2)
+      growName(t, said, remedyAts, left, PANEL_Y - 8, {
+        width: PANEL_W - 90,
+        size: NOTE,
+        color: P.muted,
+        alpha: a * listLevel(t, says, i),
+        build: true,
+        set: "08.7:says"
+      });
+    else
+      nameText(said, left, PANEL_Y - 8, {
+        align: "left",
+        valign: "top",
+        width: PANEL_W - 90,
+        size: NOTE,
+        color: P.muted,
+        alpha: a * listIn(t, says, i),
+        set: "08.7:says"
+      });
     const v = a * named(t, verdicts[i]);
     verdictMark2(i, x + PANEL_W / 2 - 40, PANEL_Y - 32, v);
     if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_Y - 32, 30, [problemAt], { alpha: a });
@@ -7754,7 +7810,7 @@ function modelRevision(s, t, a) {
     ["依赖它的计划和视图", "every plan and view that depends on it"],
     ["重新编译", "compiled again"]
   ]);
-  const GY = 390, GW = 400, GH = 225, DOC2 = [150, GH], DOC_X = 734, CHK = 1023, CELL0 = 3.5 * (GW / 4), CELL = CELL0 + 0.45 * (GW / 4), MID2 = GY + GH / 2, RECORD = L("同一条记录", "The same record"), DIM = L("少了一个维度", "Missing a dimension"), BOUND = L("最小范围", "The smallest boundary"), CHANGE = L("新的正式变更", "A new official Change"), REVISES = L("修订模型", "Revising the model"), DEP = L("依赖它的计划和视图", "Plans and views"), COMPILE = L("重新编译", "Compiled again");
+  const GY = 390, GW = 400, GH = 225, DOC2 = [150, GH], DOC_X = 734, CHK = 1023, CELL0 = 3.5 * (GW / 4), CELL = CELL0 + 0.45 * (GW / 4), MID2 = GY + GH / 2, RECORD = L("同一条记录", "The same record"), DIM = L("少了一个维度", "Missing a dimension"), BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"), CHANGE = L("新的正式变更", "A new official Change"), REVISES = L("修订模型", "Revising the model"), DEP = L("依赖它的计划和视图", "Plans and views"), COMPILE = L("重新编译", "Compiled again");
   const left = -22 - nameWidth(DIM, 280), right1 = Math.max(GW + 0.9 * (GW / 4) + 6, CELL + nameWidth(RECORD) / 2), right2 = Math.max(
     right1,
     CELL + nameWidth(BOUND) / 2,
@@ -7885,7 +7941,7 @@ function meanwhile(s, t, a) {
     ["和它无关的工作", "work unrelated to it"],
     ["照常进行", "goes on as usual"]
   ]);
-  const DEPEND = L("依赖它的改动", "Dependent changes"), WAIT = L("先停下", "Wait"), OTHER = L("和它无关的工作", "Unrelated work"), ON = L("照常进行", "Goes on as usual"), Y1 = 520, Y22 = 670, GATE = 1200, END1 = 1260, END2 = 1420, OUT = 20, first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, 420)), right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)), S = mix(
+  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"), WAIT = L("先停下", "Wait"), OTHER = L("和它无关的工作", "Unrelated work"), ON = L("照常进行", "Goes on as usual"), Y1 = 520, Y22 = 670, GATE = 1200, END1 = 1260, END2 = 1420, OUT = 20, first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, 420)), right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)), S = mix(
     960 - (520 + first) / 2,
     960 - (520 + right) / 2,
     glideShare(t, otherAt + 0.05, (right - first) / 2, 0.7)
@@ -8014,7 +8070,7 @@ var FAN = () => L(210, 190);
 var BOUND_ROWS = [385, 470, 555];
 var SEAL_NAME = () => L("存证", "Attestations");
 var ATTESTED = () => [
-  L("哪一次提交", "The commit"),
+  L("哪一次提交", "Which commit it means"),
   L("核验了什么", "What the proof checked"),
   L("哪里还没有结果", "What still has no result")
 ];
@@ -8107,7 +8163,7 @@ function bound(s, t, a) {
   line(x - 16, ruleY, x + 30 + Math.max(...ATTESTED().map((v) => measure(v))), ruleY, {
     alpha: look
   });
-  nameText(L("找得到", "All on record"), x - 16, rows[2] + 1.5 * pitch, {
+  nameText(L("都找得到", "All on record"), x - 16, rows[2] + 1.5 * pitch, {
     align: "left",
     alpha: look
   });
@@ -8224,7 +8280,10 @@ function close(s, t, a) {
       set: "09.4:said"
     });
   };
-  const centred = (said, width) => Y3 + MOUTH[1] - (labelSize(LABEL) + 8 + labelSize(NOTE) * (1 + LEADING * (wrapName(said, width, NOTE).length - 1))) / 2 + labelSize(LABEL), under = Y3 + point + 4 * NAME_GAP + labelSize(LABEL), originSaid = L("先划清边界", "bounded first");
+  const centred = (said, width) => Y3 + MOUTH[1] - (labelSize(LABEL) + 8 + labelSize(NOTE) * (1 + LEADING * (wrapName(said, width, NOTE).length - 1))) / 2 + labelSize(LABEL), under = Y3 + point + 4 * NAME_GAP + labelSize(LABEL), originSaid = L("问题在变成改动之前先划清边界", [
+    "a question bounded",
+    "before it becomes a change"
+  ]);
   pair(
     L("一个起点", "One origin"),
     originAt,
@@ -8234,7 +8293,7 @@ function close(s, t, a) {
     centred(originSaid, 380),
     "right"
   );
-  const passagesName = L("两条路径", "Two passages"), passagesSaid = L("决定行动的地方", "only where they decide action");
+  const passagesName = L("两条路径", "Two passages"), passagesSaid = L("只在决定行动的地方分开", "only where they decide action");
   pair(
     passagesName,
     twoAt,
@@ -8249,7 +8308,7 @@ function close(s, t, a) {
   pair(
     boundary,
     boundaryAt,
-    L("守在自己的范围里", "each keeping to their scope"),
+    L("各自守在自己的范围里", "each keeping to their scope"),
     scopeAt,
     X,
     Y3 - corner + NAME_GAP + labelSize(LABEL),
@@ -8259,7 +8318,7 @@ function close(s, t, a) {
   pair(
     L("那一点朱红", "Cinnabar-red point"),
     pointAt,
-    L("必须落到证据上", "bound to its evidence"),
+    L("结论必须落到证据上的地方", ["where a claim", "must be bound", "to its evidence"]),
     boundAt,
     X,
     under,

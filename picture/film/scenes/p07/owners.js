@@ -158,7 +158,7 @@ export function ruleFour(s, t, a) {
   // as the table's key, so it is never read as a line of the heading's statement and never carried away from it, and
   // it holds the picture on the centre while the columns above it build.
   const every = L("义务", "Obligation"),
-    one = L("一个归属", "One owner"),
+    one = L("只有一个归属", "Exactly one owner"),
     KEY_GAP = 12,
     KEY_RUN = 96,
     keyWidth = measure(every) + 2 * KEY_GAP + KEY_RUN + measure(one),
@@ -333,7 +333,7 @@ export function replacement(s, t, a) {
     ["都要查出来", "must catch every duplicate"],
   ]);
   const term = [L("新做法", "A replacement")],
-    qual = [L("不能比旧的弱", "never weaker")],
+    qual = [L("不能比旧的弱", "may never be weaker")],
     em = labelSize(LABEL),
     ruleHeight = termRowLayout(term, qual, Infinity, false).height,
     // The figure stands still from the cut, so its first lasting state, the rule over the check, and its last, which
@@ -403,7 +403,7 @@ export function closing(s, t, a) {
     ["冒充做完了", "passing for done"],
   ]);
   // The delivered rows and the record are named by what they hold, not by the sentence that states the rule.
-  const DELIVERED = L("交付了什么", "Delivered"),
+  const DELIVERED = L("交付了什么", "What it delivered"),
     RECORD = L("没做完的", "Unfinished work"),
     DY = 440,
     W = 400,

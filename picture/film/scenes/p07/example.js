@@ -11,6 +11,7 @@ import { named } from "../../naming/lists.js";
 import {
   NAME_GAP,
   NOTE,
+  growName,
   nameText,
   rejectedName,
   termRow,
@@ -19,7 +20,7 @@ import {
 } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
 import { glideShare, glideStart, voiceTime } from "../../timing/pauses.js";
@@ -93,7 +94,7 @@ function declaredCheck(x, y, alpha) {
   repoIcon(x, y, OWNER[0], OWNER[1], { alpha });
   check(x + 24, y + 10, 46, { alpha, width: 4 });
 }
-const CHECK_NAME = () => L("仓库自己声明的检查", "Declared check");
+const CHECK_NAME = () => L("仓库自己声明的检查", "The repository's own declared check");
 /* The width within which the script's and the task list's names stand on one line in both editions. */
 const NAME_WRAP = 420;
 
@@ -355,15 +356,18 @@ export const nameWidth = (v, width = Infinity, size = LABEL) =>
  * picture glides to its own centre, as one unit, on the words that bring the finder. */
 export function ghost(s, t, a) {
   if (a <= 0) return;
-  const [backAt, monthsAt, foundAt, resultAt, differAt, trustAt] = cues(s, [
+  const [backAt, monthsAt, foundAt, useAt, resultAt, differAt, trustAt] = cues(s, [
     ["这个脚本如果留着", "If the script stays"],
     ["过几个月", "months later"],
     ["又被人找出来用", "someone may find it"],
+    // English says what the finder does with it after "months later"; Chinese says it in the finder's clause.
+    ["又被人找出来用", "and use it"],
     ["脚本算出的结果", "its results"],
     ["不一样", "differ"],
     ["该信哪一个", "which to trust"],
   ]);
-  const FOUND = L("又被人找出来用", "Someone"),
+  // English names the finder in two parts, each joining on its own words, as 08.8's remedy does.
+  const FOUND = L("可能又被人找出来用", ["Someone may find it", " and use it"]),
     left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2),
     right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2),
     DX = 960 - (left + right) / 2,
@@ -401,11 +405,19 @@ export function ghost(s, t, a) {
   const f = a * named(t, foundAt);
   person(FX, Y + 8, { size: 1.3, alpha: f });
   link(FX + 40, Y, GX - SCRIPT[0] / 2 - 10, Y, { alpha: f, draw: { t, at: foundAt + 0.05 } });
-  nameText(FOUND, FX, Y + 60 + NAME_GAP, {
-    valign: "top",
-    width: 220,
-    alpha: f,
-  });
+  if (en)
+    growName(t, FOUND, [foundAt, useAt], FX, Y + 60 + NAME_GAP, {
+      align: "center",
+      width: 220,
+      alpha: a,
+      build: true,
+    });
+  else
+    nameText(FOUND, FX, Y + 60 + NAME_GAP, {
+      valign: "top",
+      width: 220,
+      alpha: f,
+    });
   // The two results, and the question between them.
   const r1 = a * named(t, resultAt),
     r2 = a * named(t, differAt),

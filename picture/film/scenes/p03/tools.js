@@ -76,7 +76,7 @@ export function stageTools(t, a, c) {
     { color: P.muted, alpha: code * 0.8, width: 2.5 },
   );
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
-  nameText(L("ETHOS 的代码", "Its own code"), KX, KY - Math.max(PH / 2, KR) - NAME_GAP, {
+  nameText(L("ETHOS 自己的代码", "Its own code"), KX, KY - Math.max(PH / 2, KR) - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.tCut + 0.15),
   });
@@ -204,10 +204,10 @@ function gapTool(t, a, c) {
         ["确实划算", c.benefit],
       ],
       [
-        ["Its own tools", c.ownTools],
-        ["a demonstrated gap", c.gap],
-        ["a bounded responsibility", c.bounded],
-        ["a net benefit", c.benefit],
+        ["It writes its own tools", c.ownTools],
+        ["only to fill a demonstrated gap", c.gap],
+        ["within a bounded responsibility", c.bounded],
+        ["only when that brings a net benefit", c.benefit],
       ],
     ),
     size = en ? NOTE : LABEL,

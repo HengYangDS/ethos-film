@@ -164,7 +164,10 @@ export const rowHalf = (term, qual = []) =>
 export const CHANGE_W = 150,
   CHANGE_H = 240;
 const fieldNames = () =>
-  L(["解决什么", "为什么", "怎样算解决"], ["What to solve", "Why", "What counts as solved"]);
+  L(
+    ["要解决什么", "为什么要解决", "做到什么样才算解决"],
+    ["What is to be solved", "Why", "What counts as solved"],
+  );
 const fieldY = (y, i) => y + CHANGE_H * (0.42 + i * 0.19);
 export function changeDocument(x, y, { alpha = 1, fields = [1, 1, 1], intent = 1 } = {}) {
   documentIcon(x, y, CHANGE_W, CHANGE_H, { alpha, rows: 0 });

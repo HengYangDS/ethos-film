@@ -32,10 +32,11 @@ import {
 } from "../../timing/pauses.js";
 import { agents, card, recordRows, valueCell } from "./marks.js";
 
-/* The request in the researcher's words and the line two handoffs leave of it. The Chinese lines drop a particle of the
- * spoken words, since the verbatim lines would repeat their captions; the quote does so for the same reason. */
+/* The request in the researcher's words and the line two handoffs leave of it. The Chinese first line keeps the
+ * wording the film's later statements of the goal use, 不能多出重复记录; the second is the spoken clause without 但,
+ * its comma and the vendor, as the English Corrections stay leaves the vendor. */
 export const REQUEST = () =>
-  L(["不能多出重复记录", "更正过的数据一定留下"], ["No duplicate records", "Corrections stay"]);
+  L(["不能多出重复记录", "更正过的数据一定要留下"], ["No duplicate records", "Corrections stay"]);
 export const QUOTE = () => L("按股票代码和日期去重", "Deduplicate by stock code and date");
 
 /* 04.1 The contract: a wide document whose four rows are its rules, named ETHOS's Product Design Contract; the rows
@@ -170,7 +171,7 @@ function quoteCard(x, y, { alpha = 1, words = alpha } = {}) {
 export function handoffStage(s, t, c, g) {
   const cw = requestWidth(),
     qw = quoteWidth(),
-    SUMMARY = L("总结", "An Agent's summary"),
+    SUMMARY = L("一个 Agent 写的总结", "An Agent's summary"),
     // The chain's reach from its card's left edge while it shows the card and the two Agents (to the second Agent's
     // outline), with the summary's name, and when it is whole (to the summary's outline).
     first = cw + 323.25,
@@ -248,7 +249,7 @@ export function handoffStage(s, t, c, g) {
   link(a2, Y2 + 22, qx, Y3, { route: "vh", alpha: q, draw: { t, at: c.single + 0.05 } });
   quoteCard(qx, Y3, { alpha: q, words: g * named(t, c.quote) });
   // The line is named by its noun on its word, 一句 / "a single line".
-  nameText(L("一句", "One line"), qx + qw / 2, Y3 + 32 + NAME_GAP, {
+  nameText(L("一句", "A single line"), qx + qw / 2, Y3 + 32 + NAME_GAP, {
     valign: "top",
     alpha: g * named(t, c.oneLine),
   });

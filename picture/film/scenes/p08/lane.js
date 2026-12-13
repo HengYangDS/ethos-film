@@ -162,9 +162,15 @@ export function lane(s, t, a) {
 
 /* The sources the Agent taking over reads, in ETHOS's order: each a term with what it tells, and its mark. */
 const SOURCES = () => [
-  [L("刚观察到的事实", "Fresh facts"), L("现在是什么样子", "as it is now")],
-  [L("正式变更", "The Change"), L("做到什么样才算完", "what counts as done")],
-  [L("已有的存证", "Attestations"), L("哪些核验已经通过", "which proofs have passed")],
+  [L("刚观察到的事实", "Fresh facts"), L("仓库现在是什么样子", "the repository as it is now")],
+  [
+    L("正式变更", "The Change"),
+    L("要做什么、做到什么样才算完", "what is to be done and what counts as done"),
+  ],
+  [
+    L("已有的存证", "Attestations"),
+    L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed"),
+  ],
 ];
 const ROWS = [360, 500, 640],
   ORDER_X = 1140,

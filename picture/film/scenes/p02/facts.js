@@ -186,7 +186,7 @@ export function stagePlatforms(t, a, c) {
     q = flowClock(t);
   const versionName = L("同一个版本", "The same version"),
     resultNames = L(["一边成功", "一边报错"], ["Succeeds on one", "Reports an error on the other"]),
-    unclearName = L("谁也说不清", "Nobody can say");
+    unclearName = L("谁也说不清现在是什么状态", "Nobody can say what state things are in");
   const come = [c.gitlab, c.github],
     results = [c.ok, c.fail];
   const from = Math.min(VX, VX + 70 - measure(versionName) / 2),

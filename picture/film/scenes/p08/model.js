@@ -123,7 +123,7 @@ export function modelRevision(s, t, a) {
     MID = GY + GH / 2,
     RECORD = L("同一条记录", "The same record"),
     DIM = L("少了一个维度", "Missing a dimension"),
-    BOUND = L("最小范围", "The smallest boundary"),
+    BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"),
     CHANGE = L("新的正式变更", "A new official Change"),
     // The link is named by the contract's rendering of what it does; the checks by what they are.
     REVISES = L("修订模型", "Revising the model"),
@@ -333,7 +333,7 @@ export function meanwhile(s, t, a) {
     ["照常进行", "goes on as usual"],
   ]);
   // The lanes are named by what they carry, the outcomes by what happens to them.
-  const DEPEND = L("依赖它的改动", "Dependent changes"),
+  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"),
     WAIT = L("先停下", "Wait"),
     OTHER = L("和它无关的工作", "Unrelated work"),
     ON = L("照常进行", "Goes on as usual"),

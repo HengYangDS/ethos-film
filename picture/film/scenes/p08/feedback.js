@@ -7,11 +7,11 @@ import { along, flowClock, link } from "../../drawing/links.js";
 import { box, dot, measure, ring, stroke } from "../../drawing/strokes.js";
 import { check, clock, documentIcon, person, stopSign } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
-import { beats, building, listIn, named } from "../../naming/lists.js";
+import { beats, building, listIn, listLevel, named } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, growName, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
 import { glideShare, glideTime, voiceTime } from "../../timing/pauses.js";
@@ -100,7 +100,7 @@ export function corrections(s, t, a) {
     ["第二次更正", "the second correction"],
     ["覆盖了", "overwrites the first"],
   ]);
-  const LATER = L("几天后", "Days later"),
+  const LATER = L("几天后", "A few days later"),
     VENDOR = L("厂商", "The vendor"),
     TWO = L("两次更正", "Two corrections"),
     OVER = L("覆盖了", "Overwritten"),
@@ -166,15 +166,21 @@ export function corrections(s, t, a) {
 }
 
 /* The three things judged apart: each a panel with its term and what it says, and the verdict it is given. */
-/* Each term is the concept as the contract renders it; what it says is a qualifier, short in Chinese, whose caption
- * already carries the whole sentence. */
+/* Each term is the concept as the contract renders it; what it says is a qualifier in the narration's words. */
 const JUDGED = () => [
   [L("观察到的", "Observation"), L("第一次更正不见了", "the first correction has disappeared")],
-  [L("推断的原因", "Inference"), L("多次更正", "the vendor can correct a value more than once")],
+  [
+    L("推断的原因", "Inference"),
+    L("厂商会多次更正", "the vendor can correct a value more than once"),
+  ],
   [
     L("提出的补救办法", "Proposed remedy"),
-    // Authored as its lines in English, the narration's words, so its first line does not end on "by".
-    L("按修订编号区分记录", ["to tell records apart", "by the revision number"]),
+    // Authored as its parts: one line in Chinese, whose break would split 修订编号, and in English the narration's
+    // words in three, each joining on its own words, so no line ends on "by".
+    L(
+      ["按厂商给的修订编号来区分记录"],
+      ["to tell records apart", " by the revision number", " the vendor supplies"],
+    ),
   ],
 ];
 const PANEL_W = 400,
@@ -203,7 +209,7 @@ export function judgement(s, t, a) {
     ["观察到的，是", "The observation is"],
     ["第一次更正不见了", "the first correction has disappeared"],
     ["推断的原因", "The inference"],
-    ["多次更正", "the vendor can correct"],
+    ["厂商会多次更正", "the vendor can correct"],
     ["提出的补救办法", "the proposed remedy"],
     ["按厂商给的修订编号", "to tell records apart"],
   ]);
@@ -215,6 +221,16 @@ export function judgement(s, t, a) {
   ]);
   // The Chinese "要分开" opens the reason after the remedy's words, past the rule's "三件事分开判断", and is taken there.
   const apartAt = cueFrom(s, "要分开", "They stay apart", remSays);
+  // The English remedy's last two parts join it on their own words.
+  const remedyAts = en
+    ? [
+        remSays,
+        ...cues(s, [
+          ["修订编号", "by the revision number"],
+          ["厂商给的", "the vendor supplies"],
+        ]),
+      ]
+    : [remSays];
   // The report stands on the centre line until the panels come, then rises to make room for them. The people stand on
   // the report's bottom line, so the row's names hang one gap under each of their marks on one baseline.
   const p = a * named(t, peopleAt),
@@ -271,15 +287,26 @@ export function judgement(s, t, a) {
       alpha: a * listIn(t, terms, i),
       set: "08.7:three",
     });
-    nameText(said, left, PANEL_Y - 8, {
-      align: "left",
-      valign: "top",
-      width: PANEL_W - 90,
-      size: NOTE,
-      color: P.muted,
-      alpha: a * listIn(t, says, i),
-      set: "08.7:says",
-    });
+    // The remedy's parts each bring their own entrance, so they take the list's level alone.
+    if (i === 2)
+      growName(t, said, remedyAts, left, PANEL_Y - 8, {
+        width: PANEL_W - 90,
+        size: NOTE,
+        color: P.muted,
+        alpha: a * listLevel(t, says, i),
+        build: true,
+        set: "08.7:says",
+      });
+    else
+      nameText(said, left, PANEL_Y - 8, {
+        align: "left",
+        valign: "top",
+        width: PANEL_W - 90,
+        size: NOTE,
+        color: P.muted,
+        alpha: a * listIn(t, says, i),
+        set: "08.7:says",
+      });
     const v = a * named(t, verdicts[i]);
     verdictMark(i, x + PANEL_W / 2 - 40, PANEL_Y - 32, v);
     if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_Y - 32, 30, [problemAt], { alpha: a });

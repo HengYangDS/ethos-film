@@ -109,12 +109,9 @@ const GREEN = () => L(["那片绿灯"], ["that green dashboard"]),
   /* The opening's place for a mark at `size`, from its origin. */
   openingOf = (size) => 0.82 * 164 * (size / 512);
 /* What 06.5's refusal says of the view kept on alone, under the name it takes there, and the judgment with its
- * conditions. English names it in the voice's word, "View", whose rule it states, with the dashboard's icon as its
- * example (EN-R17-05): set over its role, "A view" would repeat 9 of the 11 words of the caption cue that says it,
- * with the refusal's name under the cross, and "View" repeats 8, under four fifths. Chinese keeps 看板: the voice says
- * 视图能帮人看清楚, and 视图 over 帮人看清楚 is no more a phrase it says than 看板 is, so the sync audit could judge
- * neither. */
-const KEPT = () => L("看板", "View"),
+ * conditions. Both editions name it in the voice's word, 视图 and "A view", the subject of the rule it states, with the
+ * dashboard's icon as its example (EN-R17-05). */
+const KEPT = () => L("视图", "A view"),
   ROLE = () => L(["帮人看清楚"], ["helps people see"]),
   JUDGMENT = () => L(["判断就不能通过"], ["The judgment cannot pass"]),
   CONDITIONS = () => L(["不明确", "，或者预想的状态已经过时"], ["ambiguous", " or stale"]);
@@ -407,7 +404,7 @@ export function staleViewStage(s, t, c, g) {
     g * named(t, c.changes),
     place,
     drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, BSTEP - 18),
-    L("又变了", "Things change"),
+    L("情况可能又变了", "The facts can change"),
     ramp(t, c.changes + 0.35, 0.45),
   );
   beats(t, v.vx, v.ys[1], 36, [c.notShown, c.turnedGreen], { alpha: g });

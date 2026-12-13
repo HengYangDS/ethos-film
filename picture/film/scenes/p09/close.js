@@ -46,7 +46,7 @@ const BOUND_X = 700,
   BOUND_ROWS = [385, 470, 555],
   SEAL_NAME = () => L("存证", "Attestations"),
   ATTESTED = () => [
-    L("哪一次提交", "The commit"),
+    L("哪一次提交", "Which commit it means"),
     L("核验了什么", "What the proof checked"),
     L("哪里还没有结果", "What still has no result"),
   ];
@@ -192,7 +192,7 @@ function bound(s, t, a) {
   line(x - 16, ruleY, x + 30 + Math.max(...ATTESTED().map((v) => measure(v))), ruleY, {
     alpha: look,
   });
-  nameText(L("找得到", "All on record"), x - 16, rows[2] + 1.5 * pitch, {
+  nameText(L("都找得到", "All on record"), x - 16, rows[2] + 1.5 * pitch, {
     align: "left",
     alpha: look,
   });
@@ -396,7 +396,12 @@ function close(s, t, a) {
         2 +
       labelSize(LABEL),
     under = Y + point + 4 * NAME_GAP + labelSize(LABEL),
-    originSaid = L("先划清边界", "bounded first");
+    // English authors the origin's note as its lines: on one line it would pass the note's width, and wrapped by
+    // measure its first line would end on "before".
+    originSaid = L("问题在变成改动之前先划清边界", [
+      "a question bounded",
+      "before it becomes a change",
+    ]);
   pair(
     L("一个起点", "One origin"),
     originAt,
@@ -410,7 +415,7 @@ function close(s, t, a) {
   // moment; Chinese begins that clause on the note's own words. The name and its note stand as one block centred on
   // the mouth's middle line.
   const passagesName = L("两条路径", "Two passages"),
-    passagesSaid = L("决定行动的地方", "only where they decide action");
+    passagesSaid = L("只在决定行动的地方分开", "only where they decide action");
   pair(
     passagesName,
     twoAt,
@@ -429,17 +434,18 @@ function close(s, t, a) {
   pair(
     boundary,
     boundaryAt,
-    L("守在自己的范围里", "each keeping to their scope"),
+    L("各自守在自己的范围里", "each keeping to their scope"),
     scopeAt,
     X,
     Y - corner + NAME_GAP + labelSize(LABEL),
     "center",
     PART_NOTE,
   );
+  // English authors the point's note as three lines: wrapped by measure into two, its first line would end on "be".
   pair(
     L("那一点朱红", "Cinnabar-red point"),
     pointAt,
-    L("必须落到证据上", "bound to its evidence"),
+    L("结论必须落到证据上的地方", ["where a claim", "must be bound", "to its evidence"]),
     boundAt,
     X,
     under,

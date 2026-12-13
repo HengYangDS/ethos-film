@@ -86,10 +86,20 @@ export function droppedPush(s, t, a) {
   });
   // What may already have landed is the first push: the platform, where it would have landed, arrives on its words
   // with its name under it, so it never stands unnamed, and its unknown mark carries the doubt on the words that say
-  // it, so the platform is not read as the subject and no label repeats the caption.
+  // it, so the platform is not read as the subject. What may have happened to it joins under its name as its gloss,
+  // with the unknown mark, on those words.
   const first = a * named(t, firstAt);
   platforms(PX, [RAIL_Y], { alpha: first, w: PLATFORM[0], h: PLATFORM[1] });
-  nameText(L("上一次", "The first push"), PX, below, { valign: "top", alpha: first });
+  termRow(
+    t,
+    [L("上一次", "The first push")],
+    [firstAt],
+    [L("也许已经成功", "may already have succeeded")],
+    [landedAt],
+    PX,
+    below,
+    { alpha: a, align: "center", inline: false },
+  );
   verdictMark("unknown", PX, RAIL_Y + 13, 15, { alpha: a * named(t, landedAt) });
   // The second push, not safe: it leaves the work and stops at a stop sign that arrives on the words that say so,
   // drawing on at most 820 px/s.
