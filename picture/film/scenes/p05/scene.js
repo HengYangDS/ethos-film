@@ -9,17 +9,29 @@
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "../registry.js";
 import { cue, cueFrom } from "../../timing/cues.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { inkBox } from "../../framing/standing.js";
+import { L } from "../../timeline.js";
+import { stageIn, stageOut, standStages } from "../../timing/stages.js";
+import { glideShare } from "../../timing/pauses.js";
 import { boundaryStage } from "./boundary.js";
 import { nonPassStage } from "./non-pass.js";
 import { apartStage } from "./planes.js";
-import { outcomesStage, refusedStage, separateStage, verifiedStage } from "./rule-two.js";
+import {
+  outcomesStage,
+  refusedStage,
+  ruleTwoHeading,
+  separateStage,
+  verifiedStage,
+} from "./rule-two.js";
 
 /* The spoken cues, in the order they are said. */
 function cuesOf(s) {
   const c = {
     first2: cue(s, "按 ETHOS 的规则", "By ETHOS's rules"),
     apart: cue(s, "拆开分析", "taken apart"),
+    // The sentence's two parts, each built on its words; English returns to the sentence without its first part.
+    said: cue(s, "做完了", "that sentence"),
+    allPass: cue(s, "测试全过", "All tests pass"),
     local: cue(s, "在本地做的完整核验", "The local proof"),
     passed: cue(s, "通过了", "has passed"),
     forward: cue(s, "可以在本地继续推进", "may move forward locally"),
@@ -95,19 +107,47 @@ function cuesOf(s) {
 scenes["05"] = function (s, t) {
   const c = cuesOf(s);
   const A = stageOut(t, c.first3),
-    G1 = stageIn(t, c.first3) * stageOut(t, c.first3b),
     G2 = stageIn(t, c.first3b) * stageOut(t, c.edgeFirst),
-    B = stageIn(t, c.edgeFirst) * stageOut(t, c.first4),
-    H = stageIn(t, c.first4) * stageOut(t, c.nonPassFirst),
-    N = stageIn(t, c.nonPassFirst) * stageOut(t, c.first5),
-    I = stageIn(t, c.first5);
-  if (A > 0) apartStage(s, t, c, A);
-  if (G1 > 0) separateStage(s, t, c, G1);
-  if (G2 > 0) verifiedStage(s, t, c, G2);
-  if (B > 0) boundaryStage(s, t, c, B);
-  if (H > 0) outcomesStage(s, t, c, H);
-  if (N > 0) nonPassStage(s, t, c, N);
-  if (I > 0) refusedStage(s, t, c, I);
+    rule = stageIn(t, c.first3) * stageOut(t, c.edgeFirst);
+  // Rule two's heading stands over 05.3's two stages, which stand under it on the frame's centre while it stays in its
+  // place, as every stage of the scene stands (timing/stages.js); the second keeps the first's stack across their cut.
+  // Stages that lean a little to one side stand that far toward the centre as a whole, within the shifts that cleared
+  // them on the picture gate's mass samples of 13 December 2026 and within the reviewers' 50 px for the stage's box:
+  // in Chinese the separate planes and what was verified, under the heading that stands left (their mass stood 130 and
+  // 137 px left; the separate planes stand 48 px right and what was verified 12 px right, where its box reaches 46 px;
+  // the planes' names, which step 58 px left on their own as what was verified comes, then travel under 100 px in all
+  // across that cut, as zh-R21-01 asks, where at 55 px they travelled 105) and the results other than pass (104 px
+  // left). The separate planes
+  // keep the planes taken apart and the boundary the verified planes' marks, so each glides to its place across its
+  // cut. The Chinese refusal stands at its place until the distinctions that matter are named, whose words bring the
+  // weight left (88 px), and then glides 38 px right, where its box reaches 50 px only once that weight has come.
+  const headed = () => [inkBox(() => ruleTwoHeading(c.edgeFirst, c, 1))];
+  const stage = (draw, from, to, o = {}) => ({
+    at: from && c[from],
+    until: to && c[to],
+    draw: (t, a) => draw(s, t, c, a),
+    ...o,
+  });
+  if (rule > 0) ruleTwoHeading(t, c, rule);
+  standStages(s, t, {
+    apart: stage(apartStage, null, "first3"),
+    separate: stage(separateStage, "first3", "first3b", {
+      held: headed,
+      dx: L(48, 0),
+      keeps: "apart",
+    }),
+    verified: stage(verifiedStage, "first3b", "edgeFirst", {
+      held: headed,
+      dx: L(12, 0),
+      keeps: "separate",
+    }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified" }),
+    outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
+    nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
+    refused: stage(refusedStage, "first5", null, {
+      dx: (t) => L(38, 0) * glideShare(t, c.matter + 0.05, 38),
+    }),
+  });
   // The opening sentence's scenario is made up: its chip stands while the sentence is taken apart and while it stands
   // beside the planes as the "done" that names what was verified.
   illustrative(A + G2);

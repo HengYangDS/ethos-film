@@ -210,3 +210,48 @@ export function pill(
   });
   return { left, right: left + w, top: y - height / 2, bottom: y + height / 2, width: w };
 }
+/* A row of Agents drawn as one mark, their outlines one stroke and their cores one fill, so one name names the row. */
+export function agentRow(xs, y, { alpha = 1, size = 1 } = {}) {
+  if (alpha < 0.01) return;
+  const r = 22 * size,
+    c = 4.5 * size;
+  stroke(
+    () =>
+      xs.forEach((x) => {
+        ctx.moveTo(x, y - r);
+        ctx.lineTo(x + r, y);
+        ctx.lineTo(x, y + r);
+        ctx.lineTo(x - r, y);
+        ctx.closePath();
+      }),
+    { color: P.ink, alpha, width: 2.5 },
+  );
+  fill(
+    () =>
+      xs.forEach((x) => {
+        ctx.moveTo(x + c, y);
+        ctx.arc(x, y, c, 0, Math.PI * 2);
+      }),
+    { color: P.ink, alpha },
+  );
+}
+/* A die: a gamble. */
+export function die(x, y, s, { alpha = 1 } = {}) {
+  box(x - s / 2, y - s / 2, s, s, { stroke: P.ink, alpha, radius: s * 0.2, width: 2.5 });
+  fill(
+    () =>
+      [
+        [-1, -1],
+        [1, -1],
+        [0, 0],
+        [-1, 1],
+        [1, 1],
+      ].forEach(([i, j]) => {
+        const px = x + i * s * 0.25,
+          py = y + j * s * 0.25;
+        ctx.moveTo(px + 3.5, py);
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+      }),
+    { color: P.ink, alpha },
+  );
+}

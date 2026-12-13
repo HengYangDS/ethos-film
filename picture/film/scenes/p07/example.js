@@ -23,7 +23,7 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { glideShare, glideStart, voiceTime } from "../../timing/pauses.js";
+import { glideShare, glideStart, glideYield, voiceTime } from "../../timing/pauses.js";
 
 /* The rows of the example's two makings and two owners, and the sizes of their marks. */
 const R1 = 370,
@@ -284,7 +284,8 @@ export function makings(s, t, a) {
     link(spans[i][0], y, spans[i][1], y, {
       alpha: shown,
       draw: { t, at: at + 0.05 },
-      flow: flowClock(t, 0.5 * i),
+      // The link's start draws back with the owners' settle, so its points give their pace up to that glide.
+      flow: flowClock(t, 0.5 * i) - glideYield(t, settleFrom, settleWay, 0.6),
       flowEvery: FLOW_EVERY,
     });
     // A duty and its qualifier end one line over the link.

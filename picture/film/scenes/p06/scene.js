@@ -8,7 +8,8 @@
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "../registry.js";
 import { cue, cueFrom, cues } from "../../timing/cues.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { L } from "../../timeline.js";
+import { stageIn, stageOut, standStages } from "../../timing/stages.js";
 import {
   authorityStage,
   notAuthorityStage,
@@ -66,6 +67,9 @@ function cuesOf(s) {
     thatGreen: cue(s, "那片绿灯", "that green dashboard"),
     sentence: cue(s, "开头那句", "The opening sentence"),
     suchReport: cue(s, "就是这样一份汇报", "just such a report"),
+    // Chinese says the sentence's two parts, each built on its words; English names the sentence without saying it.
+    said: cue(s, "做完了", "The opening sentence"),
+    allPass: cue(s, "测试全过", "The opening sentence"),
     first5: cue(s, "视图算出来以后", "Once a view has been computed"),
     computed: cue(s, "算出来", "has been computed"),
     change: cue(s, "情况可能又变了", "the facts can change"),
@@ -119,15 +123,27 @@ scenes["06"] = function (s, t) {
     M4 = stageIn(t, c.first4) * stageOut(t, c.first5),
     N1 = stageIn(t, c.first5) * stageOut(t, c.first5b),
     N2 = stageIn(t, c.first5b);
-  if (J1 > 0) staleStage(s, t, c, J1);
-  if (J2 > 0) checkStage(s, t, c, J2);
-  if (K1 > 0) oneStepStage(s, t, c, K1);
-  if (K2 > 0) platformsStage(s, t, c, K2);
+  // Every still state of the scene stands within reach of the frame's centre line as composed, so its stages keep
+  // their rows (timing/stages.js, each `dy` 0). The English platforms lean a little left as their last member stands
+  // alone (their mass stood 92 px left of x 960) and stand 10 px right as a whole, within the 5 to 15 px that cleared
+  // them on the picture gate's mass samples of 13 December 2026.
+  const stage = (draw, a, o = {}) => ({
+    alpha: () => a,
+    draw: (t, a) => draw(s, t, c, a),
+    dy: 0,
+    ...o,
+  });
   if (H3 > 0) ruleThreeHeading(t, c, H3);
-  if (L3 > 0) authorityStage(s, t, c, L3);
-  if (M4 > 0) viewsStage(s, t, c, M4);
-  if (N1 > 0) staleViewStage(s, t, c, N1);
-  if (N2 > 0) notAuthorityStage(s, t, c, N2);
+  standStages(s, t, {
+    stale: stage(staleStage, J1),
+    check: stage(checkStage, J2),
+    oneStep: stage(oneStepStage, K1),
+    platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
+    authority: stage(authorityStage, L3),
+    views: stage(viewsStage, M4),
+    staleView: stage(staleViewStage, N1),
+    notAuthority: stage(notAuthorityStage, N2),
+  });
   // The example is made up: its chip stands while the second Agent's case shows, and while the views show its dashboard
   // and its opening sentence.
   illustrative(J1 + J2 + K1 + K2 + M4 + N1 + N2);

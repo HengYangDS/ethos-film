@@ -68,16 +68,16 @@ export function planeStack(t, x, top, { alpha = 1 } = {}) {
 }
 
 /* The Agent and its sentence, the claim: the Agent at the left of its speech panel, linked to it. The Agent's name
- * hangs from `nameTop`. Returns the panel's edges. */
+ * hangs from `nameTop`; `ats` builds the sentence's parts on their words (claim.js). Returns the panel's edges. */
 export function claimRow(
   t,
   ax,
   ay,
   px,
   py,
-  { alpha = 1, flow = null, nameTop = ay + 22 + NAME_GAP } = {},
+  { alpha = 1, flow = null, nameTop = ay + 22 + NAME_GAP, ats = null } = {},
 ) {
-  const edge = claimPanel(t, px, py, { alpha });
+  const edge = claimPanel(t, px, py, { alpha, ats });
   agents([[ax, ay]], { alpha });
   nameText("Agent", ax, nameTop, { valign: "top", alpha });
   // The report travels from the Agent to its sentence: up from the Agent, then along to the panel. As the Agent comes
@@ -131,6 +131,7 @@ export function apartStage(s, t, c, g) {
     rule = L("按 ETHOS 的规则", "By ETHOS's rules");
   claimRow(t, ax, ay, px, py, {
     alpha: g,
+    ats: [c.said, c.allPass],
     // The report's points travel a way that the rise carries and shortens: they give their pace up to the rise's, so
     // none is seen faster than a glide as the claim rises (580 px/s in Chinese, 626 in English).
     flow: flowClock(t) - given,

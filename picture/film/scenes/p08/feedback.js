@@ -183,9 +183,14 @@ const JUDGED = () => [
     ),
   ],
 ];
+/* The panels hang from one top line, each a card: with its stroke under 60,000 px², at which size a frame becomes a
+ * container that its contents must fill. The English remedy's note takes three lines, so the English panels are 4 px
+ * taller and their words stand 12 and 14 px higher, the term about 10 px under the panel's top edge and the note's last
+ * line about 13 px over its bottom. Their words start 40 px in, so the remedy's column stands well apart from "If
+ * rejected" centred under it, which would otherwise start 17 px left of it, a near miss of one edge. */
 const PANEL_W = 400,
-  PANEL_H = 140,
-  PANEL_Y = 560,
+  PANEL_TOP = 490,
+  panel = () => L({ h: 140, term: 38, note: 62, pad: 24 }, { h: 144, term: 26, note: 48, pad: 40 }),
   PANEL_X = [480, 960, 1440];
 function verdictMark(i, x, y, alpha) {
   if (i === 0) check(x, y, 28, { alpha, width: 4 });
@@ -258,11 +263,11 @@ export function judgement(s, t, a) {
     draw: { t, at: backAt + 0.05 },
     flow: flowClock(t),
   });
-  documentIcon(DX - DOC[0] / 2, TOP - DOC[1] / 2, DOC[0], DOC[1], { alpha: b, rows: 0 });
-  nameText(L("报告", "The report"), DX, names, {
-    valign: "top",
-    alpha: b,
-  });
+  // The report stands named with the people from the cut, so the people never stand alone at the left and the report
+  // never waits for its name; the English name leads its word within the clause, and the link that brings the report
+  // back draws on the words that say so.
+  documentIcon(DX - DOC[0] / 2, TOP - DOC[1] / 2, DOC[0], DOC[1], { alpha: a, rows: 0 });
+  nameText(L("报告", "The report"), DX, names, { valign: "top", alpha: a });
   nameText(L("分开判断", "Judged separately"), PANEL_X[1], names, {
     valign: "top",
     alpha: a * named(t, threeAt),
@@ -271,26 +276,27 @@ export function judgement(s, t, a) {
   const terms = [obsAt, infAt, remAt],
     says = [obsSays, infSays, remSays],
     verdicts = [standsAt, wrongAt, rejectAt],
-    shift = building(t, terms, PANEL_W / 2 + 40, 0.35);
+    shift = building(t, terms, PANEL_W / 2 + 40, 0.35),
+    { h: PANEL_H, term: TERM_Y, note: NOTE_Y, pad: PAD } = panel();
   JUDGED().forEach(([term, said], i) => {
     const x = PANEL_X[i] + shift,
       k = a * named(t, terms[i]),
-      left = x - PANEL_W / 2 + 24;
-    box(x - PANEL_W / 2, PANEL_Y - PANEL_H / 2, PANEL_W, PANEL_H, {
+      left = x - PANEL_W / 2 + PAD;
+    box(x - PANEL_W / 2, PANEL_TOP, PANEL_W, PANEL_H, {
       stroke: P.ink,
       alpha: k,
       radius: 12,
       width: 2.5,
     });
-    nameText(term, left, PANEL_Y - 32, {
+    nameText(term, left, PANEL_TOP + TERM_Y, {
       align: "left",
       alpha: a * listIn(t, terms, i),
       set: "08.7:three",
     });
     // The remedy's parts each bring their own entrance, so they take the list's level alone.
     if (i === 2)
-      growName(t, said, remedyAts, left, PANEL_Y - 8, {
-        width: PANEL_W - 90,
+      growName(t, said, remedyAts, left, PANEL_TOP + NOTE_Y, {
+        width: PANEL_W - 66 - PAD,
         size: NOTE,
         color: P.muted,
         alpha: a * listLevel(t, says, i),
@@ -298,18 +304,18 @@ export function judgement(s, t, a) {
         set: "08.7:says",
       });
     else
-      nameText(said, left, PANEL_Y - 8, {
+      nameText(said, left, PANEL_TOP + NOTE_Y, {
         align: "left",
         valign: "top",
-        width: PANEL_W - 90,
+        width: PANEL_W - 66 - PAD,
         size: NOTE,
         color: P.muted,
         alpha: a * listIn(t, says, i),
         set: "08.7:says",
       });
     const v = a * named(t, verdicts[i]);
-    verdictMark(i, x + PANEL_W / 2 - 40, PANEL_Y - 32, v);
-    if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_Y - 32, 30, [problemAt], { alpha: a });
+    verdictMark(i, x + PANEL_W / 2 - 40, PANEL_TOP + TERM_Y, v);
+    if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_TOP + TERM_Y, 30, [problemAt], { alpha: a });
   });
   // They stay apart: a rule between each two panels, on the words that say so, firm enough to read in a frame seen
   // small.
@@ -318,8 +324,8 @@ export function judgement(s, t, a) {
     () =>
       [0, 1].forEach((i) => {
         const x = (PANEL_X[i] + PANEL_X[i + 1]) / 2 + shift;
-        ctx.moveTo(x, PANEL_Y - PANEL_H / 2 + 12);
-        ctx.lineTo(x, PANEL_Y + PANEL_H / 2 - 12);
+        ctx.moveTo(x, PANEL_TOP + 12);
+        ctx.lineTo(x, PANEL_TOP + PANEL_H - 12);
       }),
     { alpha: apart, width: 4 },
   );
@@ -337,7 +343,7 @@ export function judgement(s, t, a) {
       parts,
       i === 2 ? [rejectAt, problemAt] : [verdicts[i]],
       PANEL_X[i] + shift,
-      PANEL_Y + PANEL_H / 2 + NAME_GAP,
+      PANEL_TOP + PANEL_H + NAME_GAP,
       { align: "center", alpha: a, build: true, set: "08.7:verdicts" },
     ),
   );

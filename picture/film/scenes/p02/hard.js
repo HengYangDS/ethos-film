@@ -15,7 +15,8 @@ import { L } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { clamp, ease, mix, ramp } from "../../timing/easing.js";
 import { glideShare, glideTime } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { STAGE_CUT, standStages } from "../../timing/stages.js";
+import { inkBox } from "../../framing/standing.js";
 
 /* The index: a rail of three stations under its heading. While a difficulty is introduced the index stands at the
  * centre with large rings (`k` 0); while it is shown the index stands at the top with small rings (`k` 1), and the
@@ -139,6 +140,10 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
   });
 }
 
+/* The English claims lean a little left (their mass stood 143 px left of x 960) and stand 35 px right as a whole, within
+ * the 30 to 40 px that cleared them on the picture gate's mass samples of 13 December 2026. */
+const ASIDE = { claims: L(0, 35) };
+
 scenes["02"] = function (s, t) {
   const c = {};
   const take = (pairs) =>
@@ -240,45 +245,67 @@ scenes["02"] = function (s, t) {
   };
   const ups = [c.pCut, c.eCut, c.bCut].map(riseFor),
     downs = [c.second + 0.2, c.third + 0.2];
-  // The difficulty being told at full ink, the others at the second level; in the last thought all three step back.
+  // The difficulty being told at full ink, the others at the second level; on the first words of the last thought, the
+  // usual answer, all three stand at full ink together, the problem whole, while that answer is told.
   const told = [
     [c.n1, c.n2 - 0.15],
     [c.n2 - 0.15, c.n3 - 0.1],
     [c.n3 - 0.1, c.lCut],
   ];
-  const levels = told.map(
-    ([from, to]) => ramp(t, from - 0.15, 0.4) * (1 - ramp(t, to - 0.15, 0.4)),
-  );
+  const levels = (t) =>
+    told.map(([from, to]) =>
+      Math.max(
+        ramp(t, from - 0.15, 0.4) * (1 - ramp(t, to - 0.15, 0.4)),
+        ramp(t, c.lCut - 0.15, 0.4),
+      ),
+    );
   // 02.1's picture is the index under its heading. The next thought names the first station in its first clause, so
   // the heading gives way to that name as it is said, and the picture moves on with the words instead of waiting for
   // the index to rise; the docked index takes the heading back as its kicker. The index stays docked until the second
   // difficulty, so the heading is restored there unseen and the later descents bring it back to the centre as before.
-  const yielded = t < c.second ? ramp(t, c.n1 - 0.15, 0.4) : 0;
-  hardIndex(t, {
-    heading: L("难处", "Three parts"),
-    headAt: c.head,
-    names: L(
-      ["原意会走样", "结论超出了证据", "事实还没看清，就先动了手"],
-      ["Meaning drifts", "Claims go beyond their evidence", "Changes before the facts are checked"],
-    ),
-    ats: [c.n1, c.n2 - 0.15, c.n3name - 0.1],
-    levels,
-    ups,
-    downs,
-    yielded,
-  });
+  const yielded = (t) => (t < c.second ? ramp(t, c.n1 - 0.15, 0.4) : 0);
+  const index = (t) =>
+    hardIndex(t, {
+      heading: L("难处", "Three parts"),
+      headAt: c.head,
+      names: L(
+        ["原意会走样", "结论超出了证据", "事实还没看清，就先动了手"],
+        [
+          "Meaning drifts",
+          "Claims go beyond their evidence",
+          "Changes before the facts are checked",
+        ],
+      ),
+      ats: [c.n1, c.n2 - 0.15, c.n3name - 0.1],
+      levels: levels(t),
+      ups,
+      downs,
+      yielded: yielded(t),
+    });
+  index(t);
   // Each stage cuts in on the words of its first mark. The ledgers cut in on the words that name their shelf, more
-  // process, so the shelf arrives with its name.
-  const stage = (from, to) => stageIn(t, c[from]) * (to ? stageOut(t, c[to]) : 1);
-  stagePerson(t, stage("pCut", "rCut"), c);
-  stageRail(t, stage("rCut", "sCut"), c);
-  stageSummaries(t, stage("sCut", "gCut"), c);
-  stageWrongGoal(t, stage("gCut", "second"), c);
-  stageClaims(t, stage("eCut", "tCut"), c);
-  stageTests(t, stage("tCut", "third"), c);
-  stageBranch(t, stage("bCut", "vCut"), c);
-  stagePlatforms(t, stage("vCut", "xCut"), c);
-  stageFork(t, stage("xCut", "aCut"), c);
-  stageCheck(t, stage("aCut", "process"), c);
-  stageLedgers(t, stage("process", null), c);
+  // process, so the shelf arrives with its name. Each illustration stands under the docked index, which pins the
+  // picture's top: its place below is derived from its drawing with the index held (framing/standing.js), so that the
+  // index and the illustration together stand on the frame's centre.
+  // The summaries keep the request's rail across their cut.
+  const stage = (draw, from, to, o = {}) => ({
+    at: c[from],
+    until: to && c[to],
+    draw: (t, a) => draw(t, a, c),
+    held: () => [inkBox(() => index((to ? c[to] + STAGE_CUT : s.end) - 0.3))],
+    ...o,
+  });
+  standStages(s, t, {
+    person: stage(stagePerson, "pCut", "rCut"),
+    rail: stage(stageRail, "rCut", "sCut"),
+    summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail" }),
+    wrongGoal: stage(stageWrongGoal, "gCut", "second"),
+    claims: stage(stageClaims, "eCut", "tCut", { dx: ASIDE.claims }),
+    tests: stage(stageTests, "tCut", "third"),
+    branch: stage(stageBranch, "bCut", "vCut"),
+    platforms: stage(stagePlatforms, "vCut", "xCut"),
+    fork: stage(stageFork, "xCut", "aCut"),
+    check: stage(stageCheck, "aCut", "process"),
+    ledgers: stage(stageLedgers, "process", null),
+  });
 };

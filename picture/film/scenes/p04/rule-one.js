@@ -9,7 +9,7 @@ import { flowAlong, flowClock, link } from "../../drawing/links.js";
 import { modelGrid } from "../../drawing/models.js";
 import { box, dot, measure, stroke } from "../../drawing/strokes.js";
 import { agent, documentIcon, person } from "../../drawing/symbols.js";
-import { ruleHeading } from "../../framing/rules.js";
+import { ruleHeading, ruleHeadingLayout } from "../../framing/rules.js";
 import { beats, listIn, named } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
@@ -23,21 +23,30 @@ import { STAGE_CUT } from "../../timing/stages.js";
  * its ink hole opens as it settles, the one part rule one adds (the passages are rule two's). It beats once on the
  * statement's last words, 留住原意 and "that is enough". The English statement stands whole in the statement's size on
  * one line, wrapped at RULE_ONE_WRAP, so its relative clause keeps its phrase, no line ends on "the" and no short line
- * stands over a long one (M5-22). Returns the heading's bottom. */
+ * stands over a long one (M5-22). The scene draws it once over the stages of 04.4-04.6, which stand under it on the
+ * frame's centre while it stays in its place. Returns the heading's bottom. */
 const RULE_ONE_WRAP = 780;
+const ruleOne = () => ({
+  number: L("第一条准则", "Rule one"),
+  statement: L(
+    "用恰好足够的模型，留住原意",
+    "Preserve meaning with the smallest model that is enough",
+  ),
+  wrap: L(undefined, RULE_ONE_WRAP),
+  size: 560,
+  glyph: { datum: 1, passages: 0, boundary: 0 },
+});
+/* The bottom of rule one's heading, where the stages under it hang their own headings. */
+export function ruleOneBottom() {
+  const { number, statement, size, glyph, wrap } = ruleOne();
+  return ruleHeadingLayout(number, statement, size, glyph, { wrap }).bottom;
+}
 export function ruleOneHeading(t, c, g) {
   const on = g * named(t, c.first4),
     h = ruleHeading(t, {
-      number: L("第一条准则", "Rule one"),
+      ...ruleOne(),
       numberAt: c.first4,
-      statement: L(
-        "用恰好足够的模型，留住原意",
-        "Preserve meaning with the smallest model that is enough",
-      ),
-      wrap: L(undefined, RULE_ONE_WRAP),
       statementAt: c.statement,
-      size: 560,
-      glyph: { datum: 1, passages: 0, boundary: 0 },
       shares: { datum: on, hole: ramp(t, c.first4 - 0.05, 0.6), passages: 0, boundary: 0 },
       alpha: g,
     });
@@ -99,7 +108,6 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
 const MODEL_PITCH = 450,
   MODEL_LEAD = 196;
 export function modelStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const s3 = glideShare(t, c.small + 0.05, MODEL_LEAD, 0.6),
     Y = 620,
     under = rowNameTop([Y + 48, Y + 75, Y + 20]),
@@ -209,7 +217,6 @@ function changeX(t, c) {
  * it is alone, the intent named at its left and moving into it; just before the first field is named, the Change
  * glides once with its name to stand centred together with all three field names, which then arrive in place. */
 export function changeStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const names = fieldNames(),
     [term, qual] = changeName(),
     ats = [c.f1, c.f2, c.f3],
@@ -253,10 +260,8 @@ export function changeStage(s, t, c, g) {
  * a link, and what they read is the same. The readers' name and the Change's hang from one line under the lower of
  * their marks, the Agent. The readers and what they read join the Change where they stand: the group stands still midway
  * between where the readers and the Change, and the whole with what they read, would be centred, so no name moves as
- * they join (EN-R16-05). The stage stands on under 04.5's heading until its first example is named. Returns the bottom
- * of the rule's heading, under which that heading stands. */
+ * they join (EN-R16-05). The stage stands on under 04.5's heading until its first example is named. */
 export function readersStage(s, t, c, g) {
-  const bottom = ruleOneHeading(t, c, g);
   // The English readers' name is their noun, and its relative clause joins under it as a smaller gloss on its own
   // words, so no line ends on "who".
   const readers = L(["后续接手的人和 Agent"], ["Everyone"]),
@@ -308,5 +313,4 @@ export function readersStage(s, t, c, g) {
       flow: flowClock(t, k),
     });
   nameText(same, DX + CHANGE_W + NAME_GAP + 10, DY + 120, { align: "left", alpha: reading });
-  return bottom;
 }

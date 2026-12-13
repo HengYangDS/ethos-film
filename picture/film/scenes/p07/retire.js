@@ -14,7 +14,7 @@ import { L } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { ramp } from "../../timing/easing.js";
 import { glideShare, voiceTime } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { stageIn, stageOut, standStages } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 import { ghost, makings, nameWidth } from "./example.js";
 import { closing, ownRepository, replacement, ruleFour } from "./owners.js";
@@ -182,24 +182,24 @@ scenes["07"] = function (s, t) {
     ["已经没有义务的机制", "If mechanisms whose obligation"],
   ]);
   // One stage per idea, each cut in on its first words: the example's two (07.1, 07.2), the rule (07.3), its three
-  // consequences (07.4) and the burden of mechanisms kept (07.5).
+  // consequences (07.4) and the burden of mechanisms kept (07.5). Each stands on the frame's centre (timing/stages.js).
+  // The Chinese rule leans a little left (its mass stood 100 px left of x 960) and stands 28 px right as a whole, within
+  // the 15 to 40 px that cleared it on the picture gate's mass samples of 13 December 2026.
   const a1 = stageOut(t, ghostAt),
     a2 = stageIn(t, ghostAt) * stageOut(t, ruleAt),
-    b = stageIn(t, ruleAt) * stageOut(t, ownAt),
-    c1 = stageIn(t, ownAt) * stageOut(t, replAt),
-    c2 = stageIn(t, replAt) * stageOut(t, changeAt),
-    c3 = stageIn(t, changeAt) * stageOut(t, mechAt),
-    d1 = stageIn(t, mechAt) * stageOut(t, goneAt),
-    d2 = stageIn(t, goneAt);
+    c2 = stageIn(t, replAt) * stageOut(t, changeAt);
   // The example's script, sheet and declared check are illustrative, also where the second consequence of the rule
   // shows them; the rule and its consequences are ETHOS's own.
   illustrative(a1 + a2 + c2);
-  makings(s, t, a1);
-  ghost(s, t, a2);
-  ruleFour(s, t, b);
-  ownRepository(s, t, c1);
-  replacement(s, t, c2);
-  closing(s, t, c3);
-  upkeep(s, t, d1);
-  burden(s, t, d2);
+  const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t, a) => draw(s, t, a), ...o });
+  standStages(s, t, {
+    makings: stage(makings, null, ghostAt),
+    ghost: stage(ghost, ghostAt, ruleAt),
+    ruleFour: stage(ruleFour, ruleAt, ownAt, { dx: L(28, 0) }),
+    ownRepository: stage(ownRepository, ownAt, replAt),
+    replacement: stage(replacement, replAt, changeAt),
+    closing: stage(closing, changeAt, mechAt),
+    upkeep: stage(upkeep, mechAt, goneAt),
+    burden: stage(burden, goneAt, null),
+  });
 };

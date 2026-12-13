@@ -80,6 +80,20 @@ function drawScene(s, t, fade, words = fade) {
   setDrawing({ sceneFade: 1, wordFade: 1 });
   window.__sceneId = null;
 }
+/* What a scene declares outside itself (`scenes[id].outside`, as the opening's signature): drawn with the scene's fades
+ * and just before it, so the frame is painted in the same order, but outside every scene, as the cover and the credits
+ * are, so that a check that weighs a scene's marks does not weigh it. From ddwg-film's playback.js. */
+function drawOutside(s, t, fade, words = fade) {
+  const outside = scenes[s.id]?.outside;
+  if (!outside) return;
+  setDrawing({ sceneFade: fade, wordFade: words });
+  // The fades are shared state: a scene's own code that throws must not leave them set for the next frame.
+  try {
+    outside(s, t);
+  } finally {
+    setDrawing({ sceneFade: 1, wordFade: 1 });
+  }
+}
 function drawAt(t) {
   setDrawing({ layout: { texts: [], draws: [], scene: null, time: t } });
   ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
@@ -109,6 +123,7 @@ function drawAt(t) {
   const fadeOut = next && next.chapter === s.chapter ? 1 : 1 - ramp(t, s.end - 0.5, 0.5);
   const keep = Math.min(fadeIn, fadeOut);
   const v = film.segments[shown];
+  drawOutside(v, t, keep);
   drawScene(v, t, keep);
   // A chapter card already shows while the previous chapter's last scene fades out.
   chapterCard(next && opensChapter(next) && t >= next.start - 0.15 ? next : s, t);

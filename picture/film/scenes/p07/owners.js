@@ -263,7 +263,9 @@ export function ownRepository(s, t, a) {
     draw: { t, at: sameAt + 0.05 },
     flow: flowClock(t, 0.5),
   });
-  ownRepo(OWNX, 330, o, named(t, sameAt + 0.4));
+  // The repository stands with the kernel from the cut, so the kernel never stands alone at the left; its name and
+  // the link that judges it come on their words.
+  ownRepo(OWNX, 330, a, named(t, sameAt + 0.4));
   nameText(L("自己的仓库", "Its own repository"), OWNX, 385 + NAME_GAP, {
     valign: "top",
     alpha: o,

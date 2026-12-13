@@ -7,7 +7,8 @@ import { stageAims, stageName, stagePath } from "./path.js";
 import { stageLayer, stageSystems, stageTools } from "./tools.js";
 import { scenes } from "../registry.js";
 import { cueFrom, cues } from "../../timing/cues.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { L } from "../../timeline.js";
+import { standStages } from "../../timing/stages.js";
 
 scenes["03"] = function (s, t) {
   const c = { first: s.words[0].start };
@@ -141,14 +142,24 @@ scenes["03"] = function (s, t) {
   c.reader = cueFrom(s, "后来的人", "someone", c.aCut);
   // The tools arrive on the words that turn to them in Chinese, and on the word that names them in English.
   c.toolsAt = cueFrom(s, "别的功能", "tools", c.elseAt);
-  const stage = (from, to) => (from ? stageIn(t, c[from]) : 1) * (to ? stageOut(t, c[to]) : 1);
-  stageName(s, t, stage(null, "pCut"), c);
-  stagePath(t, stage("pCut", "kCut"), c);
-  stageKernel(t, stage("kCut", "lCut"), c);
-  stageLifetimes(t, stage("lCut", "aCut"), c);
-  stageScope(t, stage("aCut", "tCut"), c);
-  stageTools(t, stage("tCut", "sCut"), c);
-  stageSystems(t, stage("sCut", "layerCut"), c);
-  stageLayer(t, stage("layerCut", "aimsCut"), c);
-  stageAims(t, stage("aimsCut", null), c);
+  // Each stage stands on the frame's centre (timing/stages.js). The systems and the aims lean a little to one side in
+  // Chinese (their mass stood 102 px left and 106 px right of x 960) and stand that far toward the centre as a whole,
+  // within the shifts that cleared them on the picture gate's mass samples of 13 December 2026.
+  const stage = (draw, from, to, o = {}) => ({
+    at: from && c[from],
+    until: to && c[to],
+    draw: (t, a) => draw(t, a, c),
+    ...o,
+  });
+  standStages(s, t, {
+    name: stage((t, a, c) => stageName(s, t, a, c), null, "pCut"),
+    path: stage(stagePath, "pCut", "kCut"),
+    kernel: stage(stageKernel, "kCut", "lCut"),
+    lifetimes: stage(stageLifetimes, "lCut", "aCut"),
+    scope: stage(stageScope, "aCut", "tCut"),
+    tools: stage(stageTools, "tCut", "sCut"),
+    systems: stage(stageSystems, "sCut", "layerCut", { dx: L(28, 0) }),
+    layer: stage(stageLayer, "layerCut", "aimsCut"),
+    aims: stage(stageAims, "aimsCut", null, { dx: L(-30, 0) }),
+  });
 };

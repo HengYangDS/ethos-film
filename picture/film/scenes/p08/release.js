@@ -55,10 +55,14 @@ export function release(s, t, a) {
   const DONE = L("改完以后", "When the work is committed"),
     OWN = L("单独确认", "Confirmed on its own"),
     EACH = L("每一个平台", "Each platform"),
+    // In English the finished work stands 60 px further along the rail: the stage comes in from the handover 64 px
+    // left of its place (08.3 steps left for its longest note), and its first name, two lines under the Agent, keeps
+    // inside the safe area there. The stage stays centred on the Chinese layout's reach.
+    WORK = L(260, 320),
     left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2),
     right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2),
     S = 960 - (left + right) / 2;
-  const WX = 260 + S,
+  const WX = WORK + S,
     CX = 570 + S,
     AX = 820 + S,
     MX = 1070 + S,

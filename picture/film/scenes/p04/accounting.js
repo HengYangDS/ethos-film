@@ -9,14 +9,14 @@ import { drawnShare, labelSize, measure, stroke } from "../../drawing/strokes.js
 import { check, cross, documentIcon, person, seal, stopSign } from "../../drawing/symbols.js";
 import { bubble, kernelIcon, layersIcon } from "../../drawing/workspace.js";
 import { beats, listIn, named } from "../../naming/lists.js";
-import { NAME_GAP, NOTE, TERM_GAP, nameText, termRow } from "../../naming/names.js";
+import { NAME_GAP, NOTE, TERM_GAP, nameText, termRow, termRowLayout } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { mix, ramp, soon } from "../../timing/easing.js";
 import { drawShare, glideShare } from "../../timing/pauses.js";
 import { QUOTE } from "./example.js";
 import { card, linkSet, recordRows, valueCell, verdictMark } from "./marks.js";
-import { ruleOneHeading, rowHalf } from "./rule-one.js";
+import { ruleOneBottom, rowHalf } from "./rule-one.js";
 
 /* 04.5's examples stand this far under the stage's heading, and the summary SUMMARY_DROP under the cards' tops. The
  * rule's heading over them is fixed, so the picture reaches from it to the cards while the examples are told, 4.6 s
@@ -50,19 +50,28 @@ function exampleCard(x, y, corrected, a) {
 /* 04.5's heading: positive and negative examples test how the Change has been understood. It centres on the frame
  * from its first word, its qualifier under it, 50 px under the rule's heading. Its sentence is said before the first
  * example is named, so it arrives on its words over 04.4's picture, whose Change is what the sentence says is understood,
- * and it stands on unmoved when the examples take that picture's place. Returns the heading's row. */
-export function examplesHeading(t, c, g, bottom) {
+ * and it stands on unmoved when the examples take that picture's place: the scene draws it over both stages, which stand
+ * under it on the frame's centre. Returns the heading's row. */
+const examplesTerm = () => L(["正例和反例"], ["Positive and negative examples"]),
+  examplesQual = () => L(["检验对它的理解"], ["test how it has been understood"]),
+  examplesTop = () => ruleOneBottom() + 50;
+export function examplesHeading(t, c, g) {
   return termRow(
     t,
-    L(["正例和反例"], ["Positive and negative examples"]),
+    examplesTerm(),
     [c.examples],
-    L(["检验对它的理解"], ["test how it has been understood"]),
+    examplesQual(),
     [c.understood],
     960,
-    bottom + 50,
-    { alpha: g, align: "center" },
+    examplesTop(),
+    {
+      alpha: g,
+      align: "center",
+    },
   );
 }
+const examplesBottom = () =>
+  examplesTop() + termRowLayout(examplesTerm(), examplesQual(), Infinity, false).height;
 
 /* 04.5 The examples: an exact repeat goes and a correction to the same stock on the same day stays, each card named
  * on its words with its verdict, a cross or a check before it; the summary is tried against both and fails the second
@@ -81,10 +90,9 @@ export function examplesHeading(t, c, g, bottom) {
  * stand off; the pair then stands centred for 2.4 s. On the correction's verdict it glides once, those 50 px, to
  * settle centred on the axis, before the summary is tried against the two. */
 export function examplesStage(s, t, c, g) {
-  const heading = examplesHeading(t, c, g, ruleOneHeading(t, c, g)),
-    em = labelSize(LABEL),
+  const em = labelSize(LABEL),
     // The cards' names stand one gap above them and EXAMPLES_DROP under the heading.
-    Y = heading.bottom + EXAMPLES_DROP + em + NAME_GAP,
+    Y = examplesBottom() + EXAMPLES_DROP + em + NAME_GAP,
     goesName = L("要去除", "Dropped"),
     // The Chinese names the correction in the order it is said, as one name; the English keeps its qualifier.
     corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]),
@@ -182,7 +190,6 @@ export function examplesStage(s, t, c, g) {
  * three dispositions, built as a list on their words. The original stands centred alone, with its name and the
  * constraint's, and glides as one unit with them to centre the whole list when the first disposition is named. */
 export function constraintsStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const names = L(
       ["留下", "经授权明确排除", "标明还没解决"],
       ["Kept", "Excluded by an authorized decision", "Marked unresolved"],
@@ -238,7 +245,6 @@ export function constraintsStage(s, t, c, g) {
  * still to come, and glides that half pitch as one unit on the words of each further member. */
 const COMPILE_PITCH = 354;
 export function compileStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const Y = 580,
     come = [c.confirmed, c.compiled, c.checks].reduce(
       (v, at) => v + 1 - glideShare(t, at + 0.05, COMPILE_PITCH / 2, 0.7),
@@ -351,7 +357,6 @@ export function compileStage(s, t, c, g) {
  * row, keeps the picture balanced while the row fills from its left. */
 const LEADS_PITCH = 260;
 export function leadsStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const names = L(["对话", "记忆", "总结"], ["Conversations", "Memories", "Summaries"]),
     ats = [c.talk, c.memory, c.summaries],
     xs = [-1, 0, 1].map((k) => 960 + LEADS_PITCH * k),

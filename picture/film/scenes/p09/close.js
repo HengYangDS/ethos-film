@@ -14,8 +14,8 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { glideShare } from "../../timing/pauses.js";
-import { STAGE_CUT, stageIn, stageOut } from "../../timing/stages.js";
+import { glideShare, glideYield } from "../../timing/pauses.js";
+import { STAGE_CUT, stageIn, stageOut, standStages } from "../../timing/stages.js";
 import { CLAIM_DATUM, CLAIM_H, claimPanel, claimWidth } from "../claim.js";
 import { scenes } from "../registry.js";
 
@@ -66,30 +66,38 @@ export const boundShift = () =>
     2;
 function bound(s, t, a) {
   if (a <= 0) return;
-  const [beganAt, doneAt, wayAt, sealAt, commitAt, provedAt, openAt, lookAt, trustAt] = cues(s, [
-    ["回到开头那句", "The story returns to its opening sentence"],
-    ["做完了", "Done"],
-    ["在 ETHOS 里", "In ETHOS"],
-    ["存证", "attestations"],
-    ["哪一次提交", "which commit it means"],
-    ["核验了什么", "what the proof checked"],
-    ["哪里还没有结果", "what still has no result"],
-    ["都找得到", "can all be looked up"],
-    ["这句话是否可信", "can be trusted"],
-  ]);
+  const [beganAt, doneAt, passAt, wayAt, sealAt, commitAt, provedAt, openAt, lookAt, trustAt] =
+    cues(s, [
+      ["回到开头那句", "The story returns to its opening sentence"],
+      ["做完了", "Done"],
+      ["测试全过", "All tests pass"],
+      ["在 ETHOS 里", "In ETHOS"],
+      ["存证", "attestations"],
+      ["哪一次提交", "which commit it means"],
+      ["核验了什么", "what the proof checked"],
+      ["哪里还没有结果", "what still has no result"],
+      ["都找得到", "can all be looked up"],
+      ["这句话是否可信", "can be trusted"],
+    ]);
   // The sentence with its Agent centred; then the chain to the seal; then the finished picture. While the chain draws
   // out, the picture reaches to the name of ETHOS's way over its middle, and from the seal's words to the seal's name,
-  // a second later; the chain stands midway between where those two are centred, so neither leans past 50 px.
+  // a second later; the chain stands midway between where those two are centred, so neither leans past 50 px. The
+  // step to the finished picture sets off 0.3 s before the first row's words, so that row, which would stand past the
+  // safe area's right edge where the chain stands, appears with the stage a third of its way there.
   const W = claimWidth(),
     alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2,
     wayRight =
       (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("在 ETHOS 里", "In ETHOS"), NOTE) / 2,
     sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2),
     chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4,
+    glides = [
+      [wayAt + 0.05, chain - alone],
+      [commitAt - 0.3, boundShift() - chain],
+    ],
     off = mix(
-      mix(alone, chain, glideShare(t, wayAt + 0.05, chain - alone, 0.9)),
+      mix(alone, chain, glideShare(t, ...glides[0], 0.9)),
       boundShift(),
-      glideShare(t, commitAt + 0.05, boundShift() - chain, 0.9),
+      glideShare(t, ...glides[1], 0.9),
     ),
     PX = BOUND_X + off,
     Y = 470,
@@ -114,7 +122,8 @@ function bound(s, t, a) {
     end = PX + BOUND_RUN,
     rows = BOUND_ROWS,
     ats = [commitAt, provedAt, openAt],
-    flow = flowClock(t);
+    // The points on the links ride the stage's glides, so they give their pace up to them (timing/pauses.js).
+    flow = glides.reduce((v, [at, way]) => v - glideYield(t, at, way, 0.9), flowClock(t));
   agent(AX, AY, { size: 1.5, alpha: seen });
   nameText("Agent", AX, AY + 33 + NAME_GAP, { valign: "top", alpha: seen });
   // The Agent's link draws out to the sentence and then carries a point to it while the voice speaks, ending in its
@@ -128,7 +137,11 @@ function bound(s, t, a) {
   });
   const {
     datum: [dx, dy],
-  } = claimPanel(t, PX, Y, { alpha: back, words: clear * named(t, doneAt) });
+  } = claimPanel(t, PX, Y, {
+    alpha: back,
+    words: clear * named(t, doneAt),
+    ats: [doneAt, passAt],
+  });
   nameText(L("开头的那句话", "Opening sentence"), PX, Y - CLAIM_H / 2 - 44, {
     valign: "bottom",
     size: NOTE,
@@ -397,19 +410,22 @@ function close(s, t, a) {
       labelSize(LABEL),
     under = Y + point + 4 * NAME_GAP + labelSize(LABEL),
     // English authors the origin's note as its lines: on one line it would pass the note's width, and wrapped by
-    // measure its first line would end on "before".
+    // measure its first line would end on "before". The Chinese note wraps after 改动 into two lines of seven, so it
+    // keeps inside the ring, about 200 px from the point to the ring's inner edge at the note's rows.
     originSaid = L("问题在变成改动之前先划清边界", [
       "a question bounded",
       "before it becomes a change",
-    ]);
+    ]),
+    originWidth = L(180, 380);
   pair(
     L("一个起点", "One origin"),
     originAt,
     originSaid,
     beforeAt,
     X - point - NAME_GAP,
-    centred(originSaid, 380),
+    centred(originSaid, originWidth),
     "right",
+    originWidth,
   );
   // English shows what the passages stand for as its clause begins, so the passages' names stand whole within a
   // moment; Chinese begins that clause on the note's own words. The name and its note stand as one block centred on
@@ -461,11 +477,18 @@ scenes["09"] = function (s, t) {
     ["ETHOS 的标志", "The ETHOS mark"],
   ]);
   const a1 = stageOut(t, judgeAt),
-    a2 = stageIn(t, judgeAt) * stageOut(t, markAt),
-    a3 = stageIn(t, markAt);
+    a2 = stageIn(t, judgeAt) * stageOut(t, markAt);
   // The opening sentence's scenario is illustrative; the mark is ETHOS's own.
   illustrative(a1 + a2);
-  bound(s, t, a1);
-  judged(s, t, a2, judgeAt + STAGE_CUT);
-  close(s, t, a3);
+  // Each stage stands on the frame's centre (timing/stages.js); the judgement keeps the sentence across its cut.
+  standStages(s, t, {
+    bound: { until: judgeAt, draw: (t, a) => bound(s, t, a) },
+    judged: {
+      at: judgeAt,
+      until: markAt,
+      draw: (t, a) => judged(s, t, a, judgeAt + STAGE_CUT),
+      keeps: "bound",
+    },
+    close: { at: markAt, draw: (t, a) => close(s, t, a) },
+  });
 };

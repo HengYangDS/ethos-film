@@ -4,10 +4,12 @@
  * words; the Illustrative chip stands wherever the example's own objects show. */
 
 import { illustrative } from "../../framing/chapters.js";
+import { inkBox } from "../../framing/standing.js";
+import { L } from "../../timeline.js";
 import { scenes } from "../registry.js";
 import { cue, cueFrom } from "../../timing/cues.js";
 import { ramp } from "../../timing/easing.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { STAGE_CUT, stageIn, stageOut, standStages } from "../../timing/stages.js";
 import {
   contractStage,
   deleteStage,
@@ -23,7 +25,7 @@ import {
   examplesStage,
   leadsStage,
 } from "./accounting.js";
-import { changeStage, modelStage, readersStage } from "./rule-one.js";
+import { changeStage, modelStage, readersStage, ruleOneHeading } from "./rule-one.js";
 
 /* The spoken cues of each stage, in the order they are said. */
 function cuesOf(s) {
@@ -123,38 +125,46 @@ function cuesOf(s) {
 
 scenes["04"] = function (s, t) {
   const c = cuesOf(s);
-  // Stages, each cut in on the first words of its thought or of its turn within one.
-  const A = stageOut(t, c.first1b),
-    A2 = stageIn(t, c.first1b) * stageOut(t, c.first2),
+  // Stages, each cut in on the first words of its thought or of its turn within one. 04.5's first sentence names no
+  // mark of its own: its heading arrives over 04.4's picture, and the examples cut in on the words that name the first
+  // of them. Rule one's heading stands over 04.4-04.6 and 04.5's under it over the readers and the examples; each stage
+  // under them stands on the frame's centre while they stay in their places (timing/stages.js). The request keeps the
+  // example's marks and the readers the Change's across their cuts. Four stages that lean a little to one side stand that far toward the centre as a whole,
+  // within the shifts that cleared them on the picture gate's mass samples of 13 December 2026: the Chinese example and
+  // handoff, whose mass stood 94 px right and 105 px left of x 960, and the English constraints and compilation, 95 and
+  // 97 px left.
+  const rule = stageIn(t, c.first4),
+    headed = () => [inkBox(() => ruleOneHeading(s.end, c, 1))],
+    examined = () => [...headed(), inkBox(() => examplesHeading(c.first6, c, 1))];
+  const stage = (draw, from, to, o = {}) => ({
+    at: from && c[from],
+    until: to && c[to],
+    draw: (t, a) => draw(s, t, c, a),
+    ...o,
+  });
+  if (rule > 0) ruleOneHeading(t, c, rule);
+  if (t > c.first5b && t < c.first6 + STAGE_CUT) examplesHeading(t, c, 1);
+  standStages(s, t, {
+    contract: stage(contractStage, null, "first1b"),
+    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, 0) }),
+    request: stage(requestStage, "first2", "first3", { keeps: "example" }),
+    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 0) }),
+    delete: stage(deleteStage, "follow", "first3c"),
+    replace: stage(replaceStage, "first3c", "first4"),
+    model: stage(modelStage, "first4", "first4b", { held: headed }),
+    change: stage(changeStage, "first4b", "first5", { held: headed }),
+    readers: stage(readersStage, "first5", "exact", { held: examined, keeps: "change" }),
+    examples: stage(examplesStage, "exact", "first6", { held: examined }),
+    constraints: stage(constraintsStage, "first6", "first6b", { held: headed, dx: L(0, 30) }),
+    compile: stage(compileStage, "first6b", "first6c", { held: headed, dx: L(0, 30) }),
+    leads: stage(leadsStage, "first6c", null, { held: headed }),
+  });
+  const A2 = stageIn(t, c.first1b) * stageOut(t, c.first2),
     B = stageIn(t, c.first2) * stageOut(t, c.first3),
     C1 = stageIn(t, c.first3) * stageOut(t, c.follow),
     C2 = stageIn(t, c.follow) * stageOut(t, c.first3c),
     C3 = stageIn(t, c.first3c) * stageOut(t, c.first4),
-    D1 = stageIn(t, c.first4) * stageOut(t, c.first4b),
-    D2 = stageIn(t, c.first4b) * stageOut(t, c.first5),
-    // 04.5's first sentence names no mark of its own: its heading arrives over 04.4's picture, and the examples cut in
-    // on the words that name the first of them.
-    E1 = stageIn(t, c.first5) * stageOut(t, c.exact),
-    E2 = stageIn(t, c.exact) * stageOut(t, c.first6),
-    F1 = stageIn(t, c.first6) * stageOut(t, c.first6b),
-    F2 = stageIn(t, c.first6b) * stageOut(t, c.first6c),
-    F3 = stageIn(t, c.first6c);
-  if (A > 0) contractStage(s, t, c, A);
-  if (A2 > 0) exampleStage(s, t, c, A2);
-  if (B > 0) requestStage(s, t, c, B);
-  if (C1 > 0) handoffStage(s, t, c, C1);
-  if (C2 > 0) deleteStage(s, t, c, C2);
-  if (C3 > 0) replaceStage(s, t, c, C3);
-  if (D1 > 0) modelStage(s, t, c, D1);
-  if (D2 > 0) changeStage(s, t, c, D2);
-  if (E1 > 0) {
-    const bottom = readersStage(s, t, c, E1);
-    if (t > c.first5b) examplesHeading(t, c, E1, bottom);
-  }
-  if (E2 > 0) examplesStage(s, t, c, E2);
-  if (F1 > 0) constraintsStage(s, t, c, F1);
-  if (F2 > 0) compileStage(s, t, c, F2);
-  if (F3 > 0) leadsStage(s, t, c, F3);
+    E2 = stageIn(t, c.exact) * stageOut(t, c.first6);
   // The example is made up: its chip stands from the words that say so while the example's objects show.
   const shown = A2 * ramp(t, c.madeUp - 0.15, 0.4) + B + C1 + C2 + C3 + E2;
   illustrative(shown);

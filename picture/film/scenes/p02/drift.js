@@ -234,6 +234,14 @@ export function stageSummaries(t, a, c) {
     valign: "bottom",
     alpha: a * named(t, c.orig - 0.1),
   });
+  // The chain's names stay from 02.2 until the words that say a summary takes their place, and leave together as the
+  // summaries arrive.
+  railNames(
+    L(["理解", "转述", "交接", "交付"], ["Interpretation", "Retelling", "Handoffs", "Delivery"]),
+    [...xs, x1],
+    y,
+    { gap: NAME_GAP, alpha: () => a * (1 - ramp(t, c.summary - 0.15, 0.4)), set: "stations" },
+  );
   papers(sheets, a * ramp(t, c.summary - 0.15, 0.4));
   nameText(L("原话被一份总结顶替", "A summary takes their place"), (xs[0] + x1) / 2, above, {
     valign: "bottom",

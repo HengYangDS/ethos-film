@@ -115,8 +115,10 @@ export function modelRevision(s, t, a) {
     GW = 400,
     GH = 225,
     DOC = [150, GH],
-    DOC_X = 734,
-    CHK = 1023,
+    // In English the Change and the checks stand 24 px further right, so the boundary's name, two lines of up to
+    // 334 px, keeps a word's space from the Change's on the line they share.
+    DOC_X = L(734, 758),
+    CHK = L(1023, 1047),
     // The concept's cell, the last of the middle row, and its axis once it has grown a dimension.
     CELL0 = 3.5 * (GW / 4),
     CELL = CELL0 + 0.45 * (GW / 4),
@@ -125,6 +127,9 @@ export function modelRevision(s, t, a) {
     DIM = L("少了一个维度", "Missing a dimension"),
     BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"),
     CHANGE = L("新的正式变更", "A new official Change"),
+    // The boundary's English name takes two lines, "The smallest boundary / the problem touches": on one line, 576 px,
+    // it would run into the Change's name on the line they share.
+    BOUND_W = 365,
     // The link is named by the contract's rendering of what it does; the checks by what they are.
     REVISES = L("修订模型", "Revising the model"),
     DEP = L("依赖它的计划和视图", "Plans and views"),
@@ -133,7 +138,7 @@ export function modelRevision(s, t, a) {
     right1 = Math.max(GW + 0.9 * (GW / 4) + 6, CELL + nameWidth(RECORD) / 2),
     right2 = Math.max(
       right1,
-      CELL + nameWidth(BOUND) / 2,
+      CELL + nameWidth(BOUND, BOUND_W) / 2,
       DOC_X + DOC[0] / 2,
       DOC_X + nameWidth(CHANGE) / 2,
       DOC_X + nameWidth(REVISES) / 2,
@@ -197,6 +202,7 @@ export function modelRevision(s, t, a) {
   box(cx0, cy0, cx1 - cx0, cy1 - cy0, { stroke: P.line, alpha: bd, radius: 10, width: 2 });
   nameText(BOUND, CELL, below, {
     valign: "top",
+    width: BOUND_W,
     alpha: bd,
   });
   // The new Change, linked to the cell it revises.

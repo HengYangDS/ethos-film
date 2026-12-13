@@ -216,7 +216,7 @@ var voiceTime = (t) => {
   }
   return t - before - down / 2 - (resume - rest) - up / 2;
 };
-var GLIDE_PEAK = 440;
+var GLIDE_PEAK = 435;
 var GLIDE_PICKUP = 2400;
 var glideTime = (distance, least = 0.6) => Math.max(
   least,
@@ -679,6 +679,44 @@ function pill(label, x, y, {
     role
   });
   return { left, right: left + w, top: y - height / 2, bottom: y + height / 2, width: w };
+}
+function agentRow(xs, y, { alpha = 1, size = 1 } = {}) {
+  if (alpha < 0.01) return;
+  const r = 22 * size, c = 4.5 * size;
+  stroke(
+    () => xs.forEach((x) => {
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x + r, y);
+      ctx.lineTo(x, y + r);
+      ctx.lineTo(x - r, y);
+      ctx.closePath();
+    }),
+    { color: P.ink, alpha, width: 2.5 }
+  );
+  fill(
+    () => xs.forEach((x) => {
+      ctx.moveTo(x + c, y);
+      ctx.arc(x, y, c, 0, Math.PI * 2);
+    }),
+    { color: P.ink, alpha }
+  );
+}
+function die(x, y, s, { alpha = 1 } = {}) {
+  box(x - s / 2, y - s / 2, s, s, { stroke: P.ink, alpha, radius: s * 0.2, width: 2.5 });
+  fill(
+    () => [
+      [-1, -1],
+      [1, -1],
+      [0, 0],
+      [-1, 1],
+      [1, 1]
+    ].forEach(([i, j]) => {
+      const px = x + i * s * 0.25, py = y + j * s * 0.25;
+      ctx.moveTo(px + 3.5, py);
+      ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+    }),
+    { color: P.ink, alpha }
+  );
 }
 
 // picture/film/framing/chapters.js
@@ -1529,6 +1567,175 @@ function ledger(x, y, w, h, { alpha = 1 } = {}) {
   line(x - w * 0.34, y, x + w / 2 - 34, y, { color: P.authority, alpha, width: 3 });
 }
 
+// picture/film/framing/standing.js
+var SCREEN = ctx;
+var STEP = 0.1;
+var STEADY = 4;
+var STILL = 1.8;
+var MOVE = 96;
+var RUN = 120;
+var RUN_FOR = 1.5;
+function survey(draws) {
+  const saved = { ctx, layout, sceneFade, wordFade, measuring }, meter = measuringContext(), estimate = meter.measureText;
+  meter.measureText = (v) => {
+    SCREEN.save();
+    SCREEN.font = meter.font;
+    SCREEN.letterSpacing = meter.letterSpacing;
+    const width = SCREEN.measureText(v).width;
+    SCREEN.restore();
+    const left = meter.textAlign === "center" ? width / 2 : meter.textAlign === "right" ? width : 0;
+    return {
+      ...estimate(v),
+      width,
+      actualBoundingBoxLeft: left,
+      actualBoundingBoxRight: width - left
+    };
+  };
+  const boxes = [];
+  try {
+    for (const draw of draws) {
+      meter.marks.strong = null;
+      meter.marks.seen = null;
+      setDrawing({
+        ctx: meter,
+        measuring: true,
+        layout: { texts: [], draws: [], scene: saved.layout.scene },
+        sceneFade: 1,
+        wordFade: 1
+      });
+      meter.setTransform(1, 0, 0, 1, 0, 0);
+      meter.save();
+      draw();
+      meter.restore();
+      const { strong, seen } = meter.marks;
+      boxes.push({ strong: strong && [...strong], seen: seen && [...seen] });
+    }
+  } finally {
+    setDrawing(saved);
+  }
+  return boxes;
+}
+var inkBox = (draw) => survey([draw])[0].strong;
+function stillStates(boxes) {
+  const states = [];
+  let run = [];
+  const close2 = () => {
+    if (run.length * STEP >= STILL) states.push(run);
+    run = [];
+  };
+  const near = (box2, i) => box2 && box2.every((edge, k) => Math.abs(edge - boxes[i][k]) <= STEADY);
+  boxes.forEach((box2, i) => {
+    if (!box2) return close2();
+    if (run.length && !near(box2, run[0]) && !near(boxes[i + 1], run[0])) close2();
+    run.push(i);
+  });
+  close2();
+  if (!states.length) states.push(boxes.flatMap((box2, i) => box2 ? [i] : []));
+  return states.filter((v) => v.length);
+}
+var schedules = /* @__PURE__ */ new Map();
+function standing(key, draw, [from, to], {
+  held = [],
+  centre = 510,
+  band = [120, 919],
+  within = 40,
+  limits = [120, 904],
+  lead = (at, way) => at - glideTime(way),
+  start = 0
+} = {}) {
+  if (schedules.has(key)) return schedules.get(key);
+  const fixed = (typeof held === "function" ? held() : held).filter(Boolean), times = [];
+  for (let t = from + STEP / 2; t < to; t += STEP) times.push(t);
+  const surveyed = survey(times.map((t) => () => draw(t))), joined = (b) => b && [
+    Math.min(b[0], ...fixed.map((h) => h[0])),
+    Math.min(b[1], ...fixed.map((h) => h[1])),
+    Math.max(b[2], ...fixed.map((h) => h[2])),
+    Math.max(b[3], ...fixed.map((h) => h[3]))
+  ], states = stillStates(surveyed.map(({ strong }) => joined(strong)));
+  const parts2 = states.map((state) => {
+    const [, top, , bottom] = joined(surveyed[state[0]].seen);
+    const kept = state.filter(
+      (i, k) => state.slice(0, k + 1).every((j) => {
+        const seen = joined(surveyed[j].seen);
+        return seen[1] >= top - STEADY && seen[3] <= bottom + STEADY;
+      })
+    );
+    return { state: kept, last: kept.at(-1) };
+  });
+  if (parts2.length && parts2.at(-1).last < times.length - 1)
+    parts2.push({ state: null, last: times.length - 1 });
+  const ranges = parts2.map((part, n) => {
+    const first = n > 1 ? parts2[n - 2].last + 1 : 0, seen = surveyed.slice(first, part.last + 1).flatMap((v) => v.seen ? [v.seen] : []), lo = seen.length ? Math.ceil(Math.min(0, limits[0] - Math.min(...seen.map((b) => b[1])))) : 0, hi = seen.length ? Math.floor(Math.max(0, limits[1] - Math.max(...seen.map((b) => b[3])))) : 0, arrives = times[n ? parts2[n - 1].last + 1 : 0] - STEP / 2;
+    if (!part.state) return { lo, hi, reach: [lo, hi], arrives };
+    const worst = (dy, samples) => Math.max(
+      0,
+      ...samples.map((i) => {
+        const b = surveyed[i].strong, y0 = Math.min(b[1] + dy, ...fixed.map((h) => h[1])), y1 = Math.max(b[3] + dy, ...fixed.map((h) => h[3]));
+        return Math.abs((Math.max(band[0], y0) + Math.min(band[1], y1)) / 2 - centre);
+      })
+    );
+    const arrival = [];
+    for (let i = n ? parts2[n - 1].last + 1 : 0; i < part.state[0]; i++)
+      if (surveyed[i].strong) arrival.push(i);
+    const longest = (dy) => {
+      let most = 0, run = 0;
+      arrival.forEach((i, k) => {
+        run = worst(dy, [i]) > RUN ? (k && arrival[k - 1] === i - 1 ? run : 0) + STEP : 0;
+        most = Math.max(most, run);
+      });
+      return most;
+    };
+    let reach = null, kept = null, nearest = Math.min(hi, Math.max(lo, 0));
+    for (let dy = lo; dy <= hi; dy++) {
+      const off = worst(dy, part.state);
+      if (off <= within) reach = reach ? [reach[0], dy] : [dy, dy];
+      if (off <= within && longest(dy) < RUN_FOR) kept = kept ? [kept[0], dy] : [dy, dy];
+      if (off < worst(nearest, part.state) - 0.25) nearest = dy;
+    }
+    return { lo, hi, reach: kept ?? reach ?? [nearest, nearest], arrives };
+  });
+  const phases = [];
+  for (let n = 0; n < ranges.length; ) {
+    let [least, most] = ranges[n].reach, [lo, hi] = [ranges[n].lo, ranges[n].hi], m = n + 1;
+    for (; m < ranges.length; m++) {
+      const [a, b] = ranges[m].reach;
+      if (Math.max(least, a) > Math.min(most, b)) break;
+      [least, most] = [Math.max(least, a), Math.min(most, b)];
+      [lo, hi] = [Math.max(lo, ranges[m].lo), Math.min(hi, ranges[m].hi)];
+    }
+    phases.push({ arrives: ranges[n].arrives, least, most, lo, hi });
+    n = m;
+  }
+  const clampTo = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  phases.forEach((phase, k) => {
+    const prior = phases[k - 1];
+    phase.to = clampTo(prior?.to ?? start, phase.least, phase.most);
+    if (!prior) return;
+    prior.to = clampTo(clampTo(prior.to, phase.to - MOVE, phase.to + MOVE), prior.lo, prior.hi);
+    phase.to = clampTo(clampTo(phase.to, prior.to - MOVE, prior.to + MOVE), phase.lo, phase.hi);
+  });
+  const steps = phases.filter((phase, k) => !k || phase.to !== phases[k - 1].to);
+  let place = () => steps[0]?.to ?? 0, since = -Infinity;
+  for (const step of steps.slice(1)) {
+    const before = place, way = Math.abs(step.to - before(step.arrives)), at = Math.max(since, Math.min(step.arrives, lead(step.arrives, way))), start2 = before(at);
+    step.at = at;
+    since = at;
+    place = (t) => t < at ? before(t) : mix(start2, step.to, glideShare(t, at, Math.abs(step.to - start2)));
+  }
+  schedules.set(key, place);
+  return place;
+}
+function shifted(dx, dy, draw) {
+  if (!dx && !dy) return draw();
+  ctx.save();
+  ctx.translate(dx, dy);
+  try {
+    return draw();
+  } finally {
+    ctx.restore();
+  }
+}
+
 // picture/film/timing/stages.js
 var STAGE_CUT = 0.18;
 var stageCuts = /* @__PURE__ */ new Map();
@@ -1547,6 +1754,43 @@ var stageIn = (t, word) => {
   declareCut(word + STAGE_CUT);
   return t < word + STAGE_CUT ? 0 : 1;
 };
+var LEAD = 1.6;
+function standStages(s, t, stages) {
+  const alphaOf = (v, t2) => v.alpha?.(t2) ?? (v.at == null ? 1 : stageIn(t2, v.at)) * (v.until == null ? 1 : stageOut(t2, v.until));
+  const lead = (at, way) => {
+    const need = at - glideTime(way) - 0.05;
+    let start = need;
+    for (const w of s.words) {
+      if (w.start > need) break;
+      if (w.start >= at - LEAD) start = w.start;
+    }
+    return start;
+  };
+  const placeOf = (key) => {
+    const v = stages[key];
+    if (v.dy !== void 0) return () => v.dy;
+    const span = [v.at ?? s.start, v.until == null ? s.end : v.until + STAGE_CUT], start = v.keeps ? placeOf(v.keeps)(span[0] + STAGE_CUT - 1e-3) : 0;
+    return standing(
+      `${s.id}/${key}`,
+      (t2) => {
+        const a = alphaOf(v, t2);
+        if (a > 0) v.draw(t2, a);
+      },
+      span,
+      { held: v.held ?? [], lead, start }
+    );
+  };
+  const acrossOf = (key, t2) => {
+    const dx = stages[key].dx;
+    return typeof dx === "function" ? dx(t2) : dx ?? 0;
+  };
+  for (const [key, v] of Object.entries(stages)) {
+    const a = alphaOf(v, t);
+    if (a <= 0) continue;
+    const cut = (v.at ?? s.start) + STAGE_CUT, own = placeOf(key), [x0, y0] = v.keeps ? [acrossOf(v.keeps, cut - 1e-3), placeOf(v.keeps)(cut - 1e-3)] : [acrossOf(key, cut), own(cut)], share = glideShare(t, cut, Math.hypot(acrossOf(key, cut) - x0, own(cut) - y0));
+    shifted(mix(x0, acrossOf(key, t), share), mix(y0, own(t), share), () => v.draw(t, a));
+  }
+}
 
 // picture/film/naming/lists.js
 var named = (t, at) => ramp(t, at - 0.15, 0.4);
@@ -1644,44 +1888,6 @@ function railStations(names2, first, last, { size = LABEL, gap = 34, wrap = RAIL
 
 // picture/film/scenes/p01/done.js
 var route = (corners) => rounded(corners, 14);
-function agentRow(xs, y, { alpha = 1, size = 1 } = {}) {
-  if (alpha < 0.01) return;
-  const r = 22 * size, c = 4.5 * size;
-  stroke(
-    () => xs.forEach((x) => {
-      ctx.moveTo(x, y - r);
-      ctx.lineTo(x + r, y);
-      ctx.lineTo(x, y + r);
-      ctx.lineTo(x - r, y);
-      ctx.closePath();
-    }),
-    { color: P.ink, alpha, width: 2.5 }
-  );
-  fill(
-    () => xs.forEach((x) => {
-      ctx.moveTo(x + c, y);
-      ctx.arc(x, y, c, 0, Math.PI * 2);
-    }),
-    { color: P.ink, alpha }
-  );
-}
-function die(x, y, s, { alpha = 1 } = {}) {
-  box(x - s / 2, y - s / 2, s, s, { stroke: P.ink, alpha, radius: s * 0.2, width: 2.5 });
-  fill(
-    () => [
-      [-1, -1],
-      [1, -1],
-      [0, 0],
-      [-1, 1],
-      [1, 1]
-    ].forEach(([i, j]) => {
-      const px = x + i * s * 0.25, py = y + j * s * 0.25;
-      ctx.moveTo(px + 3.5, py);
-      ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-    }),
-    { color: P.ink, alpha }
-  );
-}
 function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
   if (alpha < 0.01) return;
   const cols = Array.from({ length: Math.ceil(n - 1e-6) }, (_, i) => [
@@ -1714,11 +1920,10 @@ function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
     { color: P.ink, alpha, width: 2.5 }
   );
 }
+var ASIDE = { claim: 60, lines: 32 };
+var titleCut = (s) => s.words[0].start - 0.12;
 scenes["01"] = function(s, t) {
-  if (t < s.words[0].start - 0.12) {
-    titleSignature(1);
-    return;
-  }
+  if (t < titleCut(s)) return;
   const first = s.words[0].start;
   const [hand, done, pass, landed, much] = cues(s, [
     ["交回来", "hands back"],
@@ -1760,37 +1965,37 @@ scenes["01"] = function(s, t) {
   ]);
   const ethos = cue(s, "ETHOS", "ETHOS");
   const stageA = stageOut(t, relay), stageB = stageIn(t, relay) * stageOut(t, writing), stageC = stageIn(t, writing) * stageOut(t, heard), stageD = stageIn(t, heard) * stageOut(t, ethos), stageE = stageIn(t, ethos);
-  const q = flowClock(t);
   illustrative(Math.max(stageA, stageD, stageE));
   const W = claimWidth();
-  if (stageA > 0) {
-    const PX2 = 995, aside = glideShare(t, hand + 0.05, Math.hypot(PX2 - 320 - 960, 80)), AX2 = mix(960, PX2 - 320, aside), AY = mix(560, 640, aside), AR = 33, gone = ramp(t, opens - 0.15, 0.4), lead = Math.max(first - 0.28, s.voice_start - 0.1, cue(s, "Agent", "Agent") - 0.27), seen = stageA * ramp(t, lead - 0.15, 0.4) * (1 - gone);
+  const drawA = (t2, stageA2) => {
+    const q = flowClock(t2);
+    const PX2 = 995, aside = glideShare(t2, hand + 0.05, Math.hypot(PX2 - 320 - 960, 80)), AX2 = mix(960, PX2 - 320, aside), AY = mix(560, 640, aside), AR = 33, gone = ramp(t2, opens - 0.15, 0.4), lead = Math.max(first - 0.28, s.voice_start - 0.1, cue(s, "Agent", "Agent") - 0.27), seen = stageA2 * ramp(t2, lead - 0.15, 0.4) * (1 - gone);
     const PY = 360, left = PX2 - W / 2;
     agent(AX2, AY, { size: 1.5, alpha: seen });
     nameText("Agent", AX2, AY + AR + NAME_GAP, {
       valign: "top",
-      alpha: stageA * named(t, lead) * (1 - gone)
+      alpha: stageA2 * named(t2, lead) * (1 - gone)
     });
     const corners = [
       [AX2, AY - AR],
       [AX2, PY],
       [left, PY]
-    ], handed = drawnShare({ t, at: hand + 0.05 }, lengthOf(route(corners)));
+    ], handed = drawnShare({ t: t2, at: hand + 0.05 }, lengthOf(route(corners)));
     link(AX2, AY - AR, left, PY, { route: "vh", alpha: seen, upto: handed, end: false });
     flowAlong(route(corners), q, 6, { upto: handed, every: FLOW_EVERY, color: P.ink, alpha: seen });
-    const panel = stageA * ramp(t, hand + 0.35, 0.4);
-    const placed = claimPanel(t, PX2, PY, {
-      alpha: panel,
-      words: stageA,
+    const panel2 = stageA2 * ramp(t2, hand + 0.35, 0.4);
+    const placed = claimPanel(t2, PX2, PY, {
+      alpha: panel2,
+      words: stageA2,
       ats: [done, pass],
-      datum: soon(t, landed + 0.05, 0.35)
+      datum: soon(t2, landed + 0.05, 0.35)
     });
     const [DX, DY] = placed.datum;
     nameText(L("说明了多少？", "How much?"), PX2, PY - CLAIM_H / 2 - NAME_GAP, {
       valign: "bottom",
-      alpha: stageA * named(t, much)
+      alpha: stageA2 * named(t2, much)
     });
-    beats(t, DX, DY, 30, [much], { alpha: stageA });
+    beats(t2, DX, DY, 30, [much], { alpha: stageA2 });
     const names2 = L(
       ["哪一次提交？", "哪些测试，在哪里？", "是否就是提需求的人真正要的？", "能否恢复原样？"],
       [
@@ -1800,7 +2005,7 @@ scenes["01"] = function(s, t) {
         "Can the result be recovered?"
       ]
     );
-    const RY = 620, RR = 34, WRAP2 = 400, POINT = 9, base = railStations(names2, 420, 1500, { wrap: WRAP2 }), inkLeft = base[0] - Math.max(RR, measure(names2[0]) / 2), inkRight = base.at(-1) + Math.max(RR, measure(names2.at(-1)) / 2), buildRight = Math.max(
+    const RY = 620, RR = 34, POINT = 9, base = railStations(names2, 420, 1500, { wrap: Infinity }), inkLeft = base[0] - Math.max(RR, measure(names2[0]) / 2), inkRight = base.at(-1) + Math.max(RR, measure(names2.at(-1)) / 2), buildRight = Math.max(
       base.at(-1) + POINT,
       base.at(-2) + Math.max(RR, measure(names2.at(-2)) / 2)
     ), xs = base.map((x) => x + 960 - (2 * inkLeft + inkRight + buildRight) / 4), mid = (PY + CLAIM_H / 2 + RY - RR) / 2, wayTo2 = (x) => route([
@@ -1810,7 +2015,7 @@ scenes["01"] = function(s, t) {
       [x, RY - RR]
     ]), ways = xs.map(wayTo2);
     const newWay = (i, at) => lengthOf(at[i]) - sharedRun(at[i], at.slice(0, i));
-    const rail = stageA * ramp(t, qs[0] - 0.15, 0.4), shown = qs.map((at) => ramp(t, at - 0.15, 0.4)), gapAt = (i) => Math.max(POINT * (1 - shown[i]), RR * shown[i]);
+    const rail = stageA2 * ramp(t2, qs[0] - 0.15, 0.4), shown = qs.map((at) => ramp(t2, at - 0.15, 0.4)), gapAt = (i) => Math.max(POINT * (1 - shown[i]), RR * shown[i]);
     stroke(
       () => [0, 1, 2].forEach((i) => {
         ctx.moveTo(xs[i] + gapAt(i), RY);
@@ -1828,9 +2033,9 @@ scenes["01"] = function(s, t) {
       { color: P.ink, alpha: rail }
     );
     xs.forEach((x, i) => {
-      const on = stageA * ramp(t, qs[i] - 0.15, 0.4), lit = speaking(t, qs, i);
+      const on = stageA2 * ramp(t2, qs[i] - 0.15, 0.4), lit = speaking(t2, qs, i);
       if (on < 0.01) return;
-      const way = ways[i], whole = lengthOf(way), inked = sharedRun(way, ways.slice(0, i)), own = drawnShare({ t, at: qs[i] + 0.05, lead: 0.45 }, newWay(i, ways)), drawn = (inked + (whole - inked) * own) / whole;
+      const way = ways[i], whole = lengthOf(way), inked = sharedRun(way, ways.slice(0, i)), own = drawnShare({ t: t2, at: qs[i] + 0.05, lead: 0.45 }, newWay(i, ways)), drawn = (inked + (whole - inked) * own) / whole;
       link(PX2, PY + CLAIM_H / 2, x, RY - RR, {
         route: "vhv",
         mid,
@@ -1855,12 +2060,19 @@ scenes["01"] = function(s, t) {
       (v, i) => nameText(v, xs[i], RY + RR + NAME_GAP, {
         valign: "top",
         align: "center",
-        alpha: stageA * listIn(t, qs, i),
+        alpha: stageA2 * listIn(t2, qs, i),
         set: "questions"
       })
     );
-  }
+  };
+  if (stageA > 0)
+    shifted(
+      ASIDE.claim * (1 - glideShare(t, qs[3] + 0.05, ASIDE.claim)),
+      0,
+      () => drawA(t, stageA)
+    );
   if (stageB > 0) {
+    const q = flowClock(t);
     const xs = [560, 720, 880], Y3 = 500, R = 33, S = 48, RX = 1330, RW = 260, RH = 200;
     const row = stageB;
     ctx.save();
@@ -1925,70 +2137,77 @@ scenes["01"] = function(s, t) {
     });
     ctx.restore();
   }
-  if (stageC > 0) {
+  const drawC = (t2, stageC2) => {
     const X02 = 340, X1 = 1300, Y0 = 610, writingName = L("写代码", "Writing code"), relyName = L("代码是否可信", "Whether the code can be relied on"), relyWide = Math.max(...wrapName(relyName, 300).map((v) => measure(v))), ends2 = X1 + 7 + NAME_GAP, centre = (w) => 960 - (X02 + ends2 + w) / 2, alone = centre(measure(writingName)), both = centre(Math.max(measure(writingName), relyWide)), shift = en ? mix(
       alone,
       both,
-      glideShare(t, rely + 0.05, Math.abs(relyWide - measure(writingName)) / 2, 0.7)
-    ) : (alone + both) / 2, climb = 120 + 160 * soon(t, easier + 0.05, 1.6) + 6 * Math.max(0, voiceTime(t) - voiceTime(easier + 1.65));
+      glideShare(t2, rely + 0.05, Math.abs(relyWide - measure(writingName)) / 2, 0.7)
+    ) : (alone + both) / 2, climb = 120 + 160 * soon(t2, easier + 0.05, 1.6) + 6 * Math.max(0, voiceTime(t2) - voiceTime(easier + 1.65));
     const rise = (x) => Y0 - climb * ((x - X02) / (X1 - X02)) ** 1.7, points = [];
     for (let x = X02; x < X1; x += 12) points.push([x, rise(x)]);
     points.push([X1, rise(X1)]);
     ctx.save();
     ctx.translate(shift, 0);
-    path(points, { color: P.ink, alpha: stageC, width: 4 });
-    dot(X1, rise(X1), 7, { color: P.ink, alpha: stageC });
+    path(points, { color: P.ink, alpha: stageC2, width: 4 });
+    dot(X1, rise(X1), 7, { color: P.ink, alpha: stageC2 });
     nameText(writingName, ends2, rise(X1), {
       align: "left",
-      alpha: stageC * named(t, writing)
+      alpha: stageC2 * named(t2, writing)
     });
-    const lineFrom = L(hard, flatAt), flat = stageC * ramp(t, lineFrom - 0.15, 0.4), flatDrawn = drawnShare({ t, at: lineFrom + 0.05 }, X1 - X02), flatReach = mix(X02, X1, flatDrawn);
+    const lineFrom = L(hard, flatAt), flat = stageC2 * ramp(t2, lineFrom - 0.15, 0.4), flatDrawn = drawnShare({ t: t2, at: lineFrom + 0.05 }, X1 - X02), flatReach = mix(X02, X1, flatDrawn);
     line(X02, Y0, flatReach, Y0, { color: P.ink, alpha: flat, width: 4 });
     dot(X1, Y0, 7, { color: P.ink, alpha: flat * ease((flatDrawn - 0.85) / 0.15) });
-    beats(t, X1, Y0, 22, [hard - 0.1], { alpha: stageC * ramp(t, flatAt - 0.15, 0.4) });
+    beats(t2, X1, Y0, 22, [hard - 0.1], { alpha: stageC2 * ramp(t2, flatAt - 0.15, 0.4) });
     nameText(relyName, ends2, Y0, {
       align: "left",
       width: 300,
-      alpha: stageC * named(t, rely)
+      alpha: stageC2 * named(t2, rely)
     });
     ctx.restore();
-  }
-  if (stageD > 0 || stageE > 0) {
-    const PY = 300, move = glideShare(t, ethos + 0.05, Math.hypot(W / 2, 620 - PY), 0.8);
-    claimPanel(t, 960, PY, {
-      alpha: stageD + stageE,
+  };
+  if (stageC > 0)
+    shifted(
+      -ASIDE.lines * glideShare(t, L(hard, flatAt) + 0.05, ASIDE.lines),
+      0,
+      () => drawC(t, stageC)
+    );
+  const drawDE = (t2, stageD2, stageE2) => {
+    const q = flowClock(t2);
+    const PY = 300, move = glideShare(t2, ethos + 0.05, Math.hypot(W / 2, 620 - PY), 0.8);
+    claimPanel(t2, 960, PY, {
+      alpha: stageD2 + stageE2,
       datum: mix(1, 1.5, move),
       datumAt: [mix(960 + W / 2, 960, move), mix(PY, 620, move)]
     });
-    nameText("ETHOS", 960, 620 + 18 + NAME_GAP, { valign: "top", alpha: stageE * named(t, ethos) });
-    if (stageD > 0) {
-      const HX = 960, HY = 450 + 170 * (1 - glideShare(t, two + 0.05, 170, 0.5)), heard1 = stageD;
+    nameText("ETHOS", 960, 620 + 18 + NAME_GAP, { valign: "top", alpha: stageE2 * named(t2, ethos) });
+    if (stageD2 > 0) {
+      const HX = 960, HY = 450 + 170 * (1 - glideShare(t2, two + 0.05, 170, 0.5)), heard1 = stageD2;
       link(HX, PY + CLAIM_H / 2, HX, HY - 44, { alpha: heard1 });
       person(HX, HY, { size: 1.3, alpha: heard1 });
       nameText(L("人", "People"), HX + 34 + NAME_GAP, HY - 12, {
         align: "left",
-        alpha: stageD * named(t, people)
+        alpha: stageD2 * named(t2, people)
       });
-      const XS2 = [620, 1300], FY = HY + 42, MID2 = 525, BY = 565, NY = BY + NAME_GAP, LINK = NY + labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + 14, GY = LINK + 62, ways = [trust, again], costs = [cue(s, "运气", "a gamble"), cantName], marks = [luck, cant], fork = stageD * ramp(t, two + 0.25, 0.3);
+      const XS2 = [620, 1300], FY = HY + 42, MID2 = 525, BY = 565, NY = BY + NAME_GAP, LINK = NY + labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + 14, GY = LINK + 62, ways = [trust, again], costs = [cue(s, "运气", "a gamble"), cantName], marks = [luck, cant], fork = stageD2 * ramp(t2, two + 0.25, 0.3);
       XS2.forEach((x, i) => {
         const way = route([
           [HX, FY],
           [HX, MID2],
           [x, MID2],
           [x, BY]
-        ]), forked = drawnShare({ t, at: two + 0.4 }, lengthOf(way));
+        ]), forked = drawnShare({ t: t2, at: two + 0.4 }, lengthOf(way));
         link(HX, FY, x, BY, {
           route: "vhv",
           mid: MID2,
           alpha: fork,
           upto: forked
         });
-        flowAlong(way, q, 5, { upto: forked, color: P.ink, alpha: fork * speaking(t, ways, i) });
+        flowAlong(way, q, 5, { upto: forked, color: P.ink, alpha: fork * speaking(t2, ways, i) });
         const wayName = nameText(
           L(["照单全收", "从头再查一遍"], ["Take it on trust", "Check everything again"])[i],
           x,
           NY,
-          { valign: "top", alpha: stageD * listLevel(t, ways, i) * named(t, ways[i]), set: "ways" }
+          { valign: "top", alpha: stageD2 * listLevel(t2, ways, i) * named(t2, ways[i]), set: "ways" }
         );
         nameText(
           L(["运气", "查不过来"], ["a gamble", "stops working"])[i],
@@ -1998,20 +2217,27 @@ scenes["01"] = function(s, t) {
             valign: "top",
             size: NOTE,
             color: P.muted,
-            alpha: stageD * listLevel(t, ways, i) * named(t, costs[i]),
+            alpha: stageD2 * listLevel(t2, ways, i) * named(t2, costs[i]),
             set: "costs"
           }
         );
-        const on = stageD * ramp(t, marks[i] - 0.15, 0.4);
-        link(x, LINK, x, GY - 42, { alpha: on, draw: { t, at: marks[i] - 0.1 } });
+        const on = stageD2 * ramp(t2, marks[i] - 0.15, 0.4);
+        link(x, LINK, x, GY - 42, { alpha: on, draw: { t: t2, at: marks[i] - 0.1 } });
       });
-      die(XS2[0], GY, 46, { alpha: stageD * ramp(t, luck - 0.15, 0.4) });
-      const grid = stageD * ramp(t, cant - 0.15, 0.4);
-      checksGrid(XS2[1], GY - 16, mix(2, 7, glideShare(t, many + 0.05, 5 * 46 / 2, 1)), {
+      die(XS2[0], GY, 46, { alpha: stageD2 * ramp(t2, luck - 0.15, 0.4) });
+      const grid = stageD2 * ramp(t2, cant - 0.15, 0.4);
+      checksGrid(XS2[1], GY - 16, mix(2, 7, glideShare(t2, many + 0.05, 5 * 46 / 2, 1)), {
         alpha: grid
       });
     }
+  };
+  if (stageD > 0 || stageE > 0) {
+    const both = (t2) => [stageIn(t2, heard) * stageOut(t2, ethos), stageIn(t2, ethos)], place = standing("01/DE", (t2) => drawDE(t2, ...both(t2)), [heard, s.end]);
+    shifted(0, place(t), () => drawDE(t, stageD, stageE));
   }
+};
+scenes["01"].outside = function(s, t) {
+  if (t < titleCut(s)) titleSignature(1);
 };
 
 // picture/film/scenes/p02/drift.js
@@ -2182,6 +2408,12 @@ function stageSummaries(t, a, c) {
     valign: "bottom",
     alpha: a * named(t, c.orig - 0.1)
   });
+  railNames(
+    L(["理解", "转述", "交接", "交付"], ["Interpretation", "Retelling", "Handoffs", "Delivery"]),
+    [...xs, x1],
+    y,
+    { gap: NAME_GAP, alpha: () => a * (1 - ramp(t, c.summary - 0.15, 0.4)), set: "stations" }
+  );
   papers(sheets, a * ramp(t, c.summary - 0.15, 0.4));
   nameText(L("原话被一份总结顶替", "A summary takes their place"), (xs[0] + x1) / 2, above, {
     valign: "bottom",
@@ -2741,7 +2973,7 @@ function unknownMark(x, y, alpha) {
   ring(x, y, UNKNOWN_R, { color: P.ink, alpha, width: 3 });
   text("?", x, y + 1, UNKNOWN_R * 1.25, { role: "mark", align: "center", alpha });
 }
-function standing(t, parts2) {
+function standing2(t, parts2) {
   const [[, x0, x1], ...rest] = parts2;
   let left = x0, right = x1;
   const states = [];
@@ -2825,7 +3057,7 @@ function stagePlatforms(t, a, c) {
   const from = Math.min(VX, VX + 70 - measure(versionName) / 2), after = PX2 + W / 2 + 76;
   ctx.save();
   ctx.translate(
-    standing(t, [
+    standing2(t, [
       [-Infinity, from, Math.max(VX + 140, VX + 70 + measure(versionName) / 2)],
       [come[0], from, PX2 + W / 2],
       ...results.map((at, i) => [at, from, after + measure(resultNames[i])]),
@@ -3085,6 +3317,7 @@ function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs,
     alpha: named(t, headAt) * kicker
   });
 }
+var ASIDE2 = { claims: L(0, 35) };
 scenes["02"] = function(s, t) {
   const c = {};
   const take = (pairs) => cues(s, Object.values(pairs)).forEach((v, i) => c[Object.keys(pairs)[i]] = v);
@@ -3183,35 +3416,51 @@ scenes["02"] = function(s, t) {
     [c.n2 - 0.15, c.n3 - 0.1],
     [c.n3 - 0.1, c.lCut]
   ];
-  const levels = told.map(
-    ([from, to]) => ramp(t, from - 0.15, 0.4) * (1 - ramp(t, to - 0.15, 0.4))
+  const levels = (t2) => told.map(
+    ([from, to]) => Math.max(
+      ramp(t2, from - 0.15, 0.4) * (1 - ramp(t2, to - 0.15, 0.4)),
+      ramp(t2, c.lCut - 0.15, 0.4)
+    )
   );
-  const yielded = t < c.second ? ramp(t, c.n1 - 0.15, 0.4) : 0;
-  hardIndex(t, {
+  const yielded = (t2) => t2 < c.second ? ramp(t2, c.n1 - 0.15, 0.4) : 0;
+  const index = (t2) => hardIndex(t2, {
     heading: L("难处", "Three parts"),
     headAt: c.head,
     names: L(
       ["原意会走样", "结论超出了证据", "事实还没看清，就先动了手"],
-      ["Meaning drifts", "Claims go beyond their evidence", "Changes before the facts are checked"]
+      [
+        "Meaning drifts",
+        "Claims go beyond their evidence",
+        "Changes before the facts are checked"
+      ]
     ),
     ats: [c.n1, c.n2 - 0.15, c.n3name - 0.1],
-    levels,
+    levels: levels(t2),
     ups,
     downs,
-    yielded
+    yielded: yielded(t2)
   });
-  const stage = (from, to) => stageIn(t, c[from]) * (to ? stageOut(t, c[to]) : 1);
-  stagePerson(t, stage("pCut", "rCut"), c);
-  stageRail(t, stage("rCut", "sCut"), c);
-  stageSummaries(t, stage("sCut", "gCut"), c);
-  stageWrongGoal(t, stage("gCut", "second"), c);
-  stageClaims(t, stage("eCut", "tCut"), c);
-  stageTests(t, stage("tCut", "third"), c);
-  stageBranch(t, stage("bCut", "vCut"), c);
-  stagePlatforms(t, stage("vCut", "xCut"), c);
-  stageFork(t, stage("xCut", "aCut"), c);
-  stageCheck(t, stage("aCut", "process"), c);
-  stageLedgers(t, stage("process", null), c);
+  index(t);
+  const stage = (draw, from, to, o = {}) => ({
+    at: c[from],
+    until: to && c[to],
+    draw: (t2, a) => draw(t2, a, c),
+    held: () => [inkBox(() => index((to ? c[to] + STAGE_CUT : s.end) - 0.3))],
+    ...o
+  });
+  standStages(s, t, {
+    person: stage(stagePerson, "pCut", "rCut"),
+    rail: stage(stageRail, "rCut", "sCut"),
+    summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail" }),
+    wrongGoal: stage(stageWrongGoal, "gCut", "second"),
+    claims: stage(stageClaims, "eCut", "tCut", { dx: ASIDE2.claims }),
+    tests: stage(stageTests, "tCut", "third"),
+    branch: stage(stageBranch, "bCut", "vCut"),
+    platforms: stage(stagePlatforms, "vCut", "xCut"),
+    fork: stage(stageFork, "xCut", "aCut"),
+    check: stage(stageCheck, "aCut", "process"),
+    ledgers: stage(stageLedgers, "process", null)
+  });
 };
 
 // picture/film/scenes/p03/path.js
@@ -3600,6 +3849,11 @@ function gapTool(t, a, c) {
       alpha: a * named(t, at)
     })
   );
+  if (!en)
+    nameText("才自己写", left + GAP_W / 2, GAP_Y + GAP_H / 2 + NAME_GAP, {
+      valign: "top",
+      alpha: a * named(t, c.ownTools)
+    });
 }
 function stageSystems(t, a, c) {
   if (a <= 0) return;
@@ -3846,16 +4100,23 @@ scenes["03"] = function(s, t) {
   c.att = cueFrom(s, "只有存证", "the attestation", c.aCut);
   c.reader = cueFrom(s, "后来的人", "someone", c.aCut);
   c.toolsAt = cueFrom(s, "别的功能", "tools", c.elseAt);
-  const stage = (from, to) => (from ? stageIn(t, c[from]) : 1) * (to ? stageOut(t, c[to]) : 1);
-  stageName(s, t, stage(null, "pCut"), c);
-  stagePath(t, stage("pCut", "kCut"), c);
-  stageKernel(t, stage("kCut", "lCut"), c);
-  stageLifetimes(t, stage("lCut", "aCut"), c);
-  stageScope(t, stage("aCut", "tCut"), c);
-  stageTools(t, stage("tCut", "sCut"), c);
-  stageSystems(t, stage("sCut", "layerCut"), c);
-  stageLayer(t, stage("layerCut", "aimsCut"), c);
-  stageAims(t, stage("aimsCut", null), c);
+  const stage = (draw, from, to, o = {}) => ({
+    at: from && c[from],
+    until: to && c[to],
+    draw: (t2, a) => draw(t2, a, c),
+    ...o
+  });
+  standStages(s, t, {
+    name: stage((t2, a, c2) => stageName(s, t2, a, c2), null, "pCut"),
+    path: stage(stagePath, "pCut", "kCut"),
+    kernel: stage(stageKernel, "kCut", "lCut"),
+    lifetimes: stage(stageLifetimes, "lCut", "aCut"),
+    scope: stage(stageScope, "aCut", "tCut"),
+    tools: stage(stageTools, "tCut", "sCut"),
+    systems: stage(stageSystems, "sCut", "layerCut", { dx: L(28, 0) }),
+    layer: stage(stageLayer, "layerCut", "aimsCut"),
+    aims: stage(stageAims, "aimsCut", null, { dx: L(-30, 0) })
+  });
 };
 
 // picture/film/drawing/examples.js
@@ -4222,9 +4483,9 @@ function deleteStage(s, t, c, g) {
   termRow(
     t,
     [keepName],
-    [c.corrections],
+    [L(c.corrections, c.deleted)],
     [L("被删除", "deleted")],
-    [L(c.deletedName, c.corrections)],
+    [L(c.deletedName, c.deleted)],
     tx + TW + 40,
     ry + 3 * step - labelSize(LABEL) / 2,
     { alpha: g, inline: false }
@@ -4335,18 +4596,25 @@ function ruleHeading(t, {
 
 // picture/film/scenes/p04/rule-one.js
 var RULE_ONE_WRAP = 780;
+var ruleOne = () => ({
+  number: L("第一条准则", "Rule one"),
+  statement: L(
+    "用恰好足够的模型，留住原意",
+    "Preserve meaning with the smallest model that is enough"
+  ),
+  wrap: L(void 0, RULE_ONE_WRAP),
+  size: 560,
+  glyph: { datum: 1, passages: 0, boundary: 0 }
+});
+function ruleOneBottom() {
+  const { number, statement, size, glyph, wrap } = ruleOne();
+  return ruleHeadingLayout(number, statement, size, glyph, { wrap }).bottom;
+}
 function ruleOneHeading(t, c, g) {
   const on = g * named(t, c.first4), h = ruleHeading(t, {
-    number: L("第一条准则", "Rule one"),
+    ...ruleOne(),
     numberAt: c.first4,
-    statement: L(
-      "用恰好足够的模型，留住原意",
-      "Preserve meaning with the smallest model that is enough"
-    ),
-    wrap: L(void 0, RULE_ONE_WRAP),
     statementAt: c.statement,
-    size: 560,
-    glyph: { datum: 1, passages: 0, boundary: 0 },
     shares: { datum: on, hole: ramp(t, c.first4 - 0.05, 0.6), passages: 0, boundary: 0 },
     alpha: g
   });
@@ -4391,7 +4659,6 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
 var MODEL_PITCH = 450;
 var MODEL_LEAD = 196;
 function modelStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const s3 = glideShare(t, c.small + 0.05, MODEL_LEAD, 0.6), Y3 = 620, under = rowNameTop([Y3 + 48, Y3 + 75, Y3 + 20]), first = 960 - MODEL_LEAD * (1 - s3), xs = [960 - MODEL_PITCH, first, first + MODEL_PITCH], bigAt = c.big + 0.25, row = { alpha: g, align: "center" };
   const enough = g * named(t, c.enough);
   enoughModel(
@@ -4469,7 +4736,6 @@ function changeX(t, c) {
   return 960 - (reach - over) / 2;
 }
 function changeStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const names2 = fieldNames(), [term, qual] = changeName(), ats = [c.f1, c.f2, c.f3], alone = 960 - CHANGE_W / 2, DX = changeX(t, c), DY = 440, FX = DX + CHANGE_W + 90, into = glideShare(t, c.change - 0.1, Math.hypot(242 + Math.max(0, alone - DX), 124), 0.7), fields = ats.map((at) => ramp(t, at - 0.15, 0.4));
   changeDocument(DX, DY, { alpha: g * named(t, c.change), fields, intent: 0 });
   const ix = mix(alone - 190, DX + 52, into), iy = mix(DY + 150, DY + 26, into), meant = g * named(t, c.intent);
@@ -4491,7 +4757,6 @@ function changeStage(s, t, c, g) {
   });
 }
 function readersStage(s, t, c, g) {
-  const bottom = ruleOneHeading(t, c, g);
   const readers = L(["后续接手的人和 Agent"], ["Everyone"]), readersQual = L([], ["who picks up the work"]), same = L("同一份", "The same thing"), term = L(["正式变更"], ["The Change"]), qual = L(["只写在一处"], ["one copy"]), left = 250 + rowHalf(readers, readersQual), right = Math.max(CHANGE_W, CHANGE_W / 2 + rowHalf(term, qual)), read = CHANGE_W + NAME_GAP + 10 + measure(same), seat = 960 + (2 * left - right - read) / 4, cut = c.first5 + STAGE_CUT, from = L(changeX(cut, c), seat), arrive = glideShare(t, cut, seat - from), DX = mix(from, seat, arrive), DY = 440, RX = seat - 250, AY = 666, names2 = mix(rowNameTop([DY + CHANGE_H]), rowNameTop([AY + 22, DY + CHANGE_H]), arrive), who = g * named(t, c.readers), reading = g * named(t, c.same);
   changeDocument(DX, DY, { alpha: g });
   termRow(t, term, [L(c.change, cut + 0.15)], qual, [cut + 0.15], DX + CHANGE_W / 2, names2, {
@@ -4515,7 +4780,6 @@ function readersStage(s, t, c, g) {
       flow: flowClock(t, k)
     });
   nameText(same, DX + CHANGE_W + NAME_GAP + 10, DY + 120, { align: "left", alpha: reading });
-  return bottom;
 }
 
 // picture/film/scenes/p04/accounting.js
@@ -4538,20 +4802,27 @@ function exampleCard(x, y, corrected, a) {
     { color: P.ink, alpha: a, width: 4 }
   );
 }
-function examplesHeading(t, c, g, bottom) {
+var examplesTerm = () => L(["正例和反例"], ["Positive and negative examples"]);
+var examplesQual = () => L(["检验对它的理解"], ["test how it has been understood"]);
+var examplesTop = () => ruleOneBottom() + 50;
+function examplesHeading(t, c, g) {
   return termRow(
     t,
-    L(["正例和反例"], ["Positive and negative examples"]),
+    examplesTerm(),
     [c.examples],
-    L(["检验对它的理解"], ["test how it has been understood"]),
+    examplesQual(),
     [c.understood],
     960,
-    bottom + 50,
-    { alpha: g, align: "center" }
+    examplesTop(),
+    {
+      alpha: g,
+      align: "center"
+    }
   );
 }
+var examplesBottom = () => examplesTop() + termRowLayout(examplesTerm(), examplesQual(), Infinity, false).height;
 function examplesStage(s, t, c, g) {
-  const heading = examplesHeading(t, c, g, ruleOneHeading(t, c, g)), em = labelSize(LABEL), Y3 = heading.bottom + EXAMPLES_DROP + em + NAME_GAP, goesName = L("要去除", "Dropped"), corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]), corrQual = L([], ["same stock, same day"]), reachLeft = 280 + EX_W / 2 + NAME_GAP + measure(goesName) + 24 + 10, reachRight = 280 + Math.max(
+  const em = labelSize(LABEL), Y3 = examplesBottom() + EXAMPLES_DROP + em + NAME_GAP, goesName = L("要去除", "Dropped"), corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]), corrQual = L([], ["same stock, same day"]), reachLeft = 280 + EX_W / 2 + NAME_GAP + measure(goesName) + 24 + 10, reachRight = 280 + Math.max(
     EX_W,
     measure(corrTerm.join("")) + (corrQual.length ? TERM_GAP + measure(corrQual.join(""), NOTE) : 0)
   ) / 2, lean = en ? 0 : (reachLeft - reachRight) / 2 * (1 - glideShare(t, c.stays + 0.05, Math.abs(reachLeft - reachRight) / 2, 0.7)), X1 = 960 + lean - 280, X2 = X1 + 560, vy = Y3 + 72, q = flowClock(t);
@@ -4600,7 +4871,6 @@ function examplesStage(s, t, c, g) {
   });
 }
 function constraintsStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const names2 = L(
     ["留下", "经授权明确排除", "标明还没解决"],
     ["Kept", "Excluded by an authorized decision", "Marked unresolved"]
@@ -4634,7 +4904,6 @@ function constraintsStage(s, t, c, g) {
 }
 var COMPILE_PITCH = 354;
 function compileStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const Y3 = 580, come = [c.confirmed, c.compiled, c.checks].reduce(
     (v, at) => v + 1 - glideShare(t, at + 0.05, COMPILE_PITCH / 2, 0.7),
     0
@@ -4727,7 +4996,6 @@ function compileStage(s, t, c, g) {
 }
 var LEADS_PITCH = 260;
 function leadsStage(s, t, c, g) {
-  ruleOneHeading(t, c, g);
   const names2 = L(["对话", "记忆", "总结"], ["Conversations", "Memories", "Summaries"]), ats = [c.talk, c.memory, c.summaries], xs = [-1, 0, 1].map((k) => 960 + LEADS_PITCH * k), Y3 = 620, back = mix(1, 0.58, soon(t, c.leads + 0.05, 0.5));
   ats.forEach((at, i) => {
     const on = g * ramp(t, at - 0.15, 0.4) * back;
@@ -4841,23 +5109,31 @@ function cuesOf(s) {
 }
 scenes["04"] = function(s, t) {
   const c = cuesOf(s);
-  const A = stageOut(t, c.first1b), A2 = stageIn(t, c.first1b) * stageOut(t, c.first2), B = stageIn(t, c.first2) * stageOut(t, c.first3), C1 = stageIn(t, c.first3) * stageOut(t, c.follow), C2 = stageIn(t, c.follow) * stageOut(t, c.first3c), C3 = stageIn(t, c.first3c) * stageOut(t, c.first4), D1 = stageIn(t, c.first4) * stageOut(t, c.first4b), D2 = stageIn(t, c.first4b) * stageOut(t, c.first5), E1 = stageIn(t, c.first5) * stageOut(t, c.exact), E2 = stageIn(t, c.exact) * stageOut(t, c.first6), F1 = stageIn(t, c.first6) * stageOut(t, c.first6b), F2 = stageIn(t, c.first6b) * stageOut(t, c.first6c), F3 = stageIn(t, c.first6c);
-  if (A > 0) contractStage(s, t, c, A);
-  if (A2 > 0) exampleStage(s, t, c, A2);
-  if (B > 0) requestStage(s, t, c, B);
-  if (C1 > 0) handoffStage(s, t, c, C1);
-  if (C2 > 0) deleteStage(s, t, c, C2);
-  if (C3 > 0) replaceStage(s, t, c, C3);
-  if (D1 > 0) modelStage(s, t, c, D1);
-  if (D2 > 0) changeStage(s, t, c, D2);
-  if (E1 > 0) {
-    const bottom = readersStage(s, t, c, E1);
-    if (t > c.first5b) examplesHeading(t, c, E1, bottom);
-  }
-  if (E2 > 0) examplesStage(s, t, c, E2);
-  if (F1 > 0) constraintsStage(s, t, c, F1);
-  if (F2 > 0) compileStage(s, t, c, F2);
-  if (F3 > 0) leadsStage(s, t, c, F3);
+  const rule = stageIn(t, c.first4), headed = () => [inkBox(() => ruleOneHeading(s.end, c, 1))], examined = () => [...headed(), inkBox(() => examplesHeading(c.first6, c, 1))];
+  const stage = (draw, from, to, o = {}) => ({
+    at: from && c[from],
+    until: to && c[to],
+    draw: (t2, a) => draw(s, t2, c, a),
+    ...o
+  });
+  if (rule > 0) ruleOneHeading(t, c, rule);
+  if (t > c.first5b && t < c.first6 + STAGE_CUT) examplesHeading(t, c, 1);
+  standStages(s, t, {
+    contract: stage(contractStage, null, "first1b"),
+    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, 0) }),
+    request: stage(requestStage, "first2", "first3", { keeps: "example" }),
+    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 0) }),
+    delete: stage(deleteStage, "follow", "first3c"),
+    replace: stage(replaceStage, "first3c", "first4"),
+    model: stage(modelStage, "first4", "first4b", { held: headed }),
+    change: stage(changeStage, "first4b", "first5", { held: headed }),
+    readers: stage(readersStage, "first5", "exact", { held: examined, keeps: "change" }),
+    examples: stage(examplesStage, "exact", "first6", { held: examined }),
+    constraints: stage(constraintsStage, "first6", "first6b", { held: headed, dx: L(0, 30) }),
+    compile: stage(compileStage, "first6b", "first6c", { held: headed, dx: L(0, 30) }),
+    leads: stage(leadsStage, "first6c", null, { held: headed })
+  });
+  const A2 = stageIn(t, c.first1b) * stageOut(t, c.first2), B = stageIn(t, c.first2) * stageOut(t, c.first3), C1 = stageIn(t, c.first3) * stageOut(t, c.follow), C2 = stageIn(t, c.follow) * stageOut(t, c.first3c), C3 = stageIn(t, c.first3c) * stageOut(t, c.first4), E2 = stageIn(t, c.exact) * stageOut(t, c.first6);
   const shown = A2 * ramp(t, c.madeUp - 0.15, 0.4) + B + C1 + C2 + C3 + E2;
   illustrative(shown);
 };
@@ -4900,8 +5176,8 @@ function plane(t, i, x, y, { alpha = 1, at, qualAt = at, stateAt = at, level = 1
 function planeStack(t, x, top, { alpha = 1 } = {}) {
   for (let i = 0; i < 5; i++) plane(t, i, x, planeTop(top, i), { alpha, at: -Infinity });
 }
-function claimRow(t, ax, ay, px, py, { alpha = 1, flow = null, nameTop = ay + 22 + NAME_GAP } = {}) {
-  const edge = claimPanel(t, px, py, { alpha });
+function claimRow(t, ax, ay, px, py, { alpha = 1, flow = null, nameTop = ay + 22 + NAME_GAP, ats = null } = {}) {
+  const edge = claimPanel(t, px, py, { alpha, ats });
   agents([[ax, ay]], { alpha });
   nameText("Agent", ax, nameTop, { valign: "top", alpha });
   const up = clamp((ay - py) / 60);
@@ -4931,6 +5207,7 @@ function apartStage(s, t, c, g) {
   const { ax, ay, px, py, rise, given } = claimAt(t, c), under = py + CLAIM_H / 2 + NAME_GAP, rule = L("按 ETHOS 的规则", "By ETHOS's rules");
   claimRow(t, ax, ay, px, py, {
     alpha: g,
+    ats: [c.said, c.allPass],
     // The report's points travel a way that the rise carries and shortens: they give their pace up to the rise's, so
     // none is seen faster than a glide as the claim rises (580 px/s in Chinese, 626 in English).
     flow: flowClock(t) - given,
@@ -4963,7 +5240,7 @@ var ROW_Y = 540;
 var PROGRAM = [160, 84];
 var IDENTITY_R = 34;
 var FRAME_W = PLANE_W + 2 * PAD;
-var RUN = 160;
+var RUN2 = 160;
 var names = () => ({
   produces: L("产生证据的程序", ["What produces", "the evidence"]),
   checks: L("核对证据的程序", "What checks it"),
@@ -4980,13 +5257,13 @@ function columnHalf() {
   const n = names(), identity2 = [n.identity].flat().map((v) => measure(v));
   return Math.max(...identity2, measure(n.whether), ...n.decides.map((v) => measure(v, NOTE))) / 2;
 }
+function planeGlide(c) {
+  const alone = 960 - PLANE_W / 2, whole = FRAME_W + RUN2 + IDENTITY_R + Math.max(IDENTITY_R, columnHalf());
+  return { alone, together: 960 - whole / 2 + PAD, at: Math.min(c.independent, c.rerun) + 0.05 };
+}
 function planeAt(t, c) {
-  const alone = 960 - PLANE_W / 2, whole = FRAME_W + RUN + IDENTITY_R + Math.max(IDENTITY_R, columnHalf()), together = 960 - whole / 2 + PAD;
-  return mix(
-    alone,
-    together,
-    glideShare(t, Math.min(c.independent, c.rerun) + 0.05, alone - together, 0.8)
-  );
+  const { alone, together, at } = planeGlide(c);
+  return mix(alone, together, glideShare(t, at, alone - together, 0.8));
 }
 function program(x, y, alpha) {
   if (alpha < 0.01) return;
@@ -5009,7 +5286,7 @@ function identity(x, y, alpha) {
 }
 function boundaryStage(s, t, c, g) {
   if (g <= 0) return;
-  const px = planeAt(t, c), flow = flowClock(t), n = names(), em = labelSize(LABEL), LX = px + PROGRAM[0] / 2, CX = px + PLANE_W / 2, RX = px + PLANE_W - PROGRAM[0] / 2, nameTop = rowNameTop([ROW_Y + PROGRAM[1] / 2, ROW_Y + IDENTITY_R]), rowLines = Math.max(...[n.produces, n.checks].map((v) => [v].flat().length)), frameBottom = nameTop + em * (1 + LEADING * (rowLines - 1)) + 32;
+  const px = planeAt(t, c), glide = planeGlide(c), yielded = glideYield(t, glide.at, glide.alone - glide.together, 0.8), flow = flowClock(t), n = names(), em = labelSize(LABEL), LX = px + PROGRAM[0] / 2, CX = px + PLANE_W / 2, RX = px + PLANE_W - PROGRAM[0] / 2, nameTop = rowNameTop([ROW_Y + PROGRAM[1] / 2, ROW_Y + IDENTITY_R]), rowLines = Math.max(...[n.produces, n.checks].map((v) => [v].flat().length)), frameBottom = nameTop + em * (1 + LEADING * (rowLines - 1)) + 32;
   plane(t, 0, px, PLANE_TOP, { alpha: g, at: -Infinity });
   beats(t, px + PLANE_W - 36, PLANE_CY, 24, [c.alone], { alpha: g });
   card(px - PAD, FRAME_TOP, FRAME_W, frameBottom - FRAME_TOP, {
@@ -5032,7 +5309,8 @@ function boundaryStage(s, t, c, g) {
     link(CX + side * (IDENTITY_R + 10), ROW_Y, x - side * (PROGRAM[0] / 2 + 10), ROW_Y, {
       alpha,
       draw: { t, at: at + 0.05 },
-      flow: flowClock(t, i / 2),
+      // The points ride the plane's glide, so they give their pace up to it (timing/pauses.js glideYield).
+      flow: flowClock(t, i / 2) - yielded,
       flowEvery: FLOW_EVERY
     });
     link(x, ROW_Y - rise, x, PLANE_TOP + PLANE_H + 8, {
@@ -5045,7 +5323,7 @@ function boundaryStage(s, t, c, g) {
     alpha: g * named(t, c.forgery),
     mark: ramp(t, c.forgery + 0.35, 0.35)
   });
-  const frameRight = px - PAD + FRAME_W, OX = frameRight + RUN + IDENTITY_R, other = g * named(t, Math.min(c.independent, c.rerun)), rerun = g * named(t, c.rerun);
+  const frameRight = px - PAD + FRAME_W, OX = frameRight + RUN2 + IDENTITY_R, other = g * named(t, Math.min(c.independent, c.rerun)), rerun = g * named(t, c.rerun);
   identity(OX, PLANE_CY, other);
   const under = nameText(n.identity, OX, PLANE_CY + IDENTITY_R + NAME_GAP, {
     valign: "top",
@@ -5057,7 +5335,7 @@ function boundaryStage(s, t, c, g) {
     dash: [8, 9],
     flow
   });
-  nameText(L("重新运行", "A re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
+  nameText(L("重新运行", "A re-run"), frameRight + RUN2 / 2, PLANE_CY - NAME_GAP, {
     valign: "bottom",
     alpha: rerun
   });
@@ -5137,7 +5415,7 @@ function docMark(x, y, w, h, { alpha = 1, rows = 4 } = {}) {
 
 // picture/film/scenes/p05/rule-two.js
 var TOP = PLANES_TOP;
-var ASIDE = 400;
+var ASIDE3 = 400;
 var rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
 var lineOf = (top, k) => top + k * PLANE_STEP + PLANE_H / 2;
 var STEPS = [80, 130, 180, 230, 280];
@@ -5197,7 +5475,6 @@ function ruleTwoHeading(t, c, g) {
   });
 }
 function separateStage(s, t, c, g) {
-  ruleTwoHeading(t, c, g);
   const x = mix(
     960 - PLANE_W / 2,
     separateX(),
@@ -5231,8 +5508,7 @@ function separateStage(s, t, c, g) {
   });
 }
 function verifiedStage(s, t, c, g) {
-  ruleTwoHeading(t, c, g);
-  const x = mix(separateX(), ASIDE, glideShare(t, c.first3b + STAGE_CUT, separateX() - ASIDE, 0.7)), one = rowOf(TOP, 0);
+  const x = mix(separateX(), ASIDE3, glideShare(t, c.first3b + STAGE_CUT, separateX() - ASIDE3, 0.7)), one = rowOf(TOP, 0);
   planeStack(t, x, TOP, { alpha: g });
   nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
     align: "left",
@@ -5357,7 +5633,7 @@ var KINDS = ["pass", "block", "unknown"];
 var MARK_R = 18;
 var OVER = 24;
 var TICK = 14;
-var LEAD = 0.35;
+var LEAD2 = 0.35;
 var MID = (ROWS[2] + ROWS[3]) / 2;
 var notPassName = () => L("只要不是通过", "Any result other than pass");
 var thingNames = () => L(
@@ -5390,7 +5666,7 @@ function parts(c) {
     [c.nonPassFirst, col.right],
     [c.notPass, col.from - 14],
     ...[c.happened, c.why, c.evidence, c.nextSafe, c.person].map((at, i) => [
-      at - LEAD,
+      at - LEAD2,
       col.things + measure(thingNames()[i])
     ])
   ];
@@ -5454,6 +5730,9 @@ function cuesOf2(s) {
   const c = {
     first2: cue(s, "按 ETHOS 的规则", "By ETHOS's rules"),
     apart: cue(s, "拆开分析", "taken apart"),
+    // The sentence's two parts, each built on its words; English returns to the sentence without its first part.
+    said: cue(s, "做完了", "that sentence"),
+    allPass: cue(s, "测试全过", "All tests pass"),
     local: cue(s, "在本地做的完整核验", "The local proof"),
     passed: cue(s, "通过了", "has passed"),
     forward: cue(s, "可以在本地继续推进", "may move forward locally"),
@@ -5527,14 +5806,34 @@ function cuesOf2(s) {
 }
 scenes["05"] = function(s, t) {
   const c = cuesOf2(s);
-  const A = stageOut(t, c.first3), G1 = stageIn(t, c.first3) * stageOut(t, c.first3b), G2 = stageIn(t, c.first3b) * stageOut(t, c.edgeFirst), B = stageIn(t, c.edgeFirst) * stageOut(t, c.first4), H = stageIn(t, c.first4) * stageOut(t, c.nonPassFirst), N = stageIn(t, c.nonPassFirst) * stageOut(t, c.first5), I = stageIn(t, c.first5);
-  if (A > 0) apartStage(s, t, c, A);
-  if (G1 > 0) separateStage(s, t, c, G1);
-  if (G2 > 0) verifiedStage(s, t, c, G2);
-  if (B > 0) boundaryStage(s, t, c, B);
-  if (H > 0) outcomesStage(s, t, c, H);
-  if (N > 0) nonPassStage(s, t, c, N);
-  if (I > 0) refusedStage(s, t, c, I);
+  const A = stageOut(t, c.first3), G2 = stageIn(t, c.first3b) * stageOut(t, c.edgeFirst), rule = stageIn(t, c.first3) * stageOut(t, c.edgeFirst);
+  const headed = () => [inkBox(() => ruleTwoHeading(c.edgeFirst, c, 1))];
+  const stage = (draw, from, to, o = {}) => ({
+    at: from && c[from],
+    until: to && c[to],
+    draw: (t2, a) => draw(s, t2, c, a),
+    ...o
+  });
+  if (rule > 0) ruleTwoHeading(t, c, rule);
+  standStages(s, t, {
+    apart: stage(apartStage, null, "first3"),
+    separate: stage(separateStage, "first3", "first3b", {
+      held: headed,
+      dx: L(48, 0),
+      keeps: "apart"
+    }),
+    verified: stage(verifiedStage, "first3b", "edgeFirst", {
+      held: headed,
+      dx: L(12, 0),
+      keeps: "separate"
+    }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified" }),
+    outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
+    nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
+    refused: stage(refusedStage, "first5", null, {
+      dx: (t2) => L(38, 0) * glideShare(t2, c.matter + 0.05, 38)
+    })
+  });
   illustrative(A + G2);
 };
 
@@ -5737,8 +6036,11 @@ function viewsStage(s, t, c, g) {
     valign: "bottom",
     alpha: g * named(t, c.areViews)
   });
-  const report = g * named(t, c.sentence), py = v.ys[3] + 95, panel = claimPanel(t, v.vx + panelLeft() + claimWidth() / 2, py, { alpha: report });
-  link(v.vx, v.ys[3] + 26, v.vx, panel.top, { alpha: report });
+  const report = g * named(t, c.sentence), py = v.ys[3] + 95, panel2 = claimPanel(t, v.vx + panelLeft() + claimWidth() / 2, py, {
+    alpha: report,
+    ats: [c.said, c.allPass]
+  });
+  link(v.vx, v.ys[3] + 26, v.vx, panel2.top, { alpha: report });
   beats(t, v.vx, v.ys[3], 34, [c.suchReport], { alpha: g });
 }
 var BSTEP = 70;
@@ -5844,9 +6146,9 @@ var Y = 530;
 var PLAN_X = 860;
 var GATE_X = 1080;
 var BRANCH_X = 1200;
-var STEP = 100;
-var HEAD = BRANCH_X + 3 * STEP;
-var NEW = HEAD + STEP;
+var STEP2 = 100;
+var HEAD = BRANCH_X + 3 * STEP2;
+var NEW = HEAD + STEP2;
 var ROW_NAMES = rowNameTop([Y + 60, Y + 75, Y + 22]);
 var COMMIT = 10.5;
 var DROP = 60;
@@ -5888,8 +6190,8 @@ function secondAgent(t, c, g) {
   return a;
 }
 function branch(t, g, { moved = 0, landed = moved, nameAlpha = g, nameTop = ROW_NAMES } = {}) {
-  commitRow(BRANCH_X, STEP, Y, 4, { alpha: g, single: true });
-  nameText(L("分支", "The branch"), BRANCH_X + 1.5 * STEP, nameTop, {
+  commitRow(BRANCH_X, STEP2, Y, 4, { alpha: g, single: true });
+  nameText(L("分支", "The branch"), BRANCH_X + 1.5 * STEP2, nameTop, {
     valign: "top",
     alpha: nameAlpha
   });
@@ -6186,6 +6488,9 @@ function cuesOf3(s) {
     thatGreen: cue(s, "那片绿灯", "that green dashboard"),
     sentence: cue(s, "开头那句", "The opening sentence"),
     suchReport: cue(s, "就是这样一份汇报", "just such a report"),
+    // Chinese says the sentence's two parts, each built on its words; English names the sentence without saying it.
+    said: cue(s, "做完了", "The opening sentence"),
+    allPass: cue(s, "测试全过", "The opening sentence"),
     first5: cue(s, "视图算出来以后", "Once a view has been computed"),
     computed: cue(s, "算出来", "has been computed"),
     change: cue(s, "情况可能又变了", "the facts can change"),
@@ -6222,15 +6527,23 @@ function cuesOf3(s) {
 scenes["06"] = function(s, t) {
   const c = cuesOf3(s);
   const J1 = stageOut(t, c.first1b), J2 = stageIn(t, c.first1b) * stageOut(t, c.first2), K1 = stageIn(t, c.first2) * stageOut(t, c.first2b), K2 = stageIn(t, c.first2b) * stageOut(t, c.markCut), H3 = stageIn(t, c.first3) * stageOut(t, c.first4), L3 = stageIn(t, c.markCut) * stageOut(t, c.first4), M4 = stageIn(t, c.first4) * stageOut(t, c.first5), N1 = stageIn(t, c.first5) * stageOut(t, c.first5b), N2 = stageIn(t, c.first5b);
-  if (J1 > 0) staleStage(s, t, c, J1);
-  if (J2 > 0) checkStage(s, t, c, J2);
-  if (K1 > 0) oneStepStage(s, t, c, K1);
-  if (K2 > 0) platformsStage(s, t, c, K2);
+  const stage = (draw, a, o = {}) => ({
+    alpha: () => a,
+    draw: (t2, a2) => draw(s, t2, c, a2),
+    dy: 0,
+    ...o
+  });
   if (H3 > 0) ruleThreeHeading(t, c, H3);
-  if (L3 > 0) authorityStage(s, t, c, L3);
-  if (M4 > 0) viewsStage(s, t, c, M4);
-  if (N1 > 0) staleViewStage(s, t, c, N1);
-  if (N2 > 0) notAuthorityStage(s, t, c, N2);
+  standStages(s, t, {
+    stale: stage(staleStage, J1),
+    check: stage(checkStage, J2),
+    oneStep: stage(oneStepStage, K1),
+    platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
+    authority: stage(authorityStage, L3),
+    views: stage(viewsStage, M4),
+    staleView: stage(staleViewStage, N1),
+    notAuthority: stage(notAuthorityStage, N2)
+  });
   illustrative(J1 + J2 + K1 + K2 + M4 + N1 + N2);
 };
 
@@ -6411,7 +6724,8 @@ function makings(s, t, a) {
     link(spans[i][0], y, spans[i][1], y, {
       alpha: shown,
       draw: { t, at: at + 0.05 },
-      flow: flowClock(t, 0.5 * i),
+      // The link's start draws back with the owners' settle, so its points give their pace up to that glide.
+      flow: flowClock(t, 0.5 * i) - glideYield(t, settleFrom, settleWay, 0.6),
       flowEvery: FLOW_EVERY
     });
     termRow(
@@ -6668,7 +6982,7 @@ function ownRepository(s, t, a) {
     draw: { t, at: sameAt + 0.05 },
     flow: flowClock(t, 0.5)
   });
-  ownRepo(OWNX, 330, o, named(t, sameAt + 0.4));
+  ownRepo(OWNX, 330, a, named(t, sameAt + 0.4));
   nameText(L("自己的仓库", "Its own repository"), OWNX, 385 + NAME_GAP, {
     valign: "top",
     alpha: o
@@ -6906,16 +7220,19 @@ scenes["07"] = function(s, t) {
     ["每个机制", "Every mechanism"],
     ["已经没有义务的机制", "If mechanisms whose obligation"]
   ]);
-  const a1 = stageOut(t, ghostAt), a2 = stageIn(t, ghostAt) * stageOut(t, ruleAt), b = stageIn(t, ruleAt) * stageOut(t, ownAt), c1 = stageIn(t, ownAt) * stageOut(t, replAt), c2 = stageIn(t, replAt) * stageOut(t, changeAt), c3 = stageIn(t, changeAt) * stageOut(t, mechAt), d1 = stageIn(t, mechAt) * stageOut(t, goneAt), d2 = stageIn(t, goneAt);
+  const a1 = stageOut(t, ghostAt), a2 = stageIn(t, ghostAt) * stageOut(t, ruleAt), c2 = stageIn(t, replAt) * stageOut(t, changeAt);
   illustrative(a1 + a2 + c2);
-  makings(s, t, a1);
-  ghost(s, t, a2);
-  ruleFour(s, t, b);
-  ownRepository(s, t, c1);
-  replacement(s, t, c2);
-  closing(s, t, c3);
-  upkeep(s, t, d1);
-  burden(s, t, d2);
+  const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t2, a) => draw(s, t2, a), ...o });
+  standStages(s, t, {
+    makings: stage(makings, null, ghostAt),
+    ghost: stage(ghost, ghostAt, ruleAt),
+    ruleFour: stage(ruleFour, ruleAt, ownAt, { dx: L(28, 0) }),
+    ownRepository: stage(ownRepository, ownAt, replAt),
+    replacement: stage(replacement, replAt, changeAt),
+    closing: stage(closing, changeAt, mechAt),
+    upkeep: stage(upkeep, mechAt, goneAt),
+    burden: stage(burden, goneAt, null)
+  });
 };
 
 // picture/film/scenes/p08/dropped-push.js
@@ -7279,8 +7596,8 @@ function release(s, t, a) {
       ["单独确认", "confirmed on its own"]
     ]
   );
-  const DONE = L("改完以后", "When the work is committed"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2), right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2), S = 960 - (left + right) / 2;
-  const WX = 260 + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, PX2 = 1680 + S, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
+  const DONE = L("改完以后", "When the work is committed"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), WORK = L(260, 320), left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2), right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2), S = 960 - (left + right) / 2;
+  const WX = WORK + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, PX2 = 1680 + S, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
   const back = 1760 + S - BX2 - 90, end = mix(1760 + S, BX2 + 90, glideShare(t, eachAt - 0.6, back, 0.5));
   journeyRail(220 + S, end, { alpha: a });
   railFlow(t, 220 + S, end, { alpha: a, longest: 1540 });
@@ -7506,7 +7823,7 @@ function overview(s, t, a) {
 // picture/film/scenes/p08/feedback.js
 var Y2 = 530;
 var FEED = 470;
-var RUN2 = 800;
+var RUN3 = 800;
 var STORE = [1220, Y2, 400, 148];
 var SLOTS = [Y2 - 37, Y2 + 37];
 function pipelineParts(alpha, store, slots) {
@@ -7514,11 +7831,11 @@ function pipelineParts(alpha, store, slots) {
   const [sx, sy, sw, sh] = STORE;
   ring(FEED, Y2, 38, { color: P.ink, alpha, width: 2.5 });
   dot(FEED, Y2, 12, { color: P.ink, alpha });
-  box(RUN2 - 110, Y2 - 48, 220, 96, { fill: P.row, stroke: P.ink, alpha, radius: 10, width: 2.5 });
+  box(RUN3 - 110, Y2 - 48, 220, 96, { fill: P.row, stroke: P.ink, alpha, radius: 10, width: 2.5 });
   stroke(
     () => {
       for (let i = -1; i <= 1; i++) {
-        const cx = RUN2 + i * 50;
+        const cx = RUN3 + i * 50;
         ctx.moveTo(cx - 8, Y2 - 16);
         ctx.lineTo(cx + 8, Y2);
         ctx.lineTo(cx - 8, Y2 + 16);
@@ -7526,8 +7843,8 @@ function pipelineParts(alpha, store, slots) {
     },
     { color: P.ink, alpha, width: 2.5 }
   );
-  link(FEED + 40, Y2, RUN2 - 110, Y2, { alpha, end: false });
-  link(RUN2 + 110, Y2, sx - sw / 2 - 2, Y2, { alpha: Math.min(alpha, store), end: false });
+  link(FEED + 40, Y2, RUN3 - 110, Y2, { alpha, end: false });
+  link(RUN3 + 110, Y2, sx - sw / 2 - 2, Y2, { alpha: Math.min(alpha, store), end: false });
   box(sx - sw / 2, sy - sh / 2, sw, sh, {
     stroke: P.ink,
     alpha: Math.min(alpha, store),
@@ -7545,10 +7862,10 @@ function pipelineParts(alpha, store, slots) {
 }
 var INTO_RUN = [
   [FEED + 44, Y2],
-  [RUN2, Y2]
+  [RUN3, Y2]
 ];
 var INTO_SLOT = [
-  [RUN2, Y2],
+  [RUN3, Y2],
   [STORE[0] + 150, Y2],
   [STORE[0] + 165, SLOTS[1]]
 ];
@@ -7569,7 +7886,7 @@ function corrections(s, t, a) {
     ["第二次更正", "the second correction"],
     ["覆盖了", "overwrites the first"]
   ]);
-  const LATER = L("几天后", "A few days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN2 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
+  const LATER = L("几天后", "A few days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN3 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
   const v = a * named(t, vendorAt), over = ramp(t, overAt - 0.15, 0.4), alone = 960 - (left + before) / 2, done = 960 - (left + after) / 2, off = mix(alone, done, glideShare(t, origAt - 0.45, alone - done, 0.8));
   ctx.save();
   ctx.translate(off, 0);
@@ -7580,7 +7897,7 @@ function corrections(s, t, a) {
   });
   pipelineParts(v, a * named(t, origAt), [a * named(t, origAt), a * named(t, singleAt)]);
   nameText(VENDOR, FEED, Y2 + 38 + NAME_GAP, { valign: "top", alpha: v });
-  nameText(L("管线", "The pipeline"), RUN2, ABOVE, {
+  nameText(L("管线", "The pipeline"), RUN3, ABOVE, {
     valign: "bottom",
     alpha: a * named(t, pipeAt)
   });
@@ -7629,8 +7946,8 @@ var JUDGED = () => [
   ]
 ];
 var PANEL_W = 400;
-var PANEL_H = 140;
-var PANEL_Y = 560;
+var PANEL_TOP = 490;
+var panel = () => L({ h: 140, term: 38, note: 62, pad: 24 }, { h: 144, term: 26, note: 48, pad: 40 });
 var PANEL_X = [480, 960, 1440];
 function verdictMark2(i, x, y, alpha) {
   if (i === 0) check(x, y, 28, { alpha, width: 4 });
@@ -7681,32 +7998,29 @@ function judgement(s, t, a) {
     draw: { t, at: backAt + 0.05 },
     flow: flowClock(t)
   });
-  documentIcon(DX - DOC2[0] / 2, TOP2 - DOC2[1] / 2, DOC2[0], DOC2[1], { alpha: b, rows: 0 });
-  nameText(L("报告", "The report"), DX, names2, {
-    valign: "top",
-    alpha: b
-  });
+  documentIcon(DX - DOC2[0] / 2, TOP2 - DOC2[1] / 2, DOC2[0], DOC2[1], { alpha: a, rows: 0 });
+  nameText(L("报告", "The report"), DX, names2, { valign: "top", alpha: a });
   nameText(L("分开判断", "Judged separately"), PANEL_X[1], names2, {
     valign: "top",
     alpha: a * named(t, threeAt)
   });
-  const terms = [obsAt, infAt, remAt], says = [obsSays, infSays, remSays], verdicts = [standsAt, wrongAt, rejectAt], shift = building(t, terms, PANEL_W / 2 + 40, 0.35);
+  const terms = [obsAt, infAt, remAt], says = [obsSays, infSays, remSays], verdicts = [standsAt, wrongAt, rejectAt], shift = building(t, terms, PANEL_W / 2 + 40, 0.35), { h: PANEL_H, term: TERM_Y, note: NOTE_Y, pad: PAD2 } = panel();
   JUDGED().forEach(([term, said], i) => {
-    const x = PANEL_X[i] + shift, k = a * named(t, terms[i]), left = x - PANEL_W / 2 + 24;
-    box(x - PANEL_W / 2, PANEL_Y - PANEL_H / 2, PANEL_W, PANEL_H, {
+    const x = PANEL_X[i] + shift, k = a * named(t, terms[i]), left = x - PANEL_W / 2 + PAD2;
+    box(x - PANEL_W / 2, PANEL_TOP, PANEL_W, PANEL_H, {
       stroke: P.ink,
       alpha: k,
       radius: 12,
       width: 2.5
     });
-    nameText(term, left, PANEL_Y - 32, {
+    nameText(term, left, PANEL_TOP + TERM_Y, {
       align: "left",
       alpha: a * listIn(t, terms, i),
       set: "08.7:three"
     });
     if (i === 2)
-      growName(t, said, remedyAts, left, PANEL_Y - 8, {
-        width: PANEL_W - 90,
+      growName(t, said, remedyAts, left, PANEL_TOP + NOTE_Y, {
+        width: PANEL_W - 66 - PAD2,
         size: NOTE,
         color: P.muted,
         alpha: a * listLevel(t, says, i),
@@ -7714,25 +8028,25 @@ function judgement(s, t, a) {
         set: "08.7:says"
       });
     else
-      nameText(said, left, PANEL_Y - 8, {
+      nameText(said, left, PANEL_TOP + NOTE_Y, {
         align: "left",
         valign: "top",
-        width: PANEL_W - 90,
+        width: PANEL_W - 66 - PAD2,
         size: NOTE,
         color: P.muted,
         alpha: a * listIn(t, says, i),
         set: "08.7:says"
       });
     const v = a * named(t, verdicts[i]);
-    verdictMark2(i, x + PANEL_W / 2 - 40, PANEL_Y - 32, v);
-    if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_Y - 32, 30, [problemAt], { alpha: a });
+    verdictMark2(i, x + PANEL_W / 2 - 40, PANEL_TOP + TERM_Y, v);
+    if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_TOP + TERM_Y, 30, [problemAt], { alpha: a });
   });
   const apart = a * ramp(t, apartAt - 0.15, 0.4);
   stroke(
     () => [0, 1].forEach((i) => {
       const x = (PANEL_X[i] + PANEL_X[i + 1]) / 2 + shift;
-      ctx.moveTo(x, PANEL_Y - PANEL_H / 2 + 12);
-      ctx.lineTo(x, PANEL_Y + PANEL_H / 2 - 12);
+      ctx.moveTo(x, PANEL_TOP + 12);
+      ctx.lineTo(x, PANEL_TOP + PANEL_H - 12);
     }),
     { alpha: apart, width: 4 }
   );
@@ -7747,7 +8061,7 @@ function judgement(s, t, a) {
       parts2,
       i === 2 ? [rejectAt, problemAt] : [verdicts[i]],
       PANEL_X[i] + shift,
-      PANEL_Y + PANEL_H / 2 + NAME_GAP,
+      PANEL_TOP + PANEL_H + NAME_GAP,
       { align: "center", alpha: a, build: true, set: "08.7:verdicts" }
     )
   );
@@ -7810,10 +8124,10 @@ function modelRevision(s, t, a) {
     ["依赖它的计划和视图", "every plan and view that depends on it"],
     ["重新编译", "compiled again"]
   ]);
-  const GY = 390, GW = 400, GH = 225, DOC2 = [150, GH], DOC_X = 734, CHK = 1023, CELL0 = 3.5 * (GW / 4), CELL = CELL0 + 0.45 * (GW / 4), MID2 = GY + GH / 2, RECORD = L("同一条记录", "The same record"), DIM = L("少了一个维度", "Missing a dimension"), BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"), CHANGE = L("新的正式变更", "A new official Change"), REVISES = L("修订模型", "Revising the model"), DEP = L("依赖它的计划和视图", "Plans and views"), COMPILE = L("重新编译", "Compiled again");
+  const GY = 390, GW = 400, GH = 225, DOC2 = [150, GH], DOC_X = L(734, 758), CHK = L(1023, 1047), CELL0 = 3.5 * (GW / 4), CELL = CELL0 + 0.45 * (GW / 4), MID2 = GY + GH / 2, RECORD = L("同一条记录", "The same record"), DIM = L("少了一个维度", "Missing a dimension"), BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"), CHANGE = L("新的正式变更", "A new official Change"), BOUND_W = 365, REVISES = L("修订模型", "Revising the model"), DEP = L("依赖它的计划和视图", "Plans and views"), COMPILE = L("重新编译", "Compiled again");
   const left = -22 - nameWidth(DIM, 280), right1 = Math.max(GW + 0.9 * (GW / 4) + 6, CELL + nameWidth(RECORD) / 2), right2 = Math.max(
     right1,
-    CELL + nameWidth(BOUND) / 2,
+    CELL + nameWidth(BOUND, BOUND_W) / 2,
     DOC_X + DOC2[0] / 2,
     DOC_X + nameWidth(CHANGE) / 2,
     DOC_X + nameWidth(REVISES) / 2
@@ -7843,6 +8157,7 @@ function modelRevision(s, t, a) {
   box(cx0, cy0, cx1 - cx0, cy1 - cy0, { stroke: P.line, alpha: bd, radius: 10, width: 2 });
   nameText(BOUND, CELL, below, {
     valign: "top",
+    width: BOUND_W,
     alpha: bd
   });
   docMark(DOC_X - DOC2[0] / 2, GY, DOC2[0], DOC2[1], { alpha: c, rows: 4 });
@@ -8044,21 +8359,27 @@ scenes["08"] = function(s, t) {
     ["依赖这个概念的改动", "changes that depend on that idea"],
     ["不能多出重复记录", "The goal"]
   ]);
-  const s2 = stageOut(t, halfAt), s3 = stageIn(t, halfAt) * stageOut(t, proofAt), s4 = stageIn(t, proofAt) * stageOut(t, dropAt), s4b = stageIn(t, dropAt) * stageOut(t, liveAt), s5 = stageIn(t, liveAt) * stageOut(t, hereAt), s5b = stageIn(t, hereAt) * stageOut(t, daysAt), s6 = stageIn(t, daysAt) * stageOut(t, peopleAt), s7 = stageIn(t, peopleAt) * stageOut(t, failAt), s8 = stageIn(t, failAt) * stageOut(t, recordAt), s8b = stageIn(t, recordAt) * stageOut(t, noneAt), s8c = stageIn(t, noneAt) * stageOut(t, meanAt), s8d = stageIn(t, meanAt) * stageOut(t, goalAt), s9 = stageIn(t, goalAt);
+  const [doneAt] = cues(s, [["做到什么样才算完", "what counts as done"]]), [ASIDE4, STEP3] = L([0, 0], [20, 84]);
   illustrative(1);
-  lane(s, t, s2);
-  handoff(s, t, s3);
-  release(s, t, s4);
-  droppedPush(s, t, s4b);
-  liveUse(s, t, s5);
-  overview(s, t, s5b);
-  corrections(s, t, s6);
-  judgement(s, t, s7);
-  faultApart(s, t, s8);
-  modelRevision(s, t, s8b);
-  noWayAround(s, t, s8c);
-  meanwhile(s, t, s8d);
-  goalKept(s, t, s9);
+  const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t2, a) => draw(s, t2, a), ...o });
+  standStages(s, t, {
+    lane: stage(lane, null, halfAt),
+    handoff: stage(handoff, halfAt, proofAt, {
+      keeps: "lane",
+      dx: (t2) => ASIDE4 - STEP3 * glideShare(t2, doneAt - 0.65, STEP3)
+    }),
+    release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
+    droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release", dx: L(-40, 0) }),
+    liveUse: stage(liveUse, liveAt, hereAt, { keeps: "droppedPush" }),
+    overview: stage(overview, hereAt, daysAt, { keeps: "liveUse" }),
+    corrections: stage(corrections, daysAt, peopleAt),
+    judgement: stage(judgement, peopleAt, failAt),
+    faultApart: stage(faultApart, failAt, recordAt, { dx: L(-35, 0) }),
+    modelRevision: stage(modelRevision, recordAt, noneAt),
+    noWayAround: stage(noWayAround, noneAt, meanAt),
+    meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, -22) }),
+    goalKept: stage(goalKept, goalAt, null)
+  });
 };
 
 // picture/film/scenes/p09/close.js
@@ -8078,9 +8399,10 @@ var boundLeft = () => -claimWidth() / 2 - AGENT_DX - Math.max(40, measure("Agent
 var boundShift = () => 960 - (2 * BOUND_X + boundLeft() + BOUND_RUN + FAN() + 30 + Math.max(...ATTESTED().map((v) => measure(v)))) / 2;
 function bound(s, t, a) {
   if (a <= 0) return;
-  const [beganAt, doneAt, wayAt, sealAt, commitAt, provedAt, openAt, lookAt, trustAt] = cues(s, [
+  const [beganAt, doneAt, passAt, wayAt, sealAt, commitAt, provedAt, openAt, lookAt, trustAt] = cues(s, [
     ["回到开头那句", "The story returns to its opening sentence"],
     ["做完了", "Done"],
+    ["测试全过", "All tests pass"],
     ["在 ETHOS 里", "In ETHOS"],
     ["存证", "attestations"],
     ["哪一次提交", "which commit it means"],
@@ -8089,16 +8411,19 @@ function bound(s, t, a) {
     ["都找得到", "can all be looked up"],
     ["这句话是否可信", "can be trusted"]
   ]);
-  const W = claimWidth(), alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2, wayRight = (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("在 ETHOS 里", "In ETHOS"), NOTE) / 2, sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2), chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4, off = mix(
-    mix(alone, chain, glideShare(t, wayAt + 0.05, chain - alone, 0.9)),
+  const W = claimWidth(), alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2, wayRight = (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("在 ETHOS 里", "In ETHOS"), NOTE) / 2, sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2), chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4, glides = [
+    [wayAt + 0.05, chain - alone],
+    [commitAt - 0.3, boundShift() - chain]
+  ], off = mix(
+    mix(alone, chain, glideShare(t, ...glides[0], 0.9)),
     boundShift(),
-    glideShare(t, commitAt + 0.05, boundShift() - chain, 0.9)
+    glideShare(t, ...glides[1], 0.9)
   ), PX2 = BOUND_X + off, Y3 = 470, aside = glideShare(
     t,
     beganAt + 0.05,
     Math.hypot(960 - (BOUND_X + alone - W / 2 - AGENT_DX), 560 - Y3 - AGENT_DY),
     0.6
-  ), AX2 = mix(960, PX2 - W / 2 - AGENT_DX, aside), AY = mix(560, Y3 + AGENT_DY, aside), under = Y3 + CLAIM_H / 2 + 18, clear = a, seen = clear * ramp(t, s.voice_start - 0.3, 0.4), back = clear * ramp(t, beganAt + 0.35, 0.4), way = a * ramp(t, wayAt - 0.15, 0.5), at = a * named(t, sealAt), end = PX2 + BOUND_RUN, rows = BOUND_ROWS, ats = [commitAt, provedAt, openAt], flow = flowClock(t);
+  ), AX2 = mix(960, PX2 - W / 2 - AGENT_DX, aside), AY = mix(560, Y3 + AGENT_DY, aside), under = Y3 + CLAIM_H / 2 + 18, clear = a, seen = clear * ramp(t, s.voice_start - 0.3, 0.4), back = clear * ramp(t, beganAt + 0.35, 0.4), way = a * ramp(t, wayAt - 0.15, 0.5), at = a * named(t, sealAt), end = PX2 + BOUND_RUN, rows = BOUND_ROWS, ats = [commitAt, provedAt, openAt], flow = glides.reduce((v, [at2, way2]) => v - glideYield(t, at2, way2, 0.9), flowClock(t));
   agent(AX2, AY, { size: 1.5, alpha: seen });
   nameText("Agent", AX2, AY + 33 + NAME_GAP, { valign: "top", alpha: seen });
   link(AX2, AY - 33, PX2 - W / 2 - 6, Y3, {
@@ -8110,7 +8435,11 @@ function bound(s, t, a) {
   });
   const {
     datum: [dx, dy]
-  } = claimPanel(t, PX2, Y3, { alpha: back, words: clear * named(t, doneAt) });
+  } = claimPanel(t, PX2, Y3, {
+    alpha: back,
+    words: clear * named(t, doneAt),
+    ats: [doneAt, passAt]
+  });
   nameText(L("开头的那句话", "Opening sentence"), PX2, Y3 - CLAIM_H / 2 - 44, {
     valign: "bottom",
     size: NOTE,
@@ -8283,15 +8612,16 @@ function close(s, t, a) {
   const centred = (said, width) => Y3 + MOUTH[1] - (labelSize(LABEL) + 8 + labelSize(NOTE) * (1 + LEADING * (wrapName(said, width, NOTE).length - 1))) / 2 + labelSize(LABEL), under = Y3 + point + 4 * NAME_GAP + labelSize(LABEL), originSaid = L("问题在变成改动之前先划清边界", [
     "a question bounded",
     "before it becomes a change"
-  ]);
+  ]), originWidth = L(180, 380);
   pair(
     L("一个起点", "One origin"),
     originAt,
     originSaid,
     beforeAt,
     X - point - NAME_GAP,
-    centred(originSaid, 380),
-    "right"
+    centred(originSaid, originWidth),
+    "right",
+    originWidth
   );
   const passagesName = L("两条路径", "Two passages"), passagesSaid = L("只在决定行动的地方分开", "only where they decide action");
   pair(
@@ -8330,11 +8660,18 @@ scenes["09"] = function(s, t) {
     ["是否可信", "can be trusted"],
     ["ETHOS 的标志", "The ETHOS mark"]
   ]);
-  const a1 = stageOut(t, judgeAt), a2 = stageIn(t, judgeAt) * stageOut(t, markAt), a3 = stageIn(t, markAt);
+  const a1 = stageOut(t, judgeAt), a2 = stageIn(t, judgeAt) * stageOut(t, markAt);
   illustrative(a1 + a2);
-  bound(s, t, a1);
-  judged(s, t, a2, judgeAt + STAGE_CUT);
-  close(s, t, a3);
+  standStages(s, t, {
+    bound: { until: judgeAt, draw: (t2, a) => bound(s, t2, a) },
+    judged: {
+      at: judgeAt,
+      until: markAt,
+      draw: (t2, a) => judged(s, t2, a, judgeAt + STAGE_CUT),
+      keeps: "bound"
+    },
+    close: { at: markAt, draw: (t2, a) => close(s, t2, a) }
+  });
 };
 
 // picture/film/playback.js
@@ -8386,6 +8723,16 @@ function drawScene(s, t, fade, words = fade) {
   setDrawing({ sceneFade: 1, wordFade: 1 });
   window.__sceneId = null;
 }
+function drawOutside(s, t, fade, words = fade) {
+  const outside = scenes[s.id]?.outside;
+  if (!outside) return;
+  setDrawing({ sceneFade: fade, wordFade: words });
+  try {
+    outside(s, t);
+  } finally {
+    setDrawing({ sceneFade: 1, wordFade: 1 });
+  }
+}
 function drawAt(t) {
   setDrawing({ layout: { texts: [], draws: [], scene: null, time: t } });
   ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
@@ -8411,6 +8758,7 @@ function drawAt(t) {
   const fadeOut = next && next.chapter === s.chapter ? 1 : 1 - ramp(t, s.end - 0.5, 0.5);
   const keep = Math.min(fadeIn, fadeOut);
   const v = film.segments[shown];
+  drawOutside(v, t, keep);
   drawScene(v, t, keep);
   chapterCard(next && opensChapter(next) && t >= next.start - 0.15 ? next : s, t);
   runningHead(s, t);

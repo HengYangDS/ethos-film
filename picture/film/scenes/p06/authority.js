@@ -349,7 +349,10 @@ export function viewsStage(s, t, c, g) {
   });
   const report = g * named(t, c.sentence),
     py = v.ys[3] + 95,
-    panel = claimPanel(t, v.vx + panelLeft() + claimWidth() / 2, py, { alpha: report });
+    panel = claimPanel(t, v.vx + panelLeft() + claimWidth() / 2, py, {
+      alpha: report,
+      ats: [c.said, c.allPass],
+    });
   link(v.vx, v.ys[3] + 26, v.vx, panel.top, { alpha: report });
   beats(t, v.vx, v.ys[3], 34, [c.suchReport], { alpha: g });
 }

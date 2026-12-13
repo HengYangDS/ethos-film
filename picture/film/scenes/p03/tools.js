@@ -256,6 +256,13 @@ function gapTool(t, a, c) {
       alpha: a * named(t, at),
     }),
   );
+  // Chinese says what it does under those conditions last, 才自己写: it names the tool being written, under its outline
+  // and apart from the conditions' column, so it does not read as a fourth condition.
+  if (!en)
+    nameText("才自己写", left + GAP_W / 2, GAP_Y + GAP_H / 2 + NAME_GAP, {
+      valign: "top",
+      alpha: a * named(t, c.ownTools),
+    });
 }
 
 /* 03.7 ETHOS does not take over the systems already in use: ETHOS at the centre with its name from the cut, and the

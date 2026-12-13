@@ -19,9 +19,10 @@ import {
   ring,
   stroke,
 } from "../../drawing/strokes.js";
-import { agent, check, documentIcon, person } from "../../drawing/symbols.js";
+import { agent, agentRow, check, die, documentIcon, person } from "../../drawing/symbols.js";
 import { commitDot, recoverIcon, repoIcon } from "../../drawing/workspace.js";
 import { illustrative } from "../../framing/chapters.js";
+import { shifted, standing } from "../../framing/standing.js";
 import { titleSignature } from "../../framing/titles.js";
 import { beats, listIn, listLevel, named, speaking } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, TERM_STACK, growName, nameText, wrapName } from "../../naming/names.js";
@@ -36,51 +37,6 @@ import { stageIn, stageOut } from "../../timing/stages.js";
 
 /* An orthogonal route as link() draws it, for a flow that runs along it in the scene's own colour and size. */
 const route = (corners) => rounded(corners, 14);
-/* A row of Agents drawn as one mark, their outlines one stroke and their cores one fill, so one name names the row. */
-function agentRow(xs, y, { alpha = 1, size = 1 } = {}) {
-  if (alpha < 0.01) return;
-  const r = 22 * size,
-    c = 4.5 * size;
-  stroke(
-    () =>
-      xs.forEach((x) => {
-        ctx.moveTo(x, y - r);
-        ctx.lineTo(x + r, y);
-        ctx.lineTo(x, y + r);
-        ctx.lineTo(x - r, y);
-        ctx.closePath();
-      }),
-    { color: P.ink, alpha, width: 2.5 },
-  );
-  fill(
-    () =>
-      xs.forEach((x) => {
-        ctx.moveTo(x + c, y);
-        ctx.arc(x, y, c, 0, Math.PI * 2);
-      }),
-    { color: P.ink, alpha },
-  );
-}
-/* A die: a gamble. */
-function die(x, y, s, { alpha = 1 } = {}) {
-  box(x - s / 2, y - s / 2, s, s, { stroke: P.ink, alpha, radius: s * 0.2, width: 2.5 });
-  fill(
-    () =>
-      [
-        [-1, -1],
-        [1, -1],
-        [0, 0],
-        [-1, 1],
-        [1, 1],
-      ].forEach(([i, j]) => {
-        const px = x + i * s * 0.25,
-          py = y + j * s * 0.25;
-        ctx.moveTo(px + 3.5, py);
-        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-      }),
-    { color: P.ink, alpha },
-  );
-}
 /* Checks that multiply with the Agents: `n` columns of a small Agent over the check it must redo, drawn as one mark of
  * outlines, one of cores and one of checks, so the grid reads as one growing mark. The row stands centred on x for its
  * `n` columns as n grows, so it re-centres continuously, and the column arriving at its open end grows in by its size,
@@ -125,12 +81,25 @@ function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
   );
 }
 
+/* Two stages lean to one side while they wait for their last part, and stand aside toward the centre for that time, as
+ * a waiting stage does in ddwg-film (scenes/f07/six.js): the claim and its first questions, whose mass stood 101 to
+ * 127 px left of x 960 until the last question came, stand ASIDE.claim px right and glide back on its words; the two
+ * lines, whose mass stood 102 to 111 px right once the second was drawn, glide ASIDE.lines px left as it draws. A shift
+ * of 25 to 40 px cleared each in both editions on the picture gate's mass samples of 13 December 2026; the questions
+ * spread by their whole widths since 14 December, and the Chinese claim's mass then stood 115 px left with the claim
+ * 32 px aside and its box 13 px right of x 960, so it stands 60 px aside (preview of 14 December). Held for the whole
+ * stage,
+ * it took the finished claim's box and the first line's past the reviewers' 50 px, so each stands aside only while its
+ * mass leans. */
+const ASIDE = { claim: 60, lines: 32 };
+
+/* The opening quiet: the title signature stands until one cut hands the picture to the Agent. It is drawn outside the
+ * scene (playback.js), as the cover and the credits are, so that a check that weighs the scene's marks does not weigh
+ * it, as ddwg-film draws its own (scenes/f01/scene.js). */
+const titleCut = (s) => s.words[0].start - 0.12;
+
 scenes["01"] = function (s, t) {
-  // The opening quiet: the title signature stands until one cut hands the picture to the Agent.
-  if (t < s.words[0].start - 0.12) {
-    titleSignature(1);
-    return;
-  }
+  if (t < titleCut(s)) return;
   const first = s.words[0].start;
   const [hand, done, pass, landed, much] = cues(s, [
     ["交回来", "hands back"],
@@ -184,7 +153,6 @@ scenes["01"] = function (s, t) {
     stageC = stageIn(t, writing) * stageOut(t, heard),
     stageD = stageIn(t, heard) * stageOut(t, ethos),
     stageE = stageIn(t, ethos);
-  const q = flowClock(t);
   // The opening sentence's scenario is made up, so its stages carry the Illustrative chip.
   illustrative(Math.max(stageA, stageD, stageE));
   const W = claimWidth();
@@ -194,7 +162,8 @@ scenes["01"] = function (s, t) {
   // leaves and the four questions build on a rail beneath the panel, each linked from it, the one being asked carrying
   // a point along its link. The panel stands at PX from the hand-off, the pair at most 41 px left of the centre:
   // centred with the Agent, the panel glided 100 px with its words as the first question was asked (EN-R19-03).
-  if (stageA > 0) {
+  const drawA = (t, stageA) => {
+    const q = flowClock(t);
     const PX = 995,
       aside = glideShare(t, hand + 0.05, Math.hypot(PX - 320 - 960, 80)),
       AX = mix(960, PX - 320, aside),
@@ -247,17 +216,18 @@ scenes["01"] = function (s, t) {
       ],
     );
     // Every question stands on one line within its share of the rail, as a row of questions reads. The stations keep
-    // each pair of neighbours half of each name's width plus a gap apart (railStations), so the widest question,
-    // 是否就是提需求的人真正要的？, stands whole between its neighbours at the 360 px pitch. The row's ink reaches from
+    // each pair of neighbours half of each name's width plus a gap apart (railStations), each name measured whole as it
+    // is set, so the widest question, 是否就是提需求的人真正要的？, stands whole between its neighbours: measured as
+    // wrapped at 400 px, its inks stood 25.3 px from its neighbour's at the 360 px pitch, under the film's row floor of
+    // 1.5 em ([picture.spacing] row). The row's ink reaches from
     // the first question's ring or name to the last one's. While the last question is still to come its station is a
     // plain point, so the row reaches only that point and its neighbour's name for most of the build; the row stands
     // midway between where that building row and the finished one are centred, so neither stands more than half their
     // difference off the centre, about 28 px in English, where they differ most.
     const RY = 620,
       RR = 34,
-      WRAP = 400,
       POINT = 9,
-      base = railStations(names, 420, 1500, { wrap: WRAP }),
+      base = railStations(names, 420, 1500, { wrap: Infinity }),
       inkLeft = base[0] - Math.max(RR, measure(names[0]) / 2),
       inkRight = base.at(-1) + Math.max(RR, measure(names.at(-1)) / 2),
       buildRight = Math.max(
@@ -344,11 +314,16 @@ scenes["01"] = function (s, t) {
         set: "questions",
       }),
     );
-  }
+  };
+  if (stageA > 0)
+    shifted(ASIDE.claim * (1 - glideShare(t, qs[3] + 0.05, ASIDE.claim)), 0, () =>
+      drawA(t, stageA),
+    );
   // 4. The work is now done by Agents: the code they change, and the row of interchangeable Agents joined to it. Its
   // session frame stands around the Agent at work; when the session ends the frame turns to a dashed outline, and when
   // another picks up the work the frame moves to the next Agent and closes again. The work flows into the code.
   if (stageB > 0) {
+    const q = flowClock(t);
     const xs = [560, 720, 880],
       Y = 500,
       R = 33,
@@ -449,7 +424,7 @@ scenes["01"] = function (s, t) {
   // The Chinese 写代码 is 116 px narrower than 能不能信得过它, so that glide moved the finished pair about 60 px as its
   // second curve was named (zh-R17-05); there the pair stands still from the cut, midway between where the first line
   // with its name and the finished pair are centred, so each of the two states stands about 30 px off the centre.
-  if (stageC > 0) {
+  const drawC = (t, stageC) => {
     const X0 = 340,
       X1 = 1300,
       Y0 = 610,
@@ -500,7 +475,11 @@ scenes["01"] = function (s, t) {
       alpha: stageC * named(t, rely),
     });
     ctx.restore();
-  }
+  };
+  if (stageC > 0)
+    shifted(-ASIDE.lines * glideShare(t, L(hard, flatAt) + 0.05, ASIDE.lines), 0, () =>
+      drawC(t, stageC),
+    );
   // 5-6. The sentence returns at the top and reaches a listener, who has two ways to answer it: take it on trust, a
   // gamble, or check everything again, which stops working as the Agents multiply and their checks with them. Each way
   // is named on its words, and what it costs joins under its name as its qualifier on its own words, so no cost stands
@@ -508,7 +487,8 @@ scenes["01"] = function (s, t) {
   // the listener, the listener stands lower at the end of a longer link, so the panel and the listener alone stay
   // balanced and fill the band; it rises into place as the fork draws. Then the two ways leave, the datum leaves the
   // sentence for the centre, and ETHOS stands under it.
-  if (stageD > 0 || stageE > 0) {
+  const drawDE = (t, stageD, stageE) => {
+    const q = flowClock(t);
     const PY = 300,
       move = glideShare(t, ethos + 0.05, Math.hypot(W / 2, 620 - PY), 0.8);
     claimPanel(t, 960, PY, {
@@ -594,5 +574,15 @@ scenes["01"] = function (s, t) {
         alpha: grid,
       });
     }
+  };
+  // The sentence's two stages stand as one: the panel stays across their cut. Their offset is derived from their
+  // drawing (framing/standing.js), so that every still state of the two stands within reach of the frame's centre.
+  if (stageD > 0 || stageE > 0) {
+    const both = (t) => [stageIn(t, heard) * stageOut(t, ethos), stageIn(t, ethos)],
+      place = standing("01/DE", (t) => drawDE(t, ...both(t)), [heard, s.end]);
+    shifted(0, place(t), () => drawDE(t, stageD, stageE));
   }
+};
+scenes["01"].outside = function (s, t) {
+  if (t < titleCut(s)) titleSignature(1);
 };

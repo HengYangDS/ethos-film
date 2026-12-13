@@ -310,12 +310,14 @@ export function deleteStage(s, t, c, g) {
     },
     { color: P.ink, alpha: g * ramp(t, c.deleted - 0.15, 0.3), width: 3 },
   );
+  // English says what is deleted after the verb, in the clause that opens on it: the corrections and their state stand
+  // on "would delete", so neither is read after its words; Chinese names them in its own order.
   termRow(
     t,
     [keepName],
-    [c.corrections],
+    [L(c.corrections, c.deleted)],
     [L("被删除", "deleted")],
-    [L(c.deletedName, c.corrections)],
+    [L(c.deletedName, c.deleted)],
     tx + TW + 40,
     ry + 3 * step - labelSize(LABEL) / 2,
     { alpha: g, inline: false },

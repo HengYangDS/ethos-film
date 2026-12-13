@@ -17,7 +17,7 @@ import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { drawShare, glideShare } from "../../timing/pauses.js";
+import { drawShare, glideShare, glideYield } from "../../timing/pauses.js";
 import { card } from "../p04/marks.js";
 import { PLANE_H, PLANE_W, plane } from "./planes.js";
 
@@ -51,17 +51,17 @@ function columnHalf() {
     identity = [n.identity].flat().map((v) => measure(v));
   return Math.max(...identity, measure(n.whether), ...n.decides.map((v) => measure(v, NOTE))) / 2;
 }
-/* The plane's left edge: alone on the centre until the identity arrives, then where the boundary and the column stand
- * centred together. */
-function planeAt(t, c) {
+/* The plane's glide: its left edge alone on the centre until the identity arrives, then where the boundary and the
+ * column stand centred together, and when the glide between them sets off. */
+function planeGlide(c) {
   const alone = 960 - PLANE_W / 2,
-    whole = FRAME_W + RUN + IDENTITY_R + Math.max(IDENTITY_R, columnHalf()),
-    together = 960 - whole / 2 + PAD;
-  return mix(
-    alone,
-    together,
-    glideShare(t, Math.min(c.independent, c.rerun) + 0.05, alone - together, 0.8),
-  );
+    whole = FRAME_W + RUN + IDENTITY_R + Math.max(IDENTITY_R, columnHalf());
+  return { alone, together: 960 - whole / 2 + PAD, at: Math.min(c.independent, c.rerun) + 0.05 };
+}
+/* The plane's left edge at t. */
+function planeAt(t, c) {
+  const { alone, together, at } = planeGlide(c);
+  return mix(alone, together, glideShare(t, at, alone - together, 0.8));
 }
 
 /* A program: the film's window for code, with two ruled lines in it, drawn as one mark. */
@@ -89,6 +89,8 @@ function identity(x, y, alpha) {
 export function boundaryStage(s, t, c, g) {
   if (g <= 0) return;
   const px = planeAt(t, c),
+    glide = planeGlide(c),
+    yielded = glideYield(t, glide.at, glide.alone - glide.together, 0.8),
     flow = flowClock(t),
     n = names(),
     em = labelSize(LABEL),
@@ -126,7 +128,8 @@ export function boundaryStage(s, t, c, g) {
     link(CX + side * (IDENTITY_R + 10), ROW_Y, x - side * (PROGRAM[0] / 2 + 10), ROW_Y, {
       alpha,
       draw: { t, at: at + 0.05 },
-      flow: flowClock(t, i / 2),
+      // The points ride the plane's glide, so they give their pace up to it (timing/pauses.js glideYield).
+      flow: flowClock(t, i / 2) - yielded,
       flowEvery: FLOW_EVERY,
     });
     link(x, ROW_Y - rise, x, PLANE_TOP + PLANE_H + 8, {

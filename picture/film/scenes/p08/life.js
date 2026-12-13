@@ -6,7 +6,9 @@
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "../registry.js";
 import { cues } from "../../timing/cues.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { L } from "../../timeline.js";
+import { glideShare } from "../../timing/pauses.js";
+import { standStages } from "../../timing/stages.js";
 import { droppedPush } from "./dropped-push.js";
 import { handoff, lane } from "./lane.js";
 import { liveUse, overview, release } from "./release.js";
@@ -30,32 +32,36 @@ scenes["08"] = function (s, t) {
     ["依赖这个概念的改动", "changes that depend on that idea"],
     ["不能多出重复记录", "The goal"],
   ]);
-  // The request's stage opens the part: its first words are the part's first.
-  const s2 = stageOut(t, halfAt),
-    s3 = stageIn(t, halfAt) * stageOut(t, proofAt),
-    s4 = stageIn(t, proofAt) * stageOut(t, dropAt),
-    s4b = stageIn(t, dropAt) * stageOut(t, liveAt),
-    s5 = stageIn(t, liveAt) * stageOut(t, hereAt),
-    s5b = stageIn(t, hereAt) * stageOut(t, daysAt),
-    s6 = stageIn(t, daysAt) * stageOut(t, peopleAt),
-    s7 = stageIn(t, peopleAt) * stageOut(t, failAt),
-    s8 = stageIn(t, failAt) * stageOut(t, recordAt),
-    s8b = stageIn(t, recordAt) * stageOut(t, noneAt),
-    s8c = stageIn(t, noneAt) * stageOut(t, meanAt),
-    s8d = stageIn(t, meanAt) * stageOut(t, goalAt),
-    s9 = stageIn(t, goalAt);
+  // The request's stage opens the part: its first words are the part's first. Each stage stands on the frame's centre
+  // (timing/stages.js); the journey's rail runs through 08.1-08.6, so each of those stages keeps the one before it and
+  // glides from its place to its own across their cut. Stages that lean a little to one side stand that far toward the
+  // centre as a whole, within the shifts that cleared them on the picture gate's mass samples of 13 December 2026: the
+  // Chinese dropped push and the faults told apart (their mass stood 125 and 121 px right of x 960), and the English
+  // meanwhile, 102 px right. In English the handover's sources tell more than the frame holds right of the Agents: the
+  // Change's and the attestations' notes run 569 and 571 px against the first source's 366. The handover stands 20 px
+  // right while the first source waits for what it tells, and steps 84 px left as the Change's note comes, setting off
+  // 0.65 s before its words as 08.9's steps do, so the attestations' note keeps inside the safe area and each state
+  // keeps within the reviewers' lines (the first under 90 px for its 1.7 s, the later ones under 50 px).
+  const [doneAt] = cues(s, [["做到什么样才算完", "what counts as done"]]),
+    [ASIDE, STEP] = L([0, 0], [20, 84]);
   illustrative(1);
-  lane(s, t, s2);
-  handoff(s, t, s3);
-  release(s, t, s4);
-  droppedPush(s, t, s4b);
-  liveUse(s, t, s5);
-  overview(s, t, s5b);
-  corrections(s, t, s6);
-  judgement(s, t, s7);
-  faultApart(s, t, s8);
-  modelRevision(s, t, s8b);
-  noWayAround(s, t, s8c);
-  meanwhile(s, t, s8d);
-  goalKept(s, t, s9);
+  const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t, a) => draw(s, t, a), ...o });
+  standStages(s, t, {
+    lane: stage(lane, null, halfAt),
+    handoff: stage(handoff, halfAt, proofAt, {
+      keeps: "lane",
+      dx: (t) => ASIDE - STEP * glideShare(t, doneAt - 0.65, STEP),
+    }),
+    release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
+    droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release", dx: L(-40, 0) }),
+    liveUse: stage(liveUse, liveAt, hereAt, { keeps: "droppedPush" }),
+    overview: stage(overview, hereAt, daysAt, { keeps: "liveUse" }),
+    corrections: stage(corrections, daysAt, peopleAt),
+    judgement: stage(judgement, peopleAt, failAt),
+    faultApart: stage(faultApart, failAt, recordAt, { dx: L(-35, 0) }),
+    modelRevision: stage(modelRevision, recordAt, noneAt),
+    noWayAround: stage(noWayAround, noneAt, meanAt),
+    meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, -22) }),
+    goalKept: stage(goalKept, goalAt, null),
+  });
 };

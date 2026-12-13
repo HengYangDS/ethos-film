@@ -108,7 +108,8 @@ const outcomesAt = (c) => {
 
 /* Rule two's heading, in the rules' shared place: its glyph adds the two passages, which draw out from the origin as the
  * rule is named, from the heading's first frame, so the glyph stands whole beside its number before the statement
- * arrives and the two never stand apart. */
+ * arrives and the two never stand apart. The scene draws it once over 05.3's two stages, which stand under it on the
+ * frame's centre while it stays in its place. */
 export function ruleTwoHeading(t, c, g) {
   ruleHeading(t, {
     number: L("第二条准则", "Rule two"),
@@ -131,7 +132,6 @@ export function ruleTwoHeading(t, c, g) {
  * mark of links, and the stack moves aside with its steps to where the two stand centred together; the local proof's
  * step, the one that passed, is open. */
 export function separateStage(s, t, c, g) {
-  ruleTwoHeading(t, c, g);
   const x = mix(
       960 - PLANE_W / 2,
       separateX(),
@@ -175,7 +175,6 @@ export function separateStage(s, t, c, g) {
  * The stack comes from where its steps left it, keeping its name, and from the cut it and the sentence glide aside
  * together as one group. The steps leave at the cut with their name, the two as one mark. */
 export function verifiedStage(s, t, c, g) {
-  ruleTwoHeading(t, c, g);
   const x = mix(separateX(), ASIDE, glideShare(t, c.first3b + STAGE_CUT, separateX() - ASIDE, 0.7)),
     one = rowOf(TOP, 0);
   planeStack(t, x, TOP, { alpha: g });

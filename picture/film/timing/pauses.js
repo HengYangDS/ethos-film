@@ -84,13 +84,14 @@ export const voiceTime = (t) => {
  * thought ends settles with the voice and goes on after the quiet. It lasts at least `least` seconds, and longer for a
  * long way: no mark is seen to move faster than GLIDE_PACE px/s at 1080p, well under what a viewer can follow and the
  * pace limit the film declares (content/film.toml), so a glide's peak pace on the canvas, 1.5 times its mean, stays at
- * GLIDE_PEAK px/s, which the scene camera's push of up to 2% (framing/camera.js) shows at no more than GLIDE_PACE. It
+ * GLIDE_PEAK px/s, which the scene camera's push of up to 2% (framing/camera.js) shows at no more than GLIDE_PACE, with
+ * room for the push's own growth while a glide runs (at 440, a stroke in 08.6's step was measured at 451 px/s). It
  * gathers and sheds that pace gently, its acceleration at either end (6 × its way / its time²) at most GLIDE_PICKUP
  * px/s², so within one frame of rest it moves well under 60 px/s. `distance` is the way of the mark that goes
  * furthest: a stage whose parts close up or spread as it moves is timed by the part that makes the longest way.
  * Returns the share of its way a glide of `distance` px that sets off at `at` has gone at t. */
 export const GLIDE_PACE = 450,
-  GLIDE_PEAK = 440,
+  GLIDE_PEAK = 435,
   GLIDE_PICKUP = 2400;
 export const glideTime = (distance, least = 0.6) =>
   Math.max(
