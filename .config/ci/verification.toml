@@ -9,8 +9,8 @@ mise_version = "2026.12.4"
 # After the bootstrap, each hosted job places the source that the film's manifest pins and the
 # voice's three tokenizer files, and no model, where `filmkit check` reads them.
 [supply.checks]
-github = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source tokenizer"]
-gitlab = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source tokenizer"]
+github = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.14 --frozen --offline filmkit supply source tokenizer"]
+gitlab = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.14 --frozen --offline filmkit supply source tokenizer"]
 
 [github]
 runners = ["macos-latest"]

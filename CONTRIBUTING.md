@@ -27,10 +27,10 @@ mise install --locked
 mise run bootstrap
 ```
 
-`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.12 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins and the voice's tokenizer files:
+`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.14 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins and the voice's tokenizer files:
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit supply source tokenizer
+uv run --python 3.14 --frozen --offline filmkit supply source tokenizer
 ```
 
 It places the pinned source and the voice's three tokenizer files alone, which `filmkit check` and the proof's gate `film-sources` read; run it again whenever the manifest's pin moves. Without it, `filmkit check` refuses and names `filmkit supply`.

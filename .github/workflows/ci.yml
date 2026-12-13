@@ -38,7 +38,7 @@ jobs:
       - name: Check locked supply
         run: mise run bootstrap
       - name: Check locked supply
-        run: mise exec --locked -- uv run --python 3.12 --frozen --offline filmkit supply source tokenizer
+        run: mise exec --locked -- uv run --python 3.14 --frozen --offline filmkit supply source tokenizer
       - name: Prepare owned evidence directory
         shell: bash
         run: mkdir -p build/evidence/ci

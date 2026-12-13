@@ -136,6 +136,15 @@ what it waits on. No approved word changes without the owner's word on the exact
       asks: declare each word a `homophone` rule respells, remove the rule's `reading`, and supply
       `tokenizer` in both CI files. Done when `uv.lock` pins the tag's commit, the dependency check and
       `filmkit check --read-only` pass, and neither narration's dry run names a segment `generate`. Held: `uv.lock` pins `6f5b5fcd`, the tag's commit; `mise run check:dependencies` and `filmkit check --read-only` pass on 0.43.0; the three rules that respelled 行情, 去重 and 就当 declare their words, the last two with `dictionary_disagreement`; the dry runs carry the nine Chinese segments and reuse the nine English, none `generate`.
+- [x] 2.11 Pin filmkit 0.46.0, take its record's packages, merge `dev`'s rebind to ETHOS
+      0.2.0-beta.15 and its Python 3.14 floor, run the lane's own commands with `--python 3.14`,
+      and add the releases 0.44.0 to 0.46.0 to design decision 2's table. Done when `uv.lock` pins
+      the tag's commit, `mise run check:dependencies` and `filmkit check --read-only` pass, and
+      neither narration on 0.46.0 makes a take anew. Held: `uv.lock` pins `6588f11d`, the tag's
+      commit, with MLX 0.32.5 at the record; Vale 3.30.0, puppeteer-core 26.0.0 and
+      @puppeteer/browsers 3.3.1 stand at the record; `mise run check:dependencies` and
+      `filmkit check --read-only` pass; on 13 December 2026, `filmkit narrate --edition all` on
+      0.46.0 carried every take of both editions, refused none and made none anew.
 
 ## 3. Layout, declaration and sources
 
@@ -458,10 +467,16 @@ what it waits on. No approved word changes without the owner's word on the exact
   - [x] 7.3.2 Narrate both editions with `filmkit narrate` on the release task 2.10 pins. Done when
         every take is kept and judged again, each Chinese one carried to its new request, each
         soundtrack equals 7.3.1's byte for byte, and the sound gate passes both; waits on task 2.10. Held: on 0.43.0 every take was kept and judged again with none refused, each of the nine Chinese segments carried to its new request, no take generated; each soundtrack, assembled anew on 0.43.0 and read through the engine's edition, equals 7.3.1's byte for byte (zh `332fe8a3…`, en `36bed488…`), and the sound gate passes both.
-- [ ] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts each edition's narration,
+- [x] 7.4 Put both narrations to the owner's ear. Done when a recorded decision of the owner accepts each edition's narration,
       his listening list holds 03.7's second ETHOS, the term's reference occurrence (task 6.5), heard correct in each edition,
       each reading the listening plan lists under `disputed` is heard and recorded with its `readings_sha256`, and each of
       decision 2's 23 Chinese readings is heard correct or respelled and narrated anew; waits on task 7.3.2 and the owner.
+      Held: given both narrations on 1 December 2026, he answered that ETHOS reads correctly and
+      that the English closing join at 14:18 was too long. The Chinese narration of task 7.3.2 is
+      the one put to him then (SHA-256 `332fe8a3…`); the English differs from that one only in 09.3,
+      whose take now ends without the breath. Given the 23 Chinese readings and the English 09.3
+      before and after on 13 December 2026, he answered 「都能过」. He did not say that he heard
+      either narration whole. The listening plan lists no reading under `disputed`.
 
 ## 8. Picture
 
@@ -485,8 +500,9 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 9. Edition
 
-- [ ] 9.1 Set `VERSION` to 2.1.0 (design decision 15) and record the edition in the Changelog. Done
-      when `mise run check` passes.
+- [ ] 9.1 Set `VERSION` to 2.1.0 (design decision 15), declare in each edition's script the
+      `release.date` from which filmkit 0.46.0 writes the films' creation time, and record the
+      edition in the Changelog. Done when `mise run check` passes.
 - [ ] 9.2 Build both editions with `filmkit build all`. Done when `filmkit verify --technical-only`
       passes both editions, its still scan of each packaged film listing no still run with 3.5 s of
       speech or more, the Chinese run of 2.0.1 that task 8.2 answers included.

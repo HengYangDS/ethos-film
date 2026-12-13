@@ -32,7 +32,7 @@ THIRD-PARTY SOFTWARE, MODELS AND DATA
 The repository includes no third-party code. The build installs the following under
 their own licenses, which the licenses above do not cover:
 
-- filmkit 0.43.0, the film engine, from https://github.com/HengYangDS/filmkit, under the
+- filmkit 0.46.0, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
 - @napi-rs/canvas 1.2.1 and the binary package it loads on the host,
   @napi-rs/canvas-darwin-arm64 1.2.1, from npm, which draw the pictures. The first ships
@@ -41,11 +41,13 @@ their own licenses, which the licenses above do not cover:
   (sbom.cdx.json) lists 144 components and states a license for 135 of them; it states
   none for the native library itself or for the one component named for Skia,
   skia-fontations, so this notice names no license for Skia;
-- puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0, from npm, under the Apache
+- puppeteer-core 26.0.0 and @puppeteer/browsers 3.3.1, from npm, under the Apache
   License 2.0, which run the checks that paint a picture or a player in a browser;
 - esbuild 0.28.2, from npm, under the MIT License, which bundles the composition's
   modules under picture/film/ into picture/film.js;
-- Prettier 3.10.1, from npm, under the MIT License, for the Markdown format check;
+- Prettier 3.10.2, from npm, under the MIT License, for the Markdown format check;
+- Vale 3.30.0, which Mise installs from https://github.com/vale-cli/vale, under the MIT
+  License, for filmkit's register check;
 - Chrome Headless Shell 158.0.8127.88, which filmkit supply installs, under the
   licenses of Chromium and its components;
 - mlx-audio 0.6.8 and MLX 0.32.5 under the MIT License, with the other Python packages

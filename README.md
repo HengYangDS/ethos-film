@@ -31,7 +31,7 @@ mise run bootstrap
 The bootstrap places the engine's command, `filmkit`, in the frozen Python environment, and each of its verbs runs in this folder with Mise activated in your shell, as the gates and the hosted runs call it. `filmkit supply` is the only step that reaches the network. It places the documents of ETHOS at the commit that `content/source-manifest.json` pins, and installs the browser build of the checks, the pinned CMUdict, the three speech models at their pinned revisions and the whole font of each Chinese font subset, each below `build/runtime/tool-cache/` and checked against its pin. Set `HF_ENDPOINT` to a Hugging Face mirror where the hub is unreachable.
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit supply
+uv run --python 3.14 --frozen --offline filmkit supply
 ```
 
 `filmkit check` then asks every question of the film's sources, and `filmkit narrate --edition all` narrates both editions until every thought holds an accepted take. `filmkit build all` assembles the soundtracks and captions, draws each edition's captioned picture on the engine's native canvas and derives its picture without captions from it, and packages the four films of each edition, offline and only under `build/`; `filmkit plan all` first prints what it will do, each node's state, host class and last seconds, and writes nothing. `filmkit verify --technical-only` then hashes every recorded file, judges every node of the build and checks the packaged films.
@@ -39,11 +39,11 @@ uv run --python 3.12 --frozen --offline filmkit supply
 The narration, the renders and the packaging are heavy work, and each heavy command runs as the child of a ticket in ETHOS's host queue: `ethos host run` runs it once the host admits it, with its worker cap, and exits with its status. The engine takes no ticket itself. Where `filmkit plan all` shows light work due beside heavy work, run `filmkit build` with those light nodes first, outside any ticket; where heavy work of several kinds is not measured to fit 30 minutes together, `filmkit build all` names one invocation for each kind, each to run under a ticket of its own.
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit check
-ethos host run --wait <seconds> --root "$PWD" -- uv run --python 3.12 --frozen --offline filmkit narrate --edition all
-uv run --python 3.12 --frozen --offline filmkit plan all
-ethos host run --wait <seconds> --root "$PWD" -- uv run --python 3.12 --frozen --offline filmkit build all
-uv run --python 3.12 --frozen --offline filmkit verify --technical-only
+uv run --python 3.14 --frozen --offline filmkit check
+ethos host run --wait <seconds> --root "$PWD" -- uv run --python 3.14 --frozen --offline filmkit narrate --edition all
+uv run --python 3.14 --frozen --offline filmkit plan all
+ethos host run --wait <seconds> --root "$PWD" -- uv run --python 3.14 --frozen --offline filmkit build all
+uv run --python 3.14 --frozen --offline filmkit verify --technical-only
 ```
 
 ## Rebuilding a release
@@ -51,7 +51,7 @@ uv run --python 3.12 --frozen --offline filmkit verify --technical-only
 A release is rebuilt from its tag in a clean clone right after `filmkit release` records it and its tag stands on the forges, while the releasing checkout's `build/artifacts/release/` holds the assets that `filmkit release` staged, the release's one full set; a release page carries only part of that set, so the comparison runs on the host that holds it. The rebuild follows the steps that the pinned filmkit release's `docs/build-a-film.md` sets out under "Rebuilding a release": Git clones the tag, the film's bootstrap installs the tag's engine, and the verbs supply and rebuild it, each heavy one under a ticket of its own. The comparison then holds the rebuild to that set under the reproduction standard, in one more ticket, with `<assets>` that folder and `<file>` a path outside the clone, where it writes its report:
 
 ```bash
-ethos host run --wait <seconds> --root "$PWD" -- uv run --python 3.12 --frozen --offline filmkit verify --release <assets> --clean-clone --report <file>
+ethos host run --wait <seconds> --root "$PWD" -- uv run --python 3.14 --frozen --offline filmkit verify --release <assets> --clean-clone --report <file>
 ```
 
 The comparison refuses a checkout that is not a clean clone of the tag built in place, and an asset or a film-bound source that differs from the release record; it accepts a published review only when it binds the release's films and the current script and composition. It then compares the rebuild layer by layer: each soundtrack and each edition's two staged picture documents, with captions and without them, must hold the recorded bytes, and the captions, transcripts and covers the release's bytes. Each of the eight films must have its released film's frame count, streams, chapters and tags. A film rebuilt by the FFmpeg that encoded it has its audio and every frame decoded and compared, each frame's PSNR at or above the floor the release record states; a film rebuilt by another FFmpeg, or whose record names no FFmpeg, has its audio compared through the soundtrack's recorded bytes, and its picture through the drawn-frame digest where the renderer drew it for the release and for the rebuild, otherwise by decoded frames against the floor. The films are not compared byte for byte: packaging stamps each film with the time it was made, and two renders of one stage need not encode the same bytes. The report states the tag, the commit, the clone's time and address and each asset by its name and SHA-256, and it goes on the release's page beside its record.
