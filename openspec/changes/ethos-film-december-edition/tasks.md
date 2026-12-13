@@ -67,14 +67,10 @@ what it waits on. No approved word changes without the owner's word on the exact
       `mise run check:dependencies` passes. Both print nothing: the lock lost 174 Windows wheels,
       three markers and colorama; the dependency check passes.
 - [x] 2.5 Run `filmkit supply`. Done when it reports the browser build, the CMUdict and the speech
-      models at their pinned digests below `build/runtime/tool-cache/`. On 0.38.0 it reported
-      Chrome Headless Shell 152.0.7977.30, CMUdict at `74790861` and the three speech models at
-      their pinned revisions; the pin of task 2.1.1 asks Chrome Headless Shell 158.0.8127.88 and
-      the source at the manifest's commit, so the supply runs again. On 0.39.0 at `52a50a0` it
-      reported the source at `ea72a93` (17 documents), Chrome Headless Shell 158.0.8127.88,
-      CMUdict at `74790861` (kept), the three speech models at their pinned revisions and no font,
-      the head declaring none; its report is
-      `build/evidence/next-edition/supply-task-2.5-52a50a0.log` (SHA-256 `120896bb…`).
+      models at their pinned digests below `build/runtime/tool-cache/`. On 0.39.0 at `52a50a0` it
+      reported the source at `ea72a93` (17 documents), Chrome Headless Shell 158.0.8127.88, CMUdict
+      at `74790861` and the three speech models at their pinned revisions
+      (`build/evidence/next-edition/supply-task-2.5-52a50a0.log`, SHA-256 `120896bb…`).
 - [x] 2.6 Pin, as task 2.1 does, the filmkit release that carries the first seven rows of design
       decision 3's table (0.40.0), add its notes and those of each release since task 2.1's pin to
       design decision 2's table, and carry each ask in the task its row names, then run
@@ -110,17 +106,11 @@ what it waits on. No approved word changes without the owner's word on the exact
       rate among the lines by which `filmkit narrate` judges a take, `mise run check:dependencies`
       passes, the check passes each question it passed on 0.40.0, and the table names every release
       to it, each ask with its task; waits on that release. `uv.lock` pins `v0.41.0` at `792be19`,
-      whose record of what it was released on is 0.40.0's, so no other pin moved; its Changelog
-      names `rate`, after `clarity`, the ninth line by which `filmkit narrate` judges a take; the
-      dependency check passes, and the table names 0.41.0, the one release since 0.40.0, each ask
-      with its task. The supply checks, both CI files as ETHOS projects them, the comments and the
-      guides name `filmkit supply source`, which places the pinned source, and
-      `ethos lane project --check` reports no drift; the format policy's increment
-      `engine-written-sources` holds each edition's readings and the release record, validated by
-      `film-sources` (design decision 17). On 0.41.0 the check passes the thirteen questions it
-      passed on 0.40.0 at `413959f`, the twelve of task 2.6's record among them, and its two new
-      ones: `captions` names none of the 45 English caption terms, the Chinese edition declaring
-      none, and `written` none of the seven sources the engine writes
+      whose record is 0.40.0's; its Changelog names `rate` among the lines of `filmkit narrate`; the
+      dependency check passes and the table names 0.41.0. The supply checks, both CI files and the
+      guides name `filmkit supply source`, `ethos lane project --check` reports no drift, and the
+      increment `engine-written-sources` holds the readings and the release record (design decision
+      17). The check passes on 0.41.0 the thirteen questions of 0.40.0 and its two new ones
       (`build/evidence/next-edition/2026-12-01-filmkit-0.41.0/`).
 - [x] 2.9 Pin, as task 2.8 does, filmkit 0.42.0, whose narration refuses a take that the voice model
       runs on after its last word, where it makes a sound (the English 09.3 on disk, read with that
@@ -136,15 +126,11 @@ what it waits on. No approved word changes without the owner's word on the exact
       asks: declare each word a `homophone` rule respells, remove the rule's `reading`, and supply
       `tokenizer` in both CI files. Done when `uv.lock` pins the tag's commit, the dependency check and
       `filmkit check --read-only` pass, and neither narration's dry run names a segment `generate`. Held: `uv.lock` pins `6f5b5fcd`, the tag's commit; `mise run check:dependencies` and `filmkit check --read-only` pass on 0.43.0; the three rules that respelled 行情, 去重 and 就当 declare their words, the last two with `dictionary_disagreement`; the dry runs carry the nine Chinese segments and reuse the nine English, none `generate`.
-- [x] 2.11 Pin filmkit 0.46.0, take its record's packages, merge `dev`'s rebind to ETHOS
-      0.2.0-beta.15 and its Python 3.14 floor, run the lane's own commands with `--python 3.14`,
-      and add the releases 0.44.0 to 0.46.0 to design decision 2's table. Done when `uv.lock` pins
-      the tag's commit, `mise run check:dependencies` and `filmkit check --read-only` pass, and
-      neither narration on 0.46.0 makes a take anew. Held: `uv.lock` pins `6588f11d`, the tag's
-      commit, with MLX 0.32.5 at the record; Vale 3.30.0, puppeteer-core 26.0.0 and
-      @puppeteer/browsers 3.3.1 stand at the record; `mise run check:dependencies` and
-      `filmkit check --read-only` pass; on 13 December 2026, `filmkit narrate --edition all` on
-      0.46.0 carried every take of both editions, refused none and made none anew.
+- [x] 2.11 Pin filmkit 0.46.0 with its record's packages, merge `dev`'s ETHOS 0.2.0-beta.15 and
+      Python 3.14, and run the lane's own commands with `--python 3.14`. Done when `uv.lock` pins
+      the tag's commit, the dependency check and `filmkit check --read-only` pass, and neither
+      narration on 0.46.0 makes a take anew. Held: `uv.lock` pins `6588f11d`; both checks pass; on
+      13 December 2026 the narration carried every take of both editions and refused none.
 
 ## 3. Layout, declaration and sources
 
@@ -471,12 +457,10 @@ what it waits on. No approved word changes without the owner's word on the exact
       his listening list holds 03.7's second ETHOS, the term's reference occurrence (task 6.5), heard correct in each edition,
       each reading the listening plan lists under `disputed` is heard and recorded with its `readings_sha256`, and each of
       decision 2's 23 Chinese readings is heard correct or respelled and narrated anew; waits on task 7.3.2 and the owner.
-      Held: given both narrations on 1 December 2026, he answered that ETHOS reads correctly and
-      that the English closing join at 14:18 was too long. The Chinese narration of task 7.3.2 is
-      the one put to him then (SHA-256 `332fe8a3…`); the English differs from that one only in 09.3,
-      whose take now ends without the breath. Given the 23 Chinese readings and the English 09.3
-      before and after on 13 December 2026, he answered 「都能过」. He did not say that he heard
-      either narration whole. The listening plan lists no reading under `disputed`.
+      Held (D-92): on 1 December 2026 he answered that ETHOS reads correctly; the Chinese soundtrack
+      is the one put to him then (`332fe8a3…`), the English differs only in 09.3. On 13 December,
+      given the 23 Chinese readings and 09.3 before and after, he answered 「都能过」. He did not say
+      he heard either narration whole; the plan lists no reading under `disputed`.
 
 ## 8. Picture
 

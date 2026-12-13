@@ -120,9 +120,8 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
    0.39.0's record carries the engine's own move to the latest releases (C-17), so the pin to
    0.39.0 removes the constraints, and every package of the engine's runtime and the three npm
    packages, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0 among them, stand at the
-   versions of that record and of the supply move alike. On 0.46.0 (task 2.11) that record moves
-   puppeteer-core to 26.0.0, @puppeteer/browsers to 3.3.1 and Vale to 3.30.0, and holds MLX at
-   0.32.5, which the lock takes again after the merge of `dev` brought 0.32.4.
+   versions of that record and of the supply move alike. On 0.46.0 (task 2.11) the record moves
+   puppeteer-core to 26.0.0, @puppeteer/browsers to 3.3.1 and Vale to 3.30.0.
 
    No question of `filmkit check` reads `picture/film.css` (`src/filmkit/check.py:54-65`). The
    engine's face reader refuses an `@font-face` rule it cannot hold a canvas to
@@ -501,8 +500,7 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
   planned for 5 December 2026 (C-13), after 0.43.0, which task 2.10 pins and which runs on Python
   3.12, as the film does] → the film's 3.14 timing goes to the owner with filmkit's 3.14 result
   before 6 December 2026; the film's supply moves to Python 3.14 in a Change of its own, not in this
-  lane. It came so: filmkit 0.45.0 moved first, `dev`'s Change `python-314` moved the film on 9
-  December 2026, and the lane takes it with its merge of `dev` on 13 December 2026 (task 2.11).
+  lane. It came so: `dev`'s Change `python-314` moved the film on 9 December 2026 (task 2.11).
 - [ETHOS's page publishing, its R-12, comes after ETHOS 0.2.0 and not before 2 January 2027 (G-1's
   record)] → the kit's release-asset upload publishes 2.1.0's pages, decision 3's one declared
   exception, owned by filmkit's maintainer and removed when R-12 is released.
