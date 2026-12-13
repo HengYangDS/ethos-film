@@ -6,6 +6,10 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The repository runs ETHOS 0.2.0-beta.15 instead of 0.2.0-beta.14, pinned by the release's Linux
+  and macOS rows. From this release on, `ethos land --release` takes no `--tag` and derives the tag
+  name from `VERSION`; no step of this repository passed one. The `AGENTS.md` opening states the
+  operating contract the paradigm now requires (OpenSpec Change `rebind-ethos-beta-15`).
 - The supply moves to the newest stable releases that are a day old, as the owner directed on 8
   December 2026 for every repository that ETHOS governs: Node 26.14.0 instead of 26.13.1, uv
   0.13.13 instead of 0.13.10 and the hosted GitHub job's Mise 2026.12.4 instead of 2026.11.14; the
