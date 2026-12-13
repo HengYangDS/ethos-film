@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the ETHOS introduction films and their build are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and releases follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
+All notable changes to the ETHOS introduction films and their build are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -93,7 +93,23 @@ All notable changes to the ETHOS introduction films and their build are recorded
   25.17.0 and @puppeteer/browsers 3.3.0 instead of 3.2.7. The uv and npm locks take the newest
   releases their declarations admit, Transformers 5.24.1 and huggingface-hub 2.5.0 among them.
   The December edition builds its films on this supply.
-- The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
+- The repository runs ETHOS 0.2.0-beta.15 instead of 0.2.0-beta.14, pinned by the release's Linux
+  and macOS rows. From this release on, `ethos land --release` takes no `--tag` and derives the tag
+  name from `VERSION`; no step of this repository passed one. The `AGENTS.md` opening states the
+  operating contract the paradigm now requires (OpenSpec Change `rebind-ethos-beta-15`).
+- The supply moves to the newest stable releases that are a day old, as the owner directed on 8
+  December 2026 for every repository that ETHOS governs: Node 26.14.0 instead of 26.13.1, uv
+  0.13.13 instead of 0.13.10 and the hosted GitHub job's Mise 2026.12.4 instead of 2026.11.14; the
+  npm lock moves 41 entries and the uv lock 18 packages, none added or removed, `transformers`
+  5.26.0 and `huggingface-hub` 2.6.0 among them, and `kernels` and `tomlkit` arrive with them.
+  HyperFrames stays at 0.9.46 because the engine that renders the films refuses any other, with
+  the undici override on its line at 7.30.5. Both editions rebuild and verify (technical
+  verification pass for zh and en, 12:28:09), and the comparison with the released 2.0.1 differs
+  only in the audio layer: the narration WAVs match `content/release.json`, the containers are
+  identical and every frame is at or above the 45 dB floor; the audio encoded differently because
+  the host FFmpeg moved from 9.0.2, which the 2.0.1 reproduction records, to 9.1 on 24 November 2026. The build carried every narration take (zh 0.6 s, en 0.5 s), so the `transformers` move is
+  exercised by `mise run check` and not by the film build. The films of 2.0.1 are unchanged.
+- The repository runs ETHOS 0.2.0-beta.14 instead of 0.2.0-beta.10, the hosted GitHub job installs
   Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
   hours, npm reads `min-release-age=1` from the repository's own `.config/npm/npmrc`, and uv's
