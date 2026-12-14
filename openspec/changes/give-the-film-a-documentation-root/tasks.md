@@ -5,21 +5,21 @@ ticket, is the lane's and no task here. No task changes a file under `picture/`,
 
 ## 1. The root and its page
 
-- [ ] 1.1 Add `docs/architecture/sources-and-engine.md` with ETHOS's front matter (role
+- [x] 1.1 Add `docs/architecture/sources-and-engine.md` with ETHOS's front matter (role
       `explanation`, state `canonical`), holding the README's layout table and which tool reads
       each part. Done when its six rows equal the README's at `159b1b8` cell for cell, and each
       other claim stands in the design's table "The page's sources".
-- [ ] 1.2 Cut the README's section "Layout" to its heading and one sentence that routes to the
+- [x] 1.2 Cut the README's section "Layout" to its heading and one sentence that routes to the
       page. Done when the README holds no row of the table and its link to the page resolves.
-- [ ] 1.3 Name `docs/**/*.md` in `package.json`'s scripts `format:markdown` and
+- [x] 1.3 Name `docs/**/*.md` in `package.json`'s scripts `format:markdown` and
       `format:markdown:check`. Done when `npm run format:markdown:check` passes with the page among
       the files it checks.
 
 ## 2. The requirement and the record
 
-- [ ] 2.1 Record the root under `Added` in the Changelog's `Unreleased` section. Done when
+- [x] 2.1 Record the root under `Added` in the Changelog's `Unreleased` section. Done when
       `npm run format:markdown:check` passes.
-- [ ] 2.2 Validate the Change with `openspec validate give-the-film-a-documentation-root --strict`.
+- [x] 2.2 Validate the Change with `openspec validate give-the-film-a-documentation-root --strict`.
       Done when it passes.
 
 ## 3. Acceptance
