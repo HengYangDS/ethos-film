@@ -28,11 +28,11 @@ import { mix, ramp, soon } from "../../timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
 import { STAGE_CUT } from "../../timing/stages.js";
 import { card, linkSet, verdictMark } from "../p04/marks.js";
-import { claimPanel, claimWidth } from "../claim.js";
+import { CLAIM_DATUM, CLAIM_H, claimPanel } from "../claim.js";
 import { PLANE_H, PLANE_STEP, PLANE_W, PLANES_TOP, planeStack, planeTop } from "./planes.js";
 
 const TOP = PLANES_TOP,
-  ASIDE = 400;
+  ASIDE = 600;
 /* The middle of plane `i`'s row, the local proof at the base (planeTop), and the middle of the stack's `k`-th row from
  * its top, for a list that reads down beside it. */
 const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2,
@@ -42,14 +42,17 @@ const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2,
  * STEP_R, so the steps rise as a staircase from the local proof's, the nearest, at the base. Their heading hangs over
  * the staircase, left-aligned on the first step's left edge as the stack's heading is on the stack's, on the same
  * line. */
-const STEPS = [80, 130, 180, 230, 280],
+const STEPS = [14, 32, 50, 68, 86],
   STEP_R = 12;
 const stepsName = () => L("下一步都不同", "A different next step");
-/* How far right of the stack's right edge the staircase and its heading reach. */
-const stepsReach = () => Math.max(STEPS.at(-1) + STEP_R, STEPS[0] - STEP_R + measure(stepsName()));
-/* Where the stack stands once its steps stand beside it: the stack, the steps and their headings centred together on
- * the content centre. */
-const separateX = () => 960 - (PLANE_W + stepsReach()) / 2;
+/* How far right of the stack's right edge the staircase reaches. The steps stay within the margin the frame's box
+ * gate leaves a 700 px stack on the content centre (50 px each side): fanned to 280 px they reached 300 px past the
+ * stack, and centring the stack with them slid it 201 px left, where its ink stood 134 px left of the centre for the
+ * stage's last second (English, 15 December 2026). */
+const stepsReach = () => STEPS.at(-1) + STEP_R;
+/* The stack stands on the content centre through the scene: its own ink sits 63 px left of its box, and the steps'
+ * light ink cannot balance a slide sideways. */
+const separateX = () => 960 - PLANE_W / 2;
 
 /* A judgment's three outcomes and their conditions, in each edition. */
 export const outcomeNames = () => L(["通过", "拦下", "未知"], ["Pass", "Block", "Unknown"]);
@@ -132,11 +135,7 @@ export function ruleTwoHeading(t, c, g) {
  * mark of links, and the stack moves aside with its steps to where the two stand centred together; the local proof's
  * step, the one that passed, is open. */
 export function separateStage(s, t, c, g) {
-  const x = mix(
-      960 - PLANE_W / 2,
-      separateX(),
-      glideShare(t, c.nextStep + 0.05, stepsReach() / 2, 0.7),
-    ),
+  const x = separateX(),
     nx = x + PLANE_W,
     reach = STEPS,
     steps = g * named(t, c.nextStep),
@@ -163,19 +162,24 @@ export function separateStage(s, t, c, g) {
     color: P.ink,
     alpha: steps * ramp(t, c.nextStep + 0.6, 0.3),
   });
-  nameText(stepsName(), nx + reach[0] - STEP_R, TOP - NAME_GAP, {
-    align: "left",
+  nameText(stepsName(), nx, TOP - NAME_GAP, {
+    align: "right",
     valign: "bottom",
     alpha: steps,
   });
 }
 
-/* 05.3 One passing never means another has: the sentence that says "done" stands beside the stack, the local proof's
- * check beats and the inference to another plane is refused; the sentence is then linked to the one plane verified.
- * The stack comes from where its steps left it, keeping its name, and from the cut it and the sentence glide aside
- * together as one group. The steps leave at the cut with their name, the two as one mark. */
+/* 05.3 One passing never means another has: the sentence that says "done" stands under the stack, its link running up
+ * to the one plane verified; the local proof's check beats and the inference to another plane is refused. The stack
+ * comes from where its steps left it, keeping its name, and from the cut it and the sentence glide aside together as
+ * one group. The steps leave at the cut with their name, the two as one mark.
+ *
+ * The sentence stands under the planes, centred on them, rather than a link's run beside them: a 384 px sentence (489
+ * in English) right of the 700 px stack stretched the picture's box 500 px further than its ink reached, and the
+ * picture's mass stood 137 px left of the content centre in Chinese and 145 in English for the stage's whole length
+ * (14 December 2026). Under the planes the two stand on one column, and the link to the local proof's plane is short. */
 export function verifiedStage(s, t, c, g) {
-  const x = mix(separateX(), ASIDE, glideShare(t, c.first3b + STAGE_CUT, separateX() - ASIDE, 0.7)),
+  const x = mix(separateX(), ASIDE, glideShare(t, c.first3b, separateX() - ASIDE, 0.45)),
     one = rowOf(TOP, 0);
   planeStack(t, x, TOP, { alpha: g });
   nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
@@ -193,50 +197,50 @@ export function verifiedStage(s, t, c, g) {
       mark: ramp(t, c.another + 0.35, 0.35),
     },
   );
-  // The sentence stands a short link's run right of the stack, so the two stand as one group about the centre.
-  const PX = x + PLANE_W + 70 + claimWidth() / 2,
-    PY = rowOf(TOP, 2),
+  // The sentence stands under the stack, centred on it, and its link runs up to the local proof's plane.
+  const refusedAt = TOP + 5 * PLANE_STEP + 18,
+    PX = x + PLANE_W / 2,
+    PY = refusedAt + 15 + 12 + CLAIM_H / 2,
     edge = claimPanel(t, PX, PY, { alpha: g }),
     verified = g * named(t, c.verified);
-  beats(t, edge.right, PY, 20, [c.saysDone], { alpha: g });
-  link(edge.left, PY, x + PLANE_W, one, {
-    route: "hvh",
+  beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
+  link(edge.right, edge.top, x + PLANE_W - 36, TOP + 5 * PLANE_STEP, {
+    route: "hv",
     alpha: g * named(t, c.tell),
     draw: { t, at: c.tell + 0.05 },
     flow: flowClock(t),
   });
-  nameText(L("这一次确认过的", "Verified this time"), PX, edge.bottom + NAME_GAP, {
-    valign: "top",
+  nameText(L("这一次确认过的", "Verified this time"), edge.right + CLAIM_DATUM + NAME_GAP, PY, {
+    align: "left",
     alpha: verified,
   });
 }
 
-/* 05.5 Three outcomes: beside the stack a judgment's three outcomes build as a list, each a shape with its name, pass
- * with what it alone permits and block and unknown with their conditions; while unknown, the work waits. The list keeps
- * the stack's rows, so the two columns read on one grid: its heading on the stack's top row and the outcomes on the
- * three under it, so the checks with no result and unknown share a row. "it waits" is said of unknown, so it stands as
- * a second line of unknown's condition, in the condition's note style, column and lowercase, rather than as a fourth
- * row of the list. The checks with no result are linked to unknown, and whether there is a problem stands open with
- * unknown's mark. From the cut the stack stands centred with the heading's term, all that stands until the heading's
- * qualifier; on the qualifier's words, before the outcomes are named, it glides once to where it stands still beside
- * the list (outcomesAt). Each part of the list then stands in its place from its words, so nothing moves as the list
- * builds (zh-R16-08). */
+/* 05.5 Three outcomes: under the stack a judgment's three outcomes stand, each with its mark at the stack's right
+ * edge where a plane's state stands, its name at the stack's left and its condition in one column after the widest
+ * name; while unknown, the work waits. The list stands under the stack, not beside it: a 700 px stack carries 2726 lit
+ * cells whose ink sits 63 px left of its box, so a list beside it can balance neither the frame's mass nor its box
+ * (beside it the ink stood 173 px left of the centre, English, 15 December 2026), while a column centred on the stack
+ * does. The stack rises to the top of the frame and stays on the content centre. The checks with no result are linked
+ * to unknown down the margin the marks leave outside the stack's right edge, and whether there is a problem stands open
+ * under the list with unknown's mark. Each part stands in its place from its words, so nothing moves as the list builds
+ * (zh-R16-08). */
+const OUTCOMES_TOP = 300,
+  ROW_PITCH = 46;
 export function outcomesStage(s, t, c, g) {
-  const top = 340,
-    still = outcomesAt(c),
-    first = 960 - outcomesParts(c)[0][1] / 2,
-    x = mix(first, still, glideShare(t, c.three + 0.05, first - still, 0.6)),
-    col = outcomesColumns(),
-    LX = x + col.mark,
+  const top = OUTCOMES_TOP,
+    x = 960 - PLANE_W / 2,
+    mx = x + PLANE_W - 36,
     em = labelSize(LABEL),
     names = outcomeNames(),
     quals = outcomeQuals(),
     kinds = ["pass", "block", "unknown"],
     ats = [c.pass, c.block, c.unknown],
     qualAts = [c.ahead, c.conflict, c.missing],
-    ys = [1, 2, 3].map((k) => lineOf(top, k)),
+    headY = top + 5 * PLANE_STEP + 24,
+    ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH),
     // The conditions stand in one column after the widest outcome's name.
-    qualLeft = x + col.quals;
+    qualLeft = x + 24 + Math.max(...names.map((v) => measure(v))) + TERM_GAP;
   planeStack(t, x, top, { alpha: g });
   termRow(
     t,
@@ -244,23 +248,18 @@ export function outcomesStage(s, t, c, g) {
     [c.first4],
     L(["只分三种"], ["only three outcomes"]),
     [c.three],
-    LX - 18,
-    lineOf(top, 0) - em / 2,
-    {
-      alpha: g,
-      width: 1824 - LX,
-      // The qualifier stands in the conditions' column from its words, so it does not move as the column forms.
-      qualLeft: x + col.heading,
-    },
+    x + 24,
+    headY - em / 2,
+    { alpha: g, width: PLANE_W - 90 },
   );
   const restated = [[c.onlyPass], [c.isBlock], [c.isUnknownToo]];
   ats.forEach((at, i) => {
-    verdictMark(kinds[i], LX, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
-    beats(t, LX, ys[i], 26, restated[i], { alpha: g });
-    termRow(t, [names[i]], [at], quals[i], [qualAts[i]], LX + 18 + NAME_GAP, ys[i] - em / 2, {
+    verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
+    beats(t, mx, ys[i], 26, restated[i], { alpha: g });
+    termRow(t, [names[i]], [at], quals[i], [qualAts[i]], x + 24, ys[i] - em / 2, {
       alpha: g * listLevel(t, ats, i),
       set: "outcomes",
-      width: 1800 - LX,
+      width: PLANE_W - 90,
       qualLeft,
     });
   });
@@ -270,20 +269,22 @@ export function outcomesStage(s, t, c, g) {
     color: P.muted,
     alpha: g * named(t, c.never),
   });
-  // The example: the checks on GitLab and GitHub, with no result yet, are unknown.
+  // The example: the checks on GitLab and GitHub, with no result yet, are unknown. The link leaves the plane's state
+  // mark and runs down the 10 px margin between the marks and the planes' right edge, so it crosses no plane.
   const two = rowOf(top, 1),
     example = g * named(t, c.isUnknown);
-  beats(t, x + PLANE_W - 36, two, 22, [c.example, c.notYet], { alpha: g });
-  link(x + PLANE_W, two, LX - 26, ys[2], {
+  beats(t, mx, two, 22, [c.example, c.notYet], { alpha: g });
+  link(mx + 18, two, mx + 18, ys[2], {
     route: "hvh",
+    mid: mx + 46,
     alpha: example,
     draw: { t, at: c.isUnknown + 0.05 },
     flow: flowClock(t),
   });
-  // Without a result nobody can say whether there is a problem: the question stands open under the stack in the
+  // Without a result nobody can say whether there is a problem: the question stands open under the list in the
   // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack.
   const open = L("是否有问题", "Whether there is a problem"),
-    openY = top + 5 * PLANE_STEP + 18,
+    openY = ys[2] + 64,
     openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
     asked = g * named(t, c.anyProblem);
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
@@ -291,20 +292,25 @@ export function outcomesStage(s, t, c, g) {
 }
 
 /* 05.7 A distinction that changes no action is never added: a sixth plane is offered under the five, refused and left
- * dashed, one more thing to keep track of; the five that matter stand bracketed. The stack stands centred while the
- * sixth plane is weighed under it, and moves left as the bracket and its name join it, to where the three stand
- * centred together. */
+ * dashed, one more thing to keep track of; the five that matter stand held by a bracket at their foot and named under
+ * it. The column stands on the content centre from the sixth plane's offer to the last word: a bracket and its name
+ * at the stack's right made the box's centre stand 147 px right of the ink's, which no translation could bring within
+ * both the mass and the box rule, since only the composition sets that gap (English, 15 December 2026); a bracket
+ * under the five and a name centred under it keep the column's ink on its own centre. */
+const REFUSED_TOP = 320,
+  FIVE_FOOT = REFUSED_TOP + 4 * PLANE_STEP + PLANE_H,
+  MATTER_BRACKET_Y = FIVE_FOOT + 22,
+  MATTER_NAME_Y = MATTER_BRACKET_Y + 32,
+  SIXTH_TOP = MATTER_NAME_Y + 48;
+
 export function refusedStage(s, t, c, g) {
   const matterName = L("真正要紧的那几个", "The ones that matter"),
-    top = 320,
-    alone = 960 - PLANE_W / 2,
-    bracketed = 960 - (PLANE_W + 24 + NAME_GAP + measure(matterName)) / 2,
-    x = mix(alone, bracketed, glideShare(t, c.matter + 0.05, alone - bracketed, 0.7)),
-    sy = top + 5 * PLANE_STEP,
+    x = 960 - PLANE_W / 2,
     offered = g * named(t, c.distinction),
-    refused = soon(t, c.never2 + 0.05, 0.5);
-  planeStack(t, x, top, { alpha: g });
-  card(x, sy, PLANE_W, PLANE_H, { alpha: offered * mix(1, 0.7, refused), dash: [8, 9] });
+    refused = soon(t, c.never2 + 0.05, 0.5),
+    matter = g * named(t, c.matter);
+  planeStack(t, x, REFUSED_TOP, { alpha: g });
+  card(x, SIXTH_TOP, PLANE_W, PLANE_H, { alpha: offered * mix(1, 0.7, refused), dash: [8, 9] });
   termRow(
     t,
     L(["一个区分"], ["A distinction"]),
@@ -312,34 +318,32 @@ export function refusedStage(s, t, c, g) {
     L(["改变不了任何行动"], ["that would not change any action"]),
     [c.sixth],
     x + 24,
-    sy + PLANE_H / 2 - 15,
+    SIXTH_TOP + PLANE_H / 2 - 15,
     { alpha: g * mix(1, 0.62, refused), width: PLANE_W - 80 },
   );
-  cross(x + PLANE_W - 36, sy + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
-  beats(t, x + PLANE_W - 36, sy + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
+  cross(x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
+  beats(t, x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
   nameText(
     L("多一样要记住的东西", "One more thing to keep track of"),
-    x + PLANE_W / 2,
-    sy + PLANE_H + NAME_GAP,
+    960,
+    SIXTH_TOP + PLANE_H + NAME_GAP,
     {
       valign: "top",
       alpha: g * named(t, c.oneMore),
     },
   );
-  // The five that matter: a bracket at the stack's right, named on its words.
-  const matter = g * named(t, c.matter),
-    bx = x + PLANE_W + 24;
+  // The five that matter: a bracket under their width at their foot, named on its words centred under it.
   stroke(
     () => {
-      ctx.moveTo(bx - 14, top);
-      ctx.lineTo(bx, top);
-      ctx.lineTo(bx, top + 5 * PLANE_STEP - 12);
-      ctx.lineTo(bx - 14, top + 5 * PLANE_STEP - 12);
+      ctx.moveTo(x, MATTER_BRACKET_Y - 12);
+      ctx.lineTo(x, MATTER_BRACKET_Y);
+      ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y);
+      ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y - 12);
     },
     { color: P.ink, alpha: matter, width: 2.5 },
   );
-  nameText(matterName, bx + NAME_GAP, rowOf(top, 2), {
-    align: "left",
+  nameText(matterName, 960, MATTER_NAME_Y, {
+    align: "center",
     alpha: matter,
   });
 }

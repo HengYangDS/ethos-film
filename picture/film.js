@@ -267,13 +267,13 @@ function glideStart(at, distance, least = 0.6, lead = DRAW_LEAD) {
 var glideYield = (t, at, distance, least = 0.6) => glideShare(t, at, distance, least) * Math.abs(distance) / GLIDE_PEAK;
 var YIELD_STEPS = 48;
 function crossYield(t, at, distance, least = 0.6) {
-  const time = glideTime(distance, least), parts2 = clamp((voiceTime(t) - voiceTime(at)) / time) * YIELD_STEPS, peak = 6 * Math.abs(distance) / (time * GLIDE_PEAK), rate = (i) => {
+  const time = glideTime(distance, least), parts = clamp((voiceTime(t) - voiceTime(at)) / time) * YIELD_STEPS, peak = 6 * Math.abs(distance) / (time * GLIDE_PEAK), rate = (i) => {
     const u = i / YIELD_STEPS;
     return 1 - Math.sqrt(Math.max(0, 1 - (peak * u * (1 - u)) ** 2));
   };
   let given = 0;
-  for (let i = 0; i < parts2; i++) {
-    const part = Math.min(1, parts2 - i);
+  for (let i = 0; i < parts; i++) {
+    const part = Math.min(1, parts - i);
     given += part * rate(i) + (rate(i + 1) - rate(i)) * part * part / 2;
   }
   return given * time / YIELD_STEPS;
@@ -1094,33 +1094,33 @@ function nameText(v, x, y, { width = Infinity, size = LABEL, valign = "middle", 
   return { lines, top: top - em / 2, bottom: top + step * (lines.length - 1) + em / 2 };
 }
 var lineCaches = /* @__PURE__ */ new WeakMap();
-function growLines(parts2, width = Infinity, size = LABEL) {
-  const cache = lineCaches.get(ctx) ?? /* @__PURE__ */ new Map(), key = JSON.stringify([String(width), size, parts2]);
+function growLines(parts, width = Infinity, size = LABEL) {
+  const cache = lineCaches.get(ctx) ?? /* @__PURE__ */ new Map(), key = JSON.stringify([String(width), size, parts]);
   lineCaches.set(ctx, cache);
   if (cache.has(key)) return cache.get(key);
   const greedy = [[]];
-  parts2.forEach((part, k) => {
+  parts.forEach((part, k) => {
     const line2 = greedy.at(-1);
-    if (line2.length && measure([...line2.map((j) => parts2[j]), part].join(""), size) > width)
+    if (line2.length && measure([...line2.map((j) => parts[j]), part].join(""), size) > width)
       greedy.push([k]);
     else line2.push(k);
   });
   let lines = greedy;
-  const n = greedy.length, span = (a, b) => measure(parts2.slice(a, b).join(""), size);
+  const n = greedy.length, span = (a, b) => measure(parts.slice(a, b).join(""), size);
   const widths = greedy.map((line2) => span(line2[0], line2.at(-1) + 1));
-  if (n > 1 && parts2.length <= 16 && widths.at(-1) < 0.4 * Math.max(...widths)) {
+  if (n > 1 && parts.length <= 16 && widths.at(-1) < 0.4 * Math.max(...widths)) {
     let best = null;
     const search = (left, cuts) => {
       const from = cuts.at(-1) ?? 0;
       if (left === 1) {
-        const ends = [...cuts, parts2.length], starts = [0, ...cuts], widths2 = ends.map((end, i) => span(starts[i], end));
+        const ends = [...cuts, parts.length], starts = [0, ...cuts], widths2 = ends.map((end, i) => span(starts[i], end));
         if (!widths2.every((w, i) => w <= width || ends[i] - starts[i] === 1)) return;
         const worst = Math.max(...widths2), spread = widths2.reduce((sum, v) => sum + v * v, 0);
         if (!best || worst < best.worst - 0.5 || Math.abs(worst - best.worst) <= 0.5 && spread < best.spread)
           best = { starts, ends, worst, spread };
         return;
       }
-      for (let cut = from + 1; cut <= parts2.length - left + 1; cut++)
+      for (let cut = from + 1; cut <= parts.length - left + 1; cut++)
         search(left - 1, [...cuts, cut]);
     };
     search(n, []);
@@ -1133,8 +1133,8 @@ function growLines(parts2, width = Infinity, size = LABEL) {
   return lines;
 }
 var blockHeight = (lines, size = LABEL) => labelSize(size) * (1 + LEADING * (lines - 1));
-function growTexts(parts2, width = Infinity, size = LABEL) {
-  const lines = growLines(parts2, width, size).map((line2) => line2.map((k) => [k, parts2[k]]));
+function growTexts(parts, width = Infinity, size = LABEL) {
+  const lines = growLines(parts, width, size).map((line2) => line2.map((k) => [k, parts[k]]));
   lines.forEach((line2, r) => {
     const [k, v] = line2[0], lead = r ? v.match(/^[、，,;；\s]+/u)?.[0] ?? "" : "";
     if (!lead) return;
@@ -1144,7 +1144,7 @@ function growTexts(parts2, width = Infinity, size = LABEL) {
   });
   return lines;
 }
-function growName(t, parts2, ats, x, y, {
+function growName(t, parts, ats, x, y, {
   width = Infinity,
   size = LABEL,
   valign = "top",
@@ -1153,7 +1153,7 @@ function growName(t, parts2, ats, x, y, {
   align = "left",
   ...o
 } = {}) {
-  const em = labelSize(size), step = em * LEADING, lines = growTexts(parts2, width, size);
+  const em = labelSize(size), step = em * LEADING, lines = growTexts(parts, width, size);
   const top = valign === "top" ? y + em / 2 : valign === "bottom" ? y - em / 2 - step * (lines.length - 1) : y - step * (lines.length - 1) / 2;
   lines.forEach((line2, r) => {
     const span = line2.reduce((w, [, v]) => w + measure(v, size), 0);
@@ -1164,7 +1164,7 @@ function growName(t, parts2, ats, x, y, {
         align: "left",
         ...o,
         alpha: alpha * ramp(t, at - 0.15, 0.4),
-        whole: o.whole ?? parts2.join("")
+        whole: o.whole ?? parts.join("")
       });
       left += measure(v, size);
     });
@@ -1261,9 +1261,9 @@ var claimParts = () => L(["“做完了", "，测试全过”"], ["“Done. ", "
 var claimWidth = () => measure(claimParts().join("")) + 2 * CLAIM_PAD;
 var datumMark = (x, y, r = CLAIM_DATUM, alpha = 1) => ethosMark(x, y, 512 * r / 14, { datum: 1, hole: 0, passages: 0, boundary: 0, alpha });
 function claimPanel(t, x, y, { alpha = 1, words = alpha, ats = null, datum = 1, datumAt = null } = {}) {
-  const parts2 = claimParts(), w = claimWidth(), left = x - w / 2, right = x + w / 2;
+  const parts = claimParts(), w = claimWidth(), left = x - w / 2, right = x + w / 2;
   box(left, y - CLAIM_H / 2, w, CLAIM_H, { stroke: P.ink, alpha, radius: 16, width: 2.5 });
-  growName(t, parts2, ats ?? [-Infinity], left + CLAIM_PAD, y, {
+  growName(t, parts, ats ?? [-Infinity], left + CLAIM_PAD, y, {
     valign: "middle",
     alpha: words,
     build: ats !== null
@@ -1652,7 +1652,7 @@ function standing(key, draw, [from, to], {
     Math.max(b[2], ...fixed.map((h) => h[2])),
     Math.max(b[3], ...fixed.map((h) => h[3]))
   ], states = stillStates(surveyed.map(({ strong }) => joined(strong)));
-  const parts2 = states.map((state) => {
+  const parts = states.map((state) => {
     const [, top, , bottom] = joined(surveyed[state[0]].seen);
     const kept = state.filter(
       (i, k) => state.slice(0, k + 1).every((j) => {
@@ -1662,10 +1662,10 @@ function standing(key, draw, [from, to], {
     );
     return { state: kept, last: kept.at(-1) };
   });
-  if (parts2.length && parts2.at(-1).last < times.length - 1)
-    parts2.push({ state: null, last: times.length - 1 });
-  const ranges = parts2.map((part, n) => {
-    const first = n > 1 ? parts2[n - 2].last + 1 : 0, seen = surveyed.slice(first, part.last + 1).flatMap((v) => v.seen ? [v.seen] : []), lo = seen.length ? Math.ceil(Math.min(0, limits[0] - Math.min(...seen.map((b) => b[1])))) : 0, hi = seen.length ? Math.floor(Math.max(0, limits[1] - Math.max(...seen.map((b) => b[3])))) : 0, arrives = times[n ? parts2[n - 1].last + 1 : 0] - STEP / 2;
+  if (parts.length && parts.at(-1).last < times.length - 1)
+    parts.push({ state: null, last: times.length - 1 });
+  const ranges = parts.map((part, n) => {
+    const first = n > 1 ? parts[n - 2].last + 1 : 0, seen = surveyed.slice(first, part.last + 1).flatMap((v) => v.seen ? [v.seen] : []), lo = seen.length ? Math.ceil(Math.min(0, limits[0] - Math.min(...seen.map((b) => b[1])))) : 0, hi = seen.length ? Math.floor(Math.max(0, limits[1] - Math.max(...seen.map((b) => b[3])))) : 0, arrives = times[n ? parts[n - 1].last + 1 : 0] - STEP / 2;
     if (!part.state) return { lo, hi, reach: [lo, hi], arrives };
     const worst = (dy, samples) => Math.max(
       0,
@@ -1675,7 +1675,7 @@ function standing(key, draw, [from, to], {
       })
     );
     const arrival = [];
-    for (let i = n ? parts2[n - 1].last + 1 : 0; i < part.state[0]; i++)
+    for (let i = n ? parts[n - 1].last + 1 : 0; i < part.state[0]; i++)
       if (surveyed[i].strong) arrival.push(i);
     const longest = (dy) => {
       let most = 0, run = 0;
@@ -1838,17 +1838,17 @@ function beats(t, x, y, r, ats, { color = P.ink, alpha = 1 } = {}) {
   if (flash > 0) ring(x, y, r, { color, alpha: alpha * flash * 0.5, width: 3.5 });
 }
 var building = (t, ats, step = 48, lead = 0.1) => step * ats.slice(1).reduce((v, at) => v + 1 - glideShare(t, at - lead, step), 0);
-function reachAt(t, base, parts2, duration = 0.7) {
+function reachAt(t, base, parts, duration = 0.7) {
   let reach = base, now = base;
-  for (const [at, v] of [...parts2].sort((a, b) => a[0] - b[0])) {
+  for (const [at, v] of [...parts].sort((a, b) => a[0] - b[0])) {
     if (v <= reach) continue;
     now += (v - reach) * glideShare(t, at + 0.05, (v - reach) / 2, duration);
     reach = v;
   }
   return now;
 }
-function lastingReach(parts2, lasting = 2) {
-  const sorted = [...parts2].sort((a, b) => a[0] - b[0]), held = [];
+function lastingReach(parts, lasting = 2) {
+  const sorted = [...parts].sort((a, b) => a[0] - b[0]), held = [];
   let reach = -Infinity;
   sorted.forEach(([at, far], k) => {
     reach = Math.max(reach, far);
@@ -2137,8 +2137,8 @@ scenes["01"] = function(s, t) {
       width: 2.5,
       dash: [7, 7]
     });
-    const parts2 = L(["会话结束了", "，换一个"], ["Session ends", ", another picks up"]), ending = parts2[0].trimEnd(), hung = /[、，。；：！？]$/u.test(ending) ? 0.3 * labelSize(LABEL) : 0, alone = xs[0] - measure(ending) / 2 + hung, whole = xs[1] - measure(parts2.join("")) / 2;
-    growName(t, parts2, [ends, pick], mix(alone, whole, moved), Y3 - S - NAME_GAP, {
+    const parts = L(["会话结束了", "，换一个"], ["Session ends", ", another picks up"]), ending = parts[0].trimEnd(), hung = /[、，。；：！？]$/u.test(ending) ? 0.3 * labelSize(LABEL) : 0, alone = xs[0] - measure(ending) / 2 + hung, whole = xs[1] - measure(parts.join("")) / 2;
+    growName(t, parts, [ends, pick], mix(alone, whole, moved), Y3 - S - NAME_GAP, {
       valign: "bottom",
       alpha: stageB,
       build: true
@@ -2196,17 +2196,17 @@ scenes["01"] = function(s, t) {
         align: "left",
         alpha: stageD2 * named(t2, people)
       });
-      const XS2 = [620, 1300], FY = HY + 42, MID2 = 525, BY = 565, NY = BY + NAME_GAP, LINK = NY + labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + 14, GY = LINK + 62, ways = [trust, again], costs = [cue(s, "运气", "a gamble"), cantName], marks = [luck, cant], fork = stageD2 * ramp(t2, two + 0.25, 0.3);
+      const XS2 = [620, 1300], FY = HY + 42, MID = 525, BY = 565, NY = BY + NAME_GAP, LINK = NY + labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + 14, GY = LINK + 62, ways = [trust, again], costs = [cue(s, "运气", "a gamble"), cantName], marks = [luck, cant], fork = stageD2 * ramp(t2, two + 0.25, 0.3);
       XS2.forEach((x, i) => {
         const way = route([
           [HX, FY],
-          [HX, MID2],
-          [x, MID2],
+          [HX, MID],
+          [x, MID],
           [x, BY]
         ]), forked = drawnShare({ t: t2, at: two + 0.4 }, lengthOf(way));
         link(HX, FY, x, BY, {
           route: "vhv",
-          mid: MID2,
+          mid: MID,
           alpha: fork,
           upto: forked
         });
@@ -2515,11 +2515,11 @@ function stageKernel(t, a, c) {
     en ? measure(intentQual.join(""), NOTE) : 0,
     measure(attQual.join(""), NOTE)
   );
-  const parts2 = L(
+  const parts = L(
     ["看到了什么", "判断了什么", "做了什么"],
     ["What it observed,", " what it decided", " and what it did"]
-  ), recordWidth = Math.max(...parts2.map((v) => measure(v.trim()))) + 1, recordWide = Math.max(
-    ...growTexts(parts2, recordWidth).map((r) => measure(r.map(([, v]) => v).join("")))
+  ), recordWidth = Math.max(...parts.map((v) => measure(v.trim()))) + 1, recordWide = Math.max(
+    ...growTexts(parts, recordWidth).map((r) => measure(r.map(([, v]) => v).join("")))
   );
   const gateName = L(["写入"], ["The moment", " it writes"]), newName = L("新的存证", "New attestations"), loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24), left = KERNEL.IX - 34 - NAME_GAP - inputsWide, right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2), pathFrom = glideSteps(t, KERNEL.KX - KR, [[c.in1 - 0.1, left]]), pathTo = glideSteps(
     t,
@@ -2626,7 +2626,7 @@ function stageKernel(t, a, c) {
   });
   ring(SX, KY, 34 * 0.74, { color: P.ink, alpha: stamped * 0.6, width: 1.5 });
   check(SX, KY + 34 * 0.05, 34 * 0.8, { color: P.ink, alpha: stamped });
-  growName(t, parts2, recordAts, SX, KY - 34 - NAME_GAP, {
+  growName(t, parts, recordAts, SX, KY - 34 - NAME_GAP, {
     width: recordWidth,
     valign: "bottom",
     align: "center",
@@ -2989,8 +2989,8 @@ function unknownMark(x, y, alpha) {
   ring(x, y, UNKNOWN_R, { color: P.ink, alpha, width: 3 });
   text("?", x, y + 1, UNKNOWN_R * 1.25, { role: "mark", align: "center", alpha });
 }
-function standing2(t, parts2) {
-  const [[, x0, x1], ...rest] = parts2;
+function standing2(t, parts) {
+  const [[, x0, x1], ...rest] = parts;
   let left = x0, right = x1;
   const states = [];
   for (const [at, l, r] of rest.sort((p, q) => p[0] - q[0])) {
@@ -3008,7 +3008,7 @@ function standing2(t, parts2) {
   }
   return glideSteps(t, first, steps);
 }
-var finished = (parts2) => centring(Math.min(...parts2.map((v) => v[1])), Math.max(...parts2.map((v) => v[2])));
+var finished = (parts) => centring(Math.min(...parts.map((v) => v[1])), Math.max(...parts.map((v) => v[2])));
 function stageBranch(t, a, c) {
   if (a <= 0) return;
   const xs = [760, 920, 1080, 1240], Y3 = 640, AX2 = 920, BX2 = 1240, AY = 460, R = 31;
@@ -3820,18 +3820,18 @@ function stageTools(t, a, c) {
       alpha: a * named(t, c.reduce)
     });
   else {
-    const parts2 = [
+    const parts = [
       "shown to reduce",
       " total maintenance",
       ", operational risk",
       ", burden on adopters"
     ];
-    growName(t, parts2, [c.reduce, c.upkeep, c.risk, c.burden], KX, toolsName.bottom + pitch, {
+    growName(t, parts, [c.reduce, c.upkeep, c.risk, c.burden], KX, toolsName.bottom + pitch, {
       valign: "top",
       align: "center",
       size: NOTE,
       color: P.muted,
-      width: measure(parts2.slice(0, 3).join(""), NOTE) - 1,
+      width: measure(parts.slice(0, 3).join(""), NOTE) - 1,
       alpha: a,
       build: true
     });
@@ -5458,14 +5458,12 @@ function docMark(x, y, w, h, { alpha = 1, rows = 4 } = {}) {
 
 // picture/film/scenes/p05/rule-two.js
 var TOP = PLANES_TOP;
-var ASIDE3 = 400;
+var ASIDE3 = 600;
 var rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
-var lineOf = (top, k) => top + k * PLANE_STEP + PLANE_H / 2;
-var STEPS = [80, 130, 180, 230, 280];
+var STEPS = [14, 32, 50, 68, 86];
 var STEP_R = 12;
 var stepsName = () => L("下一步都不同", "A different next step");
-var stepsReach = () => Math.max(STEPS.at(-1) + STEP_R, STEPS[0] - STEP_R + measure(stepsName()));
-var separateX = () => 960 - (PLANE_W + stepsReach()) / 2;
+var separateX = () => 960 - PLANE_W / 2;
 var outcomeNames = () => L(["通过", "拦下", "未知"], ["Pass", "Block", "Unknown"]);
 var outcomeQuals = () => L(
   [["允许动手"], ["有冲突、明确失败或警告"], ["缺了，或者无法核实"]],
@@ -5475,31 +5473,6 @@ var outcomeQuals = () => L(
     ["missing or unverifiable"]
   ]
 );
-function outcomesColumns() {
-  const mark = PLANE_W + 80, names2 = mark + 18 + NAME_GAP, quals = names2 + Math.max(...outcomeNames().map((v) => measure(v, LABEL))) + TERM_GAP, natural = mark - 18 + measure(L("一次判断的结果", "A judgment")) + TERM_GAP;
-  return { mark, names: names2, quals, natural, heading: Math.max(quals, natural) };
-}
-function outcomesParts(c) {
-  const col = outcomesColumns(), names2 = outcomeNames(), quals = outcomeQuals(), qualifier = measure(L("只分三种", "only three outcomes"), NOTE);
-  return [
-    [c.first4, col.mark - 18 + measure(L("一次判断的结果", "A judgment"))],
-    [c.three, col.heading + qualifier],
-    ...[c.pass, c.block, c.unknown].map((at, i) => [at, col.names + measure(names2[i])]),
-    ...[c.ahead, c.conflict, c.missing].map((at, i) => [
-      at,
-      col.quals + measure(quals[i].join(""), NOTE)
-    ]),
-    [c.never, col.quals + measure(L("暂不动手", "it waits"), NOTE)]
-  ];
-}
-function buildingReach(t, parts2) {
-  const [first, ...rest] = [...parts2].sort((a, b) => a[0] - b[0]);
-  return reachAt(t, first[1], rest);
-}
-var outcomesAt = (c) => {
-  const [near, far] = lastingReach(outcomesParts(c));
-  return 960 - (near + far) / 4;
-};
 function ruleTwoHeading(t, c, g) {
   ruleHeading(t, {
     number: L("第二条准则", "Rule two"),
@@ -5518,11 +5491,7 @@ function ruleTwoHeading(t, c, g) {
   });
 }
 function separateStage(s, t, c, g) {
-  const x = mix(
-    960 - PLANE_W / 2,
-    separateX(),
-    glideShare(t, c.nextStep + 0.05, stepsReach() / 2, 0.7)
-  ), nx = x + PLANE_W, reach = STEPS, steps = g * named(t, c.nextStep), q = flowClock(t);
+  const x = separateX(), nx = x + PLANE_W, reach = STEPS, steps = g * named(t, c.nextStep), q = flowClock(t);
   planeStack(t, x, TOP, { alpha: g });
   nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
     align: "left",
@@ -5544,14 +5513,14 @@ function separateStage(s, t, c, g) {
     color: P.ink,
     alpha: steps * ramp(t, c.nextStep + 0.6, 0.3)
   });
-  nameText(stepsName(), nx + reach[0] - STEP_R, TOP - NAME_GAP, {
-    align: "left",
+  nameText(stepsName(), nx, TOP - NAME_GAP, {
+    align: "right",
     valign: "bottom",
     alpha: steps
   });
 }
 function verifiedStage(s, t, c, g) {
-  const x = mix(separateX(), ASIDE3, glideShare(t, c.first3b + STAGE_CUT, separateX() - ASIDE3, 0.7)), one = rowOf(TOP, 0);
+  const x = mix(separateX(), ASIDE3, glideShare(t, c.first3b, separateX() - ASIDE3, 0.45)), one = rowOf(TOP, 0);
   planeStack(t, x, TOP, { alpha: g });
   nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
     align: "left",
@@ -5568,21 +5537,23 @@ function verifiedStage(s, t, c, g) {
       mark: ramp(t, c.another + 0.35, 0.35)
     }
   );
-  const PX2 = x + PLANE_W + 70 + claimWidth() / 2, PY = rowOf(TOP, 2), edge = claimPanel(t, PX2, PY, { alpha: g }), verified = g * named(t, c.verified);
-  beats(t, edge.right, PY, 20, [c.saysDone], { alpha: g });
-  link(edge.left, PY, x + PLANE_W, one, {
-    route: "hvh",
+  const refusedAt = TOP + 5 * PLANE_STEP + 18, PX2 = x + PLANE_W / 2, PY = refusedAt + 15 + 12 + CLAIM_H / 2, edge = claimPanel(t, PX2, PY, { alpha: g }), verified = g * named(t, c.verified);
+  beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
+  link(edge.right, edge.top, x + PLANE_W - 36, TOP + 5 * PLANE_STEP, {
+    route: "hv",
     alpha: g * named(t, c.tell),
     draw: { t, at: c.tell + 0.05 },
     flow: flowClock(t)
   });
-  nameText(L("这一次确认过的", "Verified this time"), PX2, edge.bottom + NAME_GAP, {
-    valign: "top",
+  nameText(L("这一次确认过的", "Verified this time"), edge.right + CLAIM_DATUM + NAME_GAP, PY, {
+    align: "left",
     alpha: verified
   });
 }
+var OUTCOMES_TOP = 300;
+var ROW_PITCH = 46;
 function outcomesStage(s, t, c, g) {
-  const top = 340, still = outcomesAt(c), first = 960 - outcomesParts(c)[0][1] / 2, x = mix(first, still, glideShare(t, c.three + 0.05, first - still, 0.6)), col = outcomesColumns(), LX = x + col.mark, em = labelSize(LABEL), names2 = outcomeNames(), quals = outcomeQuals(), kinds = ["pass", "block", "unknown"], ats = [c.pass, c.block, c.unknown], qualAts = [c.ahead, c.conflict, c.missing], ys = [1, 2, 3].map((k) => lineOf(top, k)), qualLeft = x + col.quals;
+  const top = OUTCOMES_TOP, x = 960 - PLANE_W / 2, mx = x + PLANE_W - 36, em = labelSize(LABEL), names2 = outcomeNames(), quals = outcomeQuals(), kinds = ["pass", "block", "unknown"], ats = [c.pass, c.block, c.unknown], qualAts = [c.ahead, c.conflict, c.missing], headY = top + 5 * PLANE_STEP + 24, ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH), qualLeft = x + 24 + Math.max(...names2.map((v) => measure(v))) + TERM_GAP;
   planeStack(t, x, top, { alpha: g });
   termRow(
     t,
@@ -5590,23 +5561,18 @@ function outcomesStage(s, t, c, g) {
     [c.first4],
     L(["只分三种"], ["only three outcomes"]),
     [c.three],
-    LX - 18,
-    lineOf(top, 0) - em / 2,
-    {
-      alpha: g,
-      width: 1824 - LX,
-      // The qualifier stands in the conditions' column from its words, so it does not move as the column forms.
-      qualLeft: x + col.heading
-    }
+    x + 24,
+    headY - em / 2,
+    { alpha: g, width: PLANE_W - 90 }
   );
   const restated = [[c.onlyPass], [c.isBlock], [c.isUnknownToo]];
   ats.forEach((at, i) => {
-    verdictMark(kinds[i], LX, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
-    beats(t, LX, ys[i], 26, restated[i], { alpha: g });
-    termRow(t, [names2[i]], [at], quals[i], [qualAts[i]], LX + 18 + NAME_GAP, ys[i] - em / 2, {
+    verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
+    beats(t, mx, ys[i], 26, restated[i], { alpha: g });
+    termRow(t, [names2[i]], [at], quals[i], [qualAts[i]], x + 24, ys[i] - em / 2, {
       alpha: g * listLevel(t, ats, i),
       set: "outcomes",
-      width: 1800 - LX,
+      width: PLANE_W - 90,
       qualLeft
     });
   });
@@ -5617,21 +5583,27 @@ function outcomesStage(s, t, c, g) {
     alpha: g * named(t, c.never)
   });
   const two = rowOf(top, 1), example = g * named(t, c.isUnknown);
-  beats(t, x + PLANE_W - 36, two, 22, [c.example, c.notYet], { alpha: g });
-  link(x + PLANE_W, two, LX - 26, ys[2], {
+  beats(t, mx, two, 22, [c.example, c.notYet], { alpha: g });
+  link(mx + 18, two, mx + 18, ys[2], {
     route: "hvh",
+    mid: mx + 46,
     alpha: example,
     draw: { t, at: c.isUnknown + 0.05 },
     flow: flowClock(t)
   });
-  const open = L("是否有问题", "Whether there is a problem"), openY = top + 5 * PLANE_STEP + 18, openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2, asked = g * named(t, c.anyProblem);
+  const open = L("是否有问题", "Whether there is a problem"), openY = ys[2] + 64, openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2, asked = g * named(t, c.anyProblem);
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
   nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });
 }
+var REFUSED_TOP = 320;
+var FIVE_FOOT = REFUSED_TOP + 4 * PLANE_STEP + PLANE_H;
+var MATTER_BRACKET_Y = FIVE_FOOT + 22;
+var MATTER_NAME_Y = MATTER_BRACKET_Y + 32;
+var SIXTH_TOP = MATTER_NAME_Y + 48;
 function refusedStage(s, t, c, g) {
-  const matterName = L("真正要紧的那几个", "The ones that matter"), top = 320, alone = 960 - PLANE_W / 2, bracketed = 960 - (PLANE_W + 24 + NAME_GAP + measure(matterName)) / 2, x = mix(alone, bracketed, glideShare(t, c.matter + 0.05, alone - bracketed, 0.7)), sy = top + 5 * PLANE_STEP, offered = g * named(t, c.distinction), refused = soon(t, c.never2 + 0.05, 0.5);
-  planeStack(t, x, top, { alpha: g });
-  card(x, sy, PLANE_W, PLANE_H, { alpha: offered * mix(1, 0.7, refused), dash: [8, 9] });
+  const matterName = L("真正要紧的那几个", "The ones that matter"), x = 960 - PLANE_W / 2, offered = g * named(t, c.distinction), refused = soon(t, c.never2 + 0.05, 0.5), matter = g * named(t, c.matter);
+  planeStack(t, x, REFUSED_TOP, { alpha: g });
+  card(x, SIXTH_TOP, PLANE_W, PLANE_H, { alpha: offered * mix(1, 0.7, refused), dash: [8, 9] });
   termRow(
     t,
     L(["一个区分"], ["A distinction"]),
@@ -5639,45 +5611,46 @@ function refusedStage(s, t, c, g) {
     L(["改变不了任何行动"], ["that would not change any action"]),
     [c.sixth],
     x + 24,
-    sy + PLANE_H / 2 - 15,
+    SIXTH_TOP + PLANE_H / 2 - 15,
     { alpha: g * mix(1, 0.62, refused), width: PLANE_W - 80 }
   );
-  cross(x + PLANE_W - 36, sy + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
-  beats(t, x + PLANE_W - 36, sy + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
+  cross(x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
+  beats(t, x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
   nameText(
     L("多一样要记住的东西", "One more thing to keep track of"),
-    x + PLANE_W / 2,
-    sy + PLANE_H + NAME_GAP,
+    960,
+    SIXTH_TOP + PLANE_H + NAME_GAP,
     {
       valign: "top",
       alpha: g * named(t, c.oneMore)
     }
   );
-  const matter = g * named(t, c.matter), bx = x + PLANE_W + 24;
   stroke(
     () => {
-      ctx.moveTo(bx - 14, top);
-      ctx.lineTo(bx, top);
-      ctx.lineTo(bx, top + 5 * PLANE_STEP - 12);
-      ctx.lineTo(bx - 14, top + 5 * PLANE_STEP - 12);
+      ctx.moveTo(x, MATTER_BRACKET_Y - 12);
+      ctx.lineTo(x, MATTER_BRACKET_Y);
+      ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y);
+      ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y - 12);
     },
     { color: P.ink, alpha: matter, width: 2.5 }
   );
-  nameText(matterName, bx + NAME_GAP, rowOf(top, 2), {
-    align: "left",
+  nameText(matterName, 960, MATTER_NAME_Y, {
+    align: "center",
     alpha: matter
   });
 }
 
 // picture/film/scenes/p05/non-pass.js
-var ROWS = [374, 458, 542, 626];
-var THING_ROWS = [332, 416, 500, 584, 668];
 var KINDS = ["pass", "block", "unknown"];
 var MARK_R = 18;
-var OVER = 24;
 var TICK = 14;
-var LEAD2 = 0.35;
-var MID = (ROWS[2] + ROWS[3]) / 2;
+var LABEL_Y = 249;
+var OUT_Y = 315;
+var BRACKET_Y = 361;
+var NAME_Y = 401;
+var THING_TOP = 475;
+var THING_PITCH = 76;
+var COLUMN_GAP = 64;
 var notPassName = () => L("只要不是通过", "Any result other than pass");
 var thingNames = () => L(
   ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "是否需要人决定"],
@@ -5689,30 +5662,13 @@ var thingNames = () => L(
     "Whether a person has to decide"
   ]
 );
-function columns() {
-  const list = outcomesColumns(), left = list.mark - MARK_R, right = Math.max(...outcomesParts({}).map(([, reach]) => reach)) - left, bracket = right + NAME_GAP + TICK, note = bracket + NAME_GAP, from = note + measure(notPassName()) + 14, trunk = from + 46, marks = trunk + 64, things = marks + 24 + NAME_GAP;
-  return {
-    names: list.names - left,
-    quals: list.quals - left,
-    right,
-    bracket,
-    note,
-    from,
-    trunk,
-    marks,
-    things
-  };
+function rowColumns() {
+  const wide = MARK_R * 2 + NAME_GAP + Math.max(...outcomeNames().map((v) => measure(v, LABEL)));
+  return { wide, step: wide + COLUMN_GAP, marks: [0, 1, 2].map((i) => MARK_R + i * (wide + COLUMN_GAP)) };
 }
-function parts(c) {
-  const col = columns();
-  return [
-    [c.nonPassFirst, col.right],
-    [c.notPass, col.from - 14],
-    ...[c.happened, c.why, c.evidence, c.nextSafe, c.person].map((at, i) => [
-      at - LEAD2,
-      col.things + measure(thingNames()[i])
-    ])
-  ];
+function thingColumns() {
+  const names2 = thingNames(), reach = MARK_R * 2 + NAME_GAP + Math.max(...names2.map((v) => measure(v, LABEL)));
+  return { left: 960 - reach / 2, names: 960 - reach / 2 + MARK_R * 2 + NAME_GAP };
 }
 function thingMark(i, x, y, alpha) {
   if (alpha < 0.01) return;
@@ -5728,39 +5684,34 @@ function thingMark(i, x, y, alpha) {
 }
 function nonPassStage(s, t, c, g) {
   if (g <= 0) return;
-  const x = 960 - buildingReach(t, parts(c)) / 2, col = columns(), em = labelSize(LABEL), names2 = outcomeNames(), quals = outcomeQuals(), things = thingNames(), ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person], other = g * named(t, c.notPass), aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
-  nameText(L("按 ETHOS 的设计", "By ETHOS's design"), x, ROWS[0], { align: "left", alpha: g });
-  KINDS.forEach((kind, i) => {
-    const y = ROWS[i + 1], alpha = g * (i ? 1 : aside);
-    verdictMark(kind, x + MARK_R, y, MARK_R, { alpha });
-    termRow(t, [names2[i]], [-Infinity], quals[i], [-Infinity], x + col.names, y - em / 2, {
-      alpha,
-      qualLeft: x + col.quals
-    });
+  const row = rowColumns(), x = 960 - (row.wide * 3 + COLUMN_GAP * 2) / 2, em = labelSize(LABEL), names2 = outcomeNames(), things = thingNames(), ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person], other = g * named(t, c.notPass), aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
+  nameText(L("按 ETHOS 的设计", "By ETHOS's design"), 960, LABEL_Y, {
+    align: "center",
+    size: NOTE,
+    color: P.muted,
+    alpha: g
   });
-  const bx = x + col.bracket;
+  KINDS.forEach((kind, i) => {
+    const mx = x + row.marks[i], alpha = g * (i ? 1 : aside);
+    verdictMark(kind, mx, OUT_Y, MARK_R, { alpha });
+    nameText(names2[i], mx + MARK_R + NAME_GAP, OUT_Y, { align: "left", alpha });
+  });
+  const bx0 = x + row.marks[1] - MARK_R, bx1 = x + row.marks[2] + MARK_R;
   stroke(
     () => {
-      ctx.moveTo(bx - TICK, ROWS[2] - OVER);
-      ctx.lineTo(bx, ROWS[2] - OVER);
-      ctx.lineTo(bx, ROWS[3] + OVER);
-      ctx.lineTo(bx - TICK, ROWS[3] + OVER);
+      ctx.moveTo(bx0, BRACKET_Y - TICK);
+      ctx.lineTo(bx0, BRACKET_Y);
+      ctx.lineTo(bx1, BRACKET_Y);
+      ctx.lineTo(bx1, BRACKET_Y - TICK);
     },
     { color: P.ink, alpha: other, width: 2.5 }
   );
-  nameText(notPassName(), x + col.note, MID, { align: "left", alpha: other });
+  nameText(notPassName(), 960, NAME_Y, { align: "center", alpha: other });
+  const col = thingColumns();
   things.forEach((name, i) => {
     const on = g * named(t, ats[i]);
-    link(x + col.from, MID, x + col.marks - 34, THING_ROWS[i], {
-      route: "hvh",
-      mid: x + col.trunk,
-      alpha: on,
-      draw: { t, at: ats[i] + 0.05 },
-      flow: flowClock(t, i / 5),
-      flowEvery: FLOW_EVERY
-    });
-    thingMark(i, x + col.marks, THING_ROWS[i], on);
-    nameText(name, x + col.things, THING_ROWS[i], {
+    thingMark(i, col.left + MARK_R, THING_TOP + i * THING_PITCH, on);
+    nameText(name, col.names, THING_TOP + i * THING_PITCH, {
       align: "left",
       alpha: g * listIn(t, ats, i),
       set: "05.6:things"
@@ -5873,9 +5824,7 @@ scenes["05"] = function(s, t) {
     boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(40, 35) }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
     nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
-    refused: stage(refusedStage, "first5", null, {
-      dx: (t2) => L(38, 0) * glideShare(t2, c.matter + 0.05, 38)
-    })
+    refused: stage(refusedStage, "first5", null)
   });
   illustrative(A + G2);
 };
@@ -5953,10 +5902,10 @@ function viewsPlace(reach = Math.max(...viewsParts().map(([, right]) => right)))
 }
 var SEAT_OFF = 42;
 function refusalReach(t, c) {
-  const [text2, [first, second]] = [openingOf(VIEWS_SIZE) + VIEW_RUN + VIEW_TEXT, CONDITIONS()], before = Math.max(...viewsParts().map(([, right]) => right)), base = text2 + Math.max(measure(KEPT()), measure(ROLE()[0], NOTE)), parts2 = [c.ambiguous, c.stale, c.cannotPass].map((at, i) => [
+  const [text2, [first, second]] = [openingOf(VIEWS_SIZE) + VIEW_RUN + VIEW_TEXT, CONDITIONS()], before = Math.max(...viewsParts().map(([, right]) => right)), base = text2 + Math.max(measure(KEPT()), measure(ROLE()[0], NOTE)), parts = [c.ambiguous, c.stale, c.cannotPass].map((at, i) => [
     at,
     text2 + [measure(first, NOTE), measure(first + second, NOTE), measure(JUDGMENT()[0])][i]
-  ]), whole = Math.max(base, ...parts2.map(([, right]) => right)), lean = Math.min((whole - base) / 4, SEAT_OFF), seat = base + 2 * lean, settled = mix(before, seat, glideShare(t, c.first5b + STAGE_CUT, (before - seat) / 2)), widened = parts2.map(([at, right]) => [at, Math.min(right, whole - 2 * lean)]);
+  ]), whole = Math.max(base, ...parts.map(([, right]) => right)), lean = Math.min((whole - base) / 4, SEAT_OFF), seat = base + 2 * lean, settled = mix(before, seat, glideShare(t, c.first5b + STAGE_CUT, (before - seat) / 2)), widened = parts.map(([at, right]) => [at, Math.min(right, whole - 2 * lean)]);
   return settled + reachAt(t, seat, widened, 0.8) - seat;
 }
 function viewsOf({ x, y, size }) {
@@ -7008,19 +6957,19 @@ function ownRepository(s, t, a) {
     ["交给所有仓库", "every other one"],
     ["同一套义务", "the same obligations"]
   ]);
-  const DX = 960 - (620 - 52 + 1450 + 50) / 2, KX = 620 + DX, LX = 960 + DX, MID2 = 1124 + DX, G = [1210, 1330, 1450].map((x) => x + DX), OWNX = G[1], flow = flowClock(t), o = a * named(t, ownAt), g = a * named(t, allAt), l = a * named(t, sameAt), top = rowNameTop([500 + 60, 500 + 65]);
+  const DX = 960 - (620 - 52 + 1450 + 50) / 2, KX = 620 + DX, LX = 960 + DX, MID = 1124 + DX, G = [1210, 1330, 1450].map((x) => x + DX), OWNX = G[1], flow = flowClock(t), o = a * named(t, ownAt), g = a * named(t, allAt), l = a * named(t, sameAt), top = rowNameTop([500 + 60, 500 + 65]);
   kernelIcon(KX, 500, 60, { alpha: a, color: P.ink });
   nameText("ETHOS", KX, top, { valign: "top", alpha: a * named(t, ethosAt) });
   link(KX + 72, 500, OWNX - 102, 330, {
     route: "hvh",
-    mid: MID2,
+    mid: MID,
     alpha: o,
     draw: { t, at: ownAt + 0.05 },
     flow
   });
   link(LX + 50, 500, G[0] - 62, 690, {
     route: "hvh",
-    mid: MID2,
+    mid: MID,
     alpha: l,
     draw: { t, at: sameAt + 0.05 },
     flow: flowClock(t, 0.5)
@@ -7103,13 +7052,13 @@ function closing(s, t, a) {
     ["没做完的留下记录", "unfinished work stays on the record"],
     ["冒充做完了", "passing for done"]
   ]);
-  const DELIVERED = L("交付了什么", "What it delivered"), RECORD = L("没做完的", "Unfinished work"), DY = 440, W = 400, H = 340, ROWS3 = { first: 0.24, span: 0.62, reach: 0.4 }, rowsY = listRows(DY, H, 4, ROWS3.first, ROWS3.span), BX2 = W / 2 + 18, left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2), DELIVERED_WIDTH = L(330, 300), delivered = 700 + BX2 + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH), RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55), right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered), centred = 960 - (left + delivered) / 2, alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2, first = mix(
+  const DELIVERED = L("交付了什么", "What it delivered"), RECORD = L("没做完的", "Unfinished work"), DY = 440, W = 400, H = 340, ROWS2 = { first: 0.24, span: 0.62, reach: 0.4 }, rowsY = listRows(DY, H, 4, ROWS2.first, ROWS2.span), BX2 = W / 2 + 18, left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2), DELIVERED_WIDTH = L(330, 300), delivered = 700 + BX2 + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH), RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55), right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered), centred = 960 - (left + delivered) / 2, alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2, first = mix(
     L(centred, alone),
     centred,
     glideShare(t, deliveredAt + 0.05, L(0, centred - alone), 0.7)
   ), whole = 960 - (left + right) / 2, S = mix(first, whole, glideShare(t, recordAt + 0.05, whole - centred, 0.9)), LX = 700 + S, RX = 700 + RECORD_DX + S, RY = (rowsY[2] + rowsY[3]) / 2, top = rowNameTop([DY + H / 2, RY + 70]);
   const c = a * named(t, changeAt), d = a * named(t, deliveredAt), r = a * named(t, recordAt), p = a * named(t, passAt);
-  taskList(LX, DY, W, H, { alpha: c, done: 2, tick: d, ...ROWS3 });
+  taskList(LX, DY, W, H, { alpha: c, done: 2, tick: d, ...ROWS2 });
   nameText(L("一项正式变更", "An official Change"), LX, top, {
     valign: "top",
     alpha: c
@@ -7531,7 +7480,7 @@ var SOURCES2 = () => [
     L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed")
   ]
 ];
-var ROWS2 = [360, 500, 640];
+var ROWS = [360, 500, 640];
 var ORDER_X = 1140;
 var ICON_X = 1195;
 var TEXT_X = 1235;
@@ -7597,7 +7546,7 @@ function handoff(s, t, a) {
     mark: ramp(t, memoryAt + 0.3, 0.4)
   });
   sources2.forEach(([term, tell], i) => {
-    const y = ROWS2[i], r = a * named(t, terms[i]);
+    const y = ROWS[i], r = a * named(t, terms[i]);
     link(BX2 + 30, AY, ORDER_X + S - 20, y, {
       route: "hvh",
       mid: ORDER_X + S - 60,
@@ -7935,7 +7884,7 @@ function corrections(s, t, a) {
     ["第二次更正", "the second correction"],
     ["覆盖了", "overwrites the first"]
   ]);
-  const LATER = L("几天后", "A few days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER2 = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN3 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER2) / 2), ABOVE = Y2 - 48 - NAME_GAP;
+  const LATER = L("几天后", "A few days later"), VENDOR = L("厂商", "The vendor"), TWO = L("两次更正", "Two corrections"), OVER = L("覆盖了", "Overwritten"), left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2), before = Math.max(RUN3 + 110, FEED + 40 + measure(LATER)), after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER) / 2), ABOVE = Y2 - 48 - NAME_GAP;
   const v = a * named(t, vendorAt), over = ramp(t, overAt - 0.15, 0.4), alone = 960 - (left + before) / 2, done = 960 - (left + after) / 2, off = mix(alone, done, glideShare(t, origAt - 0.45, alone - done, 0.8));
   ctx.save();
   ctx.translate(off, 0);
@@ -7972,7 +7921,7 @@ function corrections(s, t, a) {
     dot(x1, y1, 7, { color: P.ink, alpha: c * (1 - over) });
     dot(x2, y2, 16, { color: P.ink, alpha: c });
   }
-  nameText(OVER2, STORE[0], STORE[1] + STORE[3] / 2 + NAME_GAP, {
+  nameText(OVER, STORE[0], STORE[1] + STORE[3] / 2 + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, overAt)
   });
@@ -8105,9 +8054,9 @@ function judgement(s, t, a) {
     L(["被否决"], ["If rejected", ", the problem stays"])
   ];
   verdictNames.forEach(
-    (parts2, i) => growName(
+    (parts, i) => growName(
       t,
-      parts2,
+      parts,
       i === 2 ? [rejectAt, problemAt] : [verdicts[i]],
       PANEL_X[i] + shift,
       PANEL_TOP + PANEL_H + NAME_GAP,
@@ -8173,7 +8122,7 @@ function modelRevision(s, t, a) {
     ["依赖它的计划和视图", "every plan and view that depends on it"],
     ["重新编译", "compiled again"]
   ]);
-  const GY = 390, GW = 400, GH = 225, DOC2 = [150, GH], DOC_X = L(734, 758), CHK = L(1023, 1047), CELL0 = 3.5 * (GW / 4), CELL = CELL0 + 0.45 * (GW / 4), MID2 = GY + GH / 2, RECORD = L("同一条记录", "The same record"), DIM = L("少了一个维度", "Missing a dimension"), BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"), CHANGE = L("新的正式变更", "A new official Change"), BOUND_W = 365, REVISES = L("修订模型", "Revising the model"), DEP = L("依赖它的计划和视图", "Plans and views"), COMPILE = L("重新编译", "Compiled again");
+  const GY = 390, GW = 400, GH = 225, DOC2 = [150, GH], DOC_X = L(734, 758), CHK = L(1023, 1047), CELL0 = 3.5 * (GW / 4), CELL = CELL0 + 0.45 * (GW / 4), MID = GY + GH / 2, RECORD = L("同一条记录", "The same record"), DIM = L("少了一个维度", "Missing a dimension"), BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"), CHANGE = L("新的正式变更", "A new official Change"), BOUND_W = 365, REVISES = L("修订模型", "Revising the model"), DEP = L("依赖它的计划和视图", "Plans and views"), COMPILE = L("重新编译", "Compiled again");
   const left = -22 - nameWidth(DIM, 280), right1 = Math.max(GW + 0.9 * (GW / 4) + 6, CELL + nameWidth(RECORD) / 2), right2 = Math.max(
     right1,
     CELL + nameWidth(BOUND, BOUND_W) / 2,
@@ -8186,22 +8135,22 @@ function modelRevision(s, t, a) {
   ], GX2 = steps.reduce((x, [from, way]) => x - way * glideShare(t, from, way, 0.8), seat);
   ctx.save();
   ctx.translate(GX2, 0);
-  const grow = soon(t, dimAt + 0.05, 0.8), c = a * named(t, changeAt), bd = a * named(t, boundAt), k = a * named(t, checksAt), flow = flowClock(t) - steps.reduce((v, [from, way]) => v + glideYield(t, from, way, 0.8), 0), above = GY - NAME_GAP, ys = [GY + 22, MID2, GY + GH - 22], below = rowNameTop([GY + GH, ys.at(-1) + 22]);
+  const grow = soon(t, dimAt + 0.05, 0.8), c = a * named(t, changeAt), bd = a * named(t, boundAt), k = a * named(t, checksAt), flow = flowClock(t) - steps.reduce((v, [from, way]) => v + glideYield(t, from, way, 0.8), 0), above = GY - NAME_GAP, ys = [GY + 22, MID, GY + GH - 22], below = rowNameTop([GY + GH, ys.at(-1) + 22]);
   modelGrid(0, GY, GW, GH, { alpha: a, cell: [3, 1], lit: 1, grow });
   nameText(RECORD, mix(CELL0, CELL, grow), above, {
     valign: "bottom",
     alpha: a * named(t, recordAt)
   });
-  nameText(DIM, -22, MID2, {
+  nameText(DIM, -22, MID, {
     align: "right",
     width: 280,
     alpha: a * named(t, dimAt)
   });
   const RX = CELL0 - 0.5 * (GW / 4) + 14, RW = 110, revisions = a * ramp(t, dimAt + 0.3, 0.4), numbered = a * ramp(t, dimAt + 0.5, 0.4);
-  recordRows(RX, MID2 - 24, RW, [0, 1], { step: 48, alpha: revisions });
+  recordRows(RX, MID - 24, RW, [0, 1], { step: 48, alpha: revisions });
   const [v0, v1] = valueCell(RX, RW);
-  line(v0, MID2 + 24, v1, MID2 + 24, { color: P.ink, alpha: revisions, width: 4 });
-  [1, 2].forEach((n, i) => ordinal(n, CELL0 + 0.5 * (GW / 4) + 34, MID2 - 24 + 48 * i, numbered));
+  line(v0, MID + 24, v1, MID + 24, { color: P.ink, alpha: revisions, width: 4 });
+  [1, 2].forEach((n, i) => ordinal(n, CELL0 + 0.5 * (GW / 4) + 34, MID - 24 + 48 * i, numbered));
   const cx0 = 3 * (GW / 4) - 6, cx1 = GW + 0.9 * (GW / 4) * grow + 6, cy0 = GY + GH / 3 - GH / 3 * 0.5 * grow - 6, cy1 = GY + 2 * GH / 3 + GH / 3 * 0.5 * grow + 6;
   box(cx0, cy0, cx1 - cx0, cy1 - cy0, { stroke: P.line, alpha: bd, radius: 10, width: 2 });
   nameText(BOUND, CELL, below, {
@@ -8210,7 +8159,7 @@ function modelRevision(s, t, a) {
     alpha: bd
   });
   docMark(DOC_X - DOC2[0] / 2, GY, DOC2[0], DOC2[1], { alpha: c, rows: 4 });
-  link(DOC_X - DOC2[0] / 2 - 12, MID2, cx1 + 10, MID2, {
+  link(DOC_X - DOC2[0] / 2 - 12, MID, cx1 + 10, MID, {
     alpha: a * named(t, revisesAt),
     draw: { t, at: revisesAt + 0.05 },
     flow
@@ -8224,7 +8173,7 @@ function modelRevision(s, t, a) {
     alpha: a * named(t, revisesAt)
   });
   ys.forEach(
-    (y, i) => link(DOC_X + DOC2[0] / 2 + 12, MID2, CHK - 38, y, {
+    (y, i) => link(DOC_X + DOC2[0] / 2 + 12, MID, CHK - 38, y, {
       route: "hvh",
       mid: (DOC_X + DOC2[0] / 2 + CHK) / 2,
       alpha: k,
@@ -8234,7 +8183,7 @@ function modelRevision(s, t, a) {
     })
   );
   checkGroup(t, CHK, ys, { alpha: k, at: compileAt });
-  nameText(DEP, CHK + 46, MID2, {
+  nameText(DEP, CHK + 46, MID, {
     align: "left",
     width: 280,
     alpha: k

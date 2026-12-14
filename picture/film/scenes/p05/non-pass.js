@@ -1,43 +1,36 @@
-/* 05.6 What every result other than pass says. By ETHOS's design: a judgment's three outcomes return, as they stood,
- * under that name; on its words pass steps back, and block and unknown, every result other than pass, are bracketed as
- * one and named; from that name links lead to the five things they say, built as one list on its words, each a mark and
- * its name, in a column of five rows at the outcomes' pitch, centred on the outcomes' rows. The whole stands centred
- * from its first state: it shifts as each part that widens it arrives, a moment ahead of the things' words, so a name
- * never arrives beyond the safe area. */
+/* 05.6 What every result other than pass says. By ETHOS's design: a judgment's three outcomes return in one row, as
+ * they stood, and block and unknown, every result other than pass, are bracketed under as one and named; under that
+ * name the five things they say stand in a column of five rows, each a mark and its name, built on its words. The
+ * column stands on the frame's centre from its first state: every row is centred with the part above it, so nothing
+ * moves as the list builds. */
 
 import { ctx } from "../../canvas.js";
-import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
 import { dot, labelSize, line, measure, ring, stroke } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
 import { listIn, named } from "../../naming/lists.js";
-import { NAME_GAP, nameText, termRow } from "../../naming/names.js";
+import { NAME_GAP, NOTE, nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { mix, ramp } from "../../timing/easing.js";
 import { docMark } from "../p08/rail.js";
 import { verdictMark } from "../p04/marks.js";
-import {
-  buildingReach,
-  outcomeNames,
-  outcomeQuals,
-  outcomesColumns,
-  outcomesParts,
-} from "./rule-two.js";
+import { outcomeNames } from "./rule-two.js";
 
-/* One grid for both columns about the content centre: four rows for the design's name and the three outcomes, and five
- * rows at the same pitch, centred on them, for the five things. */
-const ROWS = [374, 458, 542, 626],
-  THING_ROWS = [332, 416, 500, 584, 668],
-  KINDS = ["pass", "block", "unknown"],
+/* One column down the frame's centre: the design's label, the outcomes' row, the bracket under block and unknown, its
+ * name, then the five things' rows at one pitch. */
+const KINDS = ["pass", "block", "unknown"],
   MARK_R = 18,
-  // How far the bracket's spine runs past its two rows, and its ticks.
-  OVER = 24,
+  // The bracket's ticks.
   TICK = 14,
-  // How far ahead of a thing's words the group starts to make room for its name.
-  LEAD = 0.35,
-  // The bracket's rows, block and unknown, and the line between them, where its name stands and the links leave.
-  MID = (ROWS[2] + ROWS[3]) / 2;
+  LABEL_Y = 249,
+  OUT_Y = 315,
+  BRACKET_Y = 361,
+  NAME_Y = 401,
+  THING_TOP = 475,
+  THING_PITCH = 76,
+  // The space between the outcomes' three columns.
+  COLUMN_GAP = 64;
 const notPassName = () => L("只要不是通过", "Any result other than pass");
 const thingNames = () =>
   L(
@@ -51,41 +44,18 @@ const thingNames = () =>
     ],
   );
 
-/* The columns from the group's left edge, each after the one before: the outcomes' list as the outcomes stage sets it,
- * the bracket, its name, the links' run, the things' marks and their names. */
-function columns() {
-  const list = outcomesColumns(),
-    left = list.mark - MARK_R,
-    right = Math.max(...outcomesParts({}).map(([, reach]) => reach)) - left,
-    bracket = right + NAME_GAP + TICK,
-    note = bracket + NAME_GAP,
-    from = note + measure(notPassName()) + 14,
-    trunk = from + 46,
-    marks = trunk + 64,
-    things = marks + 24 + NAME_GAP;
-  return {
-    names: list.names - left,
-    quals: list.quals - left,
-    right,
-    bracket,
-    note,
-    from,
-    trunk,
-    marks,
-    things,
-  };
+/* The outcomes' row: one column a mark and its name wide, every column the widest's, so the marks stand at one pitch
+ * and the bracket beneath block and unknown spans their two columns. */
+function rowColumns() {
+  const wide =
+    MARK_R * 2 + NAME_GAP + Math.max(...outcomeNames().map((v) => measure(v, LABEL)));
+  return { wide, step: wide + COLUMN_GAP, marks: [0, 1, 2].map((i) => MARK_R + i * (wide + COLUMN_GAP)) };
 }
-/* The parts as they arrive, each with how far right it reaches from the group's left edge. */
-function parts(c) {
-  const col = columns();
-  return [
-    [c.nonPassFirst, col.right],
-    [c.notPass, col.from - 14],
-    ...[c.happened, c.why, c.evidence, c.nextSafe, c.person].map((at, i) => [
-      at - LEAD,
-      col.things + measure(thingNames()[i]),
-    ]),
-  ];
+/* The five things' column: their marks at one x, their names after the widest mark. */
+function thingColumns() {
+  const names = thingNames(),
+    reach = MARK_R * 2 + NAME_GAP + Math.max(...names.map((v) => measure(v, LABEL)));
+  return { left: 960 - reach / 2, names: 960 - reach / 2 + MARK_R * 2 + NAME_GAP };
 }
 
 /* The five marks: what happened an event, a point on a short line of time; why a step stopped a question raised, its
@@ -105,49 +75,44 @@ function thingMark(i, x, y, alpha) {
 
 export function nonPassStage(s, t, c, g) {
   if (g <= 0) return;
-  const x = 960 - buildingReach(t, parts(c)) / 2,
-    col = columns(),
+  const row = rowColumns(),
+    x = 960 - (row.wide * 3 + COLUMN_GAP * 2) / 2,
     em = labelSize(LABEL),
     names = outcomeNames(),
-    quals = outcomeQuals(),
     things = thingNames(),
     ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person],
     other = g * named(t, c.notPass),
     aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
-  nameText(L("按 ETHOS 的设计", "By ETHOS's design"), x, ROWS[0], { align: "left", alpha: g });
-  KINDS.forEach((kind, i) => {
-    const y = ROWS[i + 1],
-      alpha = g * (i ? 1 : aside);
-    verdictMark(kind, x + MARK_R, y, MARK_R, { alpha });
-    termRow(t, [names[i]], [-Infinity], quals[i], [-Infinity], x + col.names, y - em / 2, {
-      alpha,
-      qualLeft: x + col.quals,
-    });
+  nameText(L("按 ETHOS 的设计", "By ETHOS's design"), 960, LABEL_Y, {
+    align: "center",
+    size: NOTE,
+    color: P.muted,
+    alpha: g,
   });
-  // Block and unknown bracketed as one, and the name of what they are.
-  const bx = x + col.bracket;
+  KINDS.forEach((kind, i) => {
+    const mx = x + row.marks[i],
+      alpha = g * (i ? 1 : aside);
+    verdictMark(kind, mx, OUT_Y, MARK_R, { alpha });
+    nameText(names[i], mx + MARK_R + NAME_GAP, OUT_Y, { align: "left", alpha });
+  });
+  // Block and unknown bracketed under as one, and the name of what they are.
+  const bx0 = x + row.marks[1] - MARK_R,
+    bx1 = x + row.marks[2] + MARK_R;
   stroke(
     () => {
-      ctx.moveTo(bx - TICK, ROWS[2] - OVER);
-      ctx.lineTo(bx, ROWS[2] - OVER);
-      ctx.lineTo(bx, ROWS[3] + OVER);
-      ctx.lineTo(bx - TICK, ROWS[3] + OVER);
+      ctx.moveTo(bx0, BRACKET_Y - TICK);
+      ctx.lineTo(bx0, BRACKET_Y);
+      ctx.lineTo(bx1, BRACKET_Y);
+      ctx.lineTo(bx1, BRACKET_Y - TICK);
     },
     { color: P.ink, alpha: other, width: 2.5 },
   );
-  nameText(notPassName(), x + col.note, MID, { align: "left", alpha: other });
+  nameText(notPassName(), 960, NAME_Y, { align: "center", alpha: other });
+  const col = thingColumns();
   things.forEach((name, i) => {
     const on = g * named(t, ats[i]);
-    link(x + col.from, MID, x + col.marks - 34, THING_ROWS[i], {
-      route: "hvh",
-      mid: x + col.trunk,
-      alpha: on,
-      draw: { t, at: ats[i] + 0.05 },
-      flow: flowClock(t, i / 5),
-      flowEvery: FLOW_EVERY,
-    });
-    thingMark(i, x + col.marks, THING_ROWS[i], on);
-    nameText(name, x + col.things, THING_ROWS[i], {
+    thingMark(i, col.left + MARK_R, THING_TOP + i * THING_PITCH, on);
+    nameText(name, col.names, THING_TOP + i * THING_PITCH, {
       align: "left",
       alpha: g * listIn(t, ats, i),
       set: "05.6:things",

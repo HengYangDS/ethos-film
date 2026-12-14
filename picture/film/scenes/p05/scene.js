@@ -12,7 +12,6 @@ import { cue, cueFrom } from "../../timing/cues.js";
 import { inkBox } from "../../framing/standing.js";
 import { L } from "../../timeline.js";
 import { stageIn, stageOut, standStages } from "../../timing/stages.js";
-import { glideShare } from "../../timing/pauses.js";
 import { boundaryStage } from "./boundary.js";
 import { nonPassStage } from "./non-pass.js";
 import { apartStage } from "./planes.js";
@@ -120,8 +119,8 @@ scenes["05"] = function (s, t) {
   // left); in both editions the boundary, whose rule-two heading and verified planes stand left (its mass stood up to
   // 150 px left in Chinese and 120 px in English on 14 December), 40 and 35 px right. The separate planes
   // keep the planes taken apart and the boundary the verified planes' marks, so each glides to its place across its
-  // cut. The Chinese refusal stands at its place until the distinctions that matter are named, whose words bring the
-  // weight left (88 px), and then glides 38 px right, where its box reaches 50 px only once that weight has come.
+  // cut. The refusal stands on the content centre through its stage: its bracket and name stand under the five and
+  // centred, so there is nothing left for it to glide into place.
   const headed = () => [inkBox(() => ruleTwoHeading(c.edgeFirst, c, 1))];
   const stage = (draw, from, to, o = {}) => ({
     at: from && c[from],
@@ -145,9 +144,7 @@ scenes["05"] = function (s, t) {
     boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(40, 35) }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
     nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
-    refused: stage(refusedStage, "first5", null, {
-      dx: (t) => L(38, 0) * glideShare(t, c.matter + 0.05, 38),
-    }),
+    refused: stage(refusedStage, "first5", null),
   });
   // The opening sentence's scenario is made up: its chip stands while the sentence is taken apart and while it stands
   // beside the planes as the "done" that names what was verified.
