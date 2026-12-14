@@ -62,7 +62,7 @@ The comparison refuses a checkout that is not a clean clone of the tag built in 
 
 ## Layout
 
-[The film's sources and its engine](docs/architecture/sources-and-engine.md) shows where each part of the repository stands and which tool reads it.
+See [The film's sources and its engine](docs/architecture/sources-and-engine.md) for where each part of the repository stands and which tool reads it.
 
 ## License
 

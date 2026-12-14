@@ -68,7 +68,9 @@ Each decision below was taken by the film's maintainer on 14 December 2026, with
    declares, and its home `architecture`, where ETHOS keeps most of its own explanation pages; the
    home follows ETHOS's tree, not a rule, until ETHOS decides the table.
 3. **The README's table moves word for word, and the README routes.** The page would otherwise
-   restate the README's six rows. The README keeps its heading "Layout" with one sentence that
+   restate the README's six rows. Its table then adds three rows for what the moved table never
+   reached: `docs/` itself, `.ethos/` and the license files, as the review of 14 December asked;
+   the six moved rows stay the README's at `159b1b8` cell for cell. The README keeps its heading "Layout" with one sentence that
    routes to the page, so a link to `README.md#layout` still lands on the route; no tracked file of
    the film links to that heading (`git grep` at `159b1b8`). The contributing guide does not
    change: it holds no table of the layout, and the page links to its sections instead of
@@ -91,7 +93,7 @@ Each decision below was taken by the film's maintainer on 14 December 2026, with
    the comparison, which a root changes in nothing; and a capability of its own, for one
    requirement. The trade-off: the Purpose of `film-publication` names licenses and release assets,
    not documentation; it stays, since the root documents the published sources it names and no
-   delta carries a Purpose. The requirement's text is 343 characters. It states the film's own
+   delta carries a Purpose. The requirement's text is 350 characters. It states the film's own
    obligation and leaves the front matter and the rest of what its gates check to ETHOS.
 7. **Where a later page would join.** Built: none of these.
    - `guides/`: the README's "Rebuilding a release", the candidate of decision 2, whose move would
@@ -126,6 +128,26 @@ pins.
 | ETHOS reads `.ethos/`, `system/gates.toml`, the check policies and the CI declaration                      | `.ethos/profile.toml`, `[proof] gate_registry`; `.config/checks/ci-projection/policy.toml`                                     |
 | Mise, npm and uv read their own files, npm's configuration through Mise's environment                      | `.config/mise/config.toml`, `[env]`; `pyproject.toml`, `[tool.uv]`                                                             |
 | The modules reach the engine only through the bundle                                                       | `.gitattributes`, the comment on `picture/film.js`                                                                             |
+
+## The review of 14 December 2026
+
+A reader that had not seen the Change read it at `426e6be` and answered `merge after the three
+material fixes`; no finding was blocking. Each is answered here or in the page:
+
+| Finding                                                                                                                                                      | Answer                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The requirement said "keep its documentation under one root, `docs/`", which the tree does not meet while `README.md` and `CONTRIBUTING.md` stay at the root | The requirement now reads "The repository's documentation root SHALL be `docs/`", and the rest of it keeps the page, the role home and the README's route; 350 characters                               |
+| "The film's sources and its engine shows…" disagreed in number in the README's route                                                                         | The route is the reader's sentence, "See [The film's sources and its engine](…) for where each part of the repository stands and which tool reads it."                                                  |
+| The page's opening and its last bullet gave two facts a second source in the README and the contributing guide                                               | The opening is the route to the engine's pin and to the contributing guide; the last bullet states that the engine reaches the modules only through the bundle and names the guide as that rule's owner |
+| "the engine release that the README's Rebuilding the films names": that section names the pin files, not a release                                           | The page now says "the release `pyproject.toml` pins, as [Rebuilding the films](…) states"                                                                                                              |
+| Scenario 1 listed ETHOS's seven role-home names, a second copy of `[documents] role_homes`                                                                   | The requirement and the scenario cite the paradigm's `[documents] role_homes`; no name is copied                                                                                                        |
+| The table left out `docs/` itself, `.ethos/`, `LICENSE`, `LICENSES/` and `NOTICE`                                                                            | Decision 3 adds their three rows                                                                                                                                                                        |
+
+The reader's own checks stand as evidence of the head it read: OpenSpec 2.4.0 valid under `--strict`,
+Prettier clean, list spacing clean, every touched file under 500 nonblank lines, the six moved rows
+byte-identical to the README's at `159b1b8`, and each tool-reading claim true against the film at
+`159b1b8` and filmkit `v0.46.0`. It did not rerun task 3.1's gates, and it read the root rule as
+resting on the relay, as the proposal states.
 
 ## Risks / Trade-offs
 

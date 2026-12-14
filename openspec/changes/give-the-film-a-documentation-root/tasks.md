@@ -28,5 +28,5 @@ ticket, is the lane's and no task here. No task changes a file under `picture/`,
       to 2.1: `ethos prove --execute --gate <id> --json` for `docs-registry`, `markdown-links`,
       `markdown-lint` and `prose`. Done when each passes and the docs registry reads one page and
       reports no gap.
-- [ ] 3.2 Have the whole Change reviewed once by a reader that has not seen it, and answer each
+- [x] 3.2 Have the whole Change reviewed once by a reader that has not seen it, and answer each
       finding in the page or the design. Done when the design records the review's verdict.
