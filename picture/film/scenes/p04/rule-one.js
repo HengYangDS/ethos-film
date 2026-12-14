@@ -96,23 +96,31 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
 
 /* 04.4 The model: concepts and structure. The one of the right size stands with the statement; one too big, with
  * concepts no one needs, joins at its right, and one too small, which drops the meaning on the way, at its left. The
- * three stand at one pitch. The first stands MODEL_LEAD px left of its last place from its first word, and the second
- * joins it there, so no shown name moves as the pair forms (EN-R19-03): centred alone, the first glided 227 px left on
- * the second's words and back on the third's. From that seat the first alone stands at most 40 px left of the centre
- * under the rule's heading, and the pair at most 40 px right of it. The three spread to their places as the third
- * joins: standing in those places from the first word, the pair would stand 106 px right of the centre in English and
- * 176 px in Chinese for about 3 s. The point that runs along the first model's structure runs the way the spread
- * carries it, so it gives its pace up to the spread's and is never seen faster than a glide (605 px/s in Chinese, 556
- * in English). Each model's name centres on it from its first word, its qualifier under it, and the names of the row
- * hang from one line under its tallest model, the grid. */
+ * three stand at one pitch. The first stands MODEL_LEAD px left of the centre, less MODEL_SEAT, from its first word,
+ * and the second joins it there, so no shown name moves as the pair forms (EN-R19-03): centred alone, the first glided
+ * 227 px left on the second's words and back on the third's. The seat and the row's end are set by the picture's weight
+ * (MODEL_SEAT, MODEL_END). The three spread to their places as the third joins: standing in those places from the first
+ * word, the pair would stand 106 px right of the centre in English and 176 px in Chinese for about 3 s. The point that
+ * runs along the first model's structure runs the way the spread carries it, so it gives its pace up to the spread's
+ * and is never seen faster than a glide (605 px/s in Chinese, 556 in English, over the spread of 196 px). Each model's
+ * name centres on it from its first word, its qualifier under it, and the names of the row hang from one line under its
+ * tallest model, the grid. */
 const MODEL_PITCH = 450,
-  MODEL_LEAD = 196;
+  MODEL_LEAD = 196,
+  // How far right of its lead the first model stands alone, and where the three end from the centre: the grid too big
+  // outweighs the model too small, so the three end 50 and 60 px left of the centre (their mass stood 104 to 128 px
+  // right in Chinese and 135 to 166 px in English with the first on the centre, 14 December 2026), and the first alone
+  // stands 8 and 20 px right of its lead (its mass stood up to 95 and 98 px left); the spread shortens to 138 and 116
+  // px.
+  MODEL_SEAT = L(8, 20),
+  MODEL_END = L(-50, -60);
 export function modelStage(s, t, c, g) {
-  const s3 = glideShare(t, c.small + 0.05, MODEL_LEAD, 0.6),
+  const way = MODEL_LEAD - MODEL_SEAT + MODEL_END,
+    s3 = glideShare(t, c.small + 0.05, way, 0.6),
     Y = 620,
     under = rowNameTop([Y + 48, Y + 75, Y + 20]),
-    first = 960 - MODEL_LEAD * (1 - s3),
-    xs = [960 - MODEL_PITCH, first, first + MODEL_PITCH],
+    first = 960 + MODEL_END - way * (1 - s3),
+    xs = [960 + MODEL_END - MODEL_PITCH, first, first + MODEL_PITCH],
     bigAt = c.big + 0.25,
     row = { alpha: g, align: "center" };
   const enough = g * named(t, c.enough);
@@ -122,7 +130,7 @@ export function modelStage(s, t, c, g) {
     Y,
     enough,
     ramp(t, c.structure, 0.4),
-    glideYield(t, c.small + 0.05, MODEL_LEAD, 0.6),
+    glideYield(t, c.small + 0.05, way, 0.6),
   );
   termRow(
     t,

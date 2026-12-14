@@ -14,7 +14,7 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { glideShare, glideYield } from "../../timing/pauses.js";
+import { glideShare, glideTime, glideYield } from "../../timing/pauses.js";
 import { STAGE_CUT, stageIn, stageOut, standStages } from "../../timing/stages.js";
 import { CLAIM_DATUM, CLAIM_H, claimPanel, claimWidth } from "../claim.js";
 import { scenes } from "../registry.js";
@@ -308,6 +308,13 @@ const PART_NOTE = 220;
  * the two have parted far enough to hold a name and a two-line note with about 12 px to spare on either side (the
  * mouth is 117 px tall there and widens to the right), centred on the mouth's middle line. */
 const MOUTH = [120, 1];
+/* Where the passages' names stand beyond the passages' ends, from the mark's origin: right of the upper passage's end
+ * and over the origin's names in the opening. */
+const OPENING = [265, 118];
+/* How far the close stands left once the origin's note has come. With the mark on the axis its box stood 69 px right
+ * in English and 77 px in Chinese with all its names; 72 px left, its weight stood 107 to 110 px left while the mark
+ * waits for the passages' names. 50 px keeps both within the reviewers' lines (picture gate, 14 December 2026). */
+const CLOSE_ASIDE = -50;
 
 /* 09.4. The whole mark draws on as the ETHOS mark is named beneath it: its boundary first, in the second level of
  * ink, as the mark's outline. Then each part on its words, its name and what it stands for, each beside its part and
@@ -409,22 +416,25 @@ function close(s, t, a) {
         2 +
       labelSize(LABEL),
     under = Y + point + 4 * NAME_GAP + labelSize(LABEL),
-    // English authors the origin's note as its lines: on one line it would pass the note's width, and wrapped by
-    // measure its first line would end on "before". The Chinese note wraps after 改动 into two lines of seven, so it
-    // keeps inside the ring, about 200 px from the point to the ring's inner edge at the note's rows.
+    // The origin's note stands on the narration's words in full, the English as the two lines granted with the
+    // picture-names sheet and the Chinese on one line, about 350 px either way: more than the bowl holds beside the
+    // point (about 230 px to the ring's inner edge). So the origin's names stand in the mark's mouth, from where the
+    // passages have parted far enough to hold a name and its note, out through the opening, where the frame is open,
+    // centred on the mouth's middle line through the point; the passages' names stand over them, beyond the passages'
+    // ends in the opening.
     originSaid = L("问题在变成改动之前先划清边界", [
       "a question bounded",
       "before it becomes a change",
     ]),
-    originWidth = L(180, 380);
+    originWidth = 380;
   pair(
     L("一个起点", "One origin"),
     originAt,
     originSaid,
     beforeAt,
-    X - point - NAME_GAP,
+    X + MOUTH[0],
     centred(originSaid, originWidth),
-    "right",
+    "left",
     originWidth,
   );
   // English shows what the passages stand for as its clause begins, so the passages' names stand whole within a
@@ -437,8 +447,8 @@ function close(s, t, a) {
     twoAt,
     passagesSaid,
     whereAt - (en ? 0.45 : 0),
-    X + MOUTH[0],
-    centred(passagesSaid, PART_NOTE),
+    X + OPENING[0],
+    centred(passagesSaid, PART_NOTE) - OPENING[1],
     "left",
     PART_NOTE,
   );
@@ -472,15 +482,19 @@ function close(s, t, a) {
 scenes["09"] = function (s, t) {
   // The judgement takes the picture on the question: it is put over the sentence and its attestations from the start of
   // its clause, and on its words 是否可信 / "can be trusted" the attestations give way and the sentence rises with it.
-  const [judgeAt, markAt] = cues(s, [
+  const [judgeAt, markAt, beforeAt] = cues(s, [
     ["是否可信", "can be trusted"],
     ["ETHOS 的标志", "The ETHOS mark"],
+    ["先划清边界", "bounded before it becomes a change"],
   ]);
   const a1 = stageOut(t, judgeAt),
     a2 = stageIn(t, judgeAt) * stageOut(t, markAt);
   // The opening sentence's scenario is illustrative; the mark is ETHOS's own.
   illustrative(a1 + a2);
-  // Each stage stands on the frame's centre (timing/stages.js); the judgement keeps the sentence across its cut.
+  // Each stage stands on the frame's centre (timing/stages.js); the judgement keeps the sentence across its cut. The
+  // close's names stand in and beyond the mark's opening, at its right, so the mark steps left as the origin's note,
+  // the first that reaches past the opening, comes, setting off on its words, and the close stands on the frame's
+  // centre with its names.
   standStages(s, t, {
     bound: { until: judgeAt, draw: (t, a) => bound(s, t, a) },
     judged: {
@@ -489,6 +503,13 @@ scenes["09"] = function (s, t) {
       draw: (t, a) => judged(s, t, a, judgeAt + STAGE_CUT),
       keeps: "bound",
     },
-    close: { at: markAt, draw: (t, a) => close(s, t, a) },
+    close: {
+      at: markAt,
+      draw: (t, a) => close(s, t, a),
+      dx: [
+        [null, 0],
+        [beforeAt + glideTime(CLOSE_ASIDE) + 0.1, CLOSE_ASIDE],
+      ],
+    },
   });
 };

@@ -140,9 +140,12 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
   });
 }
 
-/* The English claims lean a little left (their mass stood 143 px left of x 960) and stand 35 px right as a whole, within
- * the 30 to 40 px that cleared them on the picture gate's mass samples of 13 December 2026. */
-const ASIDE = { claims: L(0, 35) };
+/* The claims lean a little left (the English mass stood 143 px left of x 960 on the picture gate's mass samples of 13
+ * December 2026, the Chinese up to 207 px on 14 December, while the index's first station stands named at the left)
+ * and stand 35 px right as a whole. The summaries, whose request
+ * and its names stand at the rail's left under the docked index's first station, lean left by up to 136 px (Chinese)
+ * and 148 px (English) and stand 50 and 60 px right, as far as their box allows (14 December). */
+const ASIDE = { claims: 35, summaries: L(50, 60) };
 
 scenes["02"] = function (s, t) {
   const c = {};
@@ -298,7 +301,7 @@ scenes["02"] = function (s, t) {
   standStages(s, t, {
     person: stage(stagePerson, "pCut", "rCut"),
     rail: stage(stageRail, "rCut", "sCut"),
-    summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail" }),
+    summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail", dx: ASIDE.summaries }),
     wrongGoal: stage(stageWrongGoal, "gCut", "second"),
     claims: stage(stageClaims, "eCut", "tCut", { dx: ASIDE.claims }),
     tests: stage(stageTests, "tCut", "third"),

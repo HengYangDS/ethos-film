@@ -152,9 +152,12 @@ export function modelRevision(s, t, a) {
     formingAt = 960 - Math.max(GW, CELL0 + nameWidth(RECORD) / 2) / 2,
     seat = grownAt + Math.max(-SEAT, Math.min(SEAT, (formingAt - grownAt) / 2)),
     // Each step left by the film's structural glide over its own way, setting off 0.65 s before the words of the part
-    // it makes room for, so it has gone most of its way when that part's name appears.
+    // it makes room for, so it has gone most of its way when that part's name appears. The English Change stands
+    // 24 px further right, which would lengthen the first step by 12 px; there the stage stands 12 px right of centred
+    // from the Change on, so the names make no longer a glide than they did with the Change at 734 px.
+    shift = L(0, 12),
     steps = [
-      [changeAt - 0.65, seat - at(right2)],
+      [changeAt - 0.65, seat - at(right2) - shift],
       [checksAt - 0.65, at(right2) - at(right3)],
     ],
     GX = steps.reduce((x, [from, way]) => x - way * glideShare(t, from, way, 0.8), seat);
@@ -350,12 +353,20 @@ export function meanwhile(s, t, a) {
     END1 = 1260,
     END2 = 1420,
     OUT = 20,
-    first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, 420)),
+    // The waiting lane's name stands on one line over its track, from the track's start to short of the model's
+    // frame (1070): the English, "Changes that depend on that idea", needs 439 px and breaks at no place the wrapping
+    // rule accepts.
+    DEPEND_W = 460,
+    first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, DEPEND_W)),
     right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)),
+    // The English waiting lane alone, its model and gate at its right, leans right (its mass stood 101 to 124 px right
+    // of x 960 on 14 December 2026), so it stands LEAN px left of centred and glides that much less as the other lane
+    // comes.
+    LEAN = L(0, 48),
     S = mix(
-      960 - (520 + first) / 2,
+      960 - (520 + first) / 2 - LEAN,
       960 - (520 + right) / 2,
-      glideShare(t, otherAt + 0.05, (right - first) / 2, 0.7),
+      glideShare(t, otherAt + 0.05, (right - first) / 2 - LEAN, 0.7),
     ),
     d = a * named(t, dependAt),
     o = a * named(t, otherAt);
@@ -377,7 +388,7 @@ export function meanwhile(s, t, a) {
   nameText(DEPEND, 600, Y1 - 40, {
     align: "left",
     valign: "bottom",
-    width: 420,
+    width: DEPEND_W,
     alpha: d,
   });
   nameText(WAIT, END1 + OUT, Y1, {
@@ -406,11 +417,12 @@ export function meanwhile(s, t, a) {
  * the authority's link, and the realignment under the person and the seal that make it. */
 export function goalKept(s, t, a) {
   if (a <= 0) return;
-  const [goalAt, keptAt, notAt, alignAt, quietAt] = cues(s, [
+  const [goalAt, keptAt, notAt, alignAt, explicitAt, quietAt] = cues(s, [
     ["不能多出重复记录", "no duplicate records"],
     ["这个目标", "The goal"],
     ["一个字也没有放宽", "not relaxed in the slightest"],
     ["经授权重新对齐意图", "authorized intent alignment"],
+    ["明确地改", "explicit decision"],
     ["悄悄放宽", "silently loosened"],
   ]);
   const LY = 380,
@@ -422,6 +434,9 @@ export function goalKept(s, t, a) {
     PX = 1322,
     PY = 624,
     al = a * named(t, alignAt),
+    // The realignment is made explicitly: its seal is set and drawn up to the lock on the words that say so, so the
+    // picture changes inside the sentence that names both ways a goal could move.
+    ex = a * named(t, explicitAt),
     q = a * named(t, quietAt),
     sink = glideShare(t, quietAt + 0.05, 60, 1.0),
     flow = flowClock(t);
@@ -442,8 +457,8 @@ export function goalKept(s, t, a) {
   });
   // The only way the goal changes: an explicit, authorized realignment, from the authority's seal up to the lock.
   person(PX, PY, { size: 1.2, alpha: al });
-  seal(LOCK, 620, 22, { alpha: al, color: P.ink });
-  link(LOCK, 594, LOCK, LY + 22, { alpha: al, draw: { t, at: alignAt + 0.05 }, flow });
+  seal(LOCK, 620, 22, { alpha: ex, color: P.ink });
+  link(LOCK, 594, LOCK, LY + 22, { alpha: ex, draw: { t, at: explicitAt + 0.05 }, flow });
   nameText(
     L("经授权重新对齐意图", "Authorized intent alignment"),
     (PX - 28 + LOCK + 22) / 2,

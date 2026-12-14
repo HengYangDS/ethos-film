@@ -68,11 +68,11 @@ export function agents(points, { alpha = 1, size = 1, color = P.ink } = {}) {
   );
 }
 
-/* Several relations drawn as one mark: their orthogonal routes one stroke and their quiet end points one stroke of
- * small discs, so links that leave one source together are named once rather than waiting as members. Each route is
- * [x1, y1, x2, y2, kind, mid] as `link` takes them; `flow`, a flow's clock (flowClock), runs a flow along each, the
- * routes' flows setting off in turn. With `draw` ({t, at}) the routes draw on together from `at` at the film's tip
- * pace by the longest route's length (drawnShare), so no tip races. */
+/* Several relations drawn as one mark: their orthogonal routes one stroke, so links that leave one source together are
+ * named once rather than waiting as members, and their quiet end points small discs, each drawn where its route lands.
+ * Each route is [x1, y1, x2, y2, kind, mid] as `link` takes them; `flow`, a flow's clock (flowClock), runs a flow along
+ * each, the routes' flows setting off in turn. With `draw` ({t, at}) the routes draw on together from `at` at the
+ * film's tip pace by the longest route's length (drawnShare), so no tip races. */
 export function linkSet(
   routes,
   { alpha = 1, upto = 1, draw = null, color = P.line, width = 2, flow = null, end = true } = {},
@@ -115,18 +115,21 @@ export function linkSet(
       ),
     { color, alpha, width },
   );
-  // The end points land as the routes arrive: they grow to their size and ink over the last tenth of the drawing.
+  // The end points land as the routes arrive: they grow to their size and ink over the last tenth of the drawing, each
+  // a mark of its own, as each grows at its own route's end (one stroke through all of them would be one mark as wide
+  // as the set, seen to appear at once where the last tenth passes within a frame).
   const ends = end ? ease((upto - 0.9) / 0.1) : 0;
   if (ends > 0.07)
-    stroke(
-      () =>
-        paths.forEach((points) => {
-          const [x, y] = points.at(-1);
+    paths.forEach((points) => {
+      const [x, y] = points.at(-1);
+      stroke(
+        () => {
           ctx.moveTo(x + 2.25 * ends, y);
           ctx.arc(x, y, 2.25 * ends, 0, Math.PI * 2);
-        }),
-      { color, alpha: alpha * ends, width: 4.5 * ends },
-    );
+        },
+        { color, alpha: alpha * ends, width: 4.5 * ends },
+      );
+    });
   if (flow !== null)
     paths.forEach((points, k) =>
       flowAlong(points, flow + (k / paths.length) * FLOW_EVERY, width + 2, { upto, color, alpha }),

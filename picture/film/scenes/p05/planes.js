@@ -99,22 +99,30 @@ const CJK = /[\u4e00-\u9fff]/u;
 const latinDrop = (name, neighbour) =>
   CJK.test(neighbour) && !CJK.test(name) ? 0.1 * labelSize(LABEL) : 0;
 /* Where the claim stands: the Agent lower left of its panel while it is the whole picture, side by side at the top once
- * its first plane arrives. The Agent travels furthest, (560 - 260) / 2 px across and 386 px up, but a point of the
- * report outruns it where it rounds the bend of its link while the link's upward run shrinks away: timed by the
- * Agent's way alone, such a point reaches 464 px/s at the phases of the flow's clock that put one there. So the rise
- * is timed by a way a tenth longer, and no point is seen faster than 423 px/s at any phase; `given` is the voice time
- * a flow on the claim gives up to the rise (glideYield). */
-const CLAIM_RISE = 1.1 * Math.hypot(150, 386);
+ * its first plane arrives. The Agent stands CLAIM_GAP px from the panel, near enough that the panel, its words and the
+ * rule's name under it do not weigh the picture to the right (with 560 px their mass stood 141 to 159 px right of x 960
+ * in Chinese and 121 to 138 px in English, 14 December 2026). The Agent travels furthest, (CLAIM_GAP - 260) / 2 px
+ * across and 386 px up, but a point of the report outruns it where it rounds the bend of its link while the link's
+ * upward run shrinks away: timed by the Agent's way alone, such a point reached 464 px/s at the phases of the flow's
+ * clock that put one there with the Agent 560 px away. So the rise is timed by a way a tenth longer, and no point was
+ * then seen faster than 423 px/s at any phase; `given` is the voice time a flow on the claim gives up to the rise
+ * (glideYield). */
+const CLAIM_GAP = 320,
+  // The panel's height while the claim is the whole picture: high enough over the Agent that the claim fills the
+  // frame's height as a block (the engine's off_balance: a thought's picture under 864 px wide and 389 px tall fills
+  // too little; with the panel at 420 px the claim stood 789 by 299 px).
+  CLAIM_TOP = 320,
+  CLAIM_RISE = 1.1 * Math.hypot((CLAIM_GAP - 260) / 2, 386);
 function claimAt(t, c) {
   const w = claimWidth(),
     rise = glideShare(t, c.local + 0.05, CLAIM_RISE, 0.7),
-    gap = mix(560, 260, rise),
+    gap = mix(CLAIM_GAP, 260, rise),
     ax = 960 - (w + gap) / 2;
   return {
     ax,
     ay: mix(600, 214, rise),
     px: ax + gap + w / 2,
-    py: mix(420, 214, rise),
+    py: mix(CLAIM_TOP, 214, rise),
     rise,
     given: glideYield(t, c.local + 0.05, CLAIM_RISE, 0.7),
   };

@@ -102,6 +102,21 @@ pace_limit = 450
 [picture.spacing]
 row = 1.5
 
+# Two English names written in full and broken at their phrases against the wrapping rule's shares, as the
+# picture-names sheet's rows split them (build/evidence/next-edition/2026-12-01-names-cut-for-captions/
+# sheet-as-put-to-the-owner.zh.md), granted with the sheet by the owner's answer of 1 December 2026 (answer.md in the
+# same folder: 「1 四组都写全」). The sheet granted two more, English 02.5 and 08.3, which the picture sets on lines
+# the rule accepts, so they are not declared.
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["Someone may find it", "and use it"]
+reason = "07.2's name for the one who picks the script up, written in full: its second part comes in on its own words, as the sheet's row (group three, English 07.2) puts it, since shown at once with the first it would stand about 1.6 s ahead of them, past the 1.5 s the sync check allows; its second line spans 47.5 % of the first, under the rule's 60 %; the owner granted this break with the sheet on 1 December 2026."
+
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["a question bounded", "before it becomes a change"]
+reason = "09.4's note under the origin, the narration's own words written back in full: one line does not fit the origin's room, and the sheet's row (group two, English 09.4) breaks it after \"bounded\", the only two-line break that keeps the clause \"before it becomes a change\" whole; its first line spans 72 % of the second, under the rule's 80 %; the owner granted this break with the sheet on 1 December 2026."
+
 # Each Chinese font is a subset of the whole font of Noto Sans CJK SC 2.004 in its weight, at the
 # release tag, which `filmkit supply` places by its address, size and SHA-256 and from which
 # `filmkit subset` cuts the subset to the characters the film draws.

@@ -305,8 +305,9 @@ export function makings(s, t, a) {
       },
     );
   });
-  // Kept just in case: refused where the makings stood.
-  rejectedName(L("以防万一", "Just in case"), 700, AY, {
+  // Kept just in case: refused where the makings stood. The English refusal, the wider, stands 60 px nearer the owners,
+  // so the finished picture's box stays within the reviewers' 50 px with the example stepped left.
+  rejectedName(L("以防万一", "Just in case"), L(700, 760), AY, {
     alpha: a * named(t, caseAt),
     mark: ramp(t, caseAt + 0.3, 0.4),
   });

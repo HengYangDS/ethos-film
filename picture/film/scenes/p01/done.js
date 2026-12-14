@@ -82,13 +82,13 @@ function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
 }
 
 /* Two stages lean to one side while they wait for their last part, and stand aside toward the centre for that time, as
- * a waiting stage does in ddwg-film (scenes/f07/six.js): the claim and its first questions, whose mass stood 101 to
- * 127 px left of x 960 until the last question came, stand ASIDE.claim px right and glide back on its words; the two
- * lines, whose mass stood 102 to 111 px right once the second was drawn, glide ASIDE.lines px left as it draws. A shift
- * of 25 to 40 px cleared each in both editions on the picture gate's mass samples of 13 December 2026; the questions
- * spread by their whole widths since 14 December, and the Chinese claim's mass then stood 115 px left with the claim
- * 32 px aside and its box 13 px right of x 960, so it stands 60 px aside (preview of 14 December). Held for the whole
- * stage,
+ * a waiting stage does in ddwg-film (scenes/f07/six.js): the claim and its first questions, whose mass stood 101 to 127
+ * px left of x 960 until the last question came, stand ASIDE.claim px right and glide back on its words; the two lines,
+ * whose mass stood 102 to 111 px right once the second was drawn, glide ASIDE.lines px left as it draws, in Chinese as
+ * its name is said, once the first line's name has risen into place, so that rise stays its own length. A shift of 25
+ * to 40 px cleared each in both editions on the picture gate's mass samples of 13 December 2026; the questions spread
+ * by their whole widths since 14 December, and the Chinese claim's mass then stood 115 px left with the claim 32 px
+ * aside and its box 13 px right of x 960, so it stands 60 px aside (preview of 14 December). Held for the whole stage,
  * it took the finished claim's box and the first line's past the reviewers' 50 px, so each stands aside only while its
  * mass leans. */
 const ASIDE = { claim: 60, lines: 32 };
@@ -129,12 +129,13 @@ scenes["01"] = function (s, t) {
     ["会话结束了", "session ends"],
     ["换一个接着做", "another picks up"],
   ]);
-  const [writing, easier, flatAt, rely, hard] = cues(s, [
+  const [writing, easier, flatAt, rely, hard, relied] = cues(s, [
     ["写代码", "Writing code"],
     ["越来越容易", "keeps getting easier"],
     ["判断代码是否可信", "Knowing whether"],
     ["代码是否可信", "whether the code can be relied on"],
     ["难的是", "does not"],
+    ["是否可信", "whether the code can be relied on"],
   ]);
   const [heard, people, two, trust, again, luck, cant, cantName, many] = cues(s, [
     ["这样一句话", "a sentence like that"],
@@ -477,7 +478,7 @@ scenes["01"] = function (s, t) {
     ctx.restore();
   };
   if (stageC > 0)
-    shifted(-ASIDE.lines * glideShare(t, L(hard, flatAt) + 0.05, ASIDE.lines), 0, () =>
+    shifted(-ASIDE.lines * glideShare(t, L(relied, flatAt) + 0.05, ASIDE.lines), 0, () =>
       drawC(t, stageC),
     );
   // 5-6. The sentence returns at the top and reaches a listener, who has two ways to answer it: take it on trust, a

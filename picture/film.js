@@ -1755,10 +1755,11 @@ var stageIn = (t, word) => {
   return t < word + STAGE_CUT ? 0 : 1;
 };
 var LEAD = 1.6;
+var SETTLED = 0.2;
 function standStages(s, t, stages) {
   const alphaOf = (v, t2) => v.alpha?.(t2) ?? (v.at == null ? 1 : stageIn(t2, v.at)) * (v.until == null ? 1 : stageOut(t2, v.until));
   const lead = (at, way) => {
-    const need = at - glideTime(way) - 0.05;
+    const need = at - glideTime(way) - SETTLED;
     let start = need;
     for (const w of s.words) {
       if (w.start > need) break;
@@ -1782,6 +1783,12 @@ function standStages(s, t, stages) {
   };
   const acrossOf = (key, t2) => {
     const dx = stages[key].dx;
+    if (Array.isArray(dx))
+      return dx.reduce((x, [at, px], i) => {
+        if (i === 0) return px;
+        const way = px - dx[i - 1][1];
+        return x + way * glideShare(t2, lead(at, Math.abs(way)), way);
+      }, 0);
     return typeof dx === "function" ? dx(t2) : dx ?? 0;
   };
   for (const [key, v] of Object.entries(stages)) {
@@ -1945,12 +1952,13 @@ scenes["01"] = function(s, t) {
     ["会话结束了", "session ends"],
     ["换一个接着做", "another picks up"]
   ]);
-  const [writing, easier, flatAt, rely, hard] = cues(s, [
+  const [writing, easier, flatAt, rely, hard, relied] = cues(s, [
     ["写代码", "Writing code"],
     ["越来越容易", "keeps getting easier"],
     ["判断代码是否可信", "Knowing whether"],
     ["代码是否可信", "whether the code can be relied on"],
-    ["难的是", "does not"]
+    ["难的是", "does not"],
+    ["是否可信", "whether the code can be relied on"]
   ]);
   const [heard, people, two, trust, again, luck, cant, cantName, many] = cues(s, [
     ["这样一句话", "a sentence like that"],
@@ -2167,7 +2175,7 @@ scenes["01"] = function(s, t) {
   };
   if (stageC > 0)
     shifted(
-      -ASIDE.lines * glideShare(t, L(hard, flatAt) + 0.05, ASIDE.lines),
+      -ASIDE.lines * glideShare(t, L(relied, flatAt) + 0.05, ASIDE.lines),
       0,
       () => drawC(t, stageC)
     );
@@ -3317,7 +3325,7 @@ function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs,
     alpha: named(t, headAt) * kicker
   });
 }
-var ASIDE2 = { claims: L(0, 35) };
+var ASIDE2 = { claims: 35, summaries: L(50, 60) };
 scenes["02"] = function(s, t) {
   const c = {};
   const take = (pairs) => cues(s, Object.values(pairs)).forEach((v, i) => c[Object.keys(pairs)[i]] = v);
@@ -3451,7 +3459,7 @@ scenes["02"] = function(s, t) {
   standStages(s, t, {
     person: stage(stagePerson, "pCut", "rCut"),
     rail: stage(stageRail, "rCut", "sCut"),
-    summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail" }),
+    summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail", dx: ASIDE2.summaries }),
     wrongGoal: stage(stageWrongGoal, "gCut", "second"),
     claims: stage(stageClaims, "eCut", "tCut", { dx: ASIDE2.claims }),
     tests: stage(stageTests, "tCut", "third"),
@@ -4283,14 +4291,16 @@ function linkSet(routes, { alpha = 1, upto = 1, draw = null, color = P.line, wid
   );
   const ends = end ? ease((upto - 0.9) / 0.1) : 0;
   if (ends > 0.07)
-    stroke(
-      () => paths.forEach((points) => {
-        const [x, y] = points.at(-1);
-        ctx.moveTo(x + 2.25 * ends, y);
-        ctx.arc(x, y, 2.25 * ends, 0, Math.PI * 2);
-      }),
-      { color, alpha: alpha * ends, width: 4.5 * ends }
-    );
+    paths.forEach((points) => {
+      const [x, y] = points.at(-1);
+      stroke(
+        () => {
+          ctx.moveTo(x + 2.25 * ends, y);
+          ctx.arc(x, y, 2.25 * ends, 0, Math.PI * 2);
+        },
+        { color, alpha: alpha * ends, width: 4.5 * ends }
+      );
+    });
   if (flow !== null)
     paths.forEach(
       (points, k) => flowAlong(points, flow + k / paths.length * FLOW_EVERY, width + 2, { upto, color, alpha })
@@ -4658,8 +4668,10 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
 }
 var MODEL_PITCH = 450;
 var MODEL_LEAD = 196;
+var MODEL_SEAT = L(8, 20);
+var MODEL_END = L(-50, -60);
 function modelStage(s, t, c, g) {
-  const s3 = glideShare(t, c.small + 0.05, MODEL_LEAD, 0.6), Y3 = 620, under = rowNameTop([Y3 + 48, Y3 + 75, Y3 + 20]), first = 960 - MODEL_LEAD * (1 - s3), xs = [960 - MODEL_PITCH, first, first + MODEL_PITCH], bigAt = c.big + 0.25, row = { alpha: g, align: "center" };
+  const way = MODEL_LEAD - MODEL_SEAT + MODEL_END, s3 = glideShare(t, c.small + 0.05, way, 0.6), Y3 = 620, under = rowNameTop([Y3 + 48, Y3 + 75, Y3 + 20]), first = 960 + MODEL_END - way * (1 - s3), xs = [960 + MODEL_END - MODEL_PITCH, first, first + MODEL_PITCH], bigAt = c.big + 0.25, row = { alpha: g, align: "center" };
   const enough = g * named(t, c.enough);
   enoughModel(
     t,
@@ -4667,7 +4679,7 @@ function modelStage(s, t, c, g) {
     Y3,
     enough,
     ramp(t, c.structure, 0.4),
-    glideYield(t, c.small + 0.05, MODEL_LEAD, 0.6)
+    glideYield(t, c.small + 0.05, way, 0.6)
   );
   termRow(
     t,
@@ -5120,9 +5132,9 @@ scenes["04"] = function(s, t) {
   if (t > c.first5b && t < c.first6 + STAGE_CUT) examplesHeading(t, c, 1);
   standStages(s, t, {
     contract: stage(contractStage, null, "first1b"),
-    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, 0) }),
-    request: stage(requestStage, "first2", "first3", { keeps: "example" }),
-    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 0) }),
+    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, -40) }),
+    request: stage(requestStage, "first2", "first3", { keeps: "example", dx: L(0, -40) }),
+    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 15) }),
     delete: stage(deleteStage, "follow", "first3c"),
     replace: stage(replaceStage, "first3c", "first4"),
     model: stage(modelStage, "first4", "first4b", { held: headed }),
@@ -5191,14 +5203,16 @@ function claimRow(t, ax, ay, px, py, { alpha = 1, flow = null, nameTop = ay + 22
 }
 var CJK = /[\u4e00-\u9fff]/u;
 var latinDrop = (name, neighbour) => CJK.test(neighbour) && !CJK.test(name) ? 0.1 * labelSize(LABEL) : 0;
-var CLAIM_RISE = 1.1 * Math.hypot(150, 386);
+var CLAIM_GAP = 320;
+var CLAIM_TOP = 320;
+var CLAIM_RISE = 1.1 * Math.hypot((CLAIM_GAP - 260) / 2, 386);
 function claimAt(t, c) {
-  const w = claimWidth(), rise = glideShare(t, c.local + 0.05, CLAIM_RISE, 0.7), gap = mix(560, 260, rise), ax = 960 - (w + gap) / 2;
+  const w = claimWidth(), rise = glideShare(t, c.local + 0.05, CLAIM_RISE, 0.7), gap = mix(CLAIM_GAP, 260, rise), ax = 960 - (w + gap) / 2;
   return {
     ax,
     ay: mix(600, 214, rise),
     px: ax + gap + w / 2,
-    py: mix(420, 214, rise),
+    py: mix(CLAIM_TOP, 214, rise),
     rise,
     given: glideYield(t, c.local + 0.05, CLAIM_RISE, 0.7)
   };
@@ -5827,7 +5841,7 @@ scenes["05"] = function(s, t) {
       dx: L(12, 0),
       keeps: "separate"
     }),
-    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified" }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(40, 35) }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
     nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
     refused: stage(refusedStage, "first5", null, {
@@ -6744,7 +6758,7 @@ function makings(s, t, a) {
       }
     );
   });
-  rejectedName(L("以防万一", "Just in case"), 700, AY, {
+  rejectedName(L("以防万一", "Just in case"), L(700, 760), AY, {
     alpha: a * named(t, caseAt),
     mark: ramp(t, caseAt + 0.3, 0.4)
   });
@@ -7211,7 +7225,8 @@ function burden(s, t, a) {
   ctx.restore();
 }
 scenes["07"] = function(s, t) {
-  const [ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
+  const [retireAt, ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
+    ["撤除", "are retired"],
     ["这个脚本如果留着", "If the script stays"],
     ["这就是第四条准则", "That is rule four"],
     ["ETHOS 判断", "ETHOS judges"],
@@ -7224,7 +7239,12 @@ scenes["07"] = function(s, t) {
   illustrative(a1 + a2 + c2);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t2, a) => draw(s, t2, a), ...o });
   standStages(s, t, {
-    makings: stage(makings, null, ghostAt),
+    makings: stage(makings, null, ghostAt, {
+      dx: [
+        [null, 0],
+        [retireAt + 0.45, L(-55, -40)]
+      ]
+    }),
     ghost: stage(ghost, ghostAt, ruleAt),
     ruleFour: stage(ruleFour, ruleAt, ownAt, { dx: L(28, 0) }),
     ownRepository: stage(ownRepository, ownAt, replAt),
@@ -8131,8 +8151,8 @@ function modelRevision(s, t, a) {
     DOC_X + DOC2[0] / 2,
     DOC_X + nameWidth(CHANGE) / 2,
     DOC_X + nameWidth(REVISES) / 2
-  ), right3 = Math.max(right2, CHK + 46 + nameWidth(DEP, 280), CHK + nameWidth(COMPILE) / 2), at = (right) => 960 - (left + right) / 2, grownAt = at(right1), formingAt = 960 - Math.max(GW, CELL0 + nameWidth(RECORD) / 2) / 2, seat = grownAt + Math.max(-SEAT, Math.min(SEAT, (formingAt - grownAt) / 2)), steps = [
-    [changeAt - 0.65, seat - at(right2)],
+  ), right3 = Math.max(right2, CHK + 46 + nameWidth(DEP, 280), CHK + nameWidth(COMPILE) / 2), at = (right) => 960 - (left + right) / 2, grownAt = at(right1), formingAt = 960 - Math.max(GW, CELL0 + nameWidth(RECORD) / 2) / 2, seat = grownAt + Math.max(-SEAT, Math.min(SEAT, (formingAt - grownAt) / 2)), shift = L(0, 12), steps = [
+    [changeAt - 0.65, seat - at(right2) - shift],
     [checksAt - 0.65, at(right2) - at(right3)]
   ], GX2 = steps.reduce((x, [from, way]) => x - way * glideShare(t, from, way, 0.8), seat);
   ctx.save();
@@ -8256,10 +8276,10 @@ function meanwhile(s, t, a) {
     ["和它无关的工作", "work unrelated to it"],
     ["照常进行", "goes on as usual"]
   ]);
-  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"), WAIT = L("先停下", "Wait"), OTHER = L("和它无关的工作", "Unrelated work"), ON = L("照常进行", "Goes on as usual"), Y1 = 520, Y22 = 670, GATE = 1200, END1 = 1260, END2 = 1420, OUT = 20, first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, 420)), right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)), S = mix(
-    960 - (520 + first) / 2,
+  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"), WAIT = L("先停下", "Wait"), OTHER = L("和它无关的工作", "Unrelated work"), ON = L("照常进行", "Goes on as usual"), Y1 = 520, Y22 = 670, GATE = 1200, END1 = 1260, END2 = 1420, OUT = 20, DEPEND_W = 460, first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, DEPEND_W)), right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)), LEAN = L(0, 48), S = mix(
+    960 - (520 + first) / 2 - LEAN,
     960 - (520 + right) / 2,
-    glideShare(t, otherAt + 0.05, (right - first) / 2, 0.7)
+    glideShare(t, otherAt + 0.05, (right - first) / 2 - LEAN, 0.7)
   ), d = a * named(t, dependAt), o = a * named(t, otherAt);
   ctx.save();
   ctx.translate(S, 0);
@@ -8277,7 +8297,7 @@ function meanwhile(s, t, a) {
   nameText(DEPEND, 600, Y1 - 40, {
     align: "left",
     valign: "bottom",
-    width: 420,
+    width: DEPEND_W,
     alpha: d
   });
   nameText(WAIT, END1 + OUT, Y1, {
@@ -8298,14 +8318,15 @@ function meanwhile(s, t, a) {
 }
 function goalKept(s, t, a) {
   if (a <= 0) return;
-  const [goalAt, keptAt, notAt, alignAt, quietAt] = cues(s, [
+  const [goalAt, keptAt, notAt, alignAt, explicitAt, quietAt] = cues(s, [
     ["不能多出重复记录", "no duplicate records"],
     ["这个目标", "The goal"],
     ["一个字也没有放宽", "not relaxed in the slightest"],
     ["经授权重新对齐意图", "authorized intent alignment"],
+    ["明确地改", "explicit decision"],
     ["悄悄放宽", "silently loosened"]
   ]);
-  const LY = 380, x0 = 560, x1 = 1372, LOCK = x1 + 20, AXIS = (x0 + LOCK + 17) / 2, PX2 = 1322, PY = 624, al = a * named(t, alignAt), q = a * named(t, quietAt), sink = glideShare(t, quietAt + 0.05, 60, 1), flow = flowClock(t);
+  const LY = 380, x0 = 560, x1 = 1372, LOCK = x1 + 20, AXIS = (x0 + LOCK + 17) / 2, PX2 = 1322, PY = 624, al = a * named(t, alignAt), ex = a * named(t, explicitAt), q = a * named(t, quietAt), sink = glideShare(t, quietAt + 0.05, 60, 1), flow = flowClock(t);
   line(x0, LY, x1, LY, { color: P.ink, alpha: a, width: 5 });
   lock(LOCK, LY, { alpha: a, color: P.ink });
   nameText(L("不能多出重复记录", "No duplicate records"), AXIS, LY - NAME_GAP, {
@@ -8321,8 +8342,8 @@ function goalKept(s, t, a) {
     alpha: a * named(t, notAt)
   });
   person(PX2, PY, { size: 1.2, alpha: al });
-  seal(LOCK, 620, 22, { alpha: al, color: P.ink });
-  link(LOCK, 594, LOCK, LY + 22, { alpha: al, draw: { t, at: alignAt + 0.05 }, flow });
+  seal(LOCK, 620, 22, { alpha: ex, color: P.ink });
+  link(LOCK, 594, LOCK, LY + 22, { alpha: ex, draw: { t, at: explicitAt + 0.05 }, flow });
   nameText(
     L("经授权重新对齐意图", "Authorized intent alignment"),
     (PX2 - 28 + LOCK + 22) / 2,
@@ -8359,7 +8380,13 @@ scenes["08"] = function(s, t) {
     ["依赖这个概念的改动", "changes that depend on that idea"],
     ["不能多出重复记录", "The goal"]
   ]);
-  const [doneAt] = cues(s, [["做到什么样才算完", "what counts as done"]]), [ASIDE4, STEP3] = L([0, 0], [20, 84]);
+  const [doneAt, periodAt, alignAt, vendorAt, quietAt] = cues(s, [
+    ["做到什么样才算完", "what counts as done"],
+    ["版本上线以后", "over a set period"],
+    ["经授权重新对齐意图", "authorized intent alignment"],
+    ["厂商会多次更正", "the vendor can correct"],
+    ["悄悄放宽", "silently loosened"]
+  ]), [ASIDE4, STEP3] = L([0, 0], [20, 84]);
   illustrative(1);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t2, a) => draw(s, t2, a), ...o });
   standStages(s, t, {
@@ -8370,15 +8397,41 @@ scenes["08"] = function(s, t) {
     }),
     release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
     droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release", dx: L(-40, 0) }),
-    liveUse: stage(liveUse, liveAt, hereAt, { keeps: "droppedPush" }),
+    liveUse: stage(liveUse, liveAt, hereAt, {
+      keeps: "droppedPush",
+      dx: L(0, [
+        [null, 0],
+        [periodAt, -45]
+      ])
+    }),
     overview: stage(overview, hereAt, daysAt, { keeps: "liveUse" }),
     corrections: stage(corrections, daysAt, peopleAt),
-    judgement: stage(judgement, peopleAt, failAt),
-    faultApart: stage(faultApart, failAt, recordAt, { dx: L(-35, 0) }),
+    judgement: stage(judgement, peopleAt, failAt, {
+      dx: L(
+        [
+          [null, 40],
+          [vendorAt + glideTime(25), 15]
+        ],
+        0
+      )
+    }),
+    faultApart: stage(faultApart, failAt, recordAt, { dx: L(-45, 0) }),
     modelRevision: stage(modelRevision, recordAt, noneAt),
     noWayAround: stage(noWayAround, noneAt, meanAt),
-    meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, -22) }),
-    goalKept: stage(goalKept, goalAt, null)
+    meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, 18) }),
+    goalKept: stage(goalKept, goalAt, null, {
+      dx: L(
+        [
+          [null, 0],
+          [alignAt, -60]
+        ],
+        [
+          [null, 6],
+          [alignAt, -45],
+          [quietAt, -20]
+        ]
+      )
+    })
   });
 };
 
@@ -8554,6 +8607,8 @@ function judged(s, t, a, cutAt2) {
 var MARK = [960, 470, 900];
 var PART_NOTE = 220;
 var MOUTH = [120, 1];
+var OPENING3 = [265, 118];
+var CLOSE_ASIDE = -50;
 function close(s, t, a) {
   if (a <= 0) return;
   const [cutAt2, markAt, originAt, beforeAt, twoAt, whereAt, boundaryAt, scopeAt, pointAt, boundAt] = cues(s, [
@@ -8612,15 +8667,15 @@ function close(s, t, a) {
   const centred = (said, width) => Y3 + MOUTH[1] - (labelSize(LABEL) + 8 + labelSize(NOTE) * (1 + LEADING * (wrapName(said, width, NOTE).length - 1))) / 2 + labelSize(LABEL), under = Y3 + point + 4 * NAME_GAP + labelSize(LABEL), originSaid = L("问题在变成改动之前先划清边界", [
     "a question bounded",
     "before it becomes a change"
-  ]), originWidth = L(180, 380);
+  ]), originWidth = 380;
   pair(
     L("一个起点", "One origin"),
     originAt,
     originSaid,
     beforeAt,
-    X - point - NAME_GAP,
+    X + MOUTH[0],
     centred(originSaid, originWidth),
-    "right",
+    "left",
     originWidth
   );
   const passagesName = L("两条路径", "Two passages"), passagesSaid = L("只在决定行动的地方分开", "only where they decide action");
@@ -8629,8 +8684,8 @@ function close(s, t, a) {
     twoAt,
     passagesSaid,
     whereAt - (en ? 0.45 : 0),
-    X + MOUTH[0],
-    centred(passagesSaid, PART_NOTE),
+    X + OPENING3[0],
+    centred(passagesSaid, PART_NOTE) - OPENING3[1],
     "left",
     PART_NOTE
   );
@@ -8656,9 +8711,10 @@ function close(s, t, a) {
   );
 }
 scenes["09"] = function(s, t) {
-  const [judgeAt, markAt] = cues(s, [
+  const [judgeAt, markAt, beforeAt] = cues(s, [
     ["是否可信", "can be trusted"],
-    ["ETHOS 的标志", "The ETHOS mark"]
+    ["ETHOS 的标志", "The ETHOS mark"],
+    ["先划清边界", "bounded before it becomes a change"]
   ]);
   const a1 = stageOut(t, judgeAt), a2 = stageIn(t, judgeAt) * stageOut(t, markAt);
   illustrative(a1 + a2);
@@ -8670,7 +8726,14 @@ scenes["09"] = function(s, t) {
       draw: (t2, a) => judged(s, t2, a, judgeAt + STAGE_CUT),
       keeps: "bound"
     },
-    close: { at: markAt, draw: (t2, a) => close(s, t2, a) }
+    close: {
+      at: markAt,
+      draw: (t2, a) => close(s, t2, a),
+      dx: [
+        [null, 0],
+        [beforeAt + glideTime(CLOSE_ASIDE) + 0.1, CLOSE_ASIDE]
+      ]
+    }
   });
 };
 

@@ -172,7 +172,8 @@ function burden(s, t, a) {
 }
 
 scenes["07"] = function (s, t) {
-  const [ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
+  const [retireAt, ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
+    ["撤除", "are retired"],
     ["这个脚本如果留着", "If the script stays"],
     ["这就是第四条准则", "That is rule four"],
     ["ETHOS 判断", "ETHOS judges"],
@@ -184,7 +185,10 @@ scenes["07"] = function (s, t) {
   // One stage per idea, each cut in on its first words: the example's two (07.1, 07.2), the rule (07.3), its three
   // consequences (07.4) and the burden of mechanisms kept (07.5). Each stands on the frame's centre (timing/stages.js).
   // The Chinese rule leans a little left (its mass stood 100 px left of x 960) and stands 28 px right as a whole, within
-  // the 15 to 40 px that cleared it on the picture gate's mass samples of 13 December 2026.
+  // the 15 to 40 px that cleared it on the picture gate's mass samples of 13 December 2026. Once the makings are
+  // retired the owners carry the picture's weight at its right (its mass stood 127 to 138 px right in Chinese and 119
+  // to 126 px in English on 14 December), so the example steps 55 and 40 px left as they step back, settled when they
+  // have.
   const a1 = stageOut(t, ghostAt),
     a2 = stageIn(t, ghostAt) * stageOut(t, ruleAt),
     c2 = stageIn(t, replAt) * stageOut(t, changeAt);
@@ -193,7 +197,12 @@ scenes["07"] = function (s, t) {
   illustrative(a1 + a2 + c2);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t, a) => draw(s, t, a), ...o });
   standStages(s, t, {
-    makings: stage(makings, null, ghostAt),
+    makings: stage(makings, null, ghostAt, {
+      dx: [
+        [null, 0],
+        [retireAt + 0.45, L(-55, -40)],
+      ],
+    }),
     ghost: stage(ghost, ghostAt, ruleAt),
     ruleFour: stage(ruleFour, ruleAt, ownAt, { dx: L(28, 0) }),
     ownRepository: stage(ownRepository, ownAt, replAt),

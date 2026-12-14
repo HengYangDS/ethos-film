@@ -117,7 +117,8 @@ scenes["05"] = function (s, t) {
   // 137 px left; the separate planes stand 48 px right and what was verified 12 px right, where its box reaches 46 px;
   // the planes' names, which step 58 px left on their own as what was verified comes, then travel under 100 px in all
   // across that cut, as zh-R21-01 asks, where at 55 px they travelled 105) and the results other than pass (104 px
-  // left). The separate planes
+  // left); in both editions the boundary, whose rule-two heading and verified planes stand left (its mass stood up to
+  // 150 px left in Chinese and 120 px in English on 14 December), 40 and 35 px right. The separate planes
   // keep the planes taken apart and the boundary the verified planes' marks, so each glides to its place across its
   // cut. The Chinese refusal stands at its place until the distinctions that matter are named, whose words bring the
   // weight left (88 px), and then glides 38 px right, where its box reaches 50 px only once that weight has come.
@@ -141,7 +142,7 @@ scenes["05"] = function (s, t) {
       dx: L(12, 0),
       keeps: "separate",
     }),
-    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified" }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(40, 35) }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
     nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
     refused: stage(refusedStage, "first5", null, {

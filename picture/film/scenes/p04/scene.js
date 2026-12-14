@@ -129,10 +129,11 @@ scenes["04"] = function (s, t) {
   // mark of its own: its heading arrives over 04.4's picture, and the examples cut in on the words that name the first
   // of them. Rule one's heading stands over 04.4-04.6 and 04.5's under it over the readers and the examples; each stage
   // under them stands on the frame's centre while they stay in their places (timing/stages.js). The request keeps the
-  // example's marks and the readers the Change's across their cuts. Four stages that lean a little to one side stand that far toward the centre as a whole,
-  // within the shifts that cleared them on the picture gate's mass samples of 13 December 2026: the Chinese example and
-  // handoff, whose mass stood 94 px right and 105 px left of x 960, and the English constraints and compilation, 95 and
-  // 97 px left.
+  // example's marks and the readers the Change's across their cuts. Stages that lean a little to one side stand that
+  // far toward the centre as a whole, within the shifts that cleared them on the picture gate's mass samples: the
+  // Chinese example and handoff, whose mass stood 94 px right and 105 px left of x 960, and the English constraints and
+  // compilation, 95 and 97 px left (13 December 2026); the English example and request, up to 119 and 99 px right, and
+  // handoff, 93 px left (14 December).
   const rule = stageIn(t, c.first4),
     headed = () => [inkBox(() => ruleOneHeading(s.end, c, 1))],
     examined = () => [...headed(), inkBox(() => examplesHeading(c.first6, c, 1))];
@@ -146,9 +147,9 @@ scenes["04"] = function (s, t) {
   if (t > c.first5b && t < c.first6 + STAGE_CUT) examplesHeading(t, c, 1);
   standStages(s, t, {
     contract: stage(contractStage, null, "first1b"),
-    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, 0) }),
-    request: stage(requestStage, "first2", "first3", { keeps: "example" }),
-    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 0) }),
+    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, -40) }),
+    request: stage(requestStage, "first2", "first3", { keeps: "example", dx: L(0, -40) }),
+    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 15) }),
     delete: stage(deleteStage, "follow", "first3c"),
     replace: stage(replaceStage, "first3c", "first4"),
     model: stage(modelStage, "first4", "first4b", { held: headed }),
