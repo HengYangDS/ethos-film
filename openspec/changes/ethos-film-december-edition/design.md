@@ -3,14 +3,13 @@
 See [proposal.md](proposal.md). Edition 2.0.1 stays as released; its Changes' designs still describe
 the film's argument, chapters, narrator identity and visual system, which this edition keeps. This
 document records the decisions the December edition needs, each with what it rests on. The owner's
-words are cited by their item in the maintainer's record of the owner's words, and the sheets by the
-files that hold their bytes. The maintainer drafted these decisions on 29 November 2026, under the
-owner's standing delegation (D-28) where no item of his decides them.
+words are cited by their item in the maintainer's record of them, and the sheets by the files that
+hold their bytes. The maintainer drafted these decisions on 29 November 2026, under the owner's
+standing delegation (D-28) where no item of his decides them.
 
-Read on 29 November 2026: the film at `65a7519` (dev = main), filmkit at `v0.37.0` (`c3209cc`),
-ETHOS's latest tag `v0.2.0-beta.12` (commit `cdb51d469930a57771d9729713b7ec979938ce50`). Paths
-below are the film's, except those under `src/`, `docs/` and `examples/`, which are filmkit's at
-`v0.37.0`.
+Read on 29 November 2026: the film at `65a7519` (dev = main), filmkit at `v0.37.0` (`c3209cc`) and
+ETHOS's tag `v0.2.0-beta.12` (`cdb51d469930a57771d9729713b7ec979938ce50`); paths below are the
+film's, except those under `src/`, `docs/` and `examples/`, which are filmkit's at `v0.37.0`.
 
 ## Goals / Non-Goals
 
@@ -365,27 +364,33 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
 10. **Every review note is repaired.** Rests on: C-14 (the owner wants no blemish, every fault
     repaired in full); C-5 (a fault of the source is repaired at the source first, and the film
     follows); the review records of release 2.0.1, which hold zh-R21-01 to zh-R21-03 and EN-R21-01
-    to EN-R21-06, and the notes round 20 left for this edition (zh-R20-01 and EN-R20-03, names that
-    travel under speech); D-2, under which the reviewers' listening lists of round 21 bring no
-    change. Chosen: a note is fixed in the edition, at its cause; a note whose cause is the source's
-    goes to the source's owner first, and the edition follows the fixed source. The rule holds for
-    round 21's notes, through task 8.4, and for each later round's, through task 9.3. zh-R21-02 is
-    answered by filmkit 0.37.0 (words after an inserted pause move with their voice); EN-R21-02's
-    fast caption cues are re-split at a phrase boundary or, where no such split brings a cue inside
-    the rate, taken again more calmly, with no rate exception (task 7.3); and EN-R21-01, on the
-    English 08.1's clarity, falls with decision 6, which judges no single thought. The December
-    edition's English narration on 0.40.0 has five fast cues of its own, under the same rule: the
-    cue in 08.8 splits at a phrase boundary into two cues inside the rate, none of the other four
-    (03.7, 04.2, 04.3 and 09.3) has such a split, and 0.40.0's `filmkit narrate` judges no caption
-    rate, so their calmer takes wait on the release task 2.8 pins. A phrase boundary here is a break
-    between two clauses or between two of a clause's parts, its subject, its verb with the words the
-    verb requires, or an adjunct, and never between a word and a phrase it requires: "correct a
-    value | more than once" breaks before an adjunct, while "connecting a system | to it" and
-    "depending | on any one vendor" part a verb from its complement. The engine's English grammar,
-    which places the language's own lines, reads this break before an adjunct as inside a phrase;
-    authored lines are held to the caption rules alone, which accept it. The seven notes the 2.0.1
-    Change declared (its design decision 13) are that edition's history. Applies to: tasks 2.8, 7.3,
-    8.4, 9.3.
+    to EN-R21-06, the first of each carrying round 20's zh-R20-01 and EN-R20-03 (names that travel
+    under speech); D-2, under which the reviewers' listening lists of round 21 bring no change.
+    Chosen: a note is fixed in the edition, at its cause; a note whose cause is the source's goes to
+    the source's owner first, and the edition follows the fixed source. The rule holds for round
+    21's notes, through task 8.4, and for each later round's, through task 9.3. The repairs:
+    zh-R21-01 and EN-R21-03, each stage seated once from its cut by `picture/film/framing/standing.js`,
+    a move made only in a thought pause and under 96 px, so no shown name travels 100 px or more under
+    speech outside the places this decision names: 57 Chinese and 62 English glides of 100 px or
+    more under speech in round 2's bundle, the base's counts, none added, none longer, four back to
+    their base length and six shorter; the largest are the places this decision names (02.2's person
+    805 px, 02's index about 424 px each way, 06.1's pipeline name 456 Chinese and 524 English,
+    English 04.3's names 433), the rest the stages' own glides between centred states; zh-R21-02, filmkit 0.37.0 (words after an
+    inserted pause move with their voice); zh-R21-03 and EN-R21-05 ask for none, and the flows keep
+    their eased rest at each thought's end, their clocks yielding to the glide that carries them;
+    EN-R21-01, decision 6, which judges no single thought; EN-R21-02, task 7.3; EN-R21-04, 02's index
+    of the problem's three parts returning to full ink on 02.6's first words; EN-R21-06, 02.3's chain
+    keeping its names until "summary". EN-R21-02's fast caption cues are re-split at a phrase boundary
+    or, where no such split brings a cue inside the rate, taken again more calmly, with no rate
+    exception; the English narration on 0.40.0 had five fast cues of its own under the same rule: the
+    cue in 08.8 splits into two cues inside the rate, and 03.7, 04.2, 04.3 and 09.3 wait on calmer
+    takes from the release task 2.8 pins. A phrase boundary is a break between two clauses or between
+    a clause's parts (its subject, its verb with the words the verb requires, an adjunct), never
+    between a word and a phrase it requires: "correct a value | more than once" breaks before an
+    adjunct; "connecting a system | to it" parts a verb from its complement. The engine's English
+    grammar reads a break before an adjunct as inside a phrase; authored lines are held to the caption
+    rules alone, which accept it. The seven notes the 2.0.1 Change declared (its decision 13) are its
+    history. Applies to: tasks 2.8, 7.3, 8.4, 9.3.
 11. **The release record names every film, and a release page carries the record and the current
     edition's two 1080p captioned films.** Rests on: the owner's rule of 16 November 2026 for both
     forges (each page carries the release's record; the current edition's page also each edition's
@@ -480,15 +485,13 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
   a wording only on the owner's word for the exact text.
 - [The runtime estimates rest on first trial takes] → the assembly derives the runtime, and only the
   engine writes it, from the built film; the synopses and player summaries name no figure (D-89).
-- [The owner's answers (rejected pattern 4, both narrations) arrive late] →
-  each is asked as soon as its input stands; the first render waits only on the narrations and on
-  task 6.6, which enters the answered runtime wording, since a later edit of the declaration renders
-  both pictures of each edition again.
+- [The owner's answers (rejected pattern 4, both narrations) arrive late] → each is asked as soon
+  as its input stands; the first render waits only on the narrations and on task 6.6, which enters
+  the answered runtime; a later edit of the declaration renders both pictures of each edition again.
 - [About 150 cue or label changes of D-9's sheet, and those of D-17's, follow the new words, and the
   balance and detail audits may refuse stages that 2.0.1 passed] → the cues are checked on
   timelines derived from the scripts before narration; the audits run before any render.
-- [0.37.1 or a later release asks more of a film] → tasks 2.1 and 2.6 read each release's notes
-  into decision 2 before any edit it asks.
+- [A later release asks more] → tasks 2.1 and 2.6 read its notes into decision 2 before any edit.
 - [A release that a task waits on (decision 3) comes late] → the tasks that do not wait on it go on,
   and the edition's render waits for it.
 - [A thought that task 7.3 takes again more calmly has no take whose caption cues read inside the
@@ -496,11 +499,8 @@ below are the film's, except those under `src/`, `docs/` and `examples/`, which 
   exception, so that thought's wording goes to the owner as one sheet with a recommendation; the
   English sound gate waits on that one answer, and every task that does not wait on the English
   sound gate goes on.
-- [filmkit moves to Python 3.14 while this lane is open: its Change follows ETHOS 0.2.0-beta.13,
-  planned for 5 December 2026 (C-13), after 0.43.0, which task 2.10 pins and which runs on Python
-  3.12, as the film does] → the film's 3.14 timing goes to the owner with filmkit's 3.14 result
-  before 6 December 2026; the film's supply moves to Python 3.14 in a Change of its own, not in this
-  lane. It came so: `dev`'s Change `python-314` moved the film on 9 December 2026 (task 2.11).
+- [filmkit moves to Python 3.14 while this lane is open (C-13)] → the film's supply moves in a
+  Change of its own, not in this lane; so it came: `dev`'s `python-314` on 9 December 2026 (task 2.11).
 - [ETHOS's page publishing, its R-12, comes after ETHOS 0.2.0 and not before 2 January 2027 (G-1's
   record)] → the kit's release-asset upload publishes 2.1.0's pages, decision 3's one declared
   exception, owned by filmkit's maintainer and removed when R-12 is released.

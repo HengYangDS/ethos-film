@@ -477,7 +477,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       with only the wrapping exceptions he grants declared. His answer (1 December 2026): all 30
       written in full as the sheet's rows give them, and its four exceptions granted (design decision
       9); the words are drawn with task 8.1's recomposition.
-- [ ] 8.4 Repair each note of design decision 10 at its cause on the new picture and sound; a note
+- [x] 8.4 Repair each note of design decision 10 at its cause on the new picture and sound; a note
       whose cause is the source's goes to the source's owner first (C-5). Done when design decision
       10 names each note's repair, or the source fault it was sent as; round 22's reviewers, whom
       the prompt asks to verify each repair on the packaged films, judge them in task 9.3.
