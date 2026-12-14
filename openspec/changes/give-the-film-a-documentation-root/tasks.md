@@ -24,7 +24,7 @@ ticket, is the lane's and no task here. No task changes a file under `picture/`,
 
 ## 3. Acceptance
 
-- [ ] 3.1 Run ETHOS's four documentation gates, each alone, on the lane's head that holds tasks 1.1
+- [x] 3.1 Run ETHOS's four documentation gates, each alone, on the lane's head that holds tasks 1.1
       to 2.1: `ethos prove --execute --gate <id> --json` for `docs-registry`, `markdown-links`,
       `markdown-lint` and `prose`. Done when each passes and the docs registry reads one page and
       reports no gap.
