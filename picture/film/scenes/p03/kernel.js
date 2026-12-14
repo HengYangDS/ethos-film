@@ -49,10 +49,12 @@ import {
  * By fixed rules it compiles a plan; at the moment it writes, the write passes a gate that checks again; and what it
  * observed, decided and did becomes a new attestation, which returns to the inputs.
  *
- * Layout. The diagram stands at its finished place from the cut and never moves (zh-R16-08): the path runs over all of
- * it, from above the inputs' names to the end of the loop that returns the new attestation, so every state of the
- * diagram, the path and the kernel alone, the inputs joining, and the record and its loop, spans that extent and stands
- * centred on the frame. The diagram hangs under the path far enough that the record's first line stands more than a gap
+ * Layout. The path and the picture's centring follow what stands from moment to moment, so every state of the build
+ * keeps the ink it holds on the frame's centre (D-187): at the cut the kernel alone carries the path over its own
+ * width, the inputs' names reaching in extend it left, and the plan, the gate and the record extend it right, each
+ * just after the word that brings it. A path drawn over a half that holds nothing yet stands the mass of the frame
+ * 300 px left of its centre; the finished extent alone is where every state used to stand (zh-R16-08).
+ * The diagram hangs under the path far enough that the record's first line stands more than a gap
  * clear of the path that runs over it. The inputs' names end on one edge, the English intent's qualifier under its
  * term. The names under the kernel, the plan, the gate and the new attestation hang from one baseline, one gap under
  * the tallest of them, the kernel; the gate is named by the moment it stands for, 写入 / "The moment it writes", and
@@ -103,10 +105,19 @@ export function stageKernel(t, a, c) {
     loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24),
     left = KERNEL.IX - 34 - NAME_GAP - inputsWide,
     right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2),
-    // The path spans the finished diagram, its end point's outer edge on the diagram's right edge.
-    pathFrom = left,
-    pathTo = right - 7,
-    dx = centring(left, right);
+    // The extent the picture holds now: the kernel's own width at the cut, the inputs' names' left edge once they
+    // reach in, then each mark's outer edge just after the word that brings it.
+    pathFrom = glideSteps(t, KERNEL.KX - KR, [[c.in1 - 0.1, left]]),
+    pathTo = glideSteps(
+      t,
+      KERNEL.KX + KR,
+      [
+        [c.rules - 0.1, KERNEL.PX + 35],
+        [c.writeAt - 0.1, KERNEL.GX + 50],
+        [c.rec1 - 0.1, right - 7],
+      ],
+    ),
+    dx = centring(pathFrom, pathTo + 7);
   const IX = KERNEL.IX + dx,
     KX = KERNEL.KX + dx,
     PX = KERNEL.PX + dx,
@@ -115,8 +126,9 @@ export function stageKernel(t, a, c) {
     RX = loopX + dx,
     NX = IX - 34 - NAME_GAP,
     namesTop = rowNameTop([KY + KR, KY + 45, KY + 50, KY + 34]);
-  // The path that 03.2 drew, over the whole diagram, and the kernel under it from the cut; its clause names it soon
-  // after. The kernel beats while it is said to take its inputs, and again while it compiles its plan.
+  // The path that 03.2 drew, drawing on over the diagram as the diagram builds, and the kernel under it from the
+  // cut; its clause names it soon after. The kernel beats while it is said to take its inputs, and again while it
+  // compiles its plan.
   line(pathFrom + dx, PY, pathTo + dx, PY, { color: P.ink, alpha: a, width: 3 });
   dot(pathTo + dx, PY, 7, { color: P.ink, alpha: a });
   kernelIcon(KX, KY, KR, {
@@ -282,15 +294,18 @@ const FACT_TICKS = 13,
 export function stageLifetimes(t, a, c) {
   if (a <= 0) return;
   const ys = [440, 590, 740],
-    X0 = 290,
-    X1 = 1630,
-    M0 = 960,
+    // The lines run a little left of the first term, a lead-in before the rows begin, and the terms and the heading
+    // stand where the ink they carry sits near the frame's centre (D-187).
+    L0 = 290,
+    X0 = 420,
+    X1 = 1690,
+    M0 = 1030,
     starts = [c.intent, c.facts, c.planRow];
   // The rows' time lines, one ink stroke from the cut, named by the heading over them.
   stroke(
     () =>
       ys.forEach((y) => {
-        ctx.moveTo(X0, y);
+        ctx.moveTo(L0, y);
         ctx.lineTo(X1, y);
       }),
     { color: P.ink, alpha: a * 0.7, width: 2.5 },
@@ -322,7 +337,7 @@ export function stageLifetimes(t, a, c) {
   ys.forEach((y, i) =>
     flowAlong(
       [
-        [X0 + 20, y],
+        [L0 + 20, y],
         [X1 - 20, y],
       ],
       flowClock(t, i * 0.33),
@@ -335,7 +350,7 @@ export function stageLifetimes(t, a, c) {
   folderIcon(M0 - 4, ys[0] - 44, 56, 44, { alpha: a * ramp(t, c.intent - 0.15, 0.4) });
   line(M0 + 52, ys[0], X1, ys[0], { color: P.ink, alpha: kept, width: 6 });
   papers(
-    [1160, 1380, 1580].map((x) => [x - 12, ys[0] + 6, 24, 30, 2]),
+    [1230, 1440, 1640].map((x) => [x - 12, ys[0] + 6, 24, 30, 2]),
     a * ramp(t, c.afresh - 0.15, 0.4),
   );
   // Facts: a passing run of fresh marks, none of which stays. The run travels the row from before its first tick to past
@@ -352,8 +367,8 @@ export function stageLifetimes(t, a, c) {
         for (let k = 0; k < FACT_TICKS; k++) {
           const h = 18 * ease((reach - Math.abs(k - middle)) / FACT_EDGE);
           if (h < 0.5) continue;
-          ctx.moveTo(M0 + 20 + k * 52, ys[1] - h);
-          ctx.lineTo(M0 + 20 + k * 52, ys[1]);
+          ctx.moveTo(M0 + 30 + k * 52, ys[1] - h);
+          ctx.lineTo(M0 + 30 + k * 52, ys[1]);
         }
       },
       { color: P.ink, alpha: facts, width: 3 },
@@ -425,16 +440,17 @@ export function stageLifetimes(t, a, c) {
 export function stageScope(t, a, c) {
   if (a <= 0) return;
   // The card pads its content equally on both sides: 24 px, the seal, 24 px, the fields, 24 px. The kernel stands
-  // 520 px left of the card's centre, so the kernel and the card under its one-line Chinese heading cover a tenth of
-  // the band before the scope arrives.
-  const K0 = 480,
+  // 340 px left of the card's centre, near enough that the link reads as joining one pair and far enough that the
+  // kernel, the card and the names under them keep the picture's mass on the content's centre through the glides.
+  const GAP = 340,
+    K0 = 480,
     kernelName = L("内核", "The kernel"),
     outsideName = L("范围之外", "Outside that scope"),
     voidName = L("就不算数", "does not count"),
     fieldNames = L(["谁出具的", "范围"], ["Who verified it", "Where it holds"]),
     head = L(["长期留下的", "存证"], ["For the long term", "The attestation"]),
     W = 24 + 72 + 24 + Math.max(...fieldNames.map((v) => measure(v))) + 24,
-    scopeEnd = 1000 + W / 2 + 40,
+    scopeEnd = K0 + GAP + W / 2 + 40,
     copyAt = scopeEnd + 100,
     left = Math.min(K0 - 44, K0 - measure(kernelName) / 2),
     right = Math.max(
@@ -443,18 +459,18 @@ export function stageScope(t, a, c) {
     ),
     cardAt = c.att - L(0.15, 0.45),
     // The card's link draws on at the tip pace by its own length (drawShare).
-    cardLink = 1000 - W / 2 - (K0 + 44 * 0.87),
+    cardLink = GAP - W / 2 - 44 * 0.87,
     cardFrom = drawStart(cardAt + 0.05, cardLink),
     linked = cardFrom + drawTime(cardLink),
     // Before the attestation's name joins it, the heading reaches as far as its first part does.
-    headRight = 1000 + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2),
+    headRight = K0 + GAP + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2),
     // The picture glides to take the scope in once the card's link has drawn on, so the link never grows while its
     // ends slide.
     dx = glideSteps(t, centring(left, headRight), [
       [linked - 0.05, centring(left, scopeEnd)],
       [c.outside, centring(left, right)],
     ]);
-  const CX = 1000 + dx,
+  const CX = K0 + GAP + dx,
     CY = 520,
     H = 150,
     KX = K0 + dx,
@@ -474,7 +490,8 @@ export function stageScope(t, a, c) {
     flow: q,
   });
   box(CX - W / 2, CY - H / 2, W, H, { stroke: P.ink, alpha: card, radius: 14, width: 2.5 });
-  seal(CX - W / 2 + 60, CY, 36, { color: P.ink, alpha: card, stamp: card });
+  // The card is a form filled and stamped: its fields run from its left edge and the seal presses on its right.
+  seal(CX + W / 2 - 60, CY, 36, { color: P.ink, alpha: card, stamp: card });
   // The card is named over its scope, outside the boundary drawn round it, each part of the heading on its words.
   if (en) {
     nameText(head[0], CX, headBottom - labelSize(LABEL) * LEADING * joins, {
@@ -492,7 +509,7 @@ export function stageScope(t, a, c) {
   // Each field is named on its own words: the Chinese field 范围 on that word, inside its clause.
   const fields = [c.who, c.scopeName];
   fieldNames.forEach((v, i) =>
-    nameText(v, CX - W / 2 + 120, CY - 28 + 56 * i, {
+    nameText(v, CX - W / 2 + 24, CY - 28 + 56 * i, {
       align: "left",
       alpha: a * listIn(t, fields, i),
       set: "fields",

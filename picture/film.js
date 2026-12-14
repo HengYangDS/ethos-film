@@ -2521,7 +2521,15 @@ function stageKernel(t, a, c) {
   ), recordWidth = Math.max(...parts2.map((v) => measure(v.trim()))) + 1, recordWide = Math.max(
     ...growTexts(parts2, recordWidth).map((r) => measure(r.map(([, v]) => v).join("")))
   );
-  const gateName = L(["写入"], ["The moment", " it writes"]), newName = L("新的存证", "New attestations"), loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24), left = KERNEL.IX - 34 - NAME_GAP - inputsWide, right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2), pathFrom = left, pathTo = right - 7, dx = centring(left, right);
+  const gateName = L(["写入"], ["The moment", " it writes"]), newName = L("新的存证", "New attestations"), loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24), left = KERNEL.IX - 34 - NAME_GAP - inputsWide, right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2), pathFrom = glideSteps(t, KERNEL.KX - KR, [[c.in1 - 0.1, left]]), pathTo = glideSteps(
+    t,
+    KERNEL.KX + KR,
+    [
+      [c.rules - 0.1, KERNEL.PX + 35],
+      [c.writeAt - 0.1, KERNEL.GX + 50],
+      [c.rec1 - 0.1, right - 7]
+    ]
+  ), dx = centring(pathFrom, pathTo + 7);
   const IX = KERNEL.IX + dx, KX = KERNEL.KX + dx, PX2 = KERNEL.PX + dx, GX2 = KERNEL.GX + dx, SX = KERNEL.SX + dx, RX = loopX + dx, NX = IX - 34 - NAME_GAP, namesTop = rowNameTop([KY + KR, KY + 45, KY + 50, KY + 34]);
   line(pathFrom + dx, PY, pathTo + dx, PY, { color: P.ink, alpha: a, width: 3 });
   dot(pathTo + dx, PY, 7, { color: P.ink, alpha: a });
@@ -2645,10 +2653,10 @@ var FACT_CORE = 1.2;
 var FACT_EDGE = 1;
 function stageLifetimes(t, a, c) {
   if (a <= 0) return;
-  const ys = [440, 590, 740], X02 = 290, X1 = 1630, M0 = 960, starts = [c.intent, c.facts, c.planRow];
+  const ys = [440, 590, 740], L0 = 290, X02 = 420, X1 = 1690, M0 = 1030, starts = [c.intent, c.facts, c.planRow];
   stroke(
     () => ys.forEach((y) => {
-      ctx.moveTo(X02, y);
+      ctx.moveTo(L0, y);
       ctx.lineTo(X1, y);
     }),
     { color: P.ink, alpha: a * 0.7, width: 2.5 }
@@ -2677,7 +2685,7 @@ function stageLifetimes(t, a, c) {
   ys.forEach(
     (y, i) => flowAlong(
       [
-        [X02 + 20, y],
+        [L0 + 20, y],
         [X1 - 20, y]
       ],
       flowClock(t, i * 0.33),
@@ -2689,7 +2697,7 @@ function stageLifetimes(t, a, c) {
   folderIcon(M0 - 4, ys[0] - 44, 56, 44, { alpha: a * ramp(t, c.intent - 0.15, 0.4) });
   line(M0 + 52, ys[0], X1, ys[0], { color: P.ink, alpha: kept, width: 6 });
   papers(
-    [1160, 1380, 1580].map((x) => [x - 12, ys[0] + 6, 24, 30, 2]),
+    [1230, 1440, 1640].map((x) => [x - 12, ys[0] + 6, 24, 30, 2]),
     a * ramp(t, c.afresh - 0.15, 0.4)
   );
   const facts = a * ramp(t, c.facts - 0.15, 0.4);
@@ -2700,8 +2708,8 @@ function stageLifetimes(t, a, c) {
         for (let k = 0; k < FACT_TICKS; k++) {
           const h = 18 * ease((reach - Math.abs(k - middle)) / FACT_EDGE);
           if (h < 0.5) continue;
-          ctx.moveTo(M0 + 20 + k * 52, ys[1] - h);
-          ctx.lineTo(M0 + 20 + k * 52, ys[1]);
+          ctx.moveTo(M0 + 30 + k * 52, ys[1] - h);
+          ctx.lineTo(M0 + 30 + k * 52, ys[1]);
         }
       },
       { color: P.ink, alpha: facts, width: 3 }
@@ -2749,14 +2757,14 @@ function stageLifetimes(t, a, c) {
 }
 function stageScope(t, a, c) {
   if (a <= 0) return;
-  const K0 = 480, kernelName = L("内核", "The kernel"), outsideName = L("范围之外", "Outside that scope"), voidName = L("就不算数", "does not count"), fieldNames2 = L(["谁出具的", "范围"], ["Who verified it", "Where it holds"]), head = L(["长期留下的", "存证"], ["For the long term", "The attestation"]), W = 24 + 72 + 24 + Math.max(...fieldNames2.map((v) => measure(v))) + 24, scopeEnd = 1e3 + W / 2 + 40, copyAt = scopeEnd + 100, left = Math.min(K0 - 44, K0 - measure(kernelName) / 2), right = Math.max(
+  const GAP = 340, K0 = 480, kernelName = L("内核", "The kernel"), outsideName = L("范围之外", "Outside that scope"), voidName = L("就不算数", "does not count"), fieldNames2 = L(["谁出具的", "范围"], ["Who verified it", "Where it holds"]), head = L(["长期留下的", "存证"], ["For the long term", "The attestation"]), W = 24 + 72 + 24 + Math.max(...fieldNames2.map((v) => measure(v))) + 24, scopeEnd = K0 + GAP + W / 2 + 40, copyAt = scopeEnd + 100, left = Math.min(K0 - 44, K0 - measure(kernelName) / 2), right = Math.max(
     copyAt + 180,
     copyAt + 90 + Math.max(measure(outsideName), measure(voidName, NOTE)) / 2
-  ), cardAt = c.att - L(0.15, 0.45), cardLink = 1e3 - W / 2 - (K0 + 44 * 0.87), cardFrom = drawStart(cardAt + 0.05, cardLink), linked = cardFrom + drawTime(cardLink), headRight = 1e3 + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2), dx = glideSteps(t, centring(left, headRight), [
+  ), cardAt = c.att - L(0.15, 0.45), cardLink = GAP - W / 2 - 44 * 0.87, cardFrom = drawStart(cardAt + 0.05, cardLink), linked = cardFrom + drawTime(cardLink), headRight = K0 + GAP + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2), dx = glideSteps(t, centring(left, headRight), [
     [linked - 0.05, centring(left, scopeEnd)],
     [c.outside, centring(left, right)]
   ]);
-  const CX = 1e3 + dx, CY = 520, H = 150, KX = K0 + dx, namesTop = rowNameTop([CY + 44, CY + 50]), headBottom = CY - H / 2 - NAME_GAP - 40 * soon(t, c.scope - 0.5, 0.5), joins = c.att - c.longTerm >= 1.5 ? soon(t, c.att - 0.5, 0.5) : 1, card2 = a * ramp(t, cardAt, 0.4), q = flowClock(t);
+  const CX = K0 + GAP + dx, CY = 520, H = 150, KX = K0 + dx, namesTop = rowNameTop([CY + 44, CY + 50]), headBottom = CY - H / 2 - NAME_GAP - 40 * soon(t, c.scope - 0.5, 0.5), joins = c.att - c.longTerm >= 1.5 ? soon(t, c.att - 0.5, 0.5) : 1, card2 = a * ramp(t, cardAt, 0.4), q = flowClock(t);
   kernelIcon(KX, CY, 44, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
   nameText(kernelName, KX, namesTop, {
     valign: "top",
@@ -2768,7 +2776,7 @@ function stageScope(t, a, c) {
     flow: q
   });
   box(CX - W / 2, CY - H / 2, W, H, { stroke: P.ink, alpha: card2, radius: 14, width: 2.5 });
-  seal(CX - W / 2 + 60, CY, 36, { color: P.ink, alpha: card2, stamp: card2 });
+  seal(CX + W / 2 - 60, CY, 36, { color: P.ink, alpha: card2, stamp: card2 });
   if (en) {
     nameText(head[0], CX, headBottom - labelSize(LABEL) * LEADING * joins, {
       valign: "bottom",
@@ -2784,7 +2792,7 @@ function stageScope(t, a, c) {
     });
   const fields = [c.who, c.scopeName];
   fieldNames2.forEach(
-    (v, i) => nameText(v, CX - W / 2 + 120, CY - 28 + 56 * i, {
+    (v, i) => nameText(v, CX - W / 2 + 24, CY - 28 + 56 * i, {
       align: "left",
       alpha: a * listIn(t, fields, i),
       set: "fields"
@@ -3609,10 +3617,10 @@ function stagePath(t, a, c) {
     alone,
     measure(travellers),
     glideShare(t, c.agents + 0.05, (measure(travellers) - alone) / 2, 0.7)
-  ), room = (NAME_GAP + measure(endName)) / 2, named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6), startFor = (share) => 960 - softMax(10 + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2, X02 = startFor(drawn), PY = mix(PATH_Y + PATH_RISE, PATH_Y, glideShare(t, c.three + 0.05, PATH_RISE, 0.7)), X1 = X02 + PATH_LEN, reach = mix(X02, X1, drawn), END = startFor(1) + PATH_LEN, nameX = Math.max(
+  ), room = (NAME_GAP + measure(endName)) / 2, named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6), HEAD2 = 190, SHIFT = 60, startFor = (share) => 960 + SHIFT - softMax(HEAD2 + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2, X02 = startFor(drawn), PY = mix(PATH_Y + PATH_RISE, PATH_Y, glideShare(t, c.three + 0.05, PATH_RISE, 0.7)), X1 = X02 + PATH_LEN, reach = mix(X02, X1, drawn), END = startFor(1) + PATH_LEN, nameX = Math.max(
     END + 7 + NAME_GAP,
-    END - PATH_LEN + 10 + measure(travellers) - measure(endName)
-  ), names2 = STATION_NAMES(), xs = railStations(names2, X02 + 240, X1 - 60), sts = [c.st1, c.st2, c.st3];
+    END - PATH_LEN + HEAD2 + measure(travellers) - measure(endName)
+  ), names2 = STATION_NAMES(), xs = railStations(names2, X02 + 360, X1 - 60), sts = [c.st1, c.st2, c.st3];
   pathLine(
     X02,
     reach,
@@ -3644,10 +3652,10 @@ function stagePath(t, a, c) {
     align: "left",
     alpha: a * named(t, nameAt)
   });
-  const TX = X02 + 40;
+  const TX = X02 + HEAD2 + 30;
   person(TX, PY - 38, { size: 1.3, alpha: a });
   agent(TX + 64, PY - 32, { size: 1.1, alpha: a * (en ? 1 : ramp(t, c.agents - 0.15, 0.4)) });
-  growName(t, party, L([c.people, c.agents], [c.pCut + 0.15]), TX - 30, PY - 102, {
+  growName(t, party, L([c.people, c.agents], [c.pCut + 0.15]), X02 + HEAD2, PY - 102, {
     valign: "bottom",
     alpha: a,
     build: true
@@ -3660,7 +3668,7 @@ function stagePath(t, a, c) {
     alpha: (i) => a * listIn(t, sts, i),
     set: "stations"
   });
-  const ps = [c.p1, c.p2, c.p3], edge = xs[0] - measure(names2[0]) / 2, IX = edge + 22, rowY = (i) => PY + 185 + PROMISE_PITCH * i;
+  const ps = [c.p1, c.p2, c.p3], edge = (X02 + X1) / 2, IX = edge, rowY = (i) => PY + 185 + PROMISE_PITCH * i;
   ps.forEach((at, i) => {
     const on2 = a * ramp(t, at - 0.15, 0.4), y = rowY(i);
     if (on2 < 0.01) return;

@@ -162,23 +162,24 @@ export function stageName(s, t, a, c) {
   );
 }
 
-/* 03.2 One reliable path for people and interchangeable Agents: the travellers from the cut, standing on the path's
- * start and named as they are said; the path draws out from under them to its end as the stage opens, as 03.1's path
- * drew out, its name standing at that end on its words, and its three stations arrive on their words. On the words
- * that say it promises three things the path rises and the promises build under it, each with its mark; more
- * governance stands under them, refused. Each state stands centred on what it shows: the travellers alone, by what of
- * their heading stands; then the path draws out under them, and once its end passes the heading's end the picture
- * glides left as it moves right, so the travellers and the path, with the name at its end once it is said, stand
- * centred together throughout. The travellers' heading starts on the person's left edge. The promises hang from the
- * first station's name, their markers' left edge on its left edge, one and a half pitches below the stations' names,
- * so that name does not read as the list's heading; the refusal shares that left edge, one and a half pitches after
- * the last promise, so it reads as set apart from the list rather than as a fourth promise. The path stands PATH_RISE
- * px under its last place from the cut and rises that far on the promises' words: its travellers, its name and its
- * stations are named by then, and from the place where they alone are centred they rose 183 px while the voice spoke
- * (zh-R19-04). It cannot stand at one height throughout: under the promises the path must stand at 380 for the refusal
- * to keep 96 px above the caption, and there the path alone would stand 156 px above the content's centre line for
- * the 11 s before the promises, past the 8% a thought's late instant allows. From PATH_RISE under it the path alone
- * stands 66 px above that line, within the limit, and the rise is under 100 px. */
+/* 03.2 One reliable path for people and interchangeable Agents: the travellers from the cut, standing a little way in
+ * from the path's start, clear of its first station, and named as they are said; the path draws out from under them to
+ * its end as the stage opens, as 03.1's path drew out, its name standing at that end on its words, and its three
+ * stations arrive on their words. On the words that say it promises three things the path rises and the promises build
+ * under it, each with its mark; more governance stands under them, refused. Each state stands centred on what it shows:
+ * the travellers alone, by what of their heading stands; then the path draws out under them, and once its end passes
+ * the heading's end the picture glides left as it moves right, so the travellers and the path, with the name at its end
+ * once it is said, stand centred together throughout. The travellers' heading starts on the person's left edge. The
+ * promises hang from the path itself, their markers' column on its centre with their names running right, so the list
+ * reads as the path's own promise and not as any station's heading, and the picture's ink stays on the content's
+ * centre as the list builds; the refusal shares that column, one and a half pitches after the last promise, so it reads
+ * as set apart from the list rather than as a fourth promise. The path stands PATH_RISE px under its last place from
+ * the cut and rises that far on the promises' words: its travellers, its name and its stations are named by then, and
+ * from the place where they alone are centred they rose 183 px while the voice spoke (zh-R19-04). It cannot stand at
+ * one height throughout: under the promises the path must stand at 380 for the refusal to keep 96 px above the
+ * caption, and there the path alone would stand 156 px above the content's centre line for the 11 s before the
+ * promises, past the 8% a thought's late instant allows. From PATH_RISE under it the path alone stands 66 px above
+ * that line, within the limit, and the rise is under 100 px. */
 const PATH_LEN = 1080,
   PROMISE_PITCH = 80,
   PATH_Y = 380,
@@ -223,7 +224,11 @@ export function stagePath(t, a, c) {
     // name's words moved the travellers at both paces at once (582 px/s).
     room = (NAME_GAP + measure(endName)) / 2,
     named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6),
-    startFor = (share) => 960 - softMax(10 + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2,
+    // The travellers stand on the path a little way in from its start, their heading on the person's left edge.
+    HEAD = 190,
+    SHIFT = 60,
+    startFor = (share) =>
+      960 + SHIFT - softMax(HEAD + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2,
     X0 = startFor(drawn),
     PY = mix(PATH_Y + PATH_RISE, PATH_Y, glideShare(t, c.three + 0.05, PATH_RISE, 0.7)),
     X1 = X0 + PATH_LEN,
@@ -234,10 +239,10 @@ export function stagePath(t, a, c) {
     END = startFor(1) + PATH_LEN,
     nameX = Math.max(
       END + 7 + NAME_GAP,
-      END - PATH_LEN + 10 + measure(travellers) - measure(endName),
+      END - PATH_LEN + HEAD + measure(travellers) - measure(endName),
     ),
     names = STATION_NAMES(),
-    xs = railStations(names, X0 + 240, X1 - 60),
+    xs = railStations(names, X0 + 360, X1 - 60),
     sts = [c.st1, c.st2, c.st3];
   pathLine(
     X0,
@@ -277,10 +282,10 @@ export function stagePath(t, a, c) {
   });
   // The travellers stand on the path's start, their shoulders and the Agent's foot 8 px over it, from the cut, as their
   // clause begins: English names them there; Chinese names the people on 给人, and the Agent arrives with its name.
-  const TX = X0 + 40;
+  const TX = X0 + HEAD + 30;
   person(TX, PY - 38, { size: 1.3, alpha: a });
   agent(TX + 64, PY - 32, { size: 1.1, alpha: a * (en ? 1 : ramp(t, c.agents - 0.15, 0.4)) });
-  growName(t, party, L([c.people, c.agents], [c.pCut + 0.15]), TX - 30, PY - 102, {
+  growName(t, party, L([c.people, c.agents], [c.pCut + 0.15]), X0 + HEAD, PY - 102, {
     valign: "bottom",
     alpha: a,
     build: true,
@@ -296,10 +301,11 @@ export function stagePath(t, a, c) {
     alpha: (i) => a * listIn(t, sts, i),
     set: "stations",
   });
-  // The three promises, each a ring with its mark and its name.
+  // The three promises, each a ring with its mark and its name, hanging under the path: their markers stand on its
+  // centre, the names running right from them, so the list reads as the path's own promise and not as a station's.
   const ps = [c.p1, c.p2, c.p3],
-    edge = xs[0] - measure(names[0]) / 2,
-    IX = edge + 22,
+    edge = (X0 + X1) / 2,
+    IX = edge,
     rowY = (i) => PY + 185 + PROMISE_PITCH * i;
   ps.forEach((at, i) => {
     const on = a * ramp(t, at - 0.15, 0.4),
