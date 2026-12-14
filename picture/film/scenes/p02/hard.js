@@ -5,37 +5,34 @@ import { stagePerson, stageRail, stageSummaries, stageWrongGoal } from "./drift.
 import { stageBranch, stageCheck, stageFork, stagePlatforms } from "./facts.js";
 import { stageLedgers } from "./process.js";
 import { ctx } from "../../canvas.js";
-import { fill, measure, ring, stroke, text } from "../../drawing/strokes.js";
+import { measure, ring, stroke, text } from "../../drawing/strokes.js";
 import { named } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, nameText, wrapName } from "../../naming/names.js";
-import { railNames } from "../../naming/placement.js";
 import { P } from "../../palette.js";
 import { scenes } from "../registry.js";
 import { L } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
-import { clamp, ease, mix, ramp } from "../../timing/easing.js";
+import { clamp, mix, ramp } from "../../timing/easing.js";
 import { glideShare, glideTime } from "../../timing/pauses.js";
 import { STAGE_CUT, standStages } from "../../timing/stages.js";
 import { inkBox } from "../../framing/standing.js";
 
 /* The index: a rail of three stations under its heading. While a difficulty is introduced the index stands at the
  * centre with large rings (`k` 0); while it is shown the index stands at the top with small rings (`k` 1), and the
- * illustration fills the band below. A station stays a plain point until its difficulty is named, the points of the
- * unnamed ones one fill under the heading's name, within the reach of a name above its row; a named station is a
- * numbered ring with its name beneath. The rail runs between the stations, never under a number. The heading never
- * travels across the rings: it rises with the rail as it fades from the centre, and as the index lands it fades in as
- * the docked index's kicker, small and muted over the first station, where the index begins, so it reads as the
- * index's heading rather than as a second name stepped beside the first station's. The kicker fades only while the
- * rail moves slowly and overlaps the heading at the centre in both directions, so the heading never goes unread.
+ * illustration fills the band below. All three stations stand a ring from the index's first frame, the ones not yet
+ * named at the second ink and without their numbers, so that 难处有三个 shows three places before any is filled; a
+ * named station is a numbered ring with its name beneath. The rail runs between the rings, never under a number. The
+ * heading never travels across the rings: it rises with the rail as it fades from the centre, and as the index lands
+ * it fades in as the docked index's kicker, small and muted over the first station, where the index begins, so it
+ * reads as the index's heading rather than as a second name stepped beside the first station's. The kicker fades only
+ * while the rail moves slowly and overlaps the heading at the centre in both directions, so the heading never goes
+ * unread.
  * `ups` are the times the index rises to tell each difficulty and `downs` the times it comes down to introduce the
  * next. `levels` gives each name's ink: the difficulty being told at full ink, the others at the second level.
  * `yielded` is how far the centred heading has given way to the name of the first difficulty told under it. */
-const INDEX_XS = [420, 960, 1500],
-  CENTRE_POINT = 12,
-  CENTRE_R = 54,
+const CENTRE_R = 80,
   DOCK_Y = 166,
   DOCK_GAP = 12,
-  DOCK_POINT = 6,
   DOCK_R = 16,
   WRAP = 520;
 /* The longest way a mark of the index makes between the centre and the dock: the names beneath the stations rise with
@@ -43,91 +40,132 @@ const INDEX_XS = [420, 960, 1500],
 const INDEX_WAY = 540 - DOCK_Y + CENTRE_R - DOCK_R + NAME_GAP - DOCK_GAP,
   KICKER_FROM = 0.6;
 const halfName = (v) => Math.max(...wrapName(v, WRAP).map((line) => measure(line))) / 2;
-/* How far the index stands off the frame's centre while its first `n` stations are named, so that it is balanced on
- * what it shows: by half the difference of its reaches past its first and last stations. A named station reaches as
- * far as its name or ring and an unnamed one as its point; over the first station of the docked index stands the
- * kicker, while the centred index's heading stands over the middle station, inside the rail. */
-function offCentre(heading, names, n, docked) {
-  const [ring, point] = docked ? [DOCK_R, DOCK_POINT] : [CENTRE_R, CENTRE_POINT],
-    [first, last] = [0, 2].map((i) => (i < n ? Math.max(ring, halfName(names[i])) : point));
-  return ((docked ? Math.max(first, measure(heading, NOTE) / 2) : first) - last) / 2;
+/* The index closes up to the names it shows, standing at the centre and at the dock alike: its pitch is the smallest
+ * that keeps every name it shows on one line and clear of its neighbours, so the difficulty being told stands beside
+ * the frame's centre instead of at the far left of a rail that runs on over cells of nothing, and the strip opens as
+ * the next name joins. The centre stands wider, where the rings are large and the frame holds nothing else. A name
+ * may use the rail up to its neighbours' share less the rail's own gap of 30 px (railNames), so a station's share is
+ * its name's width and that gap. */
+const CENTRE_MIN = 210,
+  DOCK_MIN = 120;
+function pitchOf(shown, names, min, gap) {
+  let p = min;
+  shown.forEach((v, i) => {
+    if (v > 0) p = mix(p, Math.max(p, measure(names[i]) + 30), v);
+  });
+  [0, 1].forEach((i) => {
+    const pair = shown[i] * shown[i + 1];
+    if (pair > 0) p = mix(p, Math.max(p, halfName(names[i]) + halfName(names[i + 1]) + gap), pair);
+  });
+  return p;
 }
 function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded = 0 }) {
-  // The index is balanced on what it shows wherever it rests. The first difficulty is named while the index rests at
-  // the centre, and its name moves the whole index aside as one, gliding from just after its words. Every rise and
-  // descent then goes straight from one place of rest to the next, sideways as it goes: the index comes down to the
-  // place where it stands balanced with the difficulty it comes down to introduce, whose name joins it on the way, and
-  // rises to the place where the docked index is balanced. Each is one glide timed by the whole way its names make,
-  // so no name moves faster than a glide, where a rise timed by the rail's way and a re-centring on the incoming
-  // name's words moved the names by both at once. The kicker shows while the index is docked: it fades in over the
-  // slow end of each rise, from KICKER_FROM of its time, as the heading leaves the centre, and out over the slow start
-  // of each descent, as the heading returns there.
-  const off = (n, docked) => offCentre(heading, names, n, docked);
-  let aside = off(1, false) * glideShare(t, ats[0] + 0.05, off(1, false), 0.7),
-    place = off(1, false),
-    k = 0,
+  // The index stands centred on the frame wherever it rests, closed up to the names it shows. Every rise and descent
+  // goes straight from one place of rest to the next, sideways as it goes: the index comes down to the wider strip of
+  // the centre, introducing the difficulty whose name joins it on the way, and rises to the narrow dock. Each is one
+  // glide timed by the whole way its names make, so no name moves faster than a glide. The kicker shows while the
+  // index is docked: it fades in over the slow end of each rise, from KICKER_FROM of its time, as the heading leaves
+  // the centre, and out over the slow start of each descent, as the heading returns there.
+  const shown = ats.map((at) => ramp(t, at - 0.15, 0.4)),
+    rest = (n) => shown.map((_, i) => (i < n ? 1 : 0)),
+    // The pitch the index stands at with its first `n` stations named, at the centre and at the dock.
+    spread = (s) => [
+      pitchOf(s, names, CENTRE_MIN, NAME_GAP),
+      pitchOf(s, names, DOCK_MIN, DOCK_GAP),
+    ],
+    // The way a mark makes between them: down the height, and sideways by the strip's two outer stations.
+    wayOf = (n) => {
+      const [c, d] = spread(rest(n));
+      return Math.hypot(INDEX_WAY, 2 * Math.abs(d - c));
+    };
+  let k = 0,
     kicker = 0;
   ups.forEach((up, i) => {
-    const way = Math.hypot(INDEX_WAY, off(i + 1, true) - place),
+    const way = wayOf(i + 1),
       rise = glideShare(t, up, way);
-    place = off(i + 1, true);
-    aside = mix(aside, place, rise);
     k += rise;
     kicker += ramp(t, up + KICKER_FROM * glideTime(way), 0.45);
     if (i >= downs.length) return;
-    const back = Math.hypot(INDEX_WAY, off(i + 2, false) - place),
-      fall = glideShare(t, downs[i], back);
-    place = off(i + 2, false);
-    aside = mix(aside, place, fall);
-    k -= fall;
+    k -= glideShare(t, downs[i], wayOf(i + 2));
     kicker -= ramp(t, downs[i] - 0.05, 0.25);
   });
   k = clamp(k);
+  const [centrePitch, dockPitch] = spread(shown);
   const Y = mix(540, DOCK_Y, k),
     R = mix(CENTRE_R, DOCK_R, k),
-    pointR = mix(CENTRE_POINT, DOCK_POINT, k),
     gap = mix(NAME_GAP, DOCK_GAP, k),
-    shown = ats.map((at) => ramp(t, at - 0.15, 0.4)),
-    reach = shown.map((v) => Math.max(pointR * (1 - v), R * v)),
-    xs = INDEX_XS.map((x) => x + aside);
+    // All three stations stand from the index's first frame, on the heading's words, at the second ink until their
+    // difficulty is named and its number and name join.
+    appeared = ramp(t, headAt - 0.15, 0.4),
+    ink = shown.map((v) => Math.max(appeared, v)),
+    reach = ink.map((v) => R * v),
+    xs = [0, 1, 2].map((i) => 960 + (i - 1) * mix(centrePitch, dockPitch, k));
+  // Names hang one gap under the rail, each centred on its station; a lone name hangs under the rail's centre
+  // instead, where the frame's lit mass is, as the rail's current item rather than as a label of a station (14
+  // December: hung under the first station it was the only weight in an otherwise empty frame, which the picture
+  // gate read as 92 px left of centre). A second name brings both back to their stations, where they balance.
+  const nameXs = shown.map((v, i) => {
+    const others = (i ? shown[i - 1] : 0) + (i + 1 < shown.length ? shown[i + 1] : 0),
+      x = mix(960, xs[i], clamp(k + others)),
+      // A name with a neighbour named keeps inside the pitch between their stations, as the rail's names do; alone,
+      // it may use the rail's wrap width, so it stands under the whole rail as its caption.
+      room = mix(
+        WRAP,
+        Math.min(...xs.filter((_, j) => j !== i).map((station) => Math.abs(xs[i] - station))) - 30,
+        clamp(others),
+      );
+    return { x, room };
+  });
+  // The stations stand symmetric about x 960; the names under them are not, since one difficulty is named by a long
+  // phrase and another by a short one. The index stands where its ink is: it shifts by half the difference between
+  // the furthest its rings and the names it shows reach left of the centre and right of it, so the index stands on
+  // the frame's centre whatever the lengths of its names. A name folds into that extent as it is named, so a join
+  // never moves the row in one frame. On 14 December the English dock's third name carried the frame's box 88 px
+  // right of x 960 and its mass 92 to 95 px, the three names running from 352 to 1744.
+  const pitch = mix(centrePitch, dockPitch, k),
+    rings = Math.max(...[0, 1, 2].map((i) => R * ink[i] + Math.abs(i - 1) * pitch)),
+    extent = (side) =>
+      [0, 1, 2].reduce(
+        (at, i) =>
+          mix(at, Math.max(at, side * (nameXs[i].x - 960) + halfName(names[i])), clamp(named(t, ats[i]))),
+        rings,
+      ),
+    lean = (extent(-1) - extent(1)) / 2;
+  ctx.save();
+  ctx.translate(lean, 0);
   stroke(
     () =>
       [0, 1].forEach((i) => {
         ctx.moveTo(xs[i] + reach[i], Y);
         ctx.lineTo(xs[i + 1] - reach[i + 1], Y);
       }),
-    { color: P.line, width: 2.5 },
-  );
-  // The points of the stations not yet named: one fill, so they read as one mark with the rail. A point shrinks away
-  // over the first half of its station ring's growth in its place, before the station's number joins the ring.
-  fill(
-    () =>
-      xs.forEach((x, i) => {
-        const r = pointR * (1 - ease(shown[i] / 0.45));
-        if (r < 0.3) return;
-        ctx.moveTo(x + r, Y);
-        ctx.arc(x, Y, r, 0, Math.PI * 2);
-      }),
-    { color: P.ink },
+    // Six pixels: the smallest stroke that lights a second row of the picture gate's cells, so the rail carries the
+    // weight across the empty centre that the gate reads as the frame's mass.
+    { color: P.line, width: 6, alpha: appeared },
   );
   xs.forEach((x, i) => {
+    const a = ink[i] * mix(0.58, 1, levels[i]);
+    if (a <= 0) return;
+    ring(x, Y, R * ink[i], { color: P.ink, alpha: a, width: mix(2.5, 3.5, levels[i]) });
     if (shown[i] <= 0) return;
-    ring(x, Y, R * shown[i], { color: P.ink, alpha: shown[i], width: mix(2.5, 3.5, levels[i]) });
     text(String(i + 1), x, Y + 1, mix(30, 18, k), {
       role: "mark",
       align: "center",
-      // The number joins by its short fade from just after the station's point has shrunk away (0.03 s after its
-      // words), so it never stands over the point and never takes firm ink at once.
+      // The number joins by its short fade from just after its ring has taken ink (0.03 s after its words), so it
+      // never takes firm ink at once.
       alpha: ramp(t, ats[i] + 0.04, 0.4) * mix(0.58, 1, levels[i]),
     });
   });
-  railNames(names, xs, Y + R, {
-    gap,
-    wrap: WRAP,
-    alpha: (i) => named(t, ats[i]) * mix(0.58, 1, levels[i]),
-    set: "hard",
+  nameXs.forEach(({ x, room }, i) => {
+    nameText(names[i], x, Y + R + gap, {
+      width: Math.min(WRAP, room),
+      valign: "top",
+      align: "center",
+      alpha: named(t, ats[i]) * mix(0.58, 1, levels[i]),
+      set: "hard",
+    });
   });
-  nameText(heading, xs[1], Y - 98, {
+  nameText(heading, xs[1], Y - R - 44, {
     valign: "bottom",
     alpha: named(t, headAt) * clamp(1.5 - 2 * k) * (1 - yielded),
   });
@@ -138,14 +176,15 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     color: P.muted,
     alpha: named(t, headAt) * kicker,
   });
+  ctx.restore();
 }
 
-/* The claims lean a little left (the English mass stood 143 px left of x 960 on the picture gate's mass samples of 13
- * December 2026, the Chinese up to 207 px on 14 December, while the index's first station stands named at the left)
- * and stand 35 px right as a whole. The summaries, whose request
- * and its names stand at the rail's left under the docked index's first station, lean left by up to 136 px (Chinese)
- * and 148 px (English) and stand 50 and 60 px right, as far as their box allows (14 December). */
-const ASIDE = { claims: 35, summaries: L(50, 60) };
+/* The index centres its own ink (hardIndex's lean: the stations' rings and the names it shows), so these offsets only
+ * bias a stage rather than correct a lean of the row. The claims stand 22 px right, which keeps the frame's box at
+ * 42–44 px right of x 960 in Chinese and 36 px in English, inside the 50 px still limit (14 December 2026). The
+ * summaries, whose request and its names stand at the rail's left under the docked index's first station, stand
+ * L(50, 60) px right for the same reason; their box reads +42 px from 69.5 s and 6–10 px in English. */
+const ASIDE = { claims: 22, summaries: L(50, 60) };
 
 scenes["02"] = function (s, t) {
   const c = {};

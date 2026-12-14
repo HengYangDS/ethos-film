@@ -2293,7 +2293,7 @@ function railLine(alpha) {
         ctx.lineTo(x, y + 10);
       });
     },
-    { color: P.line, alpha, width: 2.5 }
+    { color: P.line, alpha, width: 6 }
   );
 }
 var RAIL = { y: 690, x0: 370, x1: 1550, xs: [665, 960, 1255], heads: [604, 624, 604] };
@@ -2307,53 +2307,55 @@ var DOC_W = 72;
 var DOC_H = 96;
 var DOC_TOP = RAIL.y - 4 - DOC_H;
 var requestDoc = (alpha) => paper(RAIL.x0 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
+var deliveredDoc = (alpha) => paper(RAIL.x1 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
 function railEnd(alpha) {
   ring(RAIL.x1, RAIL.y, 14, { color: P.ink, alpha, width: 2.5 });
   dot(RAIL.x1, RAIL.y, 5, { color: P.ink, alpha });
 }
+var SPAN = 440;
 function stagePerson(t, a, c) {
   if (a <= 0) return;
-  const Y3 = 700, walk = glideShare(t, c.span - 0.05, 800, 3), ux = mix(560, 1360, walk), work2 = a * ramp(t, c.work - 0.15, 0.4), who = a * ramp(t, c.person - 0.15, 0.4);
+  const Y3 = 700, X = 960, reach = glideShare(t, c.span - 0.05, SPAN, 3), ends = [X - SPAN * reach, X + SPAN * reach], work2 = a * ramp(t, c.work - 0.15, 0.4), who = a * ramp(t, c.person - 0.15, 0.4);
   stroke(
     () => {
-      ctx.moveTo(520, Y3 - 12);
-      ctx.lineTo(520, Y3 + 12);
-      ctx.moveTo(520, Y3);
-      ctx.lineTo(1400, Y3);
-      ctx.moveTo(1400, Y3 - 12);
-      ctx.lineTo(1400, Y3 + 12);
+      ctx.moveTo(X - SPAN, Y3);
+      ctx.lineTo(X + SPAN, Y3);
+      ends.forEach((x) => {
+        ctx.moveTo(x, Y3 - 12);
+        ctx.lineTo(x, Y3 + 12);
+      });
     },
     { color: P.line, alpha: a, width: 2.5 }
   );
-  line(520, Y3, ux, Y3, { color: P.ink, alpha: a * ramp(t, c.span - 0.15, 0.4), width: 3 });
-  person(ux, 662, { size: 1.5, alpha: who });
-  paper(ux + 30, 610, 44, 56, { alpha: work2, rows: 3 });
-  nameText(L("一个人", "One person"), ux - 40 - NAME_GAP, 640, {
+  line(ends[0], Y3, ends[1], Y3, { color: P.ink, alpha: a * ramp(t, c.span - 0.15, 0.4), width: 3 });
+  person(X, 662, { size: 1.5, alpha: who });
+  paper(X + 30, 610, 44, 56, { alpha: work2, rows: 3 });
+  nameText(L("一个人", "One person"), X - 40 - NAME_GAP, 640, {
     align: "right",
     alpha: a * named(t, c.person)
   });
-  nameText(L("一件事", "A piece of work"), ux + 74 + NAME_GAP, 638, {
+  nameText(L("一件事", "A piece of work"), X + 74 + NAME_GAP, 638, {
     align: "left",
     alpha: a * named(t, c.work)
   });
-  nameText(L("从头做到尾", "Start to finish"), 960, Y3 + NAME_GAP, {
+  nameText(L("从头做到尾", "Start to finish"), X, Y3 + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, c.span)
   });
   const story = a * ramp(t, c.story - 0.15, 0.4), BY = 515;
   if (story > 0.01) {
-    box(ux - 100, BY - 38, 200, 76, { stroke: P.ink, alpha: story, radius: 18, width: 2.5 });
-    line(ux, BY + 38, ux, 610, { color: P.ink, alpha: story, width: 2.5 });
+    box(X - 100, BY - 38, 200, 76, { stroke: P.ink, alpha: story, radius: 18, width: 2.5 });
+    line(X, BY + 38, X, 610, { color: P.ink, alpha: story, width: 2.5 });
     stroke(
       () => [0.8, 0.55, 0.7].forEach((w, k) => {
-        ctx.moveTo(ux - 70, BY - 18 + k * 18);
-        ctx.lineTo(ux - 70 + 140 * w, BY - 18 + k * 18);
+        ctx.moveTo(X - 70, BY - 18 + k * 18);
+        ctx.lineTo(X - 70 + 140 * w, BY - 18 + k * 18);
       }),
       { color: P.muted, alpha: story * 0.8, width: 2 }
     );
   }
-  nameText(L("来龙去脉", "The whole story"), ux - 100 - NAME_GAP, BY, {
-    align: "right",
+  nameText(L("来龙去脉", "The whole story"), X, BY - 38 - NAME_GAP, {
+    valign: "bottom",
     alpha: a * named(t, c.story)
   });
 }
@@ -2366,6 +2368,7 @@ function stageRail(t, a, c) {
     valign: "top",
     alpha: a * named(t, c.rCut)
   });
+  deliveredDoc(a);
   railEnd(a * ramp(t, c.delivery - 0.15, 0.4));
   const ats = [...stations, c.delivery], order = [...ats].sort((p, q) => p - q);
   railNames(
@@ -2393,15 +2396,13 @@ function stageSummaries(t, a, c) {
   const sheets = [
     [xs[0], 56, 3, heads[0] - 4],
     [xs[1], 48, 2, heads[1] - 4],
-    [xs[2], 40, 1, heads[2] - 4],
-    [x1, 32, 1, y - 18]
+    [xs[2], 40, 1, heads[2] - 4]
   ].map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]), above = Math.min(DOC_TOP, ...sheets.map(([, top]) => top)) - NAME_GAP;
-  const original = L("原话", "The words before it"), overhang = Math.max(0, measure(original) / 2 - DOC_W / 2);
-  ctx.save();
-  ctx.translate(overhang / 2 * glideShare(t, c.orig + 0.05, overhang / 2, 0.7), 0);
+  const original = L("原话", "The words before it");
   railLine(a);
   requestDoc(a);
   railEnd(a);
+  deliveredDoc(a);
   handlers([a, a, a]);
   flowAlong(
     [
@@ -2444,12 +2445,11 @@ function stageSummaries(t, a, c) {
       set: "lost"
     })
   );
-  ctx.restore();
 }
 function stageWrongGoal(t, a, c) {
   if (a <= 0) return;
-  const DX = 640, DY = 580, TX = 1280, q = flowClock(t), aim = a * ramp(t, c.wrong - 0.15, 0.4);
-  paper(DX - 70, DY - 90, 140, 180, { alpha: a, rows: 6 });
+  const DX = 750, DY = 580, TX = 1280, q = flowClock(t), aim = a * ramp(t, c.wrong - 0.15, 0.4);
+  paper(DX - 70, DY - 90, 140, 180, { alpha: a, rows: 5 });
   dot(DX + 70, DY + 90, 22, { color: P.ground, alpha: a });
   ring(DX + 70, DY + 90, 22, { color: P.ink, alpha: a, width: 2.5 });
   check(DX + 70, DY + 91, 20, { color: P.ink, alpha: a, width: 3 });
@@ -2470,9 +2470,9 @@ function stageWrongGoal(t, a, c) {
     flow: q,
     width: 2.5
   });
-  [58, 36].forEach((r) => ring(TX, DY, r, { color: P.ink, alpha: a, width: 2.5 }));
-  dot(TX, DY, 10, { color: P.ink, alpha: a });
-  cross(TX + 62, DY - 62, 26, { color: P.ink, alpha: aim, width: 3.5 });
+  [72, 46].forEach((r) => ring(TX, DY, r, { color: P.ink, alpha: a, width: 2.5 }));
+  dot(TX, DY, 14, { color: P.ink, alpha: a });
+  cross(TX + 84, DY - 84, 30, { color: P.ink, alpha: aim, width: 3.5 });
   termRow(t, [L("目标", "The wrong goal")], [c.goal], L(["是错的"], []), [c.wrong], TX, namesTop, {
     width: 400,
     alpha: a,
@@ -3248,73 +3248,93 @@ function stageLedgers(t, a, c) {
 }
 
 // picture/film/scenes/p02/hard.js
-var INDEX_XS = [420, 960, 1500];
-var CENTRE_POINT = 12;
-var CENTRE_R = 54;
+var CENTRE_R = 80;
 var DOCK_Y = 166;
 var DOCK_GAP = 12;
-var DOCK_POINT = 6;
 var DOCK_R = 16;
 var WRAP = 520;
 var INDEX_WAY = 540 - DOCK_Y + CENTRE_R - DOCK_R + NAME_GAP - DOCK_GAP;
 var KICKER_FROM = 0.6;
 var halfName = (v) => Math.max(...wrapName(v, WRAP).map((line2) => measure(line2))) / 2;
-function offCentre(heading, names2, n, docked) {
-  const [ring2, point] = docked ? [DOCK_R, DOCK_POINT] : [CENTRE_R, CENTRE_POINT], [first, last] = [0, 2].map((i) => i < n ? Math.max(ring2, halfName(names2[i])) : point);
-  return ((docked ? Math.max(first, measure(heading, NOTE) / 2) : first) - last) / 2;
+var CENTRE_MIN = 210;
+var DOCK_MIN = 120;
+function pitchOf(shown, names2, min, gap) {
+  let p = min;
+  shown.forEach((v, i) => {
+    if (v > 0) p = mix(p, Math.max(p, measure(names2[i]) + 30), v);
+  });
+  [0, 1].forEach((i) => {
+    const pair = shown[i] * shown[i + 1];
+    if (pair > 0) p = mix(p, Math.max(p, halfName(names2[i]) + halfName(names2[i + 1]) + gap), pair);
+  });
+  return p;
 }
 function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs, yielded = 0 }) {
-  const off = (n, docked) => offCentre(heading, names2, n, docked);
-  let aside = off(1, false) * glideShare(t, ats[0] + 0.05, off(1, false), 0.7), place = off(1, false), k = 0, kicker = 0;
+  const shown = ats.map((at) => ramp(t, at - 0.15, 0.4)), rest = (n) => shown.map((_, i) => i < n ? 1 : 0), spread = (s) => [
+    pitchOf(s, names2, CENTRE_MIN, NAME_GAP),
+    pitchOf(s, names2, DOCK_MIN, DOCK_GAP)
+  ], wayOf = (n) => {
+    const [c, d] = spread(rest(n));
+    return Math.hypot(INDEX_WAY, 2 * Math.abs(d - c));
+  };
+  let k = 0, kicker = 0;
   ups.forEach((up, i) => {
-    const way = Math.hypot(INDEX_WAY, off(i + 1, true) - place), rise = glideShare(t, up, way);
-    place = off(i + 1, true);
-    aside = mix(aside, place, rise);
+    const way = wayOf(i + 1), rise = glideShare(t, up, way);
     k += rise;
     kicker += ramp(t, up + KICKER_FROM * glideTime(way), 0.45);
     if (i >= downs.length) return;
-    const back = Math.hypot(INDEX_WAY, off(i + 2, false) - place), fall = glideShare(t, downs[i], back);
-    place = off(i + 2, false);
-    aside = mix(aside, place, fall);
-    k -= fall;
+    k -= glideShare(t, downs[i], wayOf(i + 2));
     kicker -= ramp(t, downs[i] - 0.05, 0.25);
   });
   k = clamp(k);
-  const Y3 = mix(540, DOCK_Y, k), R = mix(CENTRE_R, DOCK_R, k), pointR = mix(CENTRE_POINT, DOCK_POINT, k), gap = mix(NAME_GAP, DOCK_GAP, k), shown = ats.map((at) => ramp(t, at - 0.15, 0.4)), reach = shown.map((v) => Math.max(pointR * (1 - v), R * v)), xs = INDEX_XS.map((x) => x + aside);
+  const [centrePitch, dockPitch] = spread(shown);
+  const Y3 = mix(540, DOCK_Y, k), R = mix(CENTRE_R, DOCK_R, k), gap = mix(NAME_GAP, DOCK_GAP, k), appeared = ramp(t, headAt - 0.15, 0.4), ink = shown.map((v) => Math.max(appeared, v)), reach = ink.map((v) => R * v), xs = [0, 1, 2].map((i) => 960 + (i - 1) * mix(centrePitch, dockPitch, k));
+  const nameXs = shown.map((v, i) => {
+    const others = (i ? shown[i - 1] : 0) + (i + 1 < shown.length ? shown[i + 1] : 0), x = mix(960, xs[i], clamp(k + others)), room = mix(
+      WRAP,
+      Math.min(...xs.filter((_, j) => j !== i).map((station2) => Math.abs(xs[i] - station2))) - 30,
+      clamp(others)
+    );
+    return { x, room };
+  });
+  const pitch = mix(centrePitch, dockPitch, k), rings = Math.max(...[0, 1, 2].map((i) => R * ink[i] + Math.abs(i - 1) * pitch)), extent = (side) => [0, 1, 2].reduce(
+    (at, i) => mix(at, Math.max(at, side * (nameXs[i].x - 960) + halfName(names2[i])), clamp(named(t, ats[i]))),
+    rings
+  ), lean = (extent(-1) - extent(1)) / 2;
+  ctx.save();
+  ctx.translate(lean, 0);
   stroke(
     () => [0, 1].forEach((i) => {
       ctx.moveTo(xs[i] + reach[i], Y3);
       ctx.lineTo(xs[i + 1] - reach[i + 1], Y3);
     }),
-    { color: P.line, width: 2.5 }
-  );
-  fill(
-    () => xs.forEach((x, i) => {
-      const r = pointR * (1 - ease(shown[i] / 0.45));
-      if (r < 0.3) return;
-      ctx.moveTo(x + r, Y3);
-      ctx.arc(x, Y3, r, 0, Math.PI * 2);
-    }),
-    { color: P.ink }
+    // Six pixels: the smallest stroke that lights a second row of the picture gate's cells, so the rail carries the
+    // weight across the empty centre that the gate reads as the frame's mass.
+    { color: P.line, width: 6, alpha: appeared }
   );
   xs.forEach((x, i) => {
+    const a = ink[i] * mix(0.58, 1, levels[i]);
+    if (a <= 0) return;
+    ring(x, Y3, R * ink[i], { color: P.ink, alpha: a, width: mix(2.5, 3.5, levels[i]) });
     if (shown[i] <= 0) return;
-    ring(x, Y3, R * shown[i], { color: P.ink, alpha: shown[i], width: mix(2.5, 3.5, levels[i]) });
     text(String(i + 1), x, Y3 + 1, mix(30, 18, k), {
       role: "mark",
       align: "center",
-      // The number joins by its short fade from just after the station's point has shrunk away (0.03 s after its
-      // words), so it never stands over the point and never takes firm ink at once.
+      // The number joins by its short fade from just after its ring has taken ink (0.03 s after its words), so it
+      // never takes firm ink at once.
       alpha: ramp(t, ats[i] + 0.04, 0.4) * mix(0.58, 1, levels[i])
     });
   });
-  railNames(names2, xs, Y3 + R, {
-    gap,
-    wrap: WRAP,
-    alpha: (i) => named(t, ats[i]) * mix(0.58, 1, levels[i]),
-    set: "hard"
+  nameXs.forEach(({ x, room }, i) => {
+    nameText(names2[i], x, Y3 + R + gap, {
+      width: Math.min(WRAP, room),
+      valign: "top",
+      align: "center",
+      alpha: named(t, ats[i]) * mix(0.58, 1, levels[i]),
+      set: "hard"
+    });
   });
-  nameText(heading, xs[1], Y3 - 98, {
+  nameText(heading, xs[1], Y3 - R - 44, {
     valign: "bottom",
     alpha: named(t, headAt) * clamp(1.5 - 2 * k) * (1 - yielded)
   });
@@ -3324,8 +3344,9 @@ function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs,
     color: P.muted,
     alpha: named(t, headAt) * kicker
   });
+  ctx.restore();
 }
-var ASIDE2 = { claims: 35, summaries: L(50, 60) };
+var ASIDE2 = { claims: 22, summaries: L(50, 60) };
 scenes["02"] = function(s, t) {
   const c = {};
   const take = (pairs) => cues(s, Object.values(pairs)).forEach((v, i) => c[Object.keys(pairs)[i]] = v);

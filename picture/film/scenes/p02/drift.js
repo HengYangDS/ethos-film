@@ -11,7 +11,7 @@ import { NAME_GAP, nameText, termRow } from "../../naming/names.js";
 import { railNames, rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { ramp } from "../../timing/easing.js";
 import { glideShare, glideSteps } from "../../timing/pauses.js";
 import { STAGE_CUT } from "../../timing/stages.js";
 
@@ -55,7 +55,9 @@ export function papers(list, alpha = 1) {
 }
 export const paper = (x, y, w, h, { alpha = 1, rows = 3 } = {}) =>
   papers([[x, y, w, h, rows]], alpha);
-/* The rail of a request's handoffs with its end ticks, one stroke. */
+/* The rail of a request's handoffs with its end ticks, one stroke. Six pixels, as the index's spine: the smallest
+ * stroke that lights a second row of the picture gate's cells, so the rail carries the weight across the frame that
+ * the gate reads as the picture's mass. */
 function railLine(alpha) {
   const { y, x0, x1 } = RAIL;
   stroke(
@@ -67,7 +69,7 @@ function railLine(alpha) {
         ctx.lineTo(x, y + 10);
       });
     },
-    { color: P.line, alpha, width: 2.5 },
+    { color: P.line, alpha, width: 6 },
   );
 }
 /* The rail of a request's handoffs, shared by its two stages: the request at its start, three handlers standing over
@@ -82,50 +84,59 @@ function handlers(seen) {
   agent(xs[1], 646, { alpha: seen[1] });
   person(xs[2], 640, { size: 1.1, alpha: seen[2] });
 }
-/* The request: a document whose foot stands on the rail's start; the rail's end, a target point. */
+/* The request: a document whose foot stands on the rail's start; the delivery: the same document standing on the
+ * rail's end, the thing the chain hands over. The two ends carry the same mark so that the rail's mass stands on the
+ * centre at every instant of the journey between them: with the request alone at the left and a target point at the
+ * right, the picture gate read the rail's frame 167 px left of x 960 on 14 December. */
 const DOC_W = 72,
   DOC_H = 96,
   DOC_TOP = RAIL.y - 4 - DOC_H;
 const requestDoc = (alpha) => paper(RAIL.x0 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
+const deliveredDoc = (alpha) => paper(RAIL.x1 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
 function railEnd(alpha) {
   ring(RAIL.x1, RAIL.y, 14, { color: P.ink, alpha, width: 2.5 });
   dot(RAIL.x1, RAIL.y, 5, { color: P.ink, alpha });
 }
 
-/* 02.2 One person carried a piece of work from start to finish: the work, the person beside it, and on the words that
- * say so the two walk the track together, the track drawn behind them; the whole story stands over the person's head,
- * in that one head. */
+/* 02.2 One person carried a piece of work from start to finish: the person and its work stand on the middle of the
+ * track, and on the words that say so the track's ink reaches out to both ends, the span opening around the one who
+ * covers it; the whole story stands over the person's head, in that one head. The person stands still: walking the
+ * track carried the person, its sheet, its two names and the story over its head to one side of the frame while the
+ * track's other half ran on, which the picture gate read as the frame's mass standing 122 px left of centre on 14
+ * December; a span drawn out from the centre leaves the frame balanced at every instant of the walk. */
+const SPAN = 440;
 export function stagePerson(t, a, c) {
   if (a <= 0) return;
   const Y = 700,
-    walk = glideShare(t, c.span - 0.05, 800, 3),
-    ux = mix(560, 1360, walk),
+    X = 960,
+    reach = glideShare(t, c.span - 0.05, SPAN, 3),
+    ends = [X - SPAN * reach, X + SPAN * reach],
     work = a * ramp(t, c.work - 0.15, 0.4),
     who = a * ramp(t, c.person - 0.15, 0.4);
-  // The track and its two end ticks are one stroke.
+  // The track and its two end ticks are one stroke; its ink runs over it to each end as the span is drawn.
   stroke(
     () => {
-      ctx.moveTo(520, Y - 12);
-      ctx.lineTo(520, Y + 12);
-      ctx.moveTo(520, Y);
-      ctx.lineTo(1400, Y);
-      ctx.moveTo(1400, Y - 12);
-      ctx.lineTo(1400, Y + 12);
+      ctx.moveTo(X - SPAN, Y);
+      ctx.lineTo(X + SPAN, Y);
+      ends.forEach((x) => {
+        ctx.moveTo(x, Y - 12);
+        ctx.lineTo(x, Y + 12);
+      });
     },
     { color: P.line, alpha: a, width: 2.5 },
   );
-  line(520, Y, ux, Y, { color: P.ink, alpha: a * ramp(t, c.span - 0.15, 0.4), width: 3 });
-  person(ux, 662, { size: 1.5, alpha: who });
-  paper(ux + 30, 610, 44, 56, { alpha: work, rows: 3 });
-  nameText(L("一个人", "One person"), ux - 40 - NAME_GAP, 640, {
+  line(ends[0], Y, ends[1], Y, { color: P.ink, alpha: a * ramp(t, c.span - 0.15, 0.4), width: 3 });
+  person(X, 662, { size: 1.5, alpha: who });
+  paper(X + 30, 610, 44, 56, { alpha: work, rows: 3 });
+  nameText(L("一个人", "One person"), X - 40 - NAME_GAP, 640, {
     align: "right",
     alpha: a * named(t, c.person),
   });
-  nameText(L("一件事", "A piece of work"), ux + 74 + NAME_GAP, 638, {
+  nameText(L("一件事", "A piece of work"), X + 74 + NAME_GAP, 638, {
     align: "left",
     alpha: a * named(t, c.work),
   });
-  nameText(L("从头做到尾", "Start to finish"), 960, Y + NAME_GAP, {
+  nameText(L("从头做到尾", "Start to finish"), X, Y + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, c.span),
   });
@@ -133,19 +144,19 @@ export function stagePerson(t, a, c) {
   const story = a * ramp(t, c.story - 0.15, 0.4),
     BY = 515;
   if (story > 0.01) {
-    box(ux - 100, BY - 38, 200, 76, { stroke: P.ink, alpha: story, radius: 18, width: 2.5 });
-    line(ux, BY + 38, ux, 610, { color: P.ink, alpha: story, width: 2.5 });
+    box(X - 100, BY - 38, 200, 76, { stroke: P.ink, alpha: story, radius: 18, width: 2.5 });
+    line(X, BY + 38, X, 610, { color: P.ink, alpha: story, width: 2.5 });
     stroke(
       () =>
         [0.8, 0.55, 0.7].forEach((w, k) => {
-          ctx.moveTo(ux - 70, BY - 18 + k * 18);
-          ctx.lineTo(ux - 70 + 140 * w, BY - 18 + k * 18);
+          ctx.moveTo(X - 70, BY - 18 + k * 18);
+          ctx.lineTo(X - 70 + 140 * w, BY - 18 + k * 18);
         }),
       { color: P.muted, alpha: story * 0.8, width: 2 },
     );
   }
-  nameText(L("来龙去脉", "The whole story"), ux - 100 - NAME_GAP, BY, {
-    align: "right",
+  nameText(L("来龙去脉", "The whole story"), X, BY - 38 - NAME_GAP, {
+    valign: "bottom",
     alpha: a * named(t, c.story),
   });
 }
@@ -163,6 +174,7 @@ export function stageRail(t, a, c) {
     valign: "top",
     alpha: a * named(t, c.rCut),
   });
+  deliveredDoc(a);
   railEnd(a * ramp(t, c.delivery - 0.15, 0.4));
   // The stations and the end, named in the order they are said.
   const ats = [...stations, c.delivery],
@@ -200,24 +212,21 @@ export function stageRail(t, a, c) {
 export function stageSummaries(t, a, c) {
   if (a <= 0) return;
   const { y, x0, x1, xs, heads } = RAIL;
-  // The summaries: each shorter than the one before, standing on its handler's head or on the rail's end, all one
-  // mark with what holds them, named by the words that say a summary takes the place.
+  // The summaries: each shorter than the one before, standing on its handler's head, all one mark with what holds
+  // them, named by the words that say a summary takes the place. The document the chain hands over stands whole at
+  // the rail's end: the words shrink on the way through, and what comes out still reads as a complete document.
   const sheets = [
-      [xs[0], 56, 3, heads[0] - 4],
-      [xs[1], 48, 2, heads[1] - 4],
-      [xs[2], 40, 1, heads[2] - 4],
-      [x1, 32, 1, y - 18],
-    ].map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]),
+    [xs[0], 56, 3, heads[0] - 4],
+    [xs[1], 48, 2, heads[1] - 4],
+    [xs[2], 40, 1, heads[2] - 4],
+  ].map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]),
     above = Math.min(DOC_TOP, ...sheets.map(([, top]) => top)) - NAME_GAP;
-  // The original's name reaches past the request's sheet in English: on its words the stage glides right by half
-  // that overhang, so the picture keeps the balance it had.
-  const original = L("原话", "The words before it"),
-    overhang = Math.max(0, measure(original) / 2 - DOC_W / 2);
-  ctx.save();
-  ctx.translate((overhang / 2) * glideShare(t, c.orig + 0.05, overhang / 2, 0.7), 0);
+  // The original's name stands over the request's sheet: the request is what was said, and the name hangs over it.
+  const original = L("原话", "The words before it");
   railLine(a);
   requestDoc(a);
   railEnd(a);
+  deliveredDoc(a);
   handlers([a, a, a]);
   // One point at a time runs along the rail. The cut keeps the rail and brings the point, so its clock starts at the
   // cut: the first point sets off from the rail's start and grows in by its size, as a flow's points enter.
@@ -270,7 +279,6 @@ export function stageSummaries(t, a, c) {
       set: "lost",
     }),
   );
-  ctx.restore();
 }
 
 /* 02.3 A specification can be complete and well formed and still aim at the wrong goal: a full document with its check,
@@ -278,12 +286,12 @@ export function stageSummaries(t, a, c) {
  * says the goal before what is wrong with it, which joins under it as its qualifier. */
 export function stageWrongGoal(t, a, c) {
   if (a <= 0) return;
-  const DX = 640,
+  const DX = 750,
     DY = 580,
     TX = 1280,
     q = flowClock(t),
     aim = a * ramp(t, c.wrong - 0.15, 0.4);
-  paper(DX - 70, DY - 90, 140, 180, { alpha: a, rows: 6 });
+  paper(DX - 70, DY - 90, 140, 180, { alpha: a, rows: 5 });
   dot(DX + 70, DY + 90, 22, { color: P.ground, alpha: a });
   ring(DX + 70, DY + 90, 22, { color: P.ink, alpha: a, width: 2.5 });
   check(DX + 70, DY + 91, 20, { color: P.ink, alpha: a, width: 3 });
@@ -307,9 +315,9 @@ export function stageWrongGoal(t, a, c) {
     flow: q,
     width: 2.5,
   });
-  [58, 36].forEach((r) => ring(TX, DY, r, { color: P.ink, alpha: a, width: 2.5 }));
-  dot(TX, DY, 10, { color: P.ink, alpha: a });
-  cross(TX + 62, DY - 62, 26, { color: P.ink, alpha: aim, width: 3.5 });
+  [72, 46].forEach((r) => ring(TX, DY, r, { color: P.ink, alpha: a, width: 2.5 }));
+  dot(TX, DY, 14, { color: P.ink, alpha: a });
+  cross(TX + 84, DY - 84, 30, { color: P.ink, alpha: aim, width: 3.5 });
   termRow(t, [L("目标", "The wrong goal")], [c.goal], L(["是错的"], []), [c.wrong], TX, namesTop, {
     width: 400,
     alpha: a,
