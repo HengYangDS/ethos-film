@@ -484,7 +484,7 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 9. Edition
 
-- [ ] 9.1 Set `VERSION` to 2.1.0 (design decision 15), declare in each edition's script the
+- [x] 9.1 Set `VERSION` to 2.1.0 (design decision 15), declare in each edition's script the
       `release.date` from which filmkit 0.46.0 writes the films' creation time, and record the
       edition in the Changelog. Done when `mise run check` passes.
 - [ ] 9.2 Build both editions with `filmkit build all`. Done when `filmkit verify --technical-only`
