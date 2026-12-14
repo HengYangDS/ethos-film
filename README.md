@@ -62,14 +62,7 @@ The comparison refuses a checkout that is not a clean clone of the tag built in 
 
 ## Layout
 
-| Path                            | Contents                                                                                                                                                                                                                                                                              |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `content/`                      | The film's declaration `film.toml` with each player's summary and colours, each edition's script, cast, pronunciation and analyst readings in `content/<code>/`, the entry page, the source manifest, the concept contract `concepts.toml`, the review prompt and the release record. |
-| `picture/`                      | The picture composition: its modules under `picture/film/`, the bundle `picture/film.js` that the engine reads, and the page and styles that stage it.                                                                                                                                |
-| `assets/`                       | The narrator's identity recording `audio/narrator-identity.wav`, each edition's reference recording `audio/<code>/narration-reference.wav` and cover `cover/ethos-cover-<code>.png`, and the fonts.                                                                                   |
-| `tests/`                        | The film's tests: the composition of both editions, the declaration, the release record and the fonts.                                                                                                                                                                                |
-| `openspec/`                     | The accepted specification and any open Change.                                                                                                                                                                                                                                       |
-| `system/gates.toml`, `.config/` | The ETHOS gates, the check policies, the CI declaration and the locked toolchain with its tasks.                                                                                                                                                                                      |
+[The film's sources and its engine](docs/architecture/sources-and-engine.md) shows where each part of the repository stands and which tool reads it.
 
 ## License
 

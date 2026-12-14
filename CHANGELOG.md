@@ -8,6 +8,10 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 - Vale 3.30.0 in the Mise supply, which applies filmkit's register check: the version that filmkit
   0.46.0's record of what it was released on states, and the only one its register check runs.
+- The documentation root `docs/`, which ETHOS reads where the profile declares none, with one page
+  in its role home `architecture`: `docs/architecture/sources-and-engine.md` takes the README's
+  layout table word for word and adds which tool reads each part. The README's section "Layout"
+  routes to it, and the Markdown formatter reads `docs/`.
 
 ### Changed
 
