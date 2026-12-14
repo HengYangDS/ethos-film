@@ -131,6 +131,12 @@ what it waits on. No approved word changes without the owner's word on the exact
       the tag's commit, the dependency check and `filmkit check --read-only` pass, and neither
       narration on 0.46.0 makes a take anew. Held: `uv.lock` pins `6588f11d`; both checks pass; on
       13 December 2026 the narration carried every take of both editions and refused none.
+- [x] 2.12 Pin filmkit 0.47.0, whose record moves Vale to 3.31.0 and whose assembly record names each
+      recording by its segment and its audio alone, and add its row to design decision 2's table.
+      Done when `uv.lock` pins the tag's commit, `mise run check:dependencies` passes and
+      `filmkit check --read-only` passes each question it passed on 0.46.0. Held: `uv.lock` pins
+      `68dfddc5`; both checks pass, the check reading the source at `cdb51d4`; Vale 3.31.0 is
+      both the record's and the host's, so the register check runs without a bypass.
 
 ## 3. Layout, declaration and sources
 
