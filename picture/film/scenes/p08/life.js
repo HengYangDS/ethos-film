@@ -7,7 +7,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "../registry.js";
 import { cues } from "../../timing/cues.js";
 import { L } from "../../timeline.js";
-import { glideShare, glideTime } from "../../timing/pauses.js";
+import { glideTime } from "../../timing/pauses.js";
 import { standStages } from "../../timing/stages.js";
 import { droppedPush } from "./dropped-push.js";
 import { handoff, lane } from "./lane.js";

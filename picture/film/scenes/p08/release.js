@@ -17,7 +17,7 @@ import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { DRAW_LEAD, drawShare, glideShare, glideSteps } from "../../timing/pauses.js";
+import { DRAW_LEAD, glideShare, glideSteps } from "../../timing/pauses.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
 
 /* The platforms' card, and how far left of the rail's centring the release stage stands. */

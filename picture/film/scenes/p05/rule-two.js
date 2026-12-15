@@ -26,7 +26,6 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { mix, ramp, soon } from "../../timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
-import { STAGE_CUT } from "../../timing/stages.js";
 import { card, linkSet, verdictMark } from "../p04/marks.js";
 import { CLAIM_DATUM, CLAIM_H, claimPanel } from "../claim.js";
 import { PLANE_H, PLANE_STEP, PLANE_W, PLANES_TOP, planeStack, planeTop } from "./planes.js";
@@ -35,8 +34,7 @@ const TOP = PLANES_TOP,
   ASIDE = 600;
 /* The middle of plane `i`'s row, the local proof at the base (planeTop), and the middle of the stack's `k`-th row from
  * its top, for a list that reads down beside it. */
-const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2,
-  lineOf = (top, k) => top + k * PLANE_STEP + PLANE_H / 2;
+const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
 
 /* The planes' next steps: each plane's step stands `STEPS[i]` px beyond the stack's right edge on its row, a ring of
  * STEP_R, so the steps rise as a staircase from the local proof's, the nearest, at the base. Their heading hangs over
@@ -49,7 +47,6 @@ const stepsName = () => L("下一步都不同", "A different next step");
  * gate leaves a 700 px stack on the content centre (50 px each side): fanned to 280 px they reached 300 px past the
  * stack, and centring the stack with them slid it 201 px left, where its ink stood 134 px left of the centre for the
  * stage's last second (English, 15 December 2026). */
-const stepsReach = () => STEPS.at(-1) + STEP_R;
 /* The stack stands on the content centre through the scene: its own ink sits 63 px left of its box, and the steps'
  * light ink cannot balance a slide sideways. */
 const separateX = () => 960 - PLANE_W / 2;

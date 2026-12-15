@@ -4,7 +4,7 @@
 
 import { ctx } from "../../canvas.js";
 import { flowAlong, flowClock, link } from "../../drawing/links.js";
-import { box, dashed, dot, line, measure, ring, stroke } from "../../drawing/strokes.js";
+import { box, dashed, dot, line, ring, stroke } from "../../drawing/strokes.js";
 import { agent, check, cross, person, token } from "../../drawing/symbols.js";
 import { beats, listIn, listLevel, named } from "../../naming/lists.js";
 import { NAME_GAP, nameText, termRow } from "../../naming/names.js";
