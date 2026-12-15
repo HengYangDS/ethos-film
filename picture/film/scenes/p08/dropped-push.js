@@ -4,9 +4,12 @@
  * platform, where it would have landed, arrives at the rail's end with the first push's name and shows that unknown.
  * ETHOS is designed so that the rail, a long write, is bracketed from below: before it, a note of what it is about to
  * do, linked up to the rail's start; after it, a report on the uncertain stretch, whether the write is still running
- * and whether anything was written, leading to the one safe next action. The rail stands whole on the frame's axis from the stage's first frame, from
- * 240 to 1680; until the platform is named, the stretch beyond the cut runs to the rail's end, and it draws back to the
- * platform's near edge as the platform arrives at that end, the platform's outer edge mirroring the rail's start. The
+ * and whether anything was written, leading to the one safe next action. The rail stands whole on the frame's axis
+ * from the stage's first frame, its two ends mirrored about that axis, and the stretch beyond the cut runs to the
+ * rail's end until the platform is named, then draws back to the platform's near edge. The platform stands inside the
+ * rail's reach rather than at its end, and nearer the axis in English, where the note that answers it is longer, so
+ * the picture holds the centre both while the platform stands alone with its doubt and once the note has joined it;
+ * the question the second push stops at stands left of it, out of the platform's way. The
  * cut stands near the middle, 50 px left of the axis, so the stretches either side of it differ by 14% in length and
  * are not read as a pair of one length that each wait for a name, and the cut's name stays clear of the report's link
  * to the uncertain stretch. The names under the rail hang from one line, and so do those of the row below. */
@@ -25,16 +28,16 @@ import { drawShare, glideShare } from "../../timing/pauses.js";
 import { verdictMark } from "../p04/marks.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
 
-/* The rail from its start to the platform, whose outer edge mirrors the rail's start about the frame's axis, the cut
- * near the middle and the work's place on either side of its travel. */
+/* The rail from its start, its two ends mirrored about the frame's axis, the platform inside its reach, the cut near
+ * the middle and the work's place on either side of its travel. */
 const X0 = 240,
   PLATFORM = [140, 76],
-  PX = 1680 - PLATFORM[0] / 2,
+  PX = L(1370, 1280) - PLATFORM[0] / 2,
   CUT = 910,
   CUT_GAP = 34,
   FROM = 620,
   STOP = CUT - 70,
-  ASK = [1240, 350],
+  ASK = [1120, 350],
   ASK_R = 28,
   // The row under the rail, a long write's note and report and the safe next action, on one centre line.
   ROW_Y = 700,
@@ -69,7 +72,7 @@ export function droppedPush(s, t, a) {
   // The rail: solid up to the cut, and beyond it solid until the connection drops, then dashed; its end draws back to
   // the platform's near edge as a stroke's tip draws (drawShare), and is clear of it as the platform begins to arrive.
   const end = mix(
-    PX + PLATFORM[0] / 2,
+    1692,
     PX - PLATFORM[0] / 2 - 8,
     drawShare(t, firstAt - 0.5, PLATFORM[0] + 8),
   );

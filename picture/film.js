@@ -7207,12 +7207,12 @@ scenes["07"] = function(s, t) {
 // picture/film/scenes/p08/dropped-push.js
 var X0 = 240;
 var PLATFORM = [140, 76];
-var PX = 1680 - PLATFORM[0] / 2;
+var PX = L(1370, 1280) - PLATFORM[0] / 2;
 var CUT = 910;
 var CUT_GAP = 34;
 var FROM = 620;
 var STOP = CUT - 70;
-var ASK = [1240, 350];
+var ASK = [1120, 350];
 var ASK_R = 28;
 var ROW_Y2 = 700;
 var DOC = [44, 56];
@@ -7237,7 +7237,7 @@ function droppedPush(s, t, a) {
   const whatAt = cueFrom(s, "要做什么", "what it is about to do", noteAt), unsafeAt = cueFrom(s, "并不安全", "is not safe", againAt), firstAt = cueFrom(s, "上一次", "The first push", againAt);
   const dropped = ramp(t, dropAt - 0.1, 0.4), wx = mix(FROM, STOP, glideShare(t, nameAt, STOP - FROM, 0.9)), below = rowNameTop([RAIL_Y + PLATFORM[1] / 2, RAIL_Y + 19]), rowTop = rowNameTop([ROW_Y2 + DOC[1] / 2, ROW_Y2 + STEP_R2]);
   const end = mix(
-    PX + PLATFORM[0] / 2,
+    1692,
     PX - PLATFORM[0] / 2 - 8,
     drawShare(t, firstAt - 0.5, PLATFORM[0] + 8)
   );
