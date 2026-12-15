@@ -7023,13 +7023,13 @@ function closing(s, t, a) {
     ["没做完的留下记录", "unfinished work stays on the record"],
     ["冒充做完了", "passing for done"]
   ]);
-  const DELIVERED = L("交付了什么", "What it delivered"), RECORD = L("没做完的", "Unfinished work"), DY = 440, W = 400, H = 340, ROWS2 = { first: 0.24, span: 0.62, reach: 0.4 }, rowsY = listRows(DY, H, 4, ROWS2.first, ROWS2.span), BX2 = W / 2 + 18, left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2), DELIVERED_WIDTH = L(330, 300), delivered = 700 + BX2 + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH), RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55), right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered), centred = 960 - (left + delivered) / 2, alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2, first = mix(
+  const DELIVERED = L("交付了什么", "What it delivered"), RECORD = L("没做完的", "Unfinished work"), DY = 440, W = 400, H = 340, ROWS = { first: 0.24, span: 0.62, reach: 0.4 }, rowsY = listRows(DY, H, 4, ROWS.first, ROWS.span), BX2 = W / 2 + 18, left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2), DELIVERED_WIDTH = L(330, 300), delivered = 700 + BX2 + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH), RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55), right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered), centred = 960 - (left + delivered) / 2, alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2, first = mix(
     L(centred, alone),
     centred,
     glideShare(t, deliveredAt + 0.05, L(0, centred - alone), 0.7)
   ), whole = 960 - (left + right) / 2, S = mix(first, whole, glideShare(t, recordAt + 0.05, whole - centred, 0.9)), LX = 700 + S, RX = 700 + RECORD_DX + S, RY = (rowsY[2] + rowsY[3]) / 2, top = rowNameTop([DY + H / 2, RY + 70]);
   const c = a * named(t, changeAt), d = a * named(t, deliveredAt), r = a * named(t, recordAt), p = a * named(t, passAt);
-  taskList(LX, DY, W, H, { alpha: c, done: 2, tick: d, ...ROWS2 });
+  taskList(LX, DY, W, H, { alpha: c, done: 2, tick: d, ...ROWS });
   nameText(L("一项正式变更", "An official Change"), LX, top, {
     valign: "top",
     alpha: c
@@ -7454,10 +7454,10 @@ var SOURCES2 = () => [
     L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed")
   ]
 ];
-var ROWS = [360, 500, 640];
-var ORDER_X = 1140;
-var ICON_X = 1195;
-var TEXT_X = 1235;
+var CELL_X = [660, 960, 1260];
+var CELL_W = 300;
+var CELL_Y = 700;
+var BUS_Y = 656;
 function sourceMark(i, x, y, alpha) {
   if (i === 0) {
     ring(x, y, 18, { color: P.ink, alpha, width: 2.5 });
@@ -7479,13 +7479,8 @@ function handoff(s, t, a) {
     ["已有的存证", "attestations already"],
     ["哪些核验已经通过", "which proofs have passed"]
   ]);
-  const sources2 = SOURCES2(), terms = [factsAt, changeAt, attestAt], tells = [nowAt, doneAt, passedAt], [near, far] = lastingReach(
-    sources2.flatMap(([term, tell], i) => [
-      [terms[i], measure(term)],
-      [tells[i], measure(tell, NOTE)]
-    ])
-  );
-  const S = 960 - (560 - 320 - 2 + TEXT_X) / 2 - (near + far) / 4, alone = 960 - (560 + 820) / 2, reading = glideShare(t, factsAt - 0.4, alone - S, 0.8), off = mix(alone, S, reading), AX2 = 560 + off, BX2 = 820 + off, AY = 410, railEnd2 = BX2 + 60 + 280 * (1 - glideShare(t, factsAt - 0.4, 280, 1.2)), ended = ramp(t, endsAt - 0.15, 1.2), passed = glideShare(t, overAt + 0.05, 820 - 560, 0.9), b = a * named(t, overAt), m = a * named(t, memoryAt), WX = mix(AX2, BX2, passed);
+  const sources2 = SOURCES2(), terms = [factsAt, changeAt, attestAt], tells = [nowAt, doneAt, passedAt];
+  const off = 960 - (560 + 820) / 2 + 20, AX2 = 560 + off, BX2 = 820 + off, AY = 410, railEnd2 = BX2 + 60, ended = ramp(t, endsAt - 0.15, 1.2), passed = glideShare(t, overAt + 0.05, 820 - 560, 0.9), b = a * named(t, overAt), m = a * named(t, memoryAt), WX = mix(AX2, BX2, passed);
   journeyRail(AX2 - 320, BX2 + 60, { alpha: a });
   journeyRail(BX2 + 60, railEnd2, { alpha: a });
   railFlow(t, AX2 - 320, railEnd2, { alpha: a, longest: BX2 + 340 - (AX2 - 320) });
@@ -7519,26 +7514,41 @@ function handoff(s, t, a) {
     alpha: m,
     mark: ramp(t, memoryAt + 0.3, 0.4)
   });
+  const first = a * named(t, terms[0]);
+  link(BX2 + 30, AY, CELL_X[2], BUS_Y, {
+    route: "hvh",
+    mid: CELL_X[2],
+    alpha: first,
+    draw: { t, at: factsAt + 0.05 },
+    flow: flowClock(t, 0),
+    flowEvery: FLOW_EVERY
+  });
+  const busFrom = AX2 - 320, busTo = 2 * 960 - busFrom;
+  stroke(
+    () => {
+      ctx.moveTo(busFrom, BUS_Y);
+      ctx.lineTo(busTo, BUS_Y);
+      CELL_X.forEach((x) => {
+        ctx.moveTo(x, BUS_Y);
+        ctx.lineTo(x, CELL_Y - 28);
+      });
+    },
+    { color: P.line, alpha: a, width: 2 }
+  );
   sources2.forEach(([term, tell], i) => {
-    const y = ROWS[i], r = a * named(t, terms[i]);
-    link(BX2 + 30, AY, ORDER_X + S - 20, y, {
-      route: "hvh",
-      mid: ORDER_X + S - 60,
-      alpha: r,
-      draw: { t, at: Math.max(terms[i], factsAt + 0.45) + 0.05 },
-      flow: flowClock(t, i / 3),
-      flowEvery: FLOW_EVERY
-    });
-    ordinal(i + 1, ORDER_X + S + 4, y, r);
-    sourceMark(i, ICON_X + S, y, r);
-    nameText(term, TEXT_X + S, y, {
-      align: "left",
+    const x = CELL_X[i], r = a * named(t, terms[i]);
+    ordinal(i + 1, x - 72, CELL_Y, r);
+    sourceMark(i, x - 22, CELL_Y, r);
+    nameText(term, x, CELL_Y + 34, {
+      valign: "top",
+      width: CELL_W,
       alpha: a * listIn(t, terms, i),
       set: "08.3:order"
     });
-    nameText(tell, TEXT_X + S, y + labelSize(LABEL) / 2 + 8, {
-      align: "left",
+    nameText(tell, x, CELL_Y + 34 + labelSize(LABEL) + 10, {
+      align: "center",
       valign: "top",
+      width: CELL_W,
       size: NOTE,
       color: P.muted,
       alpha: a * listIn(t, tells, i),
@@ -8338,15 +8348,12 @@ scenes["08"] = function(s, t) {
     ["经授权重新对齐意图", "authorized intent alignment"],
     ["厂商会多次更正", "the vendor can correct"],
     ["悄悄放宽", "silently loosened"]
-  ]), [ASIDE4, STEP3] = L([0, 0], [20, 84]);
+  ]);
   illustrative(1);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t2, a) => draw(s, t2, a), ...o });
   standStages(s, t, {
     lane: stage(lane, null, halfAt),
-    handoff: stage(handoff, halfAt, proofAt, {
-      keeps: "lane",
-      dx: (t2) => ASIDE4 - STEP3 * glideShare(t2, doneAt - 0.65, STEP3)
-    }),
+    handoff: stage(handoff, halfAt, proofAt, { keeps: "lane" }),
     release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
     droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release", dx: L(-40, 0) }),
     liveUse: stage(liveUse, liveAt, hereAt, {

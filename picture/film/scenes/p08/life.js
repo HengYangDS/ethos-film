@@ -44,28 +44,21 @@ scenes["08"] = function (s, t) {
   // aside as their last state comes, on a word before it: the English live use 45 px left as its run over a set period
   // is named (that state's mass stood 140 px right), and the goal kept as its authorized alignment comes, 60 px left in
   // Chinese (138 px right) and 45 px in English (127 px right), where it stands 6 px right before (its box 52 px left)
-  // and 20 px left from the words that say how it may not move (81 px right). In English the handover's sources tell
-  // more than the frame holds right of the Agents: the Change's and the attestations' notes run 569 and 571 px against
-  // the first source's 366. The handover stands 20 px right while the first source waits for what it tells, and steps
-  // 84 px left as the Change's note comes, setting off 0.65 s before its words as 08.9's steps do, so the attestations'
-  // note keeps inside the safe area and each state keeps within the reviewers' lines (the first under 90 px for its 1.7
-  // s, the later ones under 50 px).
+  // and 20 px left from the words that say how it may not move (81 px right). The handover needs no shift: its sources
+  // stand in one row of equal cells about the frame's axis and the row's rule spans the rail's reach mirrored about it,
+  // so both editions hold the centre through the reading, the longest of the English notes wrapping inside its cell.
   const [doneAt, periodAt, alignAt, vendorAt, quietAt] = cues(s, [
       ["做到什么样才算完", "what counts as done"],
       ["版本上线以后", "over a set period"],
       ["经授权重新对齐意图", "authorized intent alignment"],
       ["厂商会多次更正", "the vendor can correct"],
       ["悄悄放宽", "silently loosened"],
-    ]),
-    [ASIDE, STEP] = L([0, 0], [20, 84]);
+    ]);
   illustrative(1);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t, a) => draw(s, t, a), ...o });
   standStages(s, t, {
     lane: stage(lane, null, halfAt),
-    handoff: stage(handoff, halfAt, proofAt, {
-      keeps: "lane",
-      dx: (t) => ASIDE - STEP * glideShare(t, doneAt - 0.65, STEP),
-    }),
+    handoff: stage(handoff, halfAt, proofAt, { keeps: "lane" }),
     release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
     droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release", dx: L(-40, 0) }),
     liveUse: stage(liveUse, liveAt, hereAt, {

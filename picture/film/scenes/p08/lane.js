@@ -5,11 +5,11 @@
 
 import { ctx } from "../../canvas.js";
 import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
-import { dot, labelSize, measure, ring } from "../../drawing/strokes.js";
+import { dot, labelSize, ring, stroke } from "../../drawing/strokes.js";
 import { agent, clock, seal } from "../../drawing/symbols.js";
 import { bubble, folderIcon } from "../../drawing/workspace.js";
 import { writeGate } from "../../drawing/lanes.js";
-import { lastingReach, listIn, named } from "../../naming/lists.js";
+import { listIn, named } from "../../naming/lists.js";
 import { NOTE, nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { railNames } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
@@ -180,10 +180,10 @@ const SOURCES = () => [
     L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed"),
   ],
 ];
-const ROWS = [360, 500, 640],
-  ORDER_X = 1140,
-  ICON_X = 1195,
-  TEXT_X = 1235;
+const CELL_X = [660, 960, 1260],
+  CELL_W = 300,
+  CELL_Y = 700,
+  BUS_Y = 656;
 function sourceMark(i, x, y, alpha) {
   if (i === 0) {
     ring(x, y, 18, { color: P.ink, alpha, width: 2.5 });
@@ -194,13 +194,12 @@ function sourceMark(i, x, y, alpha) {
 
 /* 08.3. Halfway along, the work stands under its Agent on the rail; the Agent's session ends on its words and the
  * Agent dims, and the Agent that takes over arrives on its words as the work passes to it. The last one's memory is
- * refused between them. Until the reading begins the handover is centred on the frame, the rail reaching about as far
- * either side of it; then it steps left and the rail draws back to the new Agent as the three sources arrive on the
- * right in ETHOS's order, each linked from the new Agent with what it tells. From the first source on, the picture
- * stands still midway between where it is centred with the first source alone and with all three, from the rail's
- * start to the longest of what the sources tell, and each source stands in its place from its words, so nothing moves
- * as the next one joins. Each
- * source's term stands on its marker's line from its first word, and what it tells hangs beneath. */
+ * refused between them. The handover stands centred on the frame, the rail reaching about as far either side of it;
+ * the three sources the new Agent reads, in ETHOS's order, then arrive in one row of equal cells under the rail, the
+ * row's bus standing from the stage's cut so the picture's extent holds both sides at every moment, and each source
+ * standing in its place from its words, so nothing moves as the next one joins. One link leaves the new Agent, turns
+ * down clear of the rail's end and runs along the bus, with a stub down into each ordinal, so no line crosses a name.
+ * Each source's term stands on its mark's line from its first word, and what it tells hangs beneath. */
 export function handoff(s, t, a) {
   if (a <= 0) return;
   const [halfAt, endsAt, overAt, memoryAt, factsAt, nowAt, changeAt, doneAt, attestAt, passedAt] =
@@ -218,26 +217,15 @@ export function handoff(s, t, a) {
     ]);
   const sources = SOURCES(),
     terms = [factsAt, changeAt, attestAt],
-    tells = [nowAt, doneAt, passedAt],
-    // How far right of the sources' text column each source's words reach, from its term's words on; the picture
-    // stands midway between where the narrowest and the widest of these states that last are centred (lastingReach).
-    [near, far] = lastingReach(
-      sources.flatMap(([term, tell], i) => [
-        [terms[i], measure(term)],
-        [tells[i], measure(tell, NOTE)],
-      ]),
-    );
-  const S = 960 - (560 - 320 - 2 + TEXT_X) / 2 - (near + far) / 4,
-    alone = 960 - (560 + 820) / 2,
-    // The stage steps to its place as the reading begins, by the structural glide over that step.
-    reading = glideShare(t, factsAt - 0.4, alone - S, 0.8),
-    off = mix(alone, S, reading),
+    tells = [nowAt, doneAt, passedAt];
+  // The handover stands on the frame's centre: the two Agents' pair is centred on it, and the sources' row below is
+  // placed about the same axis, so neither half of the stage leans. The marks lean left of the rail they stand on, so
+  // the stage stands 20 px right of that centring.
+  const off = 960 - (560 + 820) / 2 + 20,
     AX = 560 + off,
     BX = 820 + off,
     AY = 410,
-    // The rail's stretch beyond the new Agent draws back on its own, slower than the step, so no part of the rail
-    // travels more than a few pixels a frame.
-    railEnd = BX + 60 + 280 * (1 - glideShare(t, factsAt - 0.4, 280, 1.2)),
+    railEnd = BX + 60,
     ended = ramp(t, endsAt - 0.15, 1.2),
     passed = glideShare(t, overAt + 0.05, 820 - 560, 0.9),
     b = a * named(t, overAt),
@@ -280,28 +268,48 @@ export function handoff(s, t, a) {
     alpha: m,
     mark: ramp(t, memoryAt + 0.3, 0.4),
   });
-  // What the Agent taking over reads, in order, each on its words.
+  // What the Agent taking over reads, in order, each on its words: the bus stands from the cut on the cells' axes, and
+  // one link out of the new Agent, clear of the rail's end, reaches its right end as the first source arrives, its stubs
+  // dropping into the cells.
+  const first = a * named(t, terms[0]);
+  link(BX + 30, AY, CELL_X[2], BUS_Y, {
+    route: "hvh",
+    mid: CELL_X[2],
+    alpha: first,
+    draw: { t, at: factsAt + 0.05 },
+    flow: flowClock(t, 0),
+    flowEvery: FLOW_EVERY,
+  });
+  // The row's rule spans the rail's own reach, mirrored about the axis, so the picture's extent holds both sides at
+  // every moment of the reading.
+  const busFrom = AX - 320,
+    busTo = 2 * 960 - busFrom;
+  stroke(
+    () => {
+      ctx.moveTo(busFrom, BUS_Y);
+      ctx.lineTo(busTo, BUS_Y);
+      CELL_X.forEach((x) => {
+        ctx.moveTo(x, BUS_Y);
+        ctx.lineTo(x, CELL_Y - 28);
+      });
+    },
+    { color: P.line, alpha: a, width: 2 },
+  );
   sources.forEach(([term, tell], i) => {
-    const y = ROWS[i],
+    const x = CELL_X[i],
       r = a * named(t, terms[i]);
-    link(BX + 30, AY, ORDER_X + S - 20, y, {
-      route: "hvh",
-      mid: ORDER_X + S - 60,
-      alpha: r,
-      draw: { t, at: Math.max(terms[i], factsAt + 0.45) + 0.05 },
-      flow: flowClock(t, i / 3),
-      flowEvery: FLOW_EVERY,
-    });
-    ordinal(i + 1, ORDER_X + S + 4, y, r);
-    sourceMark(i, ICON_X + S, y, r);
-    nameText(term, TEXT_X + S, y, {
-      align: "left",
+    ordinal(i + 1, x - 72, CELL_Y, r);
+    sourceMark(i, x - 22, CELL_Y, r);
+    nameText(term, x, CELL_Y + 34, {
+      valign: "top",
+      width: CELL_W,
       alpha: a * listIn(t, terms, i),
       set: "08.3:order",
     });
-    nameText(tell, TEXT_X + S, y + labelSize(LABEL) / 2 + 8, {
-      align: "left",
+    nameText(tell, x, CELL_Y + 34 + labelSize(LABEL) + 10, {
+      align: "center",
       valign: "top",
+      width: CELL_W,
       size: NOTE,
       color: P.muted,
       alpha: a * listIn(t, tells, i),
