@@ -7558,6 +7558,9 @@ function handoff(s, t, a) {
 }
 
 // picture/film/scenes/p08/release.js
+var PLATFORM2 = [140, 80];
+var LEAN = L(30, 5);
+var LATE = L(0, 42);
 function proofMark(x, y, alpha) {
   ring(x, y, 26, { color: P.ink, alpha, width: 2.5 });
   check(x, y + 1, 26, { alpha, width: 3.5 });
@@ -7578,11 +7581,10 @@ function release(s, t, a) {
       ["单独确认", "confirmed on its own"]
     ]
   );
-  const DONE = L("改完以后", "When the work is committed"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), WORK = L(260, 320), REACH = L(1766, 1838), right = REACH, S = 960 - (220 - 2 + right) / 2;
-  const WX = WORK + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, PX2 = 1535 + S, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
-  const back = REACH + S - BX2 - 90, end = mix(REACH + S, BX2 + 90, glideShare(t, eachAt - 0.6, back, 0.5));
-  journeyRail(220 + S, end, { alpha: a });
-  railFlow(t, 220 + S, end, { alpha: a, longest: REACH - 220 });
+  const DONE = L("改完以后", "When the work is committed"), BRANCH = L("受保护的开发分支", "The protected development branch"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), WORK = L(260, 320), REACH = L(1766, 1818), S = 960 - (220 - 2 + REACH) / 2 - LEAN - LATE * glideShare(t, eachAt - 0.6, LATE || 1);
+  const WX = WORK + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, TURN = BX2 + nameWidth(BRANCH, 480) / 2 + 24, PX2 = TURN + 40 + PLATFORM2[0] / 2 + 12, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
+  journeyRail(220 + S, REACH + S, { alpha: a });
+  railFlow(t, 220 + S, REACH + S, { alpha: a, longest: REACH - 220 });
   const finisher = a * (1 - ramp(t, proofAt + 0.3, 0.5));
   agent(WX, UP, { size: 1.45, alpha: finisher });
   link(WX, UP + 36, WX, RAIL_Y - 22, { alpha: finisher, end: false });
@@ -7612,7 +7614,7 @@ function release(s, t, a) {
   } else nameText("维护者审阅、授权", MX, above, { valign: "bottom", width: 300, alpha: m });
   commitRow(BX2 - 60, 40, RAIL_Y, 4, { alpha: br, single: true });
   lock(BX2, RAIL_Y - 52, { alpha: br, color: P.ink, size: 0.9 });
-  nameText(L("受保护的开发分支", "The protected development branch"), BX2, below, {
+  nameText(BRANCH, BX2, below, {
     valign: "top",
     width: 480,
     alpha: br
@@ -7620,19 +7622,22 @@ function release(s, t, a) {
   PY.forEach(
     (y, i) => link(BX2 + 102, RAIL_Y, PX2 - 82, y, {
       route: "hvh",
-      mid: BX2 + 180,
+      mid: TURN,
       alpha: each,
       draw: { t, at: eachAt + 0.05 + 0.25 * i },
       flow: flowClock(t, 0.5 * i),
       flowEvery: FLOW_EVERY
     })
   );
-  platforms(PX2, PY, { alpha: a, w: 140, h: 80 });
-  nameText(EACH, PX2, RAIL_Y, { alpha: a * named(t, eachAt + 0.2) });
+  platforms(PX2, PY, { alpha: a, w: PLATFORM2[0], h: PLATFORM2[1] });
+  nameText(EACH, PX2, PY[0] - PLATFORM2[1] / 2 - NAME_GAP, {
+    valign: "bottom",
+    alpha: a * named(t, eachAt + 0.2)
+  });
   PY.forEach(
     (y, i) => check(PX2 + 34, y + 12, 26, { alpha: a * named(t, ownAt + 0.7 * i), width: 3.5 })
   );
-  nameText(OWN, PX2, PY[1] + 38 + NAME_GAP, {
+  nameText(OWN, PX2, PY[1] + PLATFORM2[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, ownAt)
   });
@@ -8238,10 +8243,10 @@ function meanwhile(s, t, a) {
     ["和它无关的工作", "work unrelated to it"],
     ["照常进行", "goes on as usual"]
   ]);
-  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"), WAIT = L("先停下", "Wait"), OTHER = L("和它无关的工作", "Unrelated work"), ON = L("照常进行", "Goes on as usual"), Y1 = 520, Y22 = 670, GATE = 1200, END1 = 1260, END2 = 1420, OUT = 20, DEPEND_W = 460, first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, DEPEND_W)), right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)), LEAN = L(0, 48), S = mix(
-    960 - (520 + first) / 2 - LEAN,
+  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"), WAIT = L("先停下", "Wait"), OTHER = L("和它无关的工作", "Unrelated work"), ON = L("照常进行", "Goes on as usual"), Y1 = 520, Y22 = 670, GATE = 1200, END1 = 1260, END2 = 1420, OUT = 20, DEPEND_W = 460, first = Math.max(GATE + 70, END1 + OUT + measure(WAIT), 600 + nameWidth(DEPEND, DEPEND_W)), right = Math.max(first, END2 + OUT + measure(ON), 600 + measure(OTHER)), LEAN2 = L(0, 48), S = mix(
+    960 - (520 + first) / 2 - LEAN2,
     960 - (520 + right) / 2,
-    glideShare(t, otherAt + 0.05, (right - first) / 2 - LEAN, 0.7)
+    glideShare(t, otherAt + 0.05, (right - first) / 2 - LEAN2, 0.7)
   ), d = a * named(t, dependAt), o = a * named(t, otherAt);
   ctx.save();
   ctx.translate(S, 0);

@@ -20,6 +20,11 @@ import { mix, ramp } from "../../timing/easing.js";
 import { DRAW_LEAD, drawShare, glideShare, glideSteps } from "../../timing/pauses.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
 
+/* The platforms' card, and how far left of the rail's centring the release stage stands. */
+const PLATFORM = [140, 80],
+  LEAN = L(30, 5),
+  LATE = L(0, 42);
+
 /* The proof: a check in its ring, the executed check of one commit. */
 function proofMark(x, y, alpha) {
   ring(x, y, 26, { color: P.ink, alpha, width: 2.5 });
@@ -33,9 +38,15 @@ function proofMark(x, y, alpha) {
  * its own, one after the other. The names over the upper row, the
  * proof's, the attestation's and the maintainer's, end on one line clear of the tallest of their marks, the names
  * under the rail hang from one line clear of the commit's ring, and neighbouring names keep at least a word's space
- * between them; the branch's name stands on one line, and the links to the platforms turn just past its end. The
- * finished work's name leaves with the Agent it stands under. The picture is centred on the rail it draws, from the
- * rail's start at the stage's opening to its far end, and the platforms' group stands inside that far end. */
+ * between them; the branch's name stands on one line, and the links to the platforms turn just past its end, the
+ * platforms a short run beyond. The platforms' name stands over the upper platform and their result's under the
+ * lower, so the rail runs on between them to its far end: the journey goes on past publication. The finished work's
+ * name leaves with the Agent it stands under. The rail is centred on the frame, its two ends mirrored about the axis,
+ * so the picture's box holds the centre at every moment, and the stage stands LEAN px left of that, which keeps the
+ * weight of the platforms' group within the frame's centre. In English the branch's name and the platforms' are
+ * longer, so the picture weighs more on the left before the platforms' words and more on the right after them: the
+ * stage stands less far left at first and steps LATE px further left by the film's structural glide as the links to
+ * the platforms set off, 0.6 s before their words. */
 export function release(s, t, a) {
   if (a <= 0) return;
   const [doneAt, commitAt, proofAt, attestAt, reviewAt, branchAt, publishAt, eachAt, ownAt] = cues(
@@ -53,26 +64,26 @@ export function release(s, t, a) {
     ],
   );
   const DONE = L("改完以后", "When the work is committed"),
+    BRANCH = L("受保护的开发分支", "The protected development branch"),
     OWN = L("单独确认", "Confirmed on its own"),
     EACH = L("每一个平台", "Each platform"),
     // In English the finished work stands 60 px further along the rail: the stage comes in from the handover 64 px
     // left of its place (08.3 steps left for its longest note), and its first name, two lines under the Agent, keeps
     // inside the safe area there.
     WORK = L(260, 320),
-    // The picture is centred on the rail it draws: from the rail's start, where the finished work stands, to its far
-    // end as the stage opens. The work's name hangs a little outside that start, and the platforms' group stands
-    // inside the far end rather than at the frame's edge, with the links to it turning clear of the branch's name.
-    // In English the platforms' names are longer, so their group needs more room: the rail runs 78 px further and
-    // the picture is centred on that wider reach.
-    REACH = L(1766, 1838),
-    right = REACH,
-    S = 960 - (220 - 2 + right) / 2;
+    // The rail's far end: in English the branch's name is longer, so the platforms stand further along and the rail
+    // reaches further too.
+    REACH = L(1766, 1818),
+    S = 960 - (220 - 2 + REACH) / 2 - LEAN - LATE * glideShare(t, eachAt - 0.6, LATE || 1);
   const WX = WORK + S,
     CX = 570 + S,
     AX = 820 + S,
     MX = 1070 + S,
     BX = 1270 + S,
-    PX = 1535 + S,
+    // The links leave the branch, run on the rail and turn a gap past the branch's name; the platforms stand one run
+    // further on, each link reaching its platform's near edge.
+    TURN = BX + nameWidth(BRANCH, 480) / 2 + 24,
+    PX = TURN + 40 + PLATFORM[0] / 2 + 12,
     UP = 410,
     // The two platforms stand well clear of the rail, one above it and one below.
     PY = [345, 655],
@@ -85,13 +96,8 @@ export function release(s, t, a) {
     m = a * named(t, reviewAt),
     br = a * named(t, branchAt),
     each = a * named(t, eachAt);
-  // The rail runs on across the band until the platforms are named, then draws back by the film's structural glide to
-  // end where it branches to them. It sets off 0.6 s before their name's word, so it still reaches past the platforms'
-  // place as they arrive and keeps the picture balanced, and it has passed their name's place as the name is read.
-  const back = REACH + S - BX - 90,
-    end = mix(REACH + S, BX + 90, glideShare(t, eachAt - 0.6, back, 0.5));
-  journeyRail(220 + S, end, { alpha: a });
-  railFlow(t, 220 + S, end, { alpha: a, longest: REACH - 220 });
+  journeyRail(220 + S, REACH + S, { alpha: a });
+  railFlow(t, 220 + S, REACH + S, { alpha: a, longest: REACH - 220 });
   // The finished work under the Agent that finished it, then the commit it became, proved and attested; the Agent
   // steps back as the proof begins and the work moves on, and the name of the finished work leaves with them.
   const finisher = a * (1 - ramp(t, proofAt + 0.3, 0.5));
@@ -129,30 +135,33 @@ export function release(s, t, a) {
   } else nameText("维护者审阅、授权", MX, above, { valign: "bottom", width: 300, alpha: m });
   commitRow(BX - 60, 40, RAIL_Y, 4, { alpha: br, single: true });
   lock(BX, RAIL_Y - 52, { alpha: br, color: P.ink, size: 0.9 });
-  nameText(L("受保护的开发分支", "The protected development branch"), BX, below, {
+  nameText(BRANCH, BX, below, {
     valign: "top",
     width: 480,
     alpha: br,
   });
-  // Published to each platform along its own link: the platforms come on the words that name them, the links drawing
-  // out to them, and their name, which stands on the rail's line, 0.2 s later, once the rail has drawn back past its
-  // place; each result is ticked on its own.
+  // Published to each platform along its own link: the platforms stand from the stage's cut, the links draw out to them
+  // on the words that name each platform, and their name, over the upper platform, 0.2 s later; each result is ticked
+  // on its own.
   PY.forEach((y, i) =>
     link(BX + 102, RAIL_Y, PX - 82, y, {
       route: "hvh",
-      mid: BX + 180,
+      mid: TURN,
       alpha: each,
       draw: { t, at: eachAt + 0.05 + 0.25 * i },
       flow: flowClock(t, 0.5 * i),
       flowEvery: FLOW_EVERY,
     }),
   );
-  platforms(PX, PY, { alpha: a, w: 140, h: 80 });
-  nameText(EACH, PX, RAIL_Y, { alpha: a * named(t, eachAt + 0.2) });
+  platforms(PX, PY, { alpha: a, w: PLATFORM[0], h: PLATFORM[1] });
+  nameText(EACH, PX, PY[0] - PLATFORM[1] / 2 - NAME_GAP, {
+    valign: "bottom",
+    alpha: a * named(t, eachAt + 0.2),
+  });
   PY.forEach((y, i) =>
     check(PX + 34, y + 12, 26, { alpha: a * named(t, ownAt + 0.7 * i), width: 3.5 }),
   );
-  nameText(OWN, PX, PY[1] + 38 + NAME_GAP, {
+  nameText(OWN, PX, PY[1] + PLATFORM[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, ownAt),
   });
