@@ -284,7 +284,10 @@ export function judgement(s, t, a) {
   const terms = [obsAt, infAt, remAt],
     says = [obsSays, infSays, remSays],
     verdicts = [standsAt, wrongAt, rejectAt],
-    shift = building(t, terms, PANEL_W / 2 + 40, 0.35),
+    // The row closes a step before the panel it makes room for begins to appear: a panel's fade opens 0.15 s before
+    // its words and reaches ink at 0.15, and a step closed on the words left the third panel's right edge at 1844
+    // against the action-safe area's 1824 for two frames (the frame audit, 16 December 2026).
+    shift = building(t, terms, PANEL_W / 2 + 40, glideTime(PANEL_W / 2 + 40) + 0.5),
     { h: PANEL_H, term: TERM_Y, note: NOTE_Y, pad: PAD } = panel();
   JUDGED().forEach(([term, said], i) => {
     const x = PANEL_X[i] + shift,
