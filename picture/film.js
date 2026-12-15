@@ -7916,6 +7916,7 @@ var PANEL_W = 400;
 var PANEL_TOP = 490;
 var panel = () => L({ h: 140, term: 38, note: 62, pad: 24 }, { h: 144, term: 26, note: 48, pad: 40 });
 var PANEL_X = [480, 960, 1440];
+var PEOPLE_IN = L(0, 100);
 function verdictMark2(i, x, y, alpha) {
   if (i === 0) check(x, y, 28, { alpha, width: 4 });
   else if (i === 1) askIcon(x, y, 18, { alpha, color: P.ink });
@@ -7948,7 +7949,7 @@ function judgement(s, t, a) {
       ["厂商给的", "the vendor supplies"]
     ])
   ] : [remSays];
-  const p = a * named(t, peopleAt), b = a * named(t, backAt), TOP2 = mix(450, 300, glideShare(t, obsAt - 0.5, 150, 0.8)), [PX, , DX] = PANEL_X, DOC2 = [84, 108], PY = TOP2 + DOC2[1] / 2 - 22.7 * 1.5, names2 = rowNameTop([PY + 22.7 * 1.5, TOP2 + DOC2[1] / 2]);
+  const p = a * named(t, peopleAt), b = a * named(t, backAt), open = glideShare(t, obsAt - 0.5, 150, 0.8), TOP2 = mix(450, 300, open), PX = mix(PANEL_X[0] + PEOPLE_IN, PANEL_X[0], open), DX = PANEL_X[2], DOC2 = [84, 108], PY = TOP2 + DOC2[1] / 2 - 22.7 * 1.5, names2 = rowNameTop([PY + 22.7 * 1.5, TOP2 + DOC2[1] / 2]);
   person(PX, PY, { size: 1.5, alpha: p });
   termRow(
     t,
@@ -7965,7 +7966,7 @@ function judgement(s, t, a) {
     draw: { t, at: backAt + 0.05 },
     flow: flowClock(t)
   });
-  documentIcon(DX - DOC2[0] / 2, TOP2 - DOC2[1] / 2, DOC2[0], DOC2[1], { alpha: a, rows: 0 });
+  docMark(DX - DOC2[0] / 2, TOP2 - DOC2[1] / 2, DOC2[0], DOC2[1], { alpha: a, rows: 4 });
   nameText(L("报告", "The report"), DX, names2, { valign: "top", alpha: a });
   nameText(L("分开判断", "Judged separately"), PANEL_X[1], names2, {
     valign: "top",

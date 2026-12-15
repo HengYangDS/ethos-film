@@ -5,7 +5,7 @@
 import { ctx } from "../../canvas.js";
 import { along, flowClock, link } from "../../drawing/links.js";
 import { box, dot, measure, ring, stroke } from "../../drawing/strokes.js";
-import { check, clock, documentIcon, person, stopSign } from "../../drawing/symbols.js";
+import { check, clock, person, stopSign } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
 import { beats, building, listIn, listLevel, named } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, growName, nameText, termRow } from "../../naming/names.js";
@@ -15,6 +15,7 @@ import { L, en } from "../../timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
 import { glideShare, glideTime, voiceTime } from "../../timing/pauses.js";
+import { docMark } from "./rail.js";
 
 /* The pipeline of the example, drawn here as the vendor's feed, the run and a store of two slots. */
 const Y = 530,
@@ -191,7 +192,8 @@ const JUDGED = () => [
 const PANEL_W = 400,
   PANEL_TOP = 490,
   panel = () => L({ h: 140, term: 38, note: 62, pad: 24 }, { h: 144, term: 26, note: 48, pad: 40 }),
-  PANEL_X = [480, 960, 1440];
+  PANEL_X = [480, 960, 1440],
+  PEOPLE_IN = L(0, 100);
 function verdictMark(i, x, y, alpha) {
   if (i === 0) check(x, y, 28, { alpha, width: 4 });
   else if (i === 1) askIcon(x, y, 18, { alpha, color: P.ink });
@@ -237,11 +239,16 @@ export function judgement(s, t, a) {
       ]
     : [remSays];
   // The report stands on the centre line until the panels come, then rises to make room for them. The people stand on
-  // the report's bottom line, so the row's names hang one gap under each of their marks on one baseline.
+  // the report's bottom line, so the row's names hang one gap under each of their marks on one baseline. In English,
+  // whose people carry their qualifier under their name, the people stand PEOPLE_IN nearer the report until the panels
+  // come, so the row's weight holds the centre while its box still covers the band, and step out over the first column
+  // as the row rises.
   const p = a * named(t, peopleAt),
     b = a * named(t, backAt),
-    TOP = mix(450, 300, glideShare(t, obsAt - 0.5, 150, 0.8)),
-    [PX, , DX] = PANEL_X,
+    open = glideShare(t, obsAt - 0.5, 150, 0.8),
+    TOP = mix(450, 300, open),
+    PX = mix(PANEL_X[0] + PEOPLE_IN, PANEL_X[0], open),
+    DX = PANEL_X[2],
     DOC = [84, 108],
     PY = TOP + DOC[1] / 2 - 22.7 * 1.5,
     names = rowNameTop([PY + 22.7 * 1.5, TOP + DOC[1] / 2]);
@@ -265,8 +272,9 @@ export function judgement(s, t, a) {
   });
   // The report stands named with the people from the cut, so the people never stand alone at the left and the report
   // never waits for its name; the English name leads its word within the clause, and the link that brings the report
-  // back draws on the words that say so.
-  documentIcon(DX - DOC[0] / 2, TOP - DOC[1] / 2, DOC[0], DOC[1], { alpha: a, rows: 0 });
+  // back draws on the words that say so. It shows its ruled rows, as the scene's other documents do, so its end of
+  // the row carries weight against the people's.
+  docMark(DX - DOC[0] / 2, TOP - DOC[1] / 2, DOC[0], DOC[1], { alpha: a, rows: 4 });
   nameText(L("报告", "The report"), DX, names, { valign: "top", alpha: a });
   nameText(L("分开判断", "Judged separately"), PANEL_X[1], names, {
     valign: "top",
