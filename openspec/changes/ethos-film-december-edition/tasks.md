@@ -95,9 +95,8 @@ what it waits on. No approved word changes without the owner's word on the exact
       2.6 and on task 4.2 (`4eda884` states why). At `0448cd4` both CI files, as ETHOS projects
       them, run the supply after the bootstrap, and `ethos lane project --check` reports no drift.
       Published as `proposal/20261129-ethos-film-december-edition`, that head passed on both forges:
-      in GitHub's run 46389638403 and GitLab's pipeline 19627 the supply passed after
-      `mise run bootstrap` and before the full proof, reporting ETHOS's source at `ea72a93` with 17
-      documents (`build/evidence/next-edition/2026-11-30-hosted-supply-runs/`).
+      in GitHub's run 46389638403 and GitLab's pipeline 19627 the supply passed after the bootstrap
+      and before the full proof, reporting ETHOS's source at `ea72a93` with 17 documents (`build/evidence/next-edition/2026-11-30-hosted-supply-runs/`).
 - [x] 2.8 Pin, as task 2.6 does, the filmkit release that carries the Change
       `refuse-a-take-whose-captions-read-too-fast` (planned as 0.41.0), the last row of design
       decision 3's table, add its notes and those of each release since 0.40.0 to design decision
@@ -130,7 +129,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       Python 3.14, and run the lane's own commands with `--python 3.14`. Done when `uv.lock` pins
       the tag's commit, the dependency check and `filmkit check --read-only` pass, and neither
       narration on 0.46.0 makes a take anew. Held: `uv.lock` pins `6588f11d`; both checks pass; on
-      13 December 2026 the narration carried every take of both editions and refused none.
+      13 December 2026 the narration carried every take of both editions; it refused none.
 - [x] 2.12 Pin filmkit 0.47.0, whose record moves Vale to 3.31.0 and whose assembly record names each
       recording by its segment and its audio alone, and add its row to design decision 2's table.
       Done when `uv.lock` pins the tag's commit, `mise run check:dependencies` passes and
@@ -208,22 +207,18 @@ what it waits on. No approved word changes without the owner's word on the exact
       `filmkit check --read-only` outside the proof sets. Done when
       `ethos prove --readiness --execute --json` on the lane's head reports every declared gate
       resolved. The three gates are in. On the lane's head `d1d055a` the readiness run reports
-      verdict `pass` with no required gap and no diagnostic: 10 gates run and passing, and
-      `film-checks` and `native-behavior` left to the proof. It names none of the three gates the
-      task changed, `film-media`, `film-reproduction` and `film-sources`, which stand outside the
-      proof sets; its pass with no required gap is read as the registry, those three among it,
-      resolving.
+      verdict `pass` with no required gap: 10 gates run and passing; it names none of the three
+      gates changed here, which stand outside the proof sets.
 - [x] 4.3 Add `film-sources` to the proof sets `default` and `full`, and restate the comment over
       `[proof_sets]` in `system/gates.toml` for the source a hosted run supplies. Done when both
       sets list it and `ethos prove --execute --gate film-sources --expect-head <head> --json`
       passes on the lane's head, its check reading the fetched source with every digest, heading and
       quotation of tasks 3.5 and 3.6 checked; waits on tasks 2.7, 3.5, 3.6 and 7.1. The hosted runs
       are read with the proposal, after the archive (workflow follow-up). Both sets list it from
-      `bb8ea8a`. At that head, after `filmkit supply --source-only` placed the source at `cdb51d4`,
-      `film-sources` passed in one focused proof with the three provider gates
-      (`ethos prove --execute --gate film-sources --gate native-static --gate native-behavior --gate source-integrity --expect-head <head> --json`),
-      and at `338bd47` `filmkit check --read-only` reads that source's 17 documents, 41 section
-      names and 23 quotations (`build/evidence/next-edition/2026-11-30-gates-4-3-4-6/`).
+      `bb8ea8a`. At that head, with the source at `cdb51d4`, `film-sources` passed in one focused
+      proof with the three provider gates, and at `338bd47` `filmkit check --read-only` reads that
+      source's 17 documents, 41 section names and 23 quotations
+      (`build/evidence/next-edition/2026-11-30-gates-4-3-4-6/`).
 - [x] 4.4 Rewrite the film's tests on the engine's test surface: delete the narration-mirror test
       and the dimension `narration-mirrors` of the gate `film-checks`, import only `filmkit.api` and
       its test entry, delete the test of the removed timeline library, and read the release record
@@ -448,8 +443,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       range but those of the closing segment 09, which the coda pause lengthens (Chinese about
       1.95 s; English 3.26 s between 09.3 and 09.4, the coda's 1.9 s heard as quiet, plus 1.27 s
       of that join's native quiet not heard as quiet and the boundary margin), and every take at its
-      native tempo
-      (`build/evidence/next-edition/2026-12-01-sound-gate/`).
+      native tempo (`build/evidence/next-edition/2026-12-01-sound-gate/`).
   - [x] 7.3.1 Narrate both editions with `filmkit narrate` on the release task 2.9 pins, which
         judges every take again on its decode and reads each take's own alignment for a sound
         after its last word. Done when the sound gate passes both editions, each soundtrack and
@@ -465,8 +459,9 @@ what it waits on. No approved word changes without the owner's word on the exact
       decision 2's 23 Chinese readings is heard correct or respelled and narrated anew; waits on task 7.3.2 and the owner.
       Held (D-92): on 1 December 2026 he answered that ETHOS reads correctly; the Chinese soundtrack
       is the one put to him then (`332fe8a3…`), the English differs only in 09.3. On 13 December,
-      given the 23 Chinese readings and 09.3 before and after, he answered 「都能过」. He did not say
-      he heard either narration whole; the plan lists no reading under `disputed`.
+      given the 23 Chinese readings and 09.3 before and after, he answered 「都能过」; he did not say
+      he heard it whole, and the plan lists no reading under `disputed`. On 15 December at 18:59 he
+      heard both December narrations and answered 「旁白没问题」 (D-205).
 
 ## 8. Picture
 
@@ -504,8 +499,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       of round 22 and of each further round is repaired by design decision 10's rule; waits on task
       5.2 and on task 2.6, whose filmkit 0.40.0 carries `judge-a-thought-only-by-a-declared-line`
       (design decision 6).
-- [ ] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
-      back with every digest matching.
+- [ ] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads back with every digest matching.
 - [ ] 9.5 Record the release with `filmkit release`. Done when `content/release.json` records the
       edition's assets and the sources `[release] sources` declares, and `filmkit verify --release`
       passes against the staged release folder.

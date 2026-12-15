@@ -286,8 +286,7 @@ film's, except those under `src/`, `docs/` and `examples/`, which are filmkit's 
    day of the binding, with a `SHA256SUMS`, and the binding's report names each record's path and
    SHA-256, which equal those sums; the fused film binds the same record bytes in its own December
    lane, so both films carry the same bytes. Decided by the films' maintainer on 30 November 2026:
-   the fused film has no lane open before task 7.1, its December edition standing in preview
-   copies.
+   the fused film has no lane open before task 7.1, its December edition standing in preview copies.
    Until that binding, the English cast's derivation holds that first step alone, as the
    maintainer's interim step of 29 November 2026: the recording it made, `made_sha256`
    `a763e48e…`, and where it was approved, as the reference of every English edition the film

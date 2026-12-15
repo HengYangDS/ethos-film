@@ -2,6 +2,8 @@
 
 All notable changes to the ETHOS introduction films and their build are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
 ## [2.1.0] - 2026-12-15
 
 ### Added
@@ -264,6 +266,7 @@ All notable changes to the ETHOS introduction films and their build are recorded
 - The MIT License for the code and CC BY 4.0 for the films' content, with the third-party notices and the narrator's provenance in `NOTICE`.
 
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...HEAD
 [2.0.1]: https://github.com/HengYangDS/ethos-film/releases/tag/v2.0.1
 [2.0.0]: https://github.com/HengYangDS/ethos-film/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/HengYangDS/ethos-film/compare/v1.0.0...v1.0.1
