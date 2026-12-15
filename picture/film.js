@@ -5853,8 +5853,8 @@ function ruleThreeHeading(t, c, g) {
   });
 }
 var AUTHORITY_SIZE = 782;
-var VIEWS_SIZE = 980;
-var VIEWS_Y = 510;
+var VIEWS_SIZE = 760;
+var VIEWS_Y = 352;
 function authorityPlace() {
   const { number, statement } = RULE(), h = ruleHeadingLayout(number, statement, 0, {}), noteBottom = h.bottom + TERM_STACK + labelSize(NOTE), e = markExtent(AUTHORITY_SIZE, FULL);
   return {
@@ -5863,54 +5863,31 @@ function authorityPlace() {
     size: AUTHORITY_SIZE
   };
 }
-var VIEW_RUN = 213;
-var VIEW_TEXT = 48;
-var VIEW_STEP = 90;
-var panelLeft = () => L(-120, -32);
+var VIEW_CELLS = [525, 815, 1105, 1395];
+var VIEW_ICON_Y = 712;
+var VIEW_ICON_HALF = [28, 24, 26, 22];
+var VIEW_NAME_Y = 776;
+var VIEW_BUS_Y = 664;
+var VIEW_HEAD_Y = 600;
+var VIEW_PANEL_Y = 858;
+var VIEW_DROP = 48;
 var VIEWS = () => L(
   ["摘要", "看板", "状态输出", "Agent 的汇报"],
   ["Summaries", "Dashboards", "Status output", "An Agent's report"]
 );
 var GREEN = () => L(["那片绿灯"], ["that green dashboard"]);
 var VIEWS_NAME = () => L("给人看的视图", "Views");
-var openingOf = (size) => 0.82 * 164 * (size / 512);
 var KEPT = () => L("视图", "A view");
 var ROLE = () => L(["帮人看清楚"], ["helps people see"]);
 var JUDGMENT = () => L(["判断就不能通过"], ["The judgment cannot pass"]);
 var CONDITIONS = () => L(["不明确", "，或者预想的状态已经过时"], ["ambiguous", " or stale"]);
-function viewsParts(c = {}) {
-  const run = openingOf(VIEWS_SIZE) + VIEW_RUN, names2 = VIEWS();
-  return [
-    [c.views?.[0], run + VIEW_TEXT + Math.max(...names2.map((v) => measure(v)))],
-    [c.areViews, run - 32 + measure(VIEWS_NAME())],
-    [c.thatGreen, run + VIEW_TEXT + measure(names2[1]) + TERM_GAP + measure(GREEN()[0], NOTE)],
-    [c.sentence, run + panelLeft() + claimWidth()]
-  ];
-}
-function viewsReach(t, c) {
-  const [first, ...rest] = viewsParts(c).sort((a, b) => a[0] - b[0]), names2 = VIEWS(), opening2 = openingOf(VIEWS_SIZE) + VIEW_RUN + VIEW_TEXT + Math.max(...names2.slice(0, 2).map((v) => measure(v))), seat = L((opening2 + first[1]) / 2, first[1]);
-  return reachAt(
-    t,
-    seat,
-    rest.filter(([, right]) => right > first[1]),
-    0.8
-  );
-}
-function viewsPlace(reach = Math.max(...viewsParts().map(([, right]) => right))) {
+function viewsPlace() {
   const e = markExtent(VIEWS_SIZE, FULL);
-  return { x: 960 - (e.left + reach) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
-}
-var SEAT_OFF = 42;
-function refusalReach(t, c) {
-  const [text2, [first, second]] = [openingOf(VIEWS_SIZE) + VIEW_RUN + VIEW_TEXT, CONDITIONS()], before = Math.max(...viewsParts().map(([, right]) => right)), base = text2 + Math.max(measure(KEPT()), measure(ROLE()[0], NOTE)), parts = [c.ambiguous, c.stale, c.cannotPass].map((at, i) => [
-    at,
-    text2 + [measure(first, NOTE), measure(first + second, NOTE), measure(JUDGMENT()[0])][i]
-  ]), whole = Math.max(base, ...parts.map(([, right]) => right)), lean = Math.min((whole - base) / 4, SEAT_OFF), seat = base + 2 * lean, settled = mix(before, seat, glideShare(t, c.first5b + STAGE_CUT, (before - seat) / 2)), widened = parts.map(([at, right]) => [at, Math.min(right, whole - 2 * lean)]);
-  return settled + reachAt(t, seat, widened, 0.8) - seat;
+  return { x: 960 - (e.left + e.right) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
 }
 function viewsOf({ x, y, size }) {
-  const open = x + openingOf(size), vx = open + VIEW_RUN;
-  return { open, vx, text: vx + VIEW_TEXT, ys: [-1, 0, 1, 2].map((k) => y + k * VIEW_STEP) };
+  const k = size / 512, mouth = [x + 125.6 * k, y];
+  return { mouth, drop: mouth[0] + VIEW_DROP, cells: VIEW_CELLS };
 }
 var SOURCES = () => L(
   [
@@ -5979,65 +5956,54 @@ function viewIcon(i, x, y, a) {
   } else if (i === 2) terminalIcon(x - 32, y - 26, 64, 52, { alpha: a });
   else bubble(x, y, 22, { alpha: a, color: P.ink });
 }
-function views(t, c, g, place, { only = null, flow = null, since = null, linked = true, back = null, role = null } = {}) {
-  const ats = back === null ? c.views : c.views.map(() => back.at), names2 = VIEWS().map((v2, i) => role && i === 1 ? role.name : v2), v = viewsOf(place), set = only === null ? "views" : role ? "dashboard" : "view";
+function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
+  const ats = c.views, names2 = VIEWS().map((v2, i) => role && i === 1 ? role.name : v2), v = viewsOf(place), set = only === null ? "views" : role ? "dashboard" : "view";
   names2.forEach((name, i) => {
     if (only !== null && only !== i) return;
-    const on = g * ramp(t, ats[i] - 0.15, 0.4);
-    if (linked)
-      link(v.open - 40, place.y, v.vx - 36, v.ys[i], {
-        route: "hvh",
-        mid: v.open + 60,
-        alpha: back === null ? on : g,
-        draw: back === null ? null : { t, at: back.cut },
-        flow: flow ? flowClock(t, i * 0.25) : null,
-        flowSince: since === null ? -Infinity : flowClock(since, i * 0.25),
-        flowEvery: FLOW_EVERY
-      });
-    viewIcon(i, v.vx, v.ys[i], on);
+    const when = at ?? ats[i], cx = v.cells[i];
+    viewIcon(i, cx, VIEW_ICON_Y, g * ramp(t, when - 0.15, 0.4));
     if (i === 1)
-      termRow(
-        t,
-        [name],
-        [ats[i]],
-        role ? role.text : GREEN(),
-        [role ? role.at : back?.at ?? c.thatGreen],
-        v.text,
-        v.ys[i] - labelSize(LABEL) / 2,
-        {
-          alpha: g * (only === null ? listLevel(t, ats, i) : 1),
-          set,
-          width: 1800 - v.text,
-          inline: role ? false : null
-        }
-      );
-    else
-      nameText(name, v.text, v.ys[i], {
-        align: "left",
-        alpha: g * listIn(t, ats, i),
-        set
+      termRow(t, [name], [when], role ? role.text : GREEN(), [role ? role.at : c.thatGreen], cx, VIEW_NAME_Y, {
+        align: "center",
+        inline: false,
+        alpha: g * (only === null ? listLevel(t, ats, i) : 1),
+        set,
+        width: 280
       });
+    else
+      nameText(name, cx, VIEW_NAME_Y, { align: "center", alpha: g * listIn(t, ats, i), set });
   });
 }
 function viewsStage(s, t, c, g) {
-  const place = viewsPlace(viewsReach(t, c)), v = viewsOf(place);
+  const place = viewsPlace(), v = viewsOf(place), first = g * ramp(t, c.views[0] - 0.15, 0.4);
   boundaryMark(t, c, g, place);
-  views(t, c, g, place, { flow: true, since: c.derived + 0.2 });
-  nameText(VIEWS_NAME(), v.vx - 32, v.ys[0] - 40 - NAME_GAP, {
+  link(v.mouth[0], v.mouth[1], v.drop, VIEW_BUS_Y, {
+    route: "hv",
+    alpha: first,
+    end: false,
+    flow: flowClock(t, 0),
+    flowSince: flowClock(c.derived + 0.2, 0),
+    flowEvery: FLOW_EVERY
+  });
+  link(VIEW_CELLS[0], VIEW_BUS_Y, VIEW_CELLS[3], VIEW_BUS_Y, { alpha: first, end: false });
+  c.views.forEach((at, i) => {
+    const on = g * ramp(t, at - 0.15, 0.4);
+    if (on > 0.01)
+      link(VIEW_CELLS[i], VIEW_BUS_Y, VIEW_CELLS[i], VIEW_ICON_Y - VIEW_ICON_HALF[i] - 6, { alpha: on });
+  });
+  views(t, c, g, place);
+  nameText(VIEWS_NAME(), v.cells[0] - 58, VIEW_HEAD_Y, {
     align: "left",
     valign: "bottom",
     alpha: g * named(t, c.areViews)
   });
-  const report = g * named(t, c.sentence), py = v.ys[3] + 95, panel2 = claimPanel(t, v.vx + panelLeft() + claimWidth() / 2, py, {
-    alpha: report,
-    ats: [c.said, c.allPass]
-  });
-  link(v.vx, v.ys[3] + 26, v.vx, panel2.top, { alpha: report });
-  beats(t, v.vx, v.ys[3], 34, [c.suchReport], { alpha: g });
+  const report = g * named(t, c.sentence);
+  claimPanel(t, 960, VIEW_PANEL_Y, { alpha: report, ats: [c.said, c.allPass] });
+  beats(t, v.cells[3], VIEW_ICON_Y, 34, [c.suchReport], { alpha: g });
 }
 var BSTEP = 70;
 function branchOf({ x, y }) {
-  const bx = x - 180;
+  const bx = x - 170;
   return { bx, by: y - 126, end: bx + 4 * BSTEP, mid: bx + 2 * BSTEP };
 }
 function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4)) {
@@ -6058,12 +6024,22 @@ function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4
     });
 }
 function staleViewStage(s, t, c, g) {
-  const place = viewsPlace(), v = viewsOf(place), cut = c.first5 + STAGE_CUT, back = { cut, at: Math.max(c.computed, cut + 0.25) };
+  const place = viewsPlace(), v = viewsOf(place), cx = 960, top = VIEW_ICON_Y - VIEW_ICON_HALF[1] - 6, cut = c.first5 + STAGE_CUT, back = { cut, at: Math.max(c.computed, cut + 0.25) };
   boundaryMark(t, c, g, place);
-  views(t, c, g, place, { only: 1, flow: true, back });
-  nameText(L("视图算出来以后", "Computed"), v.text, v.ys[1] - 46, {
-    align: "left",
-    alpha: g * named(t, L(cut + 0.15, back.at))
+  views(t, c, g, place, {
+    only: 1,
+    at: back.at,
+    role: {
+      name: L("视图算出来以后", "Computed"),
+      text: L(["看不出来"], ["Not shown"]),
+      at: L(cut + 0.15, back.at)
+    }
+  });
+  link(v.mouth[0], v.mouth[1], cx, top, {
+    route: "hvh",
+    mid: v.drop,
+    alpha: g,
+    draw: { t, at: back.cut }
   });
   innerBranch(
     g * named(t, c.changes),
@@ -6072,18 +6048,13 @@ function staleViewStage(s, t, c, g) {
     L("情况可能又变了", "The facts can change"),
     ramp(t, c.changes + 0.35, 0.45)
   );
-  beats(t, v.vx, v.ys[1], 36, [c.notShown, c.turnedGreen], { alpha: g });
-  nameText(L("看不出来", "Not shown"), v.text, v.ys[1] + 46, {
-    align: "left",
-    alpha: g * named(t, c.notShown)
-  });
+  beats(t, cx, VIEW_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
 }
 function notAuthorityStage(s, t, c, g) {
-  const place = viewsPlace(refusalReach(t, c)), v = viewsOf(place), b = branchOf(place);
+  const place = viewsPlace(), v = viewsOf(place), b = branchOf(place), cx = 960, top = VIEW_ICON_Y - VIEW_ICON_HALF[1] - 6;
   boundaryMark(t, c, g, place);
   views(t, c, g, place, {
     only: 1,
-    linked: false,
     role: {
       name: KEPT(),
       text: ROLE(),
@@ -6091,17 +6062,19 @@ function notAuthorityStage(s, t, c, g) {
     }
   });
   innerBranch(g, place, 1);
-  const refused = g * named(t, c.never), way = lengthOf(linkPoints(v.vx - 36, v.ys[1], b.end, b.by + 22, { route: "hv" })), reach = drawnShare({ t, at: c.never + 0.05 }, way, 0.45) + drawnShare({ t, at: c.act + 0.05 }, way, 0.55), counts = L("不是权威依据", "Never counts as authority"), room = v.vx - 30 - 20 - (v.open - 16), mouth = v.open - 16 + room / 2;
-  link(v.vx - 36, v.ys[1], b.end, b.by + 22, {
-    route: "hv",
+  const refused = g * named(t, c.never), way = lengthOf(linkPoints(cx, top, b.end, b.by + 22, { route: "hvh", mid: v.drop })), reach = drawnShare({ t, at: c.never + 0.05 }, way, 0.45) + drawnShare({ t, at: c.act + 0.05 }, way, 0.55), counts = L("不是权威依据", "Never counts as authority");
+  link(cx, top, b.end, b.by + 22, {
+    route: "hvh",
+    mid: v.drop,
     alpha: refused,
     dash: [8, 9],
     upto: reach
   });
-  cross(mouth, v.ys[1], 20, { color: P.ink, alpha: refused, width: 3 });
-  nameText(counts, mouth, v.ys[1] + 44 - labelSize(LABEL) / 2, {
+  const crossX = cx + 145;
+  cross(crossX, top, 20, { color: P.ink, alpha: refused, width: 3 });
+  nameText(counts, crossX, top + 30, {
     valign: "top",
-    width: room,
+    width: 200,
     color: P.muted,
     alpha: refused
   });
@@ -6118,18 +6091,14 @@ function notAuthorityStage(s, t, c, g) {
     b.by - 22 - NAME_GAP + 8 - termRowLayout(overwrite, whose, Infinity, false).height,
     { alpha: g, align: "center", inline: false }
   );
-  const stop = g * named(t, c.cannotPass);
-  stopSign(v.vx, 372, 18, { color: P.ink, alpha: stop });
-  termRow(
-    t,
-    JUDGMENT(),
-    [c.cannotPass],
-    CONDITIONS(),
-    [c.ambiguous, c.stale],
-    v.text,
-    372 - labelSize(LABEL) / 2,
-    { alpha: g, inline: false, build: true }
-  );
+  const stop = g * named(t, c.cannotPass), judgment = JUDGMENT();
+  stopSign(cx - measure(judgment[0], LABEL) / 2 - 30, 868, 18, { color: P.ink, alpha: stop });
+  termRow(t, judgment, [c.cannotPass], CONDITIONS(), [c.ambiguous, c.stale], cx, 868, {
+    alpha: g,
+    align: "center",
+    inline: false,
+    build: true
+  });
 }
 
 // picture/film/scenes/p06/example.js
@@ -6153,21 +6122,22 @@ function exampleShift(t, c) {
   return mix(building2, checked, glideShare(t, c.changed + 0.05, building2 - checked, 0.8));
 }
 var contextName = () => L("行情数据管线", "Market-data pipeline");
+var PIPE_X = 900;
 function contextAt(x, settle, marks = { alpha: 0 }) {
-  const m = pipelineMark(mix(x, 1e3, settle), mix(Y, 222, settle), mix(700, 400, settle), marks), w = measure(contextName());
+  const m = pipelineMark(mix(x, PIPE_X, settle), mix(Y, 222, settle), mix(700, 400, settle), marks), w = measure(contextName());
   return [mix(m.runX, m.feedX - 34 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
 }
 var contextWay = () => pacedWay((settle) => {
-  const [x, y] = contextAt(1110, settle);
+  const [x, y] = contextAt(1e3, settle);
   return [x, y + DROP * settle];
 });
-function exampleContext(t, c, g, { settle = 1, alone = 1110 } = {}) {
+function exampleContext(t, c, g, { settle = 1, alone = 1e3 } = {}) {
   const [x, y] = contextAt(
-    mix(alone, 1110, glideShare(t, c.agent + 0.05, 1110 - alone, 0.8)),
+    mix(alone, 1e3, glideShare(t, c.agent + 0.05, 1e3 - alone, 0.8)),
     settle,
     {
       alpha: g,
-      flow: flowClock(t) - glideYield(t, c.agent + 0.05, 1110 - 960 + buildingShift(), 0.8)
+      flow: flowClock(t) - glideYield(t, c.agent + 0.05, 1e3 - 960 + buildingShift(), 0.8)
     }
   );
   nameText(contextName(), x, y, { alpha: g * named(t, c.example) });
@@ -6328,16 +6298,17 @@ function checkStage(s, t, c, g) {
   ctx.restore();
 }
 var GX = 700;
+var CARD_W = 112;
 var BX = 860;
-var BSTEP2 = 110;
+var BSTEP2 = 60;
 function oneStepStage(s, t, c, g) {
-  const names2 = rowNameTop([Y + 100, Y + 22]), step = L(["核对和写入"], ["Checking and writing"]), end = BX + 5 * BSTEP2, left = Math.min(GX - 70 - 1.25, GX - measure(step[0]) / 2), unwritten = 960 - (left + BX + 4 * BSTEP2 + COMMIT) / 2, written = 960 - (left + end + 18 + 1.25) / 2;
+  const names2 = rowNameTop([Y + 100, Y + 22]), step = L(["核对和写入"], ["Checking and writing"]), end = BX + 5 * BSTEP2, left = Math.min(GX - CARD_W / 2 - 1.25, GX - measure(step[0]) / 2), unwritten = 960 - (left + BX + 4 * BSTEP2 + COMMIT) / 2, written = 960 - (left + end + 18 + 1.25) / 2;
   ctx.save();
   ctx.translate(
     mix(unwritten, written, glideShare(t, c.afterwards + 0.05, unwritten - written, 0.6)),
     0
   );
-  card(GX - 70, Y - 100, 140, 200, { alpha: g, color: P.ink });
+  card(GX - CARD_W / 2, Y - 100, CARD_W, 200, { alpha: g, color: P.ink });
   writeGate(GX, Y, 150, {
     alpha: g,
     color: P.ink,
@@ -6380,9 +6351,9 @@ function platformsStage(s, t, c, g) {
   const VX = 540, LX = 1420, PW = 330, PX2 = (VX + LX) / 2 - PW / 2, ys = [Y - 165, Y - 55, Y + 55, Y + 165], states = ["pass", "block", "unknown", "none"], names2 = L(
     ["成功", "失败", "结果未知", "还没推送"],
     ["Succeeded", "Failed", "Result is unknown", "Still pending"]
-  ), ats = [c.succeeded, c.failed, c.unknown, c.pending], ends = rowNameTop([Y + 26, Y + 65]), versionName = L("一个版本", "A version"), recordName = L("照实记下", "All recorded"), left = Math.min(VX - 60 - 1.25, VX - measure(versionName) / 2), fanned = 960 - (left + PX2 + PW + 1.25) / 2, whole = 960 - (left + Math.max(LX + 50 + 1.25, LX + measure(recordName) / 2)) / 2, joined = glideShare(t, c.recorded - 0.15, fanned - whole, 0.8);
+  ), ats = [c.succeeded, c.failed, c.unknown, c.pending], ends = rowNameTop([Y + 26, Y + 65]), versionName = L("一个版本", "A version"), recordName = L("照实记下", "All recorded"), left = Math.min(VX - 60 - 1.25, VX - measure(versionName) / 2), centred = 960 - VX, fanned = 960 - (left + PX2 + PW + 1.25) / 2, whole = 960 - (left + Math.max(LX + 50 + 1.25, LX + measure(recordName) / 2)) / 2, opened = glideShare(t, c.several, centred - fanned), joined = glideShare(t, c.recorded - 0.15, fanned - whole, 0.8);
   ctx.save();
-  ctx.translate(mix(fanned, whole, joined), 0);
+  ctx.translate(mix(mix(centred, fanned, opened), whole, joined), 0);
   const version = g * named(t, c.version);
   tagIcon(VX - 60, Y, 120, 52, { alpha: version, color: P.ink });
   nameText(versionName, VX, mix(Y + 26 + NAME_GAP, ends, joined), {
@@ -6527,9 +6498,9 @@ scenes["06"] = function(s, t) {
   });
   if (H3 > 0) ruleThreeHeading(t, c, H3);
   standStages(s, t, {
-    stale: stage(staleStage, J1),
-    check: stage(checkStage, J2),
-    oneStep: stage(oneStepStage, K1),
+    stale: stage(staleStage, J1, { dx: 16 }),
+    check: stage(checkStage, J2, { dx: -44 }),
+    oneStep: stage(oneStepStage, K1, { dx: 20 }),
     platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
     authority: stage(authorityStage, L3),
     views: stage(viewsStage, M4),

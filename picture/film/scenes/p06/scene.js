@@ -124,9 +124,13 @@ scenes["06"] = function (s, t) {
     N1 = stageIn(t, c.first5) * stageOut(t, c.first5b),
     N2 = stageIn(t, c.first5b);
   // Every still state of the scene stands within reach of the frame's centre line as composed, so its stages keep
-  // their rows (timing/stages.js, each `dy` 0). The English platforms lean a little left as their last member stands
-  // alone (their mass stood 92 px left of x 960) and stand 10 px right as a whole, within the 5 to 15 px that cleared
-  // them on the picture gate's mass samples of 13 December 2026.
+  // their rows (timing/stages.js, each `dy` 0). Four states carry weight their composition cannot move without
+  // moving their own extent, and each stage stands a declared few pixels off so that weight lands on the centre:
+  // the remembered Agent's view stood 102 px left of x 960 in Chinese and 82 px in English, and stands 16 px right;
+  // the picture that checks again stood 131 px right in Chinese and 119 px in English, and stands 44 px left. The
+  // platforms lean as their last member stands alone (their mass stood 92 px left of x 960) and stand 10 px right.
+  // The step stands left of the centre above its card, and the branch's own label is narrower in Chinese than in
+  // English, so the ink sat 104 px left in Chinese and 63 px in English; it stands 20 px right.
   const stage = (draw, a, o = {}) => ({
     alpha: () => a,
     draw: (t, a) => draw(s, t, c, a),
@@ -135,9 +139,9 @@ scenes["06"] = function (s, t) {
   });
   if (H3 > 0) ruleThreeHeading(t, c, H3);
   standStages(s, t, {
-    stale: stage(staleStage, J1),
-    check: stage(checkStage, J2),
-    oneStep: stage(oneStepStage, K1),
+    stale: stage(staleStage, J1, { dx: 16 }),
+    check: stage(checkStage, J2, { dx: -44 }),
+    oneStep: stage(oneStepStage, K1, { dx: 20 }),
     platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
     authority: stage(authorityStage, L3),
     views: stage(viewsStage, M4),

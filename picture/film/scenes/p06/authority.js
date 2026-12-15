@@ -16,12 +16,11 @@ import { drawnShare, labelSize, lengthOf, measure, ring, stroke } from "../../dr
 import { cross, documentIcon, stopSign } from "../../drawing/symbols.js";
 import { bubble, terminalIcon } from "../../drawing/workspace.js";
 import { ruleHeading, ruleHeadingLayout } from "../../framing/rules.js";
-import { beats, listIn, listLevel, named, reachAt } from "../../naming/lists.js";
+import { beats, listIn, listLevel, named } from "../../naming/lists.js";
 import {
   LEADING,
   NAME_GAP,
   NOTE,
-  TERM_GAP,
   TERM_STACK,
   nameText,
   termRow,
@@ -31,10 +30,9 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { cueFrom } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { glideShare } from "../../timing/pauses.js";
 import { STAGE_CUT } from "../../timing/stages.js";
 import { card } from "../p04/marks.js";
-import { claimPanel, claimWidth } from "../claim.js";
+import { claimPanel } from "../claim.js";
 
 const FULL = { datum: 1, passages: 1, boundary: 1 };
 
@@ -68,11 +66,12 @@ export function ruleThreeHeading(t, c, g) {
 
 /* The mark's two places, each its origin (x, y) and its size. In 06.3 it stands under the heading, centred on the frame
  * by its ink, its boundary one line height clear of the heading's note and its lower arc about 90 px above the
- * caption's ink at y 956 (at 840 it ended 52 px above it, zh-R19-05, so it is 0.93 of that). From 06.4 it stands at
- * the original size on the content centre line, so the mark, the views past its opening and the panel stand centred. */
+ * caption's ink at y 956 (at 840 it ended 52 px above it, zh-R19-05, so it is 0.93 of that). From 06.4 the heading has
+ * gone and the views derived from the mark for people to read stand under it, so the mark keeps one place there,
+ * smaller and lifted, its lower arc clear of the row and the panel. */
 const AUTHORITY_SIZE = 782,
-  VIEWS_SIZE = 980,
-  VIEWS_Y = 510;
+  VIEWS_SIZE = 760,
+  VIEWS_Y = 352;
 function authorityPlace() {
   const { number, statement } = RULE(),
     h = ruleHeadingLayout(number, statement, 0, {}),
@@ -85,29 +84,30 @@ function authorityPlace() {
   };
 }
 
-/* The views beyond the opening: a summary, a dashboard, status output and an Agent's report, each an icon with its
- * name, linked from inside through the opening. The icons stand on one column VIEW_RUN px beyond the opening, centred
- * on it; their names start VIEW_TEXT px from it, 16 px clear of the widest icon, the terminal; the dashboard, the view
- * kept on alone in 06.5, stands on the mark's axis. The opening sentence stands under them as a report, hung from the
- * report's icon by a link down the icons' column; its panel's left edge stands panelLeft() px from that column. In
- * English the panel starts on the column's left edge, where the views' heading starts, so the link meets it near
- * its start rather than a third of the way along; centred on the link it would come within about 20 px of the
- * boundary's lower end. The Chinese names are short, so there the panel stands under the list of views, centred on
- * it within 10 px; set on the column it would reach about 160 px past the names, widening the views by 88 px, and the
- * mark, which keeps its place into 06.5, would stand 44 px further left in the stages after it. */
-const VIEW_RUN = 213,
-  VIEW_TEXT = 48,
-  VIEW_STEP = 90,
-  panelLeft = () => L(-120, -32);
+/* The views beyond the opening: a summary, a dashboard, status output and an Agent's report, one row of icons under
+ * the mark with their names beneath, each in a cell of equal pitch about the frame's axis, so the mark, the row and the
+ * panel stand on the centre the mass rule asks for. The row is reached by one fork out of the opening: right from the
+ * mouth, since the arc curves in below it and a vertical there would run along the ink, then down past the boundary's
+ * lower ink, then along one bus under the mark with a stub down into each icon. The heading stands above the row's left
+ * end, on its names' edge. Under the row the opening sentence stands as the claim panel, centred: a link from the
+ * report's bubble would have to cross the row, and the panel's datum ties it to the film's claims wherever it returns.
+ * The four cells hold the mark's width, so no word of the views widens the picture, and the mark keeps its place from
+ * 06.4 into 06.5. */
+const VIEW_CELLS = [525, 815, 1105, 1395],
+  VIEW_ICON_Y = 712,
+  VIEW_ICON_HALF = [28, 24, 26, 22],
+  VIEW_NAME_Y = 776,
+  VIEW_BUS_Y = 664,
+  VIEW_HEAD_Y = 600,
+  VIEW_PANEL_Y = 858,
+  VIEW_DROP = 48;
 const VIEWS = () =>
   L(
     ["摘要", "看板", "状态输出", "Agent 的汇报"],
     ["Summaries", "Dashboards", "Status output", "An Agent's report"],
   );
 const GREEN = () => L(["那片绿灯"], ["that green dashboard"]),
-  VIEWS_NAME = () => L("给人看的视图", "Views"),
-  /* The opening's place for a mark at `size`, from its origin. */
-  openingOf = (size) => 0.82 * 164 * (size / 512);
+  VIEWS_NAME = () => L("给人看的视图", "Views");
 /* What 06.5's refusal says of the view kept on alone, under the name it takes there, and the judgment with its
  * conditions. Both editions name it in the voice's word, 视图 and "A view", the subject of the rule it states, with the
  * dashboard's icon as its example (EN-R17-05). */
@@ -115,79 +115,16 @@ const KEPT = () => L("视图", "A view"),
   ROLE = () => L(["帮人看清楚"], ["helps people see"]),
   JUDGMENT = () => L(["判断就不能通过"], ["The judgment cannot pass"]),
   CONDITIONS = () => L(["不明确", "，或者预想的状态已经过时"], ["ambiguous", " or stale"]);
-/* The parts beyond the opening, each with how far right of the mark's origin it reaches: the list of the four views,
- * laid out whole from its first word since its members join it within a few seconds; its heading; the dashboard's
- * qualifier after its name; and the report's panel under the list. `c` gives when each arrives. */
-function viewsParts(c = {}) {
-  const run = openingOf(VIEWS_SIZE) + VIEW_RUN,
-    names = VIEWS();
-  return [
-    [c.views?.[0], run + VIEW_TEXT + Math.max(...names.map((v) => measure(v)))],
-    [c.areViews, run - 32 + measure(VIEWS_NAME())],
-    [c.thatGreen, run + VIEW_TEXT + measure(names[1]) + TERM_GAP + measure(GREEN()[0], NOTE)],
-    [c.sentence, run + panelLeft() + claimWidth()],
-  ];
-}
-/* How far right the views reach at t as they build: a part that reaches further than those before it widens the
- * whole, gliding from just after its words (reachAt). The list stands laid out whole from its first word, but its first
- * two names stand for over a second before the wider ones join them: in Chinese, seated for the whole list, the mark
- * and those names stood 57 px left of the centre for 1.3 s (zh-R17-09). There the mark stands from the cut midway
- * between where those first names and the whole list are centred, so each state stands within 30 px of the centre,
- * and a part that reaches beyond the list glides the whole from that seat. In English the first names stand at most
- * 40 px off, and from that midway seat the green dashboard's qualifier would leave the picture 110 px right of the
- * centre before its glide, against 91 px from the list's own seat, so English keeps the list's seat. */
-function viewsReach(t, c) {
-  const [first, ...rest] = viewsParts(c).sort((a, b) => a[0] - b[0]),
-    names = VIEWS(),
-    opening =
-      openingOf(VIEWS_SIZE) +
-      VIEW_RUN +
-      VIEW_TEXT +
-      Math.max(...names.slice(0, 2).map((v) => measure(v))),
-    seat = L((opening + first[1]) / 2, first[1]);
-  return reachAt(
-    t,
-    seat,
-    rest.filter(([, right]) => right > first[1]),
-    0.8,
-  );
-}
-/* The mark's place from 06.4: the mark and what beyond its opening reaches `reach` px right of its origin, centred
- * together; by default, once every part stands. */
-function viewsPlace(reach = Math.max(...viewsParts().map(([, right]) => right))) {
+/* The mark's place from 06.4: centred on the frame by its ink and lifted, so the row and the panel stand under it. */
+function viewsPlace() {
   const e = markExtent(VIEWS_SIZE, FULL);
-  return { x: 960 - (e.left + reach) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
+  return { x: 960 - (e.left + e.right) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
 }
-/* How far 06.5's refusal reaches right of the mark's origin at t. From the cut the dashboard stands with its role under
- * it instead of its qualifier beside it, and the judgment's conditions and the judgment join the names' column on
- * their words. What the stage will hold is known at the cut, so the mark glides from the stale view's seat, from rest
- * at the cut, to between the view's seat and the whole's, each state at most SEAT_OFF off the centre, and what that
- * leaves of the widening glides on the words that widen it (reachAt): centred on what stood, the Chinese names glided
- * 124 px on the second condition's words (zh-R19-04). Midway, the English states stand 39 px off and nothing glides;
- * the Chinese conditions on one line widen the group by 247 px, so midway each state would stand 62 px off, and the
- * names glide 40 px instead (wrapped at the clause mark, the lines would span 0.32 of each other, under the wrapping
- * rule; elsewhere the break falls inside a phrase). */
-const SEAT_OFF = 42;
-function refusalReach(t, c) {
-  const [text, [first, second]] = [openingOf(VIEWS_SIZE) + VIEW_RUN + VIEW_TEXT, CONDITIONS()],
-    before = Math.max(...viewsParts().map(([, right]) => right)),
-    base = text + Math.max(measure(KEPT()), measure(ROLE()[0], NOTE)),
-    parts = [c.ambiguous, c.stale, c.cannotPass].map((at, i) => [
-      at,
-      text + [measure(first, NOTE), measure(first + second, NOTE), measure(JUDGMENT()[0])][i],
-    ]),
-    whole = Math.max(base, ...parts.map(([, right]) => right)),
-    lean = Math.min((whole - base) / 4, SEAT_OFF),
-    seat = base + 2 * lean,
-    settled = mix(before, seat, glideShare(t, c.first5b + STAGE_CUT, (before - seat) / 2)),
-    widened = parts.map(([at, right]) => [at, Math.min(right, whole - 2 * lean)]);
-  return settled + reachAt(t, seat, widened, 0.8) - seat;
-}
-/* Where the views stand for the mark at `place`. */
+/* Where the views hang from the mark at `place`: the mouth's centre, the fork's vertical and the row's cells. */
 function viewsOf({ x, y, size }) {
-  const open = x + openingOf(size),
-    vx = open + VIEW_RUN;
-  return { open, vx, text: vx + VIEW_TEXT, ys: [-1, 0, 1, 2].map((k) => y + k * VIEW_STEP) };
+  const k = size / 512,
+    mouth = [x + 125.6 * k, y];
+  return { mouth, drop: mouth[0] + VIEW_DROP, cells: VIEW_CELLS };
 }
 
 /* The six sources of authority, three above the passages and three below, centred in the bowl on the mark's ink
@@ -276,85 +213,65 @@ function viewIcon(i, x, y, a) {
   } else if (i === 2) terminalIcon(x - 32, y - 26, 64, 52, { alpha: a });
   else bubble(x, y, 22, { alpha: a, color: P.ink });
 }
-function views(
-  t,
-  c,
-  g,
-  place,
-  { only = null, flow = null, since = null, linked = true, back = null, role = null } = {},
-) {
-  // The four views build and leave as one list; one view kept on alone after them is no longer that list's member. A
-  // view that returns alone (`back`, the time its words bring it back) is computed again: its link draws out from the
-  // opening from the cut, and the view arrives at its end. `flow` runs the links' flows from `since`, the time they
-  // begin, their dots entering from the opening then, each link's flow setting off in turn. A `role` ({name, text,
-  // at}) is said of the dashboard kept on alone: it stands as the name's gloss under it, in place of the inline
-  // qualifier, so that stage's dashboard is a set of its own rather than the green one of the stage before it, under
-  // the name the role gives it.
-  const ats = back === null ? c.views : c.views.map(() => back.at),
+/* The four views' icons and names: each stands in its cell on its own words, the dashboard's qualifier under its name;
+ * a view kept on alone sets `at`, the time its words bring it back, instead of its place in the list, and a `role`
+ * ({name, text, at}) is what 06.5 says of it: the name it takes there, its role as the name's gloss under it, so that
+ * stage's dashboard is a set of its own rather than the green one of the stage before it. */
+function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
+  const ats = c.views,
     names = VIEWS().map((v, i) => (role && i === 1 ? role.name : v)),
     v = viewsOf(place),
     set = only === null ? "views" : role ? "dashboard" : "view";
   names.forEach((name, i) => {
     if (only !== null && only !== i) return;
-    const on = g * ramp(t, ats[i] - 0.15, 0.4);
-    if (linked)
-      link(v.open - 40, place.y, v.vx - 36, v.ys[i], {
-        route: "hvh",
-        mid: v.open + 60,
-        alpha: back === null ? on : g,
-        draw: back === null ? null : { t, at: back.cut },
-        flow: flow ? flowClock(t, i * 0.25) : null,
-        flowSince: since === null ? -Infinity : flowClock(since, i * 0.25),
-        flowEvery: FLOW_EVERY,
-      });
-    viewIcon(i, v.vx, v.ys[i], on);
+    const when = at ?? ats[i],
+      cx = v.cells[i];
+    viewIcon(i, cx, VIEW_ICON_Y, g * ramp(t, when - 0.15, 0.4));
     if (i === 1)
-      termRow(
-        t,
-        [name],
-        [ats[i]],
-        role ? role.text : GREEN(),
-        [role ? role.at : (back?.at ?? c.thatGreen)],
-        v.text,
-        v.ys[i] - labelSize(LABEL) / 2,
-        {
-          alpha: g * (only === null ? listLevel(t, ats, i) : 1),
-          set,
-          width: 1800 - v.text,
-          inline: role ? false : null,
-        },
-      );
-    else
-      nameText(name, v.text, v.ys[i], {
-        align: "left",
-        alpha: g * listIn(t, ats, i),
+      termRow(t, [name], [when], role ? role.text : GREEN(), [role ? role.at : c.thatGreen], cx, VIEW_NAME_Y, {
+        align: "center",
+        inline: false,
+        alpha: g * (only === null ? listLevel(t, ats, i) : 1),
         set,
+        width: 280,
       });
+    else
+      nameText(name, cx, VIEW_NAME_Y, { align: "center", alpha: g * listIn(t, ats, i), set });
   });
 }
 
-/* 06.4 Views outside: each view arrives on its words, linked from inside through the opening; the links carry their
- * derivation, the views are named under a heading on the icons' column, the dashboard is that green one, and the
- * opening sentence joins them as a report, its panel under the report's bubble. The mark and the views stand centred
- * on what of them stands, and glide left as a wider part joins them. */
+/* 06.4 Views outside: each view arrives on its words under the mark, reached by one fork out of the opening whose stubs
+ * light as the views do, the derivation's flow running down the trunk; the views are named under a heading above the
+ * row's left end, the dashboard is that green one, and the opening sentence joins them as a report, its panel under the
+ * row. The mark and the row stand on the frame's axis and stay there, so nothing glides as the views' words go on. */
 export function viewsStage(s, t, c, g) {
-  const place = viewsPlace(viewsReach(t, c)),
-    v = viewsOf(place);
+  const place = viewsPlace(),
+    v = viewsOf(place),
+    first = g * ramp(t, c.views[0] - 0.15, 0.4);
   boundaryMark(t, c, g, place);
-  views(t, c, g, place, { flow: true, since: c.derived + 0.2 });
-  nameText(VIEWS_NAME(), v.vx - 32, v.ys[0] - 40 - NAME_GAP, {
+  link(v.mouth[0], v.mouth[1], v.drop, VIEW_BUS_Y, {
+    route: "hv",
+    alpha: first,
+    end: false,
+    flow: flowClock(t, 0),
+    flowSince: flowClock(c.derived + 0.2, 0),
+    flowEvery: FLOW_EVERY,
+  });
+  link(VIEW_CELLS[0], VIEW_BUS_Y, VIEW_CELLS[3], VIEW_BUS_Y, { alpha: first, end: false });
+  c.views.forEach((at, i) => {
+    const on = g * ramp(t, at - 0.15, 0.4);
+    if (on > 0.01)
+      link(VIEW_CELLS[i], VIEW_BUS_Y, VIEW_CELLS[i], VIEW_ICON_Y - VIEW_ICON_HALF[i] - 6, { alpha: on });
+  });
+  views(t, c, g, place);
+  nameText(VIEWS_NAME(), v.cells[0] - 58, VIEW_HEAD_Y, {
     align: "left",
     valign: "bottom",
     alpha: g * named(t, c.areViews),
   });
-  const report = g * named(t, c.sentence),
-    py = v.ys[3] + 95,
-    panel = claimPanel(t, v.vx + panelLeft() + claimWidth() / 2, py, {
-      alpha: report,
-      ats: [c.said, c.allPass],
-    });
-  link(v.vx, v.ys[3] + 26, v.vx, panel.top, { alpha: report });
-  beats(t, v.vx, v.ys[3], 34, [c.suchReport], { alpha: g });
+  const report = g * named(t, c.sentence);
+  claimPanel(t, 960, VIEW_PANEL_Y, { alpha: report, ats: [c.said, c.allPass] });
+  beats(t, v.cells[3], VIEW_ICON_Y, 34, [c.suchReport], { alpha: g });
 }
 
 /* The branch inside the boundary, what the repository actually contains: four commits and, once things change, a
@@ -363,7 +280,7 @@ export function viewsStage(s, t, c, g) {
  * lies under it for a disc to cover. `a` is the branch's ink, and its name's when `says` names it. */
 const BSTEP = 70;
 function branchOf({ x, y }) {
-  const bx = x - 180;
+  const bx = x - 170;
   return { bx, by: y - 126, end: bx + 4 * BSTEP, mid: bx + 2 * BSTEP };
 }
 function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4)) {
@@ -384,23 +301,34 @@ function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4
     });
 }
 
-/* 06.5 A stale view: 06.4's views leave whole at the cut, and the dashboard returns alone as a view computed from
- * inside, its link drawing out through the opening from the cut and the view arriving at its end on the words that
- * compute it, with what is said of it; inside, the branch arrives with what is said of it, then moves on as the change
- * is said, and the view still shows what it showed, without showing the change. What is said of the view stands on
- * its names' column. */
+/* 06.5 A stale view: 06.4's views leave whole at the cut, and the dashboard returns alone under the mark, computed
+ * again from inside: its link draws out of the opening from the cut and the view arrives at its end on the words that
+ * compute it, under the name and with what it does not show said under it; inside, the branch arrives with what is said
+ * of it, then moves on as the change is said, and the view still shows what it showed, without showing the change. */
 export function staleViewStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
+    cx = 960,
+    top = VIEW_ICON_Y - VIEW_ICON_HALF[1] - 6,
     cut = c.first5 + STAGE_CUT,
     back = { cut, at: Math.max(c.computed, cut + 0.25) };
   boundaryMark(t, c, g, place);
-  views(t, c, g, place, { only: 1, flow: true, back });
   // The Chinese name is the clause itself, whose words have begun by the cut, so it stands from the cut; the English
   // name is its one word.
-  nameText(L("视图算出来以后", "Computed"), v.text, v.ys[1] - 46, {
-    align: "left",
-    alpha: g * named(t, L(cut + 0.15, back.at)),
+  views(t, c, g, place, {
+    only: 1,
+    at: back.at,
+    role: {
+      name: L("视图算出来以后", "Computed"),
+      text: L(["看不出来"], ["Not shown"]),
+      at: L(cut + 0.15, back.at),
+    },
+  });
+  link(v.mouth[0], v.mouth[1], cx, top, {
+    route: "hvh",
+    mid: v.drop,
+    alpha: g,
+    draw: { t, at: back.cut },
   });
   // The new commit lands over 0.45 s as the line reaches it.
   innerBranch(
@@ -410,28 +338,25 @@ export function staleViewStage(s, t, c, g) {
     L("情况可能又变了", "The facts can change"),
     ramp(t, c.changes + 0.35, 0.45),
   );
-  beats(t, v.vx, v.ys[1], 36, [c.notShown, c.turnedGreen], { alpha: g });
-  nameText(L("看不出来", "Not shown"), v.text, v.ys[1] + 46, {
-    align: "left",
-    alpha: g * named(t, c.notShown),
-  });
+  beats(t, cx, VIEW_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
 }
 
 /* 06.5 Not authority: the view helps people see, but taken as authority its relation back into the boundary is
- * struck at the opening, with what is refused under the cross, clear of the view; acting on it would overwrite the new
- * commit, someone else's work; and when authority is ambiguous or stale, the judgment cannot pass. The stop stands on
- * the icons' column and every line of the column starts on the names' column. Every name of the stage sets what is
- * said of it as its gloss under it, as the film does elsewhere (M5-24): the view's role under the dashboard, and the
- * conditions under the judgment. */
+ * struck where it leaves the view, with what is refused under the cross; acting on it would overwrite the new commit,
+ * someone else's work; and when authority is ambiguous or stale, the judgment cannot pass. The view stands under the
+ * mark and every line about it centres on the frame's axis; the refusal runs up the boundary's right side, clear of its
+ * ink, and enters through the opening. Every name of the stage sets what is said of it as its gloss under it, as the
+ * film does elsewhere (M5-24): the view's role under the dashboard, and the conditions under the judgment. */
 export function notAuthorityStage(s, t, c, g) {
-  const place = viewsPlace(refusalReach(t, c)),
+  const place = viewsPlace(),
     v = viewsOf(place),
-    b = branchOf(place);
+    b = branchOf(place),
+    cx = 960,
+    top = VIEW_ICON_Y - VIEW_ICON_HALF[1] - 6;
   boundaryMark(t, c, g, place);
   // The view is named from the cut, on the stage's first words, and its role joins under it on its own words.
   views(t, c, g, place, {
     only: 1,
-    linked: false,
     role: {
       name: KEPT(),
       text: ROLE(),
@@ -441,28 +366,28 @@ export function notAuthorityStage(s, t, c, g) {
   innerBranch(g, place, 1);
   // Taken as authority: a dashed relation from the view back into the boundary, struck at the opening; acting on the
   // view carries it on to the new commit, which it would overwrite. Each reach draws on at the tip pace by its own
-  // length (drawnShare).
+  // length (drawnShare). It leaves the view going right, turns up clear of the boundary's ink, and enters through the
+  // opening.
   const refused = g * named(t, c.never),
-    way = lengthOf(linkPoints(v.vx - 36, v.ys[1], b.end, b.by + 22, { route: "hv" })),
+    way = lengthOf(linkPoints(cx, top, b.end, b.by + 22, { route: "hvh", mid: v.drop })),
     reach =
       drawnShare({ t, at: c.never + 0.05 }, way, 0.45) +
       drawnShare({ t, at: c.act + 0.05 }, way, 0.55),
     // What is refused is named in the narration's words: one line in Chinese, and in English two, broken by measure.
-    counts = L("不是权威依据", "Never counts as authority"),
-    // The cross stands in the gap between the opening and the view, its words centred under it, ending at least 20 px
-    // before the view; they may reach 16 px inside the opening, which is clear of the passages at their height.
-    room = v.vx - 30 - 20 - (v.open - 16),
-    mouth = v.open - 16 + room / 2;
-  link(v.vx - 36, v.ys[1], b.end, b.by + 22, {
-    route: "hv",
+    counts = L("不是权威依据", "Never counts as authority");
+  link(cx, top, b.end, b.by + 22, {
+    route: "hvh",
+    mid: v.drop,
     alpha: refused,
     dash: [8, 9],
     upto: reach,
   });
-  cross(mouth, v.ys[1], 20, { color: P.ink, alpha: refused, width: 3 });
-  nameText(counts, mouth, v.ys[1] + 44 - labelSize(LABEL) / 2, {
+  // The cross stands on the relation as it leaves the view, its words under it, clear of the view.
+  const crossX = cx + 145;
+  cross(crossX, top, 20, { color: P.ink, alpha: refused, width: 3 });
+  nameText(counts, crossX, top + 30, {
     valign: "top",
-    width: room,
+    width: 200,
     color: P.muted,
     alpha: refused,
   });
@@ -481,19 +406,15 @@ export function notAuthorityStage(s, t, c, g) {
     b.by - 22 - NAME_GAP + 8 - termRowLayout(overwrite, whose, Infinity, false).height,
     { alpha: g, align: "center", inline: false },
   );
-  // The judgment cannot pass: a stop on the icons' column beside the views, its conditions its gloss under its words,
-  // each condition on its own words. The comma comes with the words after it, so the first condition waits for them
-  // without a trailing mark.
-  const stop = g * named(t, c.cannotPass);
-  stopSign(v.vx, 372, 18, { color: P.ink, alpha: stop });
-  termRow(
-    t,
-    JUDGMENT(),
-    [c.cannotPass],
-    CONDITIONS(),
-    [c.ambiguous, c.stale],
-    v.text,
-    372 - labelSize(LABEL) / 2,
-    { alpha: g, inline: false, build: true },
-  );
+  // The judgment cannot pass: a stop beside its words, its conditions its gloss under them, each condition on its own
+  // words. The comma comes with the words after it, so the first condition waits for them without a trailing mark.
+  const stop = g * named(t, c.cannotPass),
+    judgment = JUDGMENT();
+  stopSign(cx - measure(judgment[0], LABEL) / 2 - 30, 868, 18, { color: P.ink, alpha: stop });
+  termRow(t, judgment, [c.cannotPass], CONDITIONS(), [c.ambiguous, c.stale], cx, 868, {
+    alpha: g,
+    align: "center",
+    inline: false,
+    build: true,
+  });
 }

@@ -55,16 +55,20 @@ function exampleShift(t, c) {
 }
 
 /* The example's context, the pipeline of part 04: centred by itself while it is the whole picture, at `alone` in the
- * example's frame; large at the right once the second Agent is introduced, gliding there on the Agent's words; then
- * small at the top as the Agent's view builds, named as part 04 names it. Its points run the way that first glide
+ * example's frame; large at the frame's own centre once the second Agent is introduced, where its weight balances the
+ * Agent's at the left, gliding there on the Agent's words; then small at the top as the Agent's view builds, named as
+ * part 04 names it. Its points run the way that first glide
  * carries them, from the frame's centre to its place at the right, so their clock gives its pace up to that glide's
  * and none is seen faster than a glide (632 px/s); the clock keeps what it gave up through the stages that follow, so
  * the points never jump at a cut. */
-const contextName = () => L("行情数据管线", "Market-data pipeline");
+const contextName = () => L("行情数据管线", "Market-data pipeline"),
+  // Where the pipeline stands once it has settled: left of the gate, over the plan it feeds, so the picture's weight
+  // stands on the frame's centre while the branch, which the Agent must meet, holds the right.
+  PIPE_X = 900;
 /* The pipeline at `settle` of its way to the top from `x`, drawn with `marks`, and where its name stands: above the
  * large pipeline, sliding to its left as it settles at the top, over the pipeline as it shrinks away under it. */
 function contextAt(x, settle, marks = { alpha: 0 }) {
-  const m = pipelineMark(mix(x, 1000, settle), mix(Y, 222, settle), mix(700, 400, settle), marks),
+  const m = pipelineMark(mix(x, PIPE_X, settle), mix(Y, 222, settle), mix(700, 400, settle), marks),
     w = measure(contextName());
   return [mix(m.runX, m.feedX - 34 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
 }
@@ -73,16 +77,16 @@ function contextAt(x, settle, marks = { alpha: 0 }) {
  * every 1/60 s on the timelines derived before narration, its centre moves at up to 449 px/s in either edition. */
 const contextWay = () =>
   pacedWay((settle) => {
-    const [x, y] = contextAt(1110, settle);
+    const [x, y] = contextAt(1000, settle);
     return [x, y + DROP * settle];
   });
-function exampleContext(t, c, g, { settle = 1, alone = 1110 } = {}) {
+function exampleContext(t, c, g, { settle = 1, alone = 1000 } = {}) {
   const [x, y] = contextAt(
-    mix(alone, 1110, glideShare(t, c.agent + 0.05, 1110 - alone, 0.8)),
+    mix(alone, 1000, glideShare(t, c.agent + 0.05, 1000 - alone, 0.8)),
     settle,
     {
       alpha: g,
-      flow: flowClock(t) - glideYield(t, c.agent + 0.05, 1110 - 960 + buildingShift(), 0.8),
+      flow: flowClock(t) - glideYield(t, c.agent + 0.05, 1000 - 960 + buildingShift(), 0.8),
     },
   );
   nameText(contextName(), x, y, { alpha: g * named(t, c.example) });
@@ -286,8 +290,12 @@ export function checkStage(s, t, c, g) {
 /* The gate and the branch of 06.2, set further left so a written commit has room: checking and writing are one step,
  * the written commit is read back to confirm what happened. */
 const GX = 700,
+  // The outline hugs the gate it holds: narrow, its ink does not outweigh the branch the step is read back from.
+  CARD_W = 112,
   BX = 860,
-  BSTEP = 110;
+  // The commits stand 60 px apart: the branch is thin ink, and further apart it ran so far right that the stage's
+  // weight followed its tail rather than the step the stage is about.
+  BSTEP = 60;
 /* 06.2 One step, then read back: the check and the write stand in one outline, so the outline is the one step; the gate
  * lifts, a commit is written at the branch's head and its result runs back to a check. The outline is named by what it
  * holds, checking and writing, centred on it from its first word, and what the voice says of them, one step, joins
@@ -298,7 +306,7 @@ export function oneStepStage(s, t, c, g) {
   const names = rowNameTop([Y + 100, Y + 22]),
     step = L(["核对和写入"], ["Checking and writing"]),
     end = BX + 5 * BSTEP,
-    left = Math.min(GX - 70 - 1.25, GX - measure(step[0]) / 2),
+    left = Math.min(GX - CARD_W / 2 - 1.25, GX - measure(step[0]) / 2),
     // The written commit is ringed: its ring reaches 18 px and half its stroke from its point.
     unwritten = 960 - (left + BX + 4 * BSTEP + COMMIT) / 2,
     written = 960 - (left + end + 18 + 1.25) / 2;
@@ -307,7 +315,7 @@ export function oneStepStage(s, t, c, g) {
     mix(unwritten, written, glideShare(t, c.afterwards + 0.05, unwritten - written, 0.6)),
     0,
   );
-  card(GX - 70, Y - 100, 140, 200, { alpha: g, color: P.ink });
+  card(GX - CARD_W / 2, Y - 100, CARD_W, 200, { alpha: g, color: P.ink });
   writeGate(GX, Y, 150, {
     alpha: g,
     color: P.ink,
@@ -372,11 +380,15 @@ export function platformsStage(s, t, c, g) {
     versionName = L("一个版本", "A version"),
     recordName = L("照实记下", "All recorded"),
     left = Math.min(VX - 60 - 1.25, VX - measure(versionName) / 2),
+    // The tag stands alone from the cut, so it stands on the frame's centre; as the platforms arrive the fan takes
+    // over, and the tag glides into its place in it while the picture's weight passes to the fan.
+    centred = 960 - VX,
     fanned = 960 - (left + PX + PW + 1.25) / 2,
     whole = 960 - (left + Math.max(LX + 50 + 1.25, LX + measure(recordName) / 2)) / 2,
+    opened = glideShare(t, c.several, centred - fanned),
     joined = glideShare(t, c.recorded - 0.15, fanned - whole, 0.8);
   ctx.save();
-  ctx.translate(mix(fanned, whole, joined), 0);
+  ctx.translate(mix(mix(centred, fanned, opened), whole, joined), 0);
   const version = g * named(t, c.version);
   tagIcon(VX - 60, Y, 120, 52, { alpha: version, color: P.ink });
   nameText(versionName, VX, mix(Y + 26 + NAME_GAP, ends, joined), {
