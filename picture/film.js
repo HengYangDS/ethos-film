@@ -7568,11 +7568,11 @@ function release(s, t, a) {
       ["单独确认", "confirmed on its own"]
     ]
   );
-  const DONE = L("改完以后", "When the work is committed"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), WORK = L(260, 320), left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2), right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2), S = 960 - (left + right) / 2;
-  const WX = WORK + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, PX2 = 1680 + S, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
-  const back = 1760 + S - BX2 - 90, end = mix(1760 + S, BX2 + 90, glideShare(t, eachAt - 0.6, back, 0.5));
+  const DONE = L("改完以后", "When the work is committed"), OWN = L("单独确认", "Confirmed on its own"), EACH = L("每一个平台", "Each platform"), WORK = L(260, 320), REACH = L(1766, 1838), right = REACH, S = 960 - (220 - 2 + right) / 2;
+  const WX = WORK + S, CX = 570 + S, AX2 = 820 + S, MX = 1070 + S, BX2 = 1270 + S, PX2 = 1535 + S, UP = 410, PY = [345, 655], above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP, below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]), c = a * named(t, commitAt), p = a * named(t, proofAt), at = a * named(t, attestAt), m = a * named(t, reviewAt), br = a * named(t, branchAt), each = a * named(t, eachAt);
+  const back = REACH + S - BX2 - 90, end = mix(REACH + S, BX2 + 90, glideShare(t, eachAt - 0.6, back, 0.5));
   journeyRail(220 + S, end, { alpha: a });
-  railFlow(t, 220 + S, end, { alpha: a, longest: 1540 });
+  railFlow(t, 220 + S, end, { alpha: a, longest: REACH - 220 });
   const finisher = a * (1 - ramp(t, proofAt + 0.3, 0.5));
   agent(WX, UP, { size: 1.45, alpha: finisher });
   link(WX, UP + 36, WX, RAIL_Y - 22, { alpha: finisher, end: false });
@@ -7610,14 +7610,14 @@ function release(s, t, a) {
   PY.forEach(
     (y, i) => link(BX2 + 102, RAIL_Y, PX2 - 82, y, {
       route: "hvh",
-      mid: BX2 + 250,
+      mid: BX2 + 180,
       alpha: each,
       draw: { t, at: eachAt + 0.05 + 0.25 * i },
       flow: flowClock(t, 0.5 * i),
       flowEvery: FLOW_EVERY
     })
   );
-  platforms(PX2, PY, { alpha: each, w: 140, h: 76 });
+  platforms(PX2, PY, { alpha: a, w: 140, h: 80 });
   nameText(EACH, PX2, RAIL_Y, { alpha: a * named(t, eachAt + 0.2) });
   PY.forEach(
     (y, i) => check(PX2 + 34, y + 12, 26, { alpha: a * named(t, ownAt + 0.7 * i), width: 3.5 })

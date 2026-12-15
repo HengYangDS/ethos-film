@@ -34,8 +34,8 @@ function proofMark(x, y, alpha) {
  * proof's, the attestation's and the maintainer's, end on one line clear of the tallest of their marks, the names
  * under the rail hang from one line clear of the commit's ring, and neighbouring names keep at least a word's space
  * between them; the branch's name stands on one line, and the links to the platforms turn just past its end. The
- * finished work's name leaves with the Agent it stands under. The picture, from that name, as it stands at the start,
- * to the platforms', is centred on the frame. */
+ * finished work's name leaves with the Agent it stands under. The picture is centred on the rail it draws, from the
+ * rail's start at the stage's opening to its far end, and the platforms' group stands inside that far end. */
 export function release(s, t, a) {
   if (a <= 0) return;
   const [doneAt, commitAt, proofAt, attestAt, reviewAt, branchAt, publishAt, eachAt, ownAt] = cues(
@@ -57,17 +57,22 @@ export function release(s, t, a) {
     EACH = L("每一个平台", "Each platform"),
     // In English the finished work stands 60 px further along the rail: the stage comes in from the handover 64 px
     // left of its place (08.3 steps left for its longest note), and its first name, two lines under the Agent, keeps
-    // inside the safe area there. The stage stays centred on the Chinese layout's reach.
+    // inside the safe area there.
     WORK = L(260, 320),
-    left = Math.min(220 - 2, 260 - nameWidth(DONE, 300) / 2),
-    right = 1680 + Math.max(70, nameWidth(OWN) / 2, nameWidth(EACH) / 2),
-    S = 960 - (left + right) / 2;
+    // The picture is centred on the rail it draws: from the rail's start, where the finished work stands, to its far
+    // end as the stage opens. The work's name hangs a little outside that start, and the platforms' group stands
+    // inside the far end rather than at the frame's edge, with the links to it turning clear of the branch's name.
+    // In English the platforms' names are longer, so their group needs more room: the rail runs 78 px further and
+    // the picture is centred on that wider reach.
+    REACH = L(1766, 1838),
+    right = REACH,
+    S = 960 - (220 - 2 + right) / 2;
   const WX = WORK + S,
     CX = 570 + S,
     AX = 820 + S,
     MX = 1070 + S,
     BX = 1270 + S,
-    PX = 1680 + S,
+    PX = 1535 + S,
     UP = 410,
     // The two platforms stand well clear of the rail, one above it and one below.
     PY = [345, 655],
@@ -83,10 +88,10 @@ export function release(s, t, a) {
   // The rail runs on across the band until the platforms are named, then draws back by the film's structural glide to
   // end where it branches to them. It sets off 0.6 s before their name's word, so it still reaches past the platforms'
   // place as they arrive and keeps the picture balanced, and it has passed their name's place as the name is read.
-  const back = 1760 + S - BX - 90,
-    end = mix(1760 + S, BX + 90, glideShare(t, eachAt - 0.6, back, 0.5));
+  const back = REACH + S - BX - 90,
+    end = mix(REACH + S, BX + 90, glideShare(t, eachAt - 0.6, back, 0.5));
   journeyRail(220 + S, end, { alpha: a });
-  railFlow(t, 220 + S, end, { alpha: a, longest: 1540 });
+  railFlow(t, 220 + S, end, { alpha: a, longest: REACH - 220 });
   // The finished work under the Agent that finished it, then the commit it became, proved and attested; the Agent
   // steps back as the proof begins and the work moves on, and the name of the finished work leaves with them.
   const finisher = a * (1 - ramp(t, proofAt + 0.3, 0.5));
@@ -135,14 +140,14 @@ export function release(s, t, a) {
   PY.forEach((y, i) =>
     link(BX + 102, RAIL_Y, PX - 82, y, {
       route: "hvh",
-      mid: BX + 250,
+      mid: BX + 180,
       alpha: each,
       draw: { t, at: eachAt + 0.05 + 0.25 * i },
       flow: flowClock(t, 0.5 * i),
       flowEvery: FLOW_EVERY,
     }),
   );
-  platforms(PX, PY, { alpha: each, w: 140, h: 76 });
+  platforms(PX, PY, { alpha: a, w: 140, h: 80 });
   nameText(EACH, PX, RAIL_Y, { alpha: a * named(t, eachAt + 0.2) });
   PY.forEach((y, i) =>
     check(PX + 34, y + 12, 26, { alpha: a * named(t, ownAt + 0.7 * i), width: 3.5 }),
