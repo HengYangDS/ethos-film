@@ -55,16 +55,22 @@ function exampleShift(t, c) {
 }
 
 /* The example's context, the pipeline of part 04: centred by itself while it is the whole picture, at `alone` in the
- * example's frame; large at the frame's own centre once the second Agent is introduced, where its weight balances the
- * Agent's at the left, gliding there on the Agent's words; then small at the top as the Agent's view builds, named as
- * part 04 names it. Its points run the way that first glide
+ * example's frame; large at MEET_X once the second Agent is introduced, the two standing as one group, gliding there
+ * on the Agent's words; then small at the top as the Agent's view builds, named as part 04 names it. Its points run
+ * the way that first glide
  * carries them, from the frame's centre to its place at the right, so their clock gives its pace up to that glide's
  * and none is seen faster than a glide (632 px/s); the clock keeps what it gave up through the stages that follow, so
  * the points never jump at a cut. */
 const contextName = () => L("行情数据管线", "Market-data pipeline"),
   // Where the pipeline stands once it has settled: left of the gate, over the plan it feeds, so the picture's weight
   // stands on the frame's centre while the branch, which the Agent must meet, holds the right.
-  PIPE_X = 900;
+  PIPE_X = 920,
+  // Where the large pipeline stands while it and the second Agent are the whole picture, and how much nearer it the
+  // Agent stands then than in the row: the two stand as one group, its box and its weight both near the frame's
+  // centre; the Agent glides out to its place in the row as the pipeline settles at the top. The English name of the
+  // Agent is wider, so in English the two stand nearer; in Chinese they are near enough at the row's places.
+  MEET_X = L(1000, 980),
+  AGENT_IN = L(0, 80);
 /* The pipeline at `settle` of its way to the top from `x`, drawn with `marks`, and where its name stands: above the
  * large pipeline, sliding to its left as it settles at the top, over the pipeline as it shrinks away under it. */
 function contextAt(x, settle, marks = { alpha: 0 }) {
@@ -77,25 +83,25 @@ function contextAt(x, settle, marks = { alpha: 0 }) {
  * every 1/60 s on the timelines derived before narration, its centre moves at up to 449 px/s in either edition. */
 const contextWay = () =>
   pacedWay((settle) => {
-    const [x, y] = contextAt(1000, settle);
+    const [x, y] = contextAt(MEET_X, settle);
     return [x, y + DROP * settle];
   });
-function exampleContext(t, c, g, { settle = 1, alone = 1000 } = {}) {
+function exampleContext(t, c, g, { settle = 1, alone = MEET_X } = {}) {
   const [x, y] = contextAt(
-    mix(alone, 1000, glideShare(t, c.agent + 0.05, 1000 - alone, 0.8)),
+    mix(alone, MEET_X, glideShare(t, c.agent + 0.05, MEET_X - alone, 0.8)),
     settle,
     {
       alpha: g,
-      flow: flowClock(t) - glideYield(t, c.agent + 0.05, 1000 - 960 + buildingShift(), 0.8),
+      flow: flowClock(t) - glideYield(t, c.agent + 0.05, MEET_X - 960 + buildingShift(), 0.8),
     },
   );
   nameText(contextName(), x, y, { alpha: g * named(t, c.example) });
 }
-/* The Agent with its name at its left, arriving on its words. */
-function secondAgent(t, c, g) {
+/* The Agent at x with its name at its left, arriving on its words. */
+function secondAgent(t, c, g, x = AX) {
   const a = g * ramp(t, c.agent - 0.3, 0.4);
-  agents([[AX, Y]], { alpha: a });
-  nameText(agentName(), AX - 22 - NAME_GAP, Y, {
+  agents([[x, Y]], { alpha: a });
+  nameText(agentName(), x - 22 - NAME_GAP, Y, {
     align: "right",
     alpha: a,
   });
@@ -133,7 +139,8 @@ export function staleStage(s, t, c, g) {
   ctx.save();
   ctx.translate(shift, DROP * settle);
   exampleContext(t, c, g, { settle, alone: 960 - shift });
-  secondAgent(t, c, g);
+  const ax = mix(AX + AGENT_IN, AX, settle);
+  secondAgent(t, c, g, ax);
   // What it remembers: the branch standing at yesterday's commit.
   const mem = g * named(t, c.yesterday);
   const MY = Y - 118;
@@ -144,7 +151,7 @@ export function staleStage(s, t, c, g) {
     valign: "bottom",
     alpha: mem,
   });
-  link(AX, Y - 22, 560, MY, { route: "vh", alpha: mem });
+  link(ax, Y - 22, 560, MY, { route: "vh", alpha: mem });
   // Its dashboard: three checks, all green.
   const board = g * named(t, c.dashboard);
   const DY = Y + 122;
@@ -162,7 +169,7 @@ export function staleStage(s, t, c, g) {
   );
   // The Agent's tie to its dashboard joins on "all green", once the board and its name stand, so the link never
   // waits beside the board for a name of its own.
-  link(AX, Y + 22, 560, DY, { route: "vh", alpha: g * named(t, c.green) });
+  link(ax, Y + 22, 560, DY, { route: "vh", alpha: g * named(t, c.green) });
   termRow(
     t,
     L(["看板"], ["Its dashboard"]),
@@ -290,8 +297,10 @@ export function checkStage(s, t, c, g) {
 /* The gate and the branch of 06.2, set further left so a written commit has room: checking and writing are one step,
  * the written commit is read back to confirm what happened. */
 const GX = 700,
-  // The outline hugs the gate it holds: narrow, its ink does not outweigh the branch the step is read back from.
+  // The outline holds the gate narrow, so its ink does not outweigh the branch the step is read back from, and tall,
+  // 55 px clear of the gate above and below, so the step and the branch together cover a tenth of the content band.
   CARD_W = 112,
+  CARD_H = 260,
   BX = 860,
   // The commits stand 60 px apart: the branch is thin ink, and further apart it ran so far right that the stage's
   // weight followed its tail rather than the step the stage is about.
@@ -303,7 +312,7 @@ const GX = 700,
  * step and the branch stand centred together, and glide left by half the written commit's reach as the gate lifts for
  * it, so they stay centred. */
 export function oneStepStage(s, t, c, g) {
-  const names = rowNameTop([Y + 100, Y + 22]),
+  const names = rowNameTop([Y + CARD_H / 2, Y + 22]),
     step = L(["核对和写入"], ["Checking and writing"]),
     end = BX + 5 * BSTEP,
     left = Math.min(GX - CARD_W / 2 - 1.25, GX - measure(step[0]) / 2),
@@ -315,7 +324,7 @@ export function oneStepStage(s, t, c, g) {
     mix(unwritten, written, glideShare(t, c.afterwards + 0.05, unwritten - written, 0.6)),
     0,
   );
-  card(GX - CARD_W / 2, Y - 100, CARD_W, 200, { alpha: g, color: P.ink });
+  card(GX - CARD_W / 2, Y - CARD_H / 2, CARD_W, CARD_H, { alpha: g, color: P.ink });
   writeGate(GX, Y, 150, {
     alpha: g,
     color: P.ink,
@@ -342,7 +351,7 @@ export function oneStepStage(s, t, c, g) {
   const landed = g * ramp(t, c.afterwards + 0.6, 0.45);
   commitDot(end, Y, { alpha: landed, picked: landed });
   const back = g * named(t, c.readBack);
-  link(end, Y - 30, GX, Y - 100, {
+  link(end, Y - 30, GX, Y - CARD_H / 2, {
     route: "vhv",
     mid: 330,
     alpha: back,

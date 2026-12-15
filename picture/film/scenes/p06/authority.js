@@ -93,14 +93,24 @@ function authorityPlace() {
  * report's bubble would have to cross the row, and the panel's datum ties it to the film's claims wherever it returns.
  * The four cells hold the mark's width, so no word of the views widens the picture, and the mark keeps its place from
  * 06.4 into 06.5. */
-const VIEW_CELLS = [525, 815, 1105, 1395],
+/* The cells' centres: in Chinese an equal pitch of 290 px; in English the dashboard's name and qualifier together are
+ * about 410 px wide, so the cells stand where the four names, measured, leave 56 px between each pair, 25 px right of
+ * the axis, so that the row centres on it while the views arrive along the whole bus and once all four stand. */
+const VIEW_CELLS = L([525, 815, 1105, 1395], [494, 829, 1178, 1436]),
   VIEW_ICON_Y = 712,
   VIEW_ICON_HALF = [28, 24, 26, 22],
   VIEW_NAME_Y = 776,
   VIEW_BUS_Y = 664,
   VIEW_HEAD_Y = 600,
   VIEW_PANEL_Y = 858,
-  VIEW_DROP = 48;
+  VIEW_DROP = 48,
+  AXIS = 960;
+/* A view kept on alone in 06.5 stands higher than the row, so that under its name and role the judgment and its
+ * conditions, each its own line, end inside the safe area at y 920: the judgment's top at 852 puts the conditions'
+ * bottom near 916, and the view's role ends 36 px above the judgment, the stage's lines in two groups. */
+const ALONE_ICON_Y = 688,
+  ALONE_NAME_Y = ALONE_ICON_Y + (VIEW_NAME_Y - VIEW_ICON_Y),
+  JUDGMENT_Y = 852;
 const VIEWS = () =>
   L(
     ["摘要", "看板", "状态输出", "Agent 的汇报"],
@@ -213,30 +223,38 @@ function viewIcon(i, x, y, a) {
   } else if (i === 2) terminalIcon(x - 32, y - 26, 64, 52, { alpha: a });
   else bubble(x, y, 22, { alpha: a, color: P.ink });
 }
-/* The four views' icons and names: each stands in its cell on its own words, the dashboard's qualifier under its name;
+/* The four views' icons and names: each stands in its cell on its own words, every name hanging from one top line; the
+ * dashboard's qualifier follows its name on that line in the row of four. A view kept on alone stands on the frame's
+ * axis, where every line about it centres, with its qualifier under its name;
  * a view kept on alone sets `at`, the time its words bring it back, instead of its place in the list, and a `role`
- * ({name, text, at}) is what 06.5 says of it: the name it takes there, its role as the name's gloss under it, so that
- * stage's dashboard is a set of its own rather than the green one of the stage before it. */
+ * ({name, text, at}) is what 06.5 says of it: the name it takes there, its role as the name's gloss under it, and the
+ * name is its set, so each stage's dashboard is a set of its own rather than the green one or the stale one before it. */
 function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
   const ats = c.views,
     names = VIEWS().map((v, i) => (role && i === 1 ? role.name : v)),
     v = viewsOf(place),
-    set = only === null ? "views" : role ? "dashboard" : "view";
+    set = only === null ? "views" : (role?.name ?? "view");
   names.forEach((name, i) => {
     if (only !== null && only !== i) return;
     const when = at ?? ats[i],
-      cx = v.cells[i];
-    viewIcon(i, cx, VIEW_ICON_Y, g * ramp(t, when - 0.15, 0.4));
+      cx = only === null ? v.cells[i] : AXIS,
+      [iconY, nameY] = only === null ? [VIEW_ICON_Y, VIEW_NAME_Y] : [ALONE_ICON_Y, ALONE_NAME_Y];
+    viewIcon(i, cx, iconY, g * ramp(t, when - 0.15, 0.4));
     if (i === 1)
-      termRow(t, [name], [when], role ? role.text : GREEN(), [role ? role.at : c.thatGreen], cx, VIEW_NAME_Y, {
+      termRow(t, [name], [when], role ? role.text : GREEN(), [role ? role.at : c.thatGreen], cx, nameY, {
         align: "center",
-        inline: false,
+        inline: only === null,
         alpha: g * (only === null ? listLevel(t, ats, i) : 1),
         set,
         width: 280,
       });
     else
-      nameText(name, cx, VIEW_NAME_Y, { align: "center", alpha: g * listIn(t, ats, i), set });
+      nameText(name, cx, nameY, {
+        align: "center",
+        valign: "top",
+        alpha: g * listIn(t, ats, i),
+        set,
+      });
   });
 }
 
@@ -278,24 +296,29 @@ export function viewsStage(s, t, c, g) {
  * fifth, someone else's work, in the bowl above the passages; what is said of it centres over it. The fifth commit is
  * its rim alone, joined to the row by the line that reaches it, so the branch stays one mark under one name; nothing
  * lies under it for a disc to cover. `a` is the branch's ink, and its name's when `says` names it. */
-const BSTEP = 70;
-function branchOf({ x, y }) {
-  const bx = x - 170;
-  return { bx, by: y - 126, end: bx + 4 * BSTEP, mid: bx + 2 * BSTEP };
+/* Its offsets and its step were set on the mark at BRANCH_SIZE and scale with the mark it stands in, so the branch and
+ * what is said over it keep their clearance of the bowl at any size. The branch stands left of the datum, clear of the
+ * upper passage; what is said over it centres on the datum, the bowl's centre, where the bowl is widest at its height. */
+const BRANCH_SIZE = 980;
+function branchOf({ x, y, size }) {
+  const k = size / BRANCH_SIZE,
+    step = 70 * k,
+    bx = x - 180 * k;
+  return { bx, by: y - 126 * k, step, end: bx + 4 * step, says: x };
 }
 function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4)) {
   const b = branchOf(place);
-  commitRow(b.bx, BSTEP, b.by, 4, { alpha: a, single: true });
+  commitRow(b.bx, b.step, b.by, 4, { alpha: a, single: true });
   stroke(
     () => {
-      ctx.moveTo(b.bx + 3 * BSTEP + 9, b.by);
-      ctx.lineTo(mix(b.bx + 3 * BSTEP + 9, b.end - 9, moved), b.by);
+      ctx.moveTo(b.bx + 3 * b.step + 9, b.by);
+      ctx.lineTo(mix(b.bx + 3 * b.step + 9, b.end - 9, moved), b.by);
     },
     { color: P.ink, alpha: a * ramp(moved, 0, 0.1), width: 2.5 },
   );
   ring(b.end, b.by, 9, { color: P.ink, alpha: a * landed, width: 3 });
   if (says)
-    nameText(says, b.mid, b.by - 22 - NAME_GAP + 8, {
+    nameText(says, b.says, b.by - 22 - NAME_GAP + 8, {
       valign: "bottom",
       alpha: a,
     });
@@ -308,8 +331,8 @@ function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4
 export function staleViewStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
-    cx = 960,
-    top = VIEW_ICON_Y - VIEW_ICON_HALF[1] - 6,
+    cx = AXIS,
+    top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - 6,
     cut = c.first5 + STAGE_CUT,
     back = { cut, at: Math.max(c.computed, cut + 0.25) };
   boundaryMark(t, c, g, place);
@@ -334,11 +357,11 @@ export function staleViewStage(s, t, c, g) {
   innerBranch(
     g * named(t, c.changes),
     place,
-    drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, BSTEP - 18),
+    drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, branchOf(place).step - 18),
     L("情况可能又变了", "The facts can change"),
     ramp(t, c.changes + 0.35, 0.45),
   );
-  beats(t, cx, VIEW_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
+  beats(t, cx, ALONE_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
 }
 
 /* 06.5 Not authority: the view helps people see, but taken as authority its relation back into the boundary is
@@ -351,8 +374,8 @@ export function notAuthorityStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
     b = branchOf(place),
-    cx = 960,
-    top = VIEW_ICON_Y - VIEW_ICON_HALF[1] - 6;
+    cx = AXIS,
+    top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - 6;
   boundaryMark(t, c, g, place);
   // The view is named from the cut, on the stage's first words, and its role joins under it on its own words.
   views(t, c, g, place, {
@@ -402,7 +425,7 @@ export function notAuthorityStage(s, t, c, g) {
     [c.overwrite],
     whose,
     [c.overwrite],
-    b.mid,
+    b.says,
     b.by - 22 - NAME_GAP + 8 - termRowLayout(overwrite, whose, Infinity, false).height,
     { alpha: g, align: "center", inline: false },
   );
@@ -410,8 +433,11 @@ export function notAuthorityStage(s, t, c, g) {
   // words. The comma comes with the words after it, so the first condition waits for them without a trailing mark.
   const stop = g * named(t, c.cannotPass),
     judgment = JUDGMENT();
-  stopSign(cx - measure(judgment[0], LABEL) / 2 - 30, 868, 18, { color: P.ink, alpha: stop });
-  termRow(t, judgment, [c.cannotPass], CONDITIONS(), [c.ambiguous, c.stale], cx, 868, {
+  stopSign(cx - measure(judgment[0], LABEL) / 2 - 30, JUDGMENT_Y + labelSize(LABEL) / 2, 18, {
+    color: P.ink,
+    alpha: stop,
+  });
+  termRow(t, judgment, [c.cannotPass], CONDITIONS(), [c.ambiguous, c.stale], cx, JUDGMENT_Y, {
     alpha: g,
     align: "center",
     inline: false,

@@ -127,7 +127,9 @@ scenes["06"] = function (s, t) {
   // their rows (timing/stages.js, each `dy` 0). Four states carry weight their composition cannot move without
   // moving their own extent, and each stage stands a declared few pixels off so that weight lands on the centre:
   // the remembered Agent's view stood 102 px left of x 960 in Chinese and 82 px in English, and stands 16 px right;
-  // the picture that checks again stood 131 px right in Chinese and 119 px in English, and stands 44 px left. The
+  // the picture that checks again comes in where that view stood, so what the two share does not jump at their cut,
+  // and by the words "moved on", which name its head as its weight gathers at the right (it stood 131 px right in
+  // Chinese and 119 px in English), it has glided to stand 44 px left. The
   // platforms lean as their last member stands alone (their mass stood 92 px left of x 960) and stand 10 px right.
   // The step stands left of the centre above its card, and the branch's own label is narrower in Chinese than in
   // English, so the ink sat 104 px left in Chinese and 63 px in English; it stands 20 px right.
@@ -140,7 +142,7 @@ scenes["06"] = function (s, t) {
   if (H3 > 0) ruleThreeHeading(t, c, H3);
   standStages(s, t, {
     stale: stage(staleStage, J1, { dx: 16 }),
-    check: stage(checkStage, J2, { dx: -44 }),
+    check: stage(checkStage, J2, { dx: [[null, 16], [cueFrom(s, "向前推进", "moved on", c.movedOn), -44]] }),
     oneStep: stage(oneStepStage, K1, { dx: 20 }),
     platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
     authority: stage(authorityStage, L3),
