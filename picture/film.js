@@ -8412,7 +8412,7 @@ scenes["08"] = function(s, t) {
     ["依赖这个概念的改动", "changes that depend on that idea"],
     ["不能多出重复记录", "The goal"]
   ]);
-  const [doneAt, alignAt, vendorAt, quietAt] = cues(s, [
+  const [alignAt, vendorAt, quietAt] = cues(s, [
     ["做到什么样才算完", "what counts as done"],
     ["经授权重新对齐意图", "authorized intent alignment"],
     ["厂商会多次更正", "the vendor can correct"],

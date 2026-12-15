@@ -47,7 +47,7 @@ scenes["08"] = function (s, t) {
   // stands on it is placed about that axis: the handover's sources and live use's needs in one row of equal cells, the
   // longest English names wrapping inside their cells, live use's stations at one spacing, and the dropped push's
   // stations where their names leave room, so both editions hold the centre through the reading.
-  const [doneAt, alignAt, vendorAt, quietAt] = cues(s, [
+  const [alignAt, vendorAt, quietAt] = cues(s, [
     ["做到什么样才算完", "what counts as done"],
     ["经授权重新对齐意图", "authorized intent alignment"],
     ["厂商会多次更正", "the vendor can correct"],
