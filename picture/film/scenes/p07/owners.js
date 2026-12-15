@@ -81,7 +81,10 @@ function ruleHeading(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
     // Opening, the glyph, the number and the statement stand in one column centred on the axis and on y 500, the
     // glyph's gap to the text the heading's own.
     e = markExtent(OPENING, FULL),
-    text = RULE_Y + labelSize(LABEL) * (1 + LEADING * (rest.lines.length - 1)) - (KICK_Y - labelSize(NOTE) / 2),
+    text =
+      RULE_Y +
+      labelSize(LABEL) * (1 + LEADING * (rest.lines.length - 1)) -
+      (KICK_Y - labelSize(NOTE) / 2),
     top = 500 - (e.bottom - e.top + GLYPH_GAP + text) / 2,
     open = {
       mx: 960 - (e.left + e.right) / 2,
@@ -111,7 +114,10 @@ function ruleHeading(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
   // The settle is timed by the part that moves fastest: a corner of the shrinking glyph or the start of a line.
   const parts = [
       ...[e.left, e.right].flatMap((x) =>
-        [e.top, e.bottom].map((y) => (p) => [p.mx + (x * p.size) / OPENING, p.my + (y * p.size) / OPENING]),
+        [e.top, e.bottom].map((y) => (p) => [
+          p.mx + (x * p.size) / OPENING,
+          p.my + (y * p.size) / OPENING,
+        ]),
       ),
       (p) => [p.kick, KICK_Y + p.dy],
       (p) => [p.rule, RULE_Y + p.dy],

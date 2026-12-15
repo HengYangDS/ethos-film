@@ -92,7 +92,8 @@ const DOC_W = 72,
   DOC_H = 96,
   DOC_TOP = RAIL.y - 4 - DOC_H;
 const requestDoc = (alpha) => paper(RAIL.x0 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
-const deliveredDoc = (alpha) => paper(RAIL.x1 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
+const deliveredDoc = (alpha) =>
+  paper(RAIL.x1 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
 function railEnd(alpha) {
   ring(RAIL.x1, RAIL.y, 14, { color: P.ink, alpha, width: 2.5 });
   dot(RAIL.x1, RAIL.y, 5, { color: P.ink, alpha });
@@ -216,10 +217,10 @@ export function stageSummaries(t, a, c) {
   // them, named by the words that say a summary takes the place. The document the chain hands over stands whole at
   // the rail's end: the words shrink on the way through, and what comes out still reads as a complete document.
   const sheets = [
-    [xs[0], 56, 3, heads[0] - 4],
-    [xs[1], 48, 2, heads[1] - 4],
-    [xs[2], 40, 1, heads[2] - 4],
-  ].map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]),
+      [xs[0], 56, 3, heads[0] - 4],
+      [xs[1], 48, 2, heads[1] - 4],
+      [xs[2], 40, 1, heads[2] - 4],
+    ].map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]),
     above = Math.min(DOC_TOP, ...sheets.map(([, top]) => top)) - NAME_GAP;
   // The original's name stands over the request's sheet: the request is what was said, and the name hangs over it.
   const original = L("原话", "The words before it");

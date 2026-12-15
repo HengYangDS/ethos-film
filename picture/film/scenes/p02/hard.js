@@ -127,7 +127,11 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     extent = (side) =>
       [0, 1, 2].reduce(
         (at, i) =>
-          mix(at, Math.max(at, side * (nameXs[i].x - 960) + halfName(names[i])), clamp(named(t, ats[i]))),
+          mix(
+            at,
+            Math.max(at, side * (nameXs[i].x - 960) + halfName(names[i])),
+            clamp(named(t, ats[i])),
+          ),
         rings,
       ),
     lean = (extent(-1) - extent(1)) / 2;

@@ -253,11 +253,20 @@ export function outcomesStage(s, t, c, g) {
     qualLeft = shared ? Math.max(natural, column) : column,
     waitsY = ys[2] + labelSize(NOTE) * LEADING;
   planeStack(t, x, top, { alpha: g });
-  termRow(t, heading, [c.first4], L(["只分三种"], ["only three outcomes"]), [c.three], x + 24, headY - em / 2, {
-    alpha: g,
-    width: PLANE_W - 90,
-    qualLeft: shared ? qualLeft : null,
-  });
+  termRow(
+    t,
+    heading,
+    [c.first4],
+    L(["只分三种"], ["only three outcomes"]),
+    [c.three],
+    x + 24,
+    headY - em / 2,
+    {
+      alpha: g,
+      width: PLANE_W - 90,
+      qualLeft: shared ? qualLeft : null,
+    },
+  );
   const restated = [[c.onlyPass], [c.isBlock], [c.isUnknownToo]];
   ats.forEach((at, i) => {
     verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
@@ -294,7 +303,8 @@ export function outcomesStage(s, t, c, g) {
     openY = waitsY + labelSize(NOTE) / 2 + 14 + 18,
     centred = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
     // A name whose left edge would fall within an em of the conditions' column stands on it instead.
-    openLeft = Math.abs(centred + 36 + NAME_GAP - qualLeft) <= em ? qualLeft - 36 - NAME_GAP : centred,
+    openLeft =
+      Math.abs(centred + 36 + NAME_GAP - qualLeft) <= em ? qualLeft - 36 - NAME_GAP : centred,
     asked = g * named(t, c.anyProblem);
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
   nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });
@@ -330,7 +340,11 @@ export function refusedStage(s, t, c, g) {
     SIXTH_TOP + PLANE_H / 2 - 15,
     { alpha: g * mix(1, 0.62, refused), width: PLANE_W - 80 },
   );
-  cross(x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, { color: P.ink, alpha: g * refused, width: 3.5 });
+  cross(x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, {
+    color: P.ink,
+    alpha: g * refused,
+    width: 3.5,
+  });
   beats(t, x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
   nameText(
     L("多一样要记住的东西", "One more thing to keep track of"),

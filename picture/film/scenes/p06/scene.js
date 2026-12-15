@@ -142,7 +142,12 @@ scenes["06"] = function (s, t) {
   if (H3 > 0) ruleThreeHeading(t, c, H3);
   standStages(s, t, {
     stale: stage(staleStage, J1, { dx: 16 }),
-    check: stage(checkStage, J2, { dx: [[null, 16], [cueFrom(s, "向前推进", "moved on", c.movedOn), -44]] }),
+    check: stage(checkStage, J2, {
+      dx: [
+        [null, 16],
+        [cueFrom(s, "向前推进", "moved on", c.movedOn), -44],
+      ],
+    }),
     oneStep: stage(oneStepStage, K1, { dx: 20 }),
     platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
     authority: stage(authorityStage, L3),

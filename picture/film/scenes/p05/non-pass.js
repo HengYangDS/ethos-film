@@ -52,7 +52,9 @@ const thingNames = () =>
  * ink reaches from its left edge, to the end of the last column's longer line, so the row centres on what it shows. */
 function rowColumns() {
   const quals = outcomeQuals(),
-    text = outcomeNames().map((v, i) => Math.max(measure(v, LABEL), measure(quals[i].join(""), NOTE))),
+    text = outcomeNames().map((v, i) =>
+      Math.max(measure(v, LABEL), measure(quals[i].join(""), NOTE)),
+    ),
     wide = MARK_R * 2 + NAME_GAP + Math.max(...text),
     marks = [0, 1, 2].map((i) => MARK_R + i * (wide + COLUMN_GAP));
   return { wide, marks, ink: marks[2] + MARK_R + NAME_GAP + text[2] };

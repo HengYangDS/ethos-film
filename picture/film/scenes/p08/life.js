@@ -48,11 +48,11 @@ scenes["08"] = function (s, t) {
   // longest English names wrapping inside their cells, live use's stations at one spacing, and the dropped push's
   // stations where their names leave room, so both editions hold the centre through the reading.
   const [doneAt, alignAt, vendorAt, quietAt] = cues(s, [
-      ["做到什么样才算完", "what counts as done"],
-      ["经授权重新对齐意图", "authorized intent alignment"],
-      ["厂商会多次更正", "the vendor can correct"],
-      ["悄悄放宽", "silently loosened"],
-    ]);
+    ["做到什么样才算完", "what counts as done"],
+    ["经授权重新对齐意图", "authorized intent alignment"],
+    ["厂商会多次更正", "the vendor can correct"],
+    ["悄悄放宽", "silently loosened"],
+  ]);
   illustrative(1);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t, a) => draw(s, t, a), ...o });
   standStages(s, t, {

@@ -241,13 +241,22 @@ function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
       [iconY, nameY] = only === null ? [VIEW_ICON_Y, VIEW_NAME_Y] : [ALONE_ICON_Y, ALONE_NAME_Y];
     viewIcon(i, cx, iconY, g * ramp(t, when - 0.15, 0.4));
     if (i === 1)
-      termRow(t, [name], [when], role ? role.text : GREEN(), [role ? role.at : c.thatGreen], cx, nameY, {
-        align: "center",
-        inline: only === null,
-        alpha: g * (only === null ? listLevel(t, ats, i) : 1),
-        set,
-        width: 280,
-      });
+      termRow(
+        t,
+        [name],
+        [when],
+        role ? role.text : GREEN(),
+        [role ? role.at : c.thatGreen],
+        cx,
+        nameY,
+        {
+          align: "center",
+          inline: only === null,
+          alpha: g * (only === null ? listLevel(t, ats, i) : 1),
+          set,
+          width: 280,
+        },
+      );
     else
       nameText(name, cx, nameY, {
         align: "center",
@@ -279,7 +288,9 @@ export function viewsStage(s, t, c, g) {
   c.views.forEach((at, i) => {
     const on = g * ramp(t, at - 0.15, 0.4);
     if (on > 0.01)
-      link(VIEW_CELLS[i], VIEW_BUS_Y, VIEW_CELLS[i], VIEW_ICON_Y - VIEW_ICON_HALF[i] - 6, { alpha: on });
+      link(VIEW_CELLS[i], VIEW_BUS_Y, VIEW_CELLS[i], VIEW_ICON_Y - VIEW_ICON_HALF[i] - 6, {
+        alpha: on,
+      });
   });
   views(t, c, g, place);
   nameText(VIEWS_NAME(), v.cells[0] - 58, VIEW_HEAD_Y, {

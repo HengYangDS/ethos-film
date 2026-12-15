@@ -56,7 +56,11 @@ const CUT_NAME = L("推送到一半，断线", "The connection drops"),
   // The gloss in its phrases, so a long one breaks between them under the platform.
   LANDED = L(["也许已经成功"], ["may already", " have succeeded"]);
 const widest = (parts, size) =>
-  Math.max(...growTexts(parts, FIRST_WRAP, size).map((line) => measure(line.map(([, v]) => v).join(""), size)));
+  Math.max(
+    ...growTexts(parts, FIRST_WRAP, size).map((line) =>
+      measure(line.map(([, v]) => v).join(""), size),
+    ),
+  );
 
 export function droppedPush(s, t, a) {
   if (a <= 0) return;
@@ -112,16 +116,12 @@ export function droppedPush(s, t, a) {
   // with the unknown mark, on those words.
   const first = a * named(t, firstAt);
   platforms(PX, [RAIL_Y], { alpha: first, w: PLATFORM[0], h: PLATFORM[1] });
-  termRow(
-    t,
-    [FIRST],
-    [firstAt],
-    LANDED,
-    [landedAt],
-    PX,
-    below,
-    { alpha: a, align: "center", inline: false, width: FIRST_WRAP },
-  );
+  termRow(t, [FIRST], [firstAt], LANDED, [landedAt], PX, below, {
+    alpha: a,
+    align: "center",
+    inline: false,
+    width: FIRST_WRAP,
+  });
   verdictMark("unknown", PX, RAIL_Y + 13, 15, { alpha: a * named(t, landedAt) });
   // The second push, not safe: it rises from the work and stops at a stop sign that arrives on the words that say so,
   // drawing on at most 820 px/s.

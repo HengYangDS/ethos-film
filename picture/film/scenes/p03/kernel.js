@@ -115,15 +115,11 @@ export function stageKernel(t, a, c) {
     // record's first line reaches the frame's right edge, so in English the picture makes room for it before its
     // words, settled as they begin.
     pathFrom = glideSteps(t, KERNEL.KX - PATH_REACH[0], [[c.in1 - 0.1, left]]),
-    pathTo = glideSteps(
-      t,
-      KERNEL.KX + PATH_REACH[1],
-      [
-        [c.rules - 0.1, KERNEL.PX + 35],
-        [c.writeAt - 0.1, KERNEL.GX + 50],
-        [c.rec1 - L(0.1, 0.9), right - 7],
-      ],
-    ),
+    pathTo = glideSteps(t, KERNEL.KX + PATH_REACH[1], [
+      [c.rules - 0.1, KERNEL.PX + 35],
+      [c.writeAt - 0.1, KERNEL.GX + 50],
+      [c.rec1 - L(0.1, 0.9), right - 7],
+    ]),
     dx = centring(pathFrom, pathTo + 7);
   const IX = KERNEL.IX + dx,
     KX = KERNEL.KX + dx,

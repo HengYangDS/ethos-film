@@ -31,7 +31,10 @@ const requirement = (alpha) =>
  * of the stations could reach it, the box being on the centre already. */
 const versionedFiles = (x, alpha) =>
   [-1, 1].forEach((side) =>
-    docMark(x + (side * (REQ[0] + 14)) / 2 - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 }),
+    docMark(x + (side * (REQ[0] + 14)) / 2 - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], {
+      alpha,
+      rows: 4,
+    }),
   );
 
 /* The stations of 08.1 and 08.2 along the rail stand at one pitch from the request to the file, in both editions, so
