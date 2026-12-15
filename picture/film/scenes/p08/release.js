@@ -9,7 +9,7 @@ import { box, line, ring, stroke } from "../../drawing/strokes.js";
 import { agent, check, clock, lock, person, seal } from "../../drawing/symbols.js";
 import { askIcon, commitDot, tagIcon } from "../../drawing/workspace.js";
 import { commitRow } from "../../drawing/history.js";
-import { lastingReach, listIn, named } from "../../naming/lists.js";
+import { listIn, named } from "../../naming/lists.js";
 import { NAME_GAP, nameText, termRow, termRowLayout } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { nameWidth } from "../p07/example.js";
@@ -199,17 +199,22 @@ const NEEDS = () => [
   L("原来的做法", "How things were done before"),
   L("约定的一段时间", "A set period"),
 ];
-/* The needs' names wrap at NEED_WRAP, wide enough that each stands on one line. */
-const NEED_WRAP = 420;
-const NEED_Y = [350, 450, 550, 650],
-  NEED_X = 1340;
+/* The rail's ends, mirrored about the frame's axis, and its three stations at one spacing about it: the version going
+ * live, real use and the question. The needs stand in one row of equal cells about the axis, under their rule. */
+const LIVE_RAIL = [240, 1680],
+  STATIONS = [600, 960, 1320],
+  CELL_X = [510, 810, 1110, 1410],
+  CELL_W = 300,
+  BUS_Y = 630,
+  MARK_Y = 690;
 
 /* 08.6, first: the version goes live on the full rail; whether it works stands as a question over its actual benefit,
- * and real use is where it shows. A claim of actual benefit then needs four things: the rail draws back to the
- * question and each need arrives on its words in a column, linked from it. The stations' names under the rail share
- * one line, the line of the third need beside them, and the question's bubble stands high enough on the rail that its
- * tail keeps clear of its name. The picture, from the rail's start to the needs, stands still midway between where it
- * is centred with the narrowest and the widest column of needs that lasts. */
+ * and real use is where it shows. A claim of actual benefit then needs four things: a rule drops from the benefit's
+ * name to one across a row of equal cells under the rail, and each need arrives in its cell on its words, its mark over
+ * its name. The rail runs whole between ends mirrored about the frame's axis, its stations stand at one spacing about
+ * the axis and the row is centred on it, so the picture holds the centre from the version's first words to the last
+ * need. The stations' names under the rail share one line, and the question's bubble stands high enough on the rail
+ * that its tail keeps clear of its name. */
 export function liveUse(s, t, a) {
   if (a <= 0) return;
   const [liveAt, worksAt, benefitAt, useAt, versionAt, envAt, baseAt, periodAt] = cues(s, [
@@ -222,32 +227,19 @@ export function liveUse(s, t, a) {
     ["原来的做法", "how things were done before"],
     ["约定的一段时间", "a set period"],
   ]);
-  const needs = NEEDS(),
-    widths = needs.map((v) => nameWidth(v, NEED_WRAP)),
-    NEEDS_END = NEED_X + 50 + Math.max(...widths),
-    // The picture stands midway between where the narrowest and the widest column of needs that lasts is centred with
-    // the rail (lastingReach); the rail's stretch beyond holds about the finished extent until the needs begin.
-    [near, far] = lastingReach(
-      [versionAt, envAt, baseAt, periodAt].map((at, i) => [at, widths[i]]),
-    ),
-    S = 960 - (220 - 2 + NEED_X + 50) / 2 - (near + far) / 4;
-  const QX = 1100,
+  const [X0, X1] = LIVE_RAIL,
+    [TX, UX, QX] = STATIONS,
     QY = RAIL_Y - 11,
-    TX = 380,
-    UX = 740,
-    NAMES = NEED_Y[2],
+    NAMES = RAIL_Y + 50,
     ats = [versionAt, envAt, baseAt, periodAt],
-    back = drawShare(t, versionAt - 0.2, NEEDS_END - 20 - (QX + 40)),
     v = a * named(t, liveAt),
     q = a * named(t, worksAt),
-    u = a * named(t, useAt);
-  ctx.save();
-  ctx.translate(S, 0);
-  // The rail leaves room for the question, and its stretch beyond, reaching nearly as far as the needs will, draws
-  // back as the needs arrive.
-  journeyRail(220, QX - 40, { alpha: a });
-  journeyRail(QX + 40, mix(NEEDS_END - 20, QX + 40, back), { alpha: a });
-  railFlow(t, 220, QX - 40, { alpha: a });
+    u = a * named(t, useAt),
+    hung = a * named(t, versionAt);
+  // The rail leaves room for the question and runs on past it to its end.
+  journeyRail(X0, QX - 40, { alpha: a });
+  journeyRail(QX + 40, X1, { alpha: a });
+  railFlow(t, X0, QX - 40, { alpha: a });
   tagIcon(TX - 30, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
   nameText(L("版本上线", "The version is live"), TX, NAMES, { alpha: v });
   person(UX, RAIL_Y - 66, { size: 1.15, alpha: u });
@@ -258,27 +250,29 @@ export function liveUse(s, t, a) {
     valign: "bottom",
     alpha: q,
   });
-  nameText(L("实际效益", "Actual benefit"), QX, NAMES, { alpha: a * named(t, benefitAt) });
-  needs.forEach((v2, i) => {
-    const y = NEED_Y[i],
+  const benefit = nameText(L("实际效益", "Actual benefit"), QX, NAMES, {
+    alpha: a * named(t, benefitAt),
+  });
+  // What a claim of actual benefit needs hangs from its name: the rule drops and spans the row as the first need is
+  // named, and each need's stub, mark and name arrive on its own words.
+  link(QX, benefit.bottom + 12, QX, BUS_Y, {
+    alpha: hung,
+    draw: { t, at: versionAt + 0.05 },
+    end: false,
+  });
+  line(CELL_X[0], BUS_Y, CELL_X.at(-1), BUS_Y, { color: P.line, alpha: hung, width: 2 });
+  NEEDS().forEach((need, i) => {
+    const x = CELL_X[i],
       n = a * named(t, ats[i]);
-    link(QX + 34, RAIL_Y, NEED_X - 44, y, {
-      route: "hvh",
-      mid: QX + 150,
-      alpha: n,
-      draw: { t, at: ats[i] + 0.05 },
-      flow: flowClock(t, i / 4),
-      flowEvery: FLOW_EVERY,
-    });
-    needMark(i, NEED_X, y, n);
-    nameText(v2, NEED_X + 50, y, {
-      align: "left",
-      width: NEED_WRAP,
+    line(x, BUS_Y, x, MARK_Y - 34, { color: P.line, alpha: n, width: 2 });
+    needMark(i, x, MARK_Y, n);
+    nameText(need, x, MARK_Y + 40, {
+      valign: "top",
+      width: CELL_W,
       alpha: a * listIn(t, ats, i),
       set: "08.6:needs",
     });
   });
-  ctx.restore();
 }
 
 /* The journey seen whole: its five stretches along the rail, the ones not yet accepted drawn dashed. The dropped

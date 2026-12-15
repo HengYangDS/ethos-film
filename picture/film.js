@@ -1847,15 +1847,6 @@ function reachAt(t, base, parts, duration = 0.7) {
   }
   return now;
 }
-function lastingReach(parts, lasting = 2) {
-  const sorted = [...parts].sort((a, b) => a[0] - b[0]), held = [];
-  let reach = -Infinity;
-  sorted.forEach(([at, far], k) => {
-    reach = Math.max(reach, far);
-    if ((sorted[k + 1]?.[0] ?? Infinity) - at >= lasting) held.push(reach);
-  });
-  return [Math.min(...held), Math.max(...held)];
-}
 
 // picture/film/naming/placement.js
 var rowNameTop = (bottoms, gap = NAME_GAP) => Math.max(...bottoms) + gap;
@@ -7671,9 +7662,12 @@ var NEEDS = () => [
   L("原来的做法", "How things were done before"),
   L("约定的一段时间", "A set period")
 ];
-var NEED_WRAP = 420;
-var NEED_Y = [350, 450, 550, 650];
-var NEED_X = 1340;
+var LIVE_RAIL = [240, 1680];
+var STATIONS2 = [600, 960, 1320];
+var CELL_X2 = [510, 810, 1110, 1410];
+var CELL_W2 = 300;
+var BUS_Y2 = 630;
+var MARK_Y = 690;
 function liveUse(s, t, a) {
   if (a <= 0) return;
   const [liveAt, worksAt, benefitAt, useAt, versionAt, envAt, baseAt, periodAt] = cues(s, [
@@ -7686,15 +7680,10 @@ function liveUse(s, t, a) {
     ["原来的做法", "how things were done before"],
     ["约定的一段时间", "a set period"]
   ]);
-  const needs = NEEDS(), widths = needs.map((v2) => nameWidth(v2, NEED_WRAP)), NEEDS_END = NEED_X + 50 + Math.max(...widths), [near, far] = lastingReach(
-    [versionAt, envAt, baseAt, periodAt].map((at, i) => [at, widths[i]])
-  ), S = 960 - (220 - 2 + NEED_X + 50) / 2 - (near + far) / 4;
-  const QX = 1100, QY = RAIL_Y - 11, TX = 380, UX = 740, NAMES = NEED_Y[2], ats = [versionAt, envAt, baseAt, periodAt], back = drawShare(t, versionAt - 0.2, NEEDS_END - 20 - (QX + 40)), v = a * named(t, liveAt), q = a * named(t, worksAt), u = a * named(t, useAt);
-  ctx.save();
-  ctx.translate(S, 0);
-  journeyRail(220, QX - 40, { alpha: a });
-  journeyRail(QX + 40, mix(NEEDS_END - 20, QX + 40, back), { alpha: a });
-  railFlow(t, 220, QX - 40, { alpha: a });
+  const [X02, X12] = LIVE_RAIL, [TX, UX, QX] = STATIONS2, QY = RAIL_Y - 11, NAMES = RAIL_Y + 50, ats = [versionAt, envAt, baseAt, periodAt], v = a * named(t, liveAt), q = a * named(t, worksAt), u = a * named(t, useAt), hung = a * named(t, versionAt);
+  journeyRail(X02, QX - 40, { alpha: a });
+  journeyRail(QX + 40, X12, { alpha: a });
+  railFlow(t, X02, QX - 40, { alpha: a });
   tagIcon(TX - 30, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
   nameText(L("版本上线", "The version is live"), TX, NAMES, { alpha: v });
   person(UX, RAIL_Y - 66, { size: 1.15, alpha: u });
@@ -7705,26 +7694,26 @@ function liveUse(s, t, a) {
     valign: "bottom",
     alpha: q
   });
-  nameText(L("实际效益", "Actual benefit"), QX, NAMES, { alpha: a * named(t, benefitAt) });
-  needs.forEach((v2, i) => {
-    const y = NEED_Y[i], n = a * named(t, ats[i]);
-    link(QX + 34, RAIL_Y, NEED_X - 44, y, {
-      route: "hvh",
-      mid: QX + 150,
-      alpha: n,
-      draw: { t, at: ats[i] + 0.05 },
-      flow: flowClock(t, i / 4),
-      flowEvery: FLOW_EVERY
-    });
-    needMark(i, NEED_X, y, n);
-    nameText(v2, NEED_X + 50, y, {
-      align: "left",
-      width: NEED_WRAP,
+  const benefit = nameText(L("实际效益", "Actual benefit"), QX, NAMES, {
+    alpha: a * named(t, benefitAt)
+  });
+  link(QX, benefit.bottom + 12, QX, BUS_Y2, {
+    alpha: hung,
+    draw: { t, at: versionAt + 0.05 },
+    end: false
+  });
+  line(CELL_X2[0], BUS_Y2, CELL_X2.at(-1), BUS_Y2, { color: P.line, alpha: hung, width: 2 });
+  NEEDS().forEach((need, i) => {
+    const x = CELL_X2[i], n = a * named(t, ats[i]);
+    line(x, BUS_Y2, x, MARK_Y - 34, { color: P.line, alpha: n, width: 2 });
+    needMark(i, x, MARK_Y, n);
+    nameText(need, x, MARK_Y + 40, {
+      valign: "top",
+      width: CELL_W2,
       alpha: a * listIn(t, ats, i),
       set: "08.6:needs"
     });
   });
-  ctx.restore();
 }
 var STRETCHES = [
   [240, 410],
@@ -8348,9 +8337,8 @@ scenes["08"] = function(s, t) {
     ["依赖这个概念的改动", "changes that depend on that idea"],
     ["不能多出重复记录", "The goal"]
   ]);
-  const [doneAt, periodAt, alignAt, vendorAt, quietAt] = cues(s, [
+  const [doneAt, alignAt, vendorAt, quietAt] = cues(s, [
     ["做到什么样才算完", "what counts as done"],
-    ["版本上线以后", "over a set period"],
     ["经授权重新对齐意图", "authorized intent alignment"],
     ["厂商会多次更正", "the vendor can correct"],
     ["悄悄放宽", "silently loosened"]
@@ -8362,13 +8350,7 @@ scenes["08"] = function(s, t) {
     handoff: stage(handoff, halfAt, proofAt, { keeps: "lane" }),
     release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
     droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release" }),
-    liveUse: stage(liveUse, liveAt, hereAt, {
-      keeps: "droppedPush",
-      dx: L(0, [
-        [null, 0],
-        [periodAt, -45]
-      ])
-    }),
+    liveUse: stage(liveUse, liveAt, hereAt, { keeps: "droppedPush" }),
     overview: stage(overview, hereAt, daysAt, { keeps: "liveUse" }),
     corrections: stage(corrections, daysAt, peopleAt),
     judgement: stage(judgement, peopleAt, failAt, {
