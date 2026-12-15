@@ -7715,13 +7715,22 @@ function liveUse(s, t, a) {
     });
   });
 }
-var STRETCHES = [
-  [240, 410],
-  [450, 630],
-  [670, 840],
-  [880, 1040],
-  [1080, 1680]
-];
+var RAIL_ENDS = [240, 1680];
+var PATH_START = 880;
+var NAMES_APART = 56;
+var NAME_WRAP2 = 280;
+var DOCS_X = 1400;
+var HANDOVER = L("换 Agent 接手那一段", "Handover to another Agent");
+var DROPPED = L("断线再推送那一段", "The dropped push");
+var PATH = L("设计要走通的一段路", "The path ETHOS is designed for");
+function stretches() {
+  const here = PATH_START + 40, pathLeft = here + 20, [wB, wE, wP] = [HANDOVER, DROPPED, PATH].map((v) => nameWidth(v, NAME_WRAP2)), PX = pathLeft + wP / 2, EX = pathLeft - NAMES_APART - wE / 2, BX2 = EX - wE / 2 - NAMES_APART - wB / 2, E = [2 * EX - (PATH_START - 40), PATH_START - 40], B = [BX2 - 50, BX2 + 50];
+  return {
+    here,
+    centres: [BX2, EX, PX],
+    parts: [[RAIL_ENDS[0], B[0] - 40], B, [B[1] + 40, E[0] - 40], E, [PATH_START, RAIL_ENDS[1]]]
+  };
+}
 function overview(s, t, a) {
   if (a <= 0) return;
   const [hereAt, pathAt, docsAt, handoverAt, droppedAt, acceptAt] = cues(s, [
@@ -7732,7 +7741,11 @@ function overview(s, t, a) {
     ["断线再推", "the dropped push"],
     ["都还没有完成验收", "has not yet passed acceptance"]
   ]);
-  const h = a * named(t, handoverAt), dp = a * named(t, droppedAt), acc = a * named(t, acceptAt), [A, B, C, E, D] = STRETCHES;
+  const h = a * named(t, handoverAt), dp = a * named(t, droppedAt), acc = a * named(t, acceptAt), {
+    here: HERE,
+    centres: [BX2, EX, PX],
+    parts: [A, B, C, E, D]
+  } = stretches();
   const back = (at, [x0, x1]) => [x0, mix(x1, x0, ramp(t, at - 0.15, 0.4))];
   const solid = [A, C, back(handoverAt, B), back(droppedAt, E)];
   stroke(
@@ -7747,51 +7760,28 @@ function overview(s, t, a) {
   journeyRail(E[0], E[1], { alpha: dp, dash: [12, 10] });
   journeyRail(D[0], D[1], { alpha: a, dash: [12, 10] });
   railFlow(t, D[0], D[1], { alpha: a });
-  const HERE = D[0] + 40;
   work(HERE, RAIL_Y, a);
   nameText(L("从这里往后", "From here on"), HERE, RAIL_Y - 30, {
     valign: "bottom",
     alpha: a * named(t, hereAt)
   });
-  const db = nameText(
-    L("设计要走通的一段路", "The path ETHOS is designed for"),
-    (D[0] + D[1]) / 2,
-    RAIL_Y + 30,
-    {
-      valign: "top",
-      alpha: a * ramp(t, pathAt - (en ? 1.35 : 0.15), 0.4)
-    }
-  );
-  const hb = nameText(
-    L("换 Agent 接手那一段", "Handover to another Agent"),
-    (B[0] + B[1]) / 2,
-    RAIL_Y + 30,
-    {
-      valign: "top",
-      alpha: h
-    }
-  );
-  const eb = nameText(L("断线再推送那一段", "The dropped push"), (E[0] + E[1]) / 2, RAIL_Y + 30, {
+  const db = nameText(PATH, PX, RAIL_Y + 30, {
     valign: "top",
-    alpha: dp
+    width: NAME_WRAP2,
+    alpha: a * ramp(t, pathAt - (en ? 1.35 : 0.15), 0.4)
   });
-  const NY = 700, BX2 = (B[0] + B[1]) / 2, DX = (D[0] + D[1]) / 2, AXIS = (E[0] + E[1]) / 2, DOC2 = [40, 52], docs = a * named(t, docsAt);
-  docMark(AXIS - DOC2[0] / 2, NY - DOC2[1] / 2, DOC2[0], DOC2[1], { alpha: docs, rows: 3 });
-  link(AXIS + DOC2[0] / 2 + 10, NY, DX, db.bottom + 12, {
-    route: "hv",
-    alpha: docs,
-    draw: { t, at: docsAt - DRAW_LEAD }
-  });
-  link(AXIS - DOC2[0] / 2 - 10, NY, BX2, hb.bottom + 12, {
-    route: "hv",
-    alpha: h,
-    draw: { t, at: handoverAt + 0.05 }
-  });
-  link(AXIS, NY - DOC2[1] / 2 - 10, AXIS, eb.bottom + 12, {
-    alpha: dp,
-    draw: { t, at: droppedAt + 0.05 }
-  });
-  nameText(L("还没有完成验收", "Acceptance not yet complete"), AXIS, NY + DOC2[1] / 2 + NAME_GAP, {
+  const hb = nameText(HANDOVER, BX2, RAIL_Y + 30, { valign: "top", width: NAME_WRAP2, alpha: h });
+  const eb = nameText(DROPPED, EX, RAIL_Y + 30, { valign: "top", width: NAME_WRAP2, alpha: dp });
+  const NY = 700, DOC2 = [40, 52], docs = a * named(t, docsAt), from = DOCS_X - DOC2[0] / 2 - 10;
+  docMark(DOCS_X - DOC2[0] / 2, NY - DOC2[1] / 2, DOC2[0], DOC2[1], { alpha: docs, rows: 3 });
+  [
+    [PX, db, docs, docsAt - DRAW_LEAD],
+    [BX2, hb, h, handoverAt + 0.05],
+    [EX, eb, dp, droppedAt + 0.05]
+  ].forEach(
+    ([x, name, alpha, at]) => link(from, NY, x, name.bottom + 12, { route: "hv", alpha, draw: { t, at } })
+  );
+  nameText(L("还没有完成验收", "Acceptance not yet complete"), DOCS_X, NY + DOC2[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: acc
   });

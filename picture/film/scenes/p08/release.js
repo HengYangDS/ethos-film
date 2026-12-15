@@ -275,21 +275,44 @@ export function liveUse(s, t, a) {
   });
 }
 
-/* The journey seen whole: its five stretches along the rail, the ones not yet accepted drawn dashed. The dropped
- * push's stretch is centred on the frame and the handover and the designed path stand at one distance either side, so
- * the three names and the documents under them stand balanced about the frame's axis. */
-const STRETCHES = [
-  [240, 410],
-  [450, 630],
-  [670, 840],
-  [880, 1040],
-  [1080, 1680],
-];
+/* The journey seen whole: its rail's ends mirrored about the frame's axis, and the path ETHOS is designed for running
+ * from the work's point beside the axis to the rail's end. The walked stretches share the rail's left half, placed by
+ * the names under them: the path's name begins just past the work's point, the dropped push's and the handover's names
+ * stand leftward from it one gap apart, each stretch centred under its name, and the stretches between fill the rail.
+ * A long name wraps at NAME_WRAP into two lines. The documents stand at DOCS_X, where the stage's weight holds within
+ * the picture gate both while they stand alone with the path and while the walked stretches are named before what the
+ * documents say has joined them. */
+const RAIL_ENDS = [240, 1680],
+  PATH_START = 880,
+  NAMES_APART = 56,
+  NAME_WRAP = 280,
+  DOCS_X = 1400;
+const HANDOVER = L("换 Agent 接手那一段", "Handover to another Agent"),
+  DROPPED = L("断线再推送那一段", "The dropped push"),
+  PATH = L("设计要走通的一段路", "The path ETHOS is designed for");
+/* The five stretches and the centres of the three named ones, from the names' widths. */
+function stretches() {
+  const here = PATH_START + 40,
+    pathLeft = here + 20,
+    [wB, wE, wP] = [HANDOVER, DROPPED, PATH].map((v) => nameWidth(v, NAME_WRAP)),
+    PX = pathLeft + wP / 2,
+    EX = pathLeft - NAMES_APART - wE / 2,
+    BX = EX - wE / 2 - NAMES_APART - wB / 2,
+    E = [2 * EX - (PATH_START - 40), PATH_START - 40],
+    B = [BX - 50, BX + 50];
+  return {
+    here,
+    centres: [BX, EX, PX],
+    parts: [[RAIL_ENDS[0], B[0] - 40], B, [B[1] + 40, E[0] - 40], E, [PATH_START, RAIL_ENDS[1]]],
+  };
+}
 
 /* 08.6, second: the whole journey on one rail, the work at the start of its last stretch, named "from here on" over
- * it; from here on the path is the one ETHOS is designed for, drawn dashed, and the handover between Agents and the
- * dropped push each turn dashed on their words. Its own documents, on their words, stand on the frame's axis under the
- * dropped push and are linked up to the name of each stretch, and what they say, that none has yet completed
+ * it; from here on the path is the one ETHOS is designed for, drawn dashed and named under its start, beside the work,
+ * so the work and the path's name stand about the frame's axis while they are all the picture holds. The handover
+ * between Agents and the dropped push each turn dashed on their words. Its own documents, on their words, stand right
+ * of the axis under the path, and one rule from them rises to the name of each stretch, so the names on the left and
+ * the documents on the right stand balanced once all have arrived; what the documents say, that none has yet completed
  * acceptance, hangs under them on its words. */
 export function overview(s, t, a) {
   if (a <= 0) return;
@@ -304,7 +327,11 @@ export function overview(s, t, a) {
   const h = a * named(t, handoverAt),
     dp = a * named(t, droppedAt),
     acc = a * named(t, acceptAt),
-    [A, B, C, E, D] = STRETCHES;
+    {
+      here: HERE,
+      centres: [BX, EX, PX],
+      parts: [A, B, C, E, D],
+    } = stretches();
   // The stretches already walked are one stroke, so the name at its end names them all; the handover and the dropped
   // push leave that stroke on their words and stand dashed under their own names. Each draws back from its far end
   // over 0.4 s while its dashed stretch inks in, so neither leaves the walked stroke in one frame.
@@ -324,63 +351,38 @@ export function overview(s, t, a) {
   journeyRail(D[0], D[1], { alpha: a, dash: [12, 10] });
   railFlow(t, D[0], D[1], { alpha: a });
   // "From here on" names the work's point, where the dashed stretch begins, so it stands over that point.
-  const HERE = D[0] + 40;
   work(HERE, RAIL_Y, a);
   nameText(L("从这里往后", "From here on"), HERE, RAIL_Y - 30, {
     valign: "bottom",
     alpha: a * named(t, hereAt),
   });
   // English names the path as its clause begins, within its words' lead, so the overview is full by 70% of 08.5.
-  const db = nameText(
-    L("设计要走通的一段路", "The path ETHOS is designed for"),
-    (D[0] + D[1]) / 2,
-    RAIL_Y + 30,
-    {
-      valign: "top",
-      alpha: a * ramp(t, pathAt - (en ? 1.35 : 0.15), 0.4),
-    },
-  );
-  const hb = nameText(
-    L("换 Agent 接手那一段", "Handover to another Agent"),
-    (B[0] + B[1]) / 2,
-    RAIL_Y + 30,
-    {
-      valign: "top",
-      alpha: h,
-    },
-  );
-  const eb = nameText(L("断线再推送那一段", "The dropped push"), (E[0] + E[1]) / 2, RAIL_Y + 30, {
+  const db = nameText(PATH, PX, RAIL_Y + 30, {
     valign: "top",
-    alpha: dp,
+    width: NAME_WRAP,
+    alpha: a * ramp(t, pathAt - (en ? 1.35 : 0.15), 0.4),
   });
-  // No stretch has completed acceptance, as its own documents say. The documents stand on the frame's axis, under the
-  // dropped push, linked up to the name of each stretch: to the stretch ETHOS is designed for, already named, as they
-  // arrive, and to the handover and the dropped push as each is named, so they never stand alone; each link leaves them
-  // as the rail's links leave their marks, so all are one mark. What they say hangs one gap under them on its words.
-  // The first link is long, and at the tip pace it would reach its name about 0.9 s after the documents stand, so it
-  // sets off DRAW_LEAD before their words, unseen until their ink rises, and reaches the name within half a second.
+  const hb = nameText(HANDOVER, BX, RAIL_Y + 30, { valign: "top", width: NAME_WRAP, alpha: h });
+  const eb = nameText(DROPPED, EX, RAIL_Y + 30, { valign: "top", width: NAME_WRAP, alpha: dp });
+  // No stretch has completed acceptance, as its own documents say. One rule leaves the documents leftwards under the
+  // names and rises to each: to the path ETHOS is designed for, already named, as they arrive, and to the handover and
+  // the dropped push as each is named, so they never stand alone; the rule leaves them as the rail's links leave their
+  // marks, so all are one mark. What they say hangs one gap under them on its words. The first rise is long, and at the
+  // tip pace it would reach its name about 0.9 s after the documents stand, so it sets off DRAW_LEAD before their words,
+  // unseen until their ink rises, and reaches the name within half a second.
   const NY = 700,
-    BX = (B[0] + B[1]) / 2,
-    DX = (D[0] + D[1]) / 2,
-    AXIS = (E[0] + E[1]) / 2,
     DOC = [40, 52],
-    docs = a * named(t, docsAt);
-  docMark(AXIS - DOC[0] / 2, NY - DOC[1] / 2, DOC[0], DOC[1], { alpha: docs, rows: 3 });
-  link(AXIS + DOC[0] / 2 + 10, NY, DX, db.bottom + 12, {
-    route: "hv",
-    alpha: docs,
-    draw: { t, at: docsAt - DRAW_LEAD },
-  });
-  link(AXIS - DOC[0] / 2 - 10, NY, BX, hb.bottom + 12, {
-    route: "hv",
-    alpha: h,
-    draw: { t, at: handoverAt + 0.05 },
-  });
-  link(AXIS, NY - DOC[1] / 2 - 10, AXIS, eb.bottom + 12, {
-    alpha: dp,
-    draw: { t, at: droppedAt + 0.05 },
-  });
-  nameText(L("还没有完成验收", "Acceptance not yet complete"), AXIS, NY + DOC[1] / 2 + NAME_GAP, {
+    docs = a * named(t, docsAt),
+    from = DOCS_X - DOC[0] / 2 - 10;
+  docMark(DOCS_X - DOC[0] / 2, NY - DOC[1] / 2, DOC[0], DOC[1], { alpha: docs, rows: 3 });
+  [
+    [PX, db, docs, docsAt - DRAW_LEAD],
+    [BX, hb, h, handoverAt + 0.05],
+    [EX, eb, dp, droppedAt + 0.05],
+  ].forEach(([x, name, alpha, at]) =>
+    link(from, NY, x, name.bottom + 12, { route: "hv", alpha, draw: { t, at } }),
+  );
+  nameText(L("还没有完成验收", "Acceptance not yet complete"), DOCS_X, NY + DOC[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: acc,
   });
