@@ -225,8 +225,8 @@ export function stagePath(t, a, c) {
     room = (NAME_GAP + measure(endName)) / 2,
     named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6),
     // The travellers stand on the path a little way in from its start, their heading on the person's left edge.
-    HEAD = 190,
-    SHIFT = 60,
+    HEAD = 280,
+    SHIFT = 0,
     startFor = (share) =>
       960 + SHIFT - softMax(HEAD + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2,
     X0 = startFor(drawn),
@@ -242,7 +242,7 @@ export function stagePath(t, a, c) {
       END - PATH_LEN + HEAD + measure(travellers) - measure(endName),
     ),
     names = STATION_NAMES(),
-    xs = railStations(names, X0 + 360, X1 - 60),
+    xs = railStations(names, X0 + HEAD + 170, X1 - 60),
     sts = [c.st1, c.st2, c.st3];
   pathLine(
     X0,

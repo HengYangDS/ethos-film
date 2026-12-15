@@ -2494,6 +2494,7 @@ function writeGate(x, y, h, { alpha = 1, open = 0, color = P.authority, single =
 
 // picture/film/scenes/p03/kernel.js
 var KERNEL = { IX: 560, KX: 860, PX: 1180, GX: 1387, SX: 1627 };
+var PATH_REACH = [280, 220];
 var centring = (x0, x1) => 960 - (x0 + x1) / 2;
 function stageKernel(t, a, c) {
   if (a <= 0) return;
@@ -2512,13 +2513,13 @@ function stageKernel(t, a, c) {
   ), recordWidth = Math.max(...parts.map((v) => measure(v.trim()))) + 1, recordWide = Math.max(
     ...growTexts(parts, recordWidth).map((r) => measure(r.map(([, v]) => v).join("")))
   );
-  const gateName = L(["写入"], ["The moment", " it writes"]), newName = L("新的存证", "New attestations"), loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24), left = KERNEL.IX - 34 - NAME_GAP - inputsWide, right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2), pathFrom = glideSteps(t, KERNEL.KX - KR, [[c.in1 - 0.1, left]]), pathTo = glideSteps(
+  const gateName = L(["写入"], ["The moment", " it writes"]), newName = L("新的存证", "New attestations"), loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24), left = KERNEL.IX - 34 - NAME_GAP - inputsWide, right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2), pathFrom = glideSteps(t, KERNEL.KX - PATH_REACH[0], [[c.in1 - 0.1, left]]), pathTo = glideSteps(
     t,
-    KERNEL.KX + KR,
+    KERNEL.KX + PATH_REACH[1],
     [
       [c.rules - 0.1, KERNEL.PX + 35],
       [c.writeAt - 0.1, KERNEL.GX + 50],
-      [c.rec1 - 0.1, right - 7]
+      [c.rec1 - L(0.1, 0.9), right - 7]
     ]
   ), dx = centring(pathFrom, pathTo + 7);
   const IX = KERNEL.IX + dx, KX = KERNEL.KX + dx, PX = KERNEL.PX + dx, GX2 = KERNEL.GX + dx, SX = KERNEL.SX + dx, RX = loopX + dx, NX = IX - 34 - NAME_GAP, namesTop = rowNameTop([KY + KR, KY + 45, KY + 50, KY + 34]);
@@ -2748,10 +2749,10 @@ function stageLifetimes(t, a, c) {
 }
 function stageScope(t, a, c) {
   if (a <= 0) return;
-  const GAP = 340, K0 = 480, kernelName = L("内核", "The kernel"), outsideName = L("范围之外", "Outside that scope"), voidName = L("就不算数", "does not count"), fieldNames2 = L(["谁出具的", "范围"], ["Who verified it", "Where it holds"]), head = L(["长期留下的", "存证"], ["For the long term", "The attestation"]), W = 24 + 72 + 24 + Math.max(...fieldNames2.map((v) => measure(v))) + 24, scopeEnd = K0 + GAP + W / 2 + 40, copyAt = scopeEnd + 100, left = Math.min(K0 - 44, K0 - measure(kernelName) / 2), right = Math.max(
+  const GAP = L(480, 340), LEAN2 = L(-40, 0), K0 = 480, kernelName = L("内核", "The kernel"), outsideName = L("范围之外", "Outside that scope"), voidName = L("就不算数", "does not count"), fieldNames2 = L(["谁出具的", "范围"], ["Who verified it", "Where it holds"]), head = L(["长期留下的", "存证"], ["For the long term", "The attestation"]), W = 24 + 72 + 24 + Math.max(...fieldNames2.map((v) => measure(v))) + 24, scopeEnd = K0 + GAP + W / 2 + 40, copyAt = scopeEnd + 100, left = Math.min(K0 - 44, K0 - measure(kernelName) / 2), right = Math.max(
     copyAt + 180,
     copyAt + 90 + Math.max(measure(outsideName), measure(voidName, NOTE)) / 2
-  ), cardAt = c.att - L(0.15, 0.45), cardLink = GAP - W / 2 - 44 * 0.87, cardFrom = drawStart(cardAt + 0.05, cardLink), linked = cardFrom + drawTime(cardLink), headRight = K0 + GAP + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2), dx = glideSteps(t, centring(left, headRight), [
+  ), cardAt = c.att - L(0.15, 0.45), cardLink = GAP - W / 2 - 44 * 0.87, cardFrom = drawStart(cardAt + 0.05, cardLink), linked = cardFrom + drawTime(cardLink), headRight = K0 + GAP + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2), dx = LEAN2 + glideSteps(t, centring(left, headRight), [
     [linked - 0.05, centring(left, scopeEnd)],
     [c.outside, centring(left, right)]
   ]);
@@ -3608,10 +3609,10 @@ function stagePath(t, a, c) {
     alone,
     measure(travellers),
     glideShare(t, c.agents + 0.05, (measure(travellers) - alone) / 2, 0.7)
-  ), room = (NAME_GAP + measure(endName)) / 2, named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6), HEAD2 = 190, SHIFT = 60, startFor = (share) => 960 + SHIFT - softMax(HEAD2 + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2, X02 = startFor(drawn), PY = mix(PATH_Y + PATH_RISE, PATH_Y, glideShare(t, c.three + 0.05, PATH_RISE, 0.7)), X12 = X02 + PATH_LEN, reach = mix(X02, X12, drawn), END = startFor(1) + PATH_LEN, nameX = Math.max(
+  ), room = (NAME_GAP + measure(endName)) / 2, named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6), HEAD2 = 280, SHIFT = 0, startFor = (share) => 960 + SHIFT - softMax(HEAD2 + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2, X02 = startFor(drawn), PY = mix(PATH_Y + PATH_RISE, PATH_Y, glideShare(t, c.three + 0.05, PATH_RISE, 0.7)), X12 = X02 + PATH_LEN, reach = mix(X02, X12, drawn), END = startFor(1) + PATH_LEN, nameX = Math.max(
     END + 7 + NAME_GAP,
     END - PATH_LEN + HEAD2 + measure(travellers) - measure(endName)
-  ), names2 = STATION_NAMES(), xs = railStations(names2, X02 + 360, X12 - 60), sts = [c.st1, c.st2, c.st3];
+  ), names2 = STATION_NAMES(), xs = railStations(names2, X02 + HEAD2 + 170, X12 - 60), sts = [c.st1, c.st2, c.st3];
   pathLine(
     X02,
     reach,

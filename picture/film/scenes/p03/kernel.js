@@ -50,8 +50,8 @@ import {
  * observed, decided and did becomes a new attestation, which returns to the inputs.
  *
  * Layout. The path and the picture's centring follow what stands from moment to moment, so every state of the build
- * keeps the ink it holds on the frame's centre (D-187): at the cut the kernel alone carries the path over its own
- * width, the inputs' names reaching in extend it left, and the plan, the gate and the record extend it right, each
+ * keeps the ink it holds on the frame's centre (D-187): at the cut the kernel alone stands under a stretch of the path
+ * centred on it, the inputs' names reaching in extend it left, and the plan, the gate and the record extend it right, each
  * just after the word that brings it. A path drawn over a half that holds nothing yet stands the mass of the frame
  * 300 px left of its centre; the finished extent alone is where every state used to stand (zh-R16-08).
  * The diagram hangs under the path far enough that the record's first line stands more than a gap
@@ -63,7 +63,11 @@ import {
  * from its words, as a list written on a board grows, and the new attestation's ring draws on a third on each, its
  * stamp landing on the words that name it; the loop turns down clear of the new attestation's name and runs back under
  * the gate's. */
-const KERNEL = { IX: 560, KX: 860, PX: 1180, GX: 1387, SX: 1627 };
+const KERNEL = { IX: 560, KX: 860, PX: 1180, GX: 1387, SX: 1627 },
+  // How far the path runs left and right of the kernel at the cut: wide enough to read as the path, and longer on
+  // the left, where the inputs will reach in, so the kernel stands a little right of the centre the picture
+  // takes when they do.
+  PATH_REACH = [280, 220];
 /* The shift that centres the extent from x0 to x1 on the frame. */
 export const centring = (x0, x1) => 960 - (x0 + x1) / 2;
 export function stageKernel(t, a, c) {
@@ -105,16 +109,19 @@ export function stageKernel(t, a, c) {
     loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24),
     left = KERNEL.IX - 34 - NAME_GAP - inputsWide,
     right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2),
-    // The extent the picture holds now: the kernel's own width at the cut, the inputs' names' left edge once they
-    // reach in, then each mark's outer edge just after the word that brings it.
-    pathFrom = glideSteps(t, KERNEL.KX - KR, [[c.in1 - 0.1, left]]),
+    // The extent the picture holds now: at the cut the path runs PATH_REACH either side of the kernel, so the kernel
+    // alone stands near the centre under a stretch of the path wide enough to read as one; then the inputs' names'
+    // left edge once they reach in, and each mark's outer edge just after the word that brings it. The English
+    // record's first line reaches the frame's right edge, so in English the picture makes room for it before its
+    // words, settled as they begin.
+    pathFrom = glideSteps(t, KERNEL.KX - PATH_REACH[0], [[c.in1 - 0.1, left]]),
     pathTo = glideSteps(
       t,
-      KERNEL.KX + KR,
+      KERNEL.KX + PATH_REACH[1],
       [
         [c.rules - 0.1, KERNEL.PX + 35],
         [c.writeAt - 0.1, KERNEL.GX + 50],
-        [c.rec1 - 0.1, right - 7],
+        [c.rec1 - L(0.1, 0.9), right - 7],
       ],
     ),
     dx = centring(pathFrom, pathTo + 7);
@@ -440,9 +447,12 @@ export function stageLifetimes(t, a, c) {
 export function stageScope(t, a, c) {
   if (a <= 0) return;
   // The card pads its content equally on both sides: 24 px, the seal, 24 px, the fields, 24 px. The kernel stands
-  // 340 px left of the card's centre, near enough that the link reads as joining one pair and far enough that the
-  // kernel, the card and the names under them keep the picture's mass on the content's centre through the glides.
-  const GAP = 340,
+  // GAP left of the card's centre, near enough that the link reads as joining one pair. In English the heading's two
+  // lines give the pair its height, and 340 px keeps the mass on the content's centre; the Chinese heading is one
+  // line, so the pair stands 480 px apart to cover a tenth of the content band, and leans LEAN from the centre its box
+  // would take, so the card's side does not carry the mass past 90 px.
+  const GAP = L(480, 340),
+    LEAN = L(-40, 0),
     K0 = 480,
     kernelName = L("内核", "The kernel"),
     outsideName = L("范围之外", "Outside that scope"),
@@ -466,10 +476,12 @@ export function stageScope(t, a, c) {
     headRight = K0 + GAP + L(measure(head.join("")) / 2 - measure(head[1]), measure(head[0]) / 2),
     // The picture glides to take the scope in once the card's link has drawn on, so the link never grows while its
     // ends slide.
-    dx = glideSteps(t, centring(left, headRight), [
-      [linked - 0.05, centring(left, scopeEnd)],
-      [c.outside, centring(left, right)],
-    ]);
+    dx =
+      LEAN +
+      glideSteps(t, centring(left, headRight), [
+        [linked - 0.05, centring(left, scopeEnd)],
+        [c.outside, centring(left, right)],
+      ]);
   const CX = K0 + GAP + dx,
     CY = 520,
     H = 150,
