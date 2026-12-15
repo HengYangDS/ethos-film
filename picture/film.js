@@ -1088,7 +1088,9 @@ function nameText(v, x, y, { width = Infinity, size = LABEL, valign = "middle", 
     (line2, k) => text(line2, x + hangOf(line2, align, em), top + k * step, size, {
       align,
       ...o,
-      whole: lines.join(" ")
+      // A name given whole is known by itself however it wraps; joined lines would key a wrapped Chinese name with a
+      // space it does not have, as a second name.
+      whole: Array.isArray(v) ? lines.join(" ") : v
     })
   );
   return { lines, top: top - em / 2, bottom: top + step * (lines.length - 1) + em / 2 };
@@ -3248,7 +3250,7 @@ function stageLedgers(t, a, c) {
 }
 
 // picture/film/scenes/p02/hard.js
-var CENTRE_R = 80;
+var CENTRE_R = 100;
 var DOCK_Y = 166;
 var DOCK_GAP = 12;
 var DOCK_R = 16;
@@ -3256,7 +3258,7 @@ var WRAP = 520;
 var INDEX_WAY = 540 - DOCK_Y + CENTRE_R - DOCK_R + NAME_GAP - DOCK_GAP;
 var KICKER_FROM = 0.6;
 var halfName = (v) => Math.max(...wrapName(v, WRAP).map((line2) => measure(line2))) / 2;
-var CENTRE_MIN = 210;
+var CENTRE_MIN = 260;
 var DOCK_MIN = 120;
 function pitchOf(shown, names2, min, gap) {
   let p = min;
@@ -3346,7 +3348,7 @@ function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs,
   });
   ctx.restore();
 }
-var ASIDE2 = { claims: 22, summaries: L(50, 60) };
+var ASIDE2 = { claims: 22, rail: 40, summaries: L(50, 60) };
 scenes["02"] = function(s, t) {
   const c = {};
   const take = (pairs) => cues(s, Object.values(pairs)).forEach((v, i) => c[Object.keys(pairs)[i]] = v);
@@ -3479,7 +3481,7 @@ scenes["02"] = function(s, t) {
   });
   standStages(s, t, {
     person: stage(stagePerson, "pCut", "rCut"),
-    rail: stage(stageRail, "rCut", "sCut"),
+    rail: stage(stageRail, "rCut", "sCut", { dx: ASIDE2.rail }),
     summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail", dx: ASIDE2.summaries }),
     wrongGoal: stage(stageWrongGoal, "gCut", "second"),
     claims: stage(stageClaims, "eCut", "tCut", { dx: ASIDE2.claims }),

@@ -30,7 +30,7 @@ import { inkBox } from "../../framing/standing.js";
  * `ups` are the times the index rises to tell each difficulty and `downs` the times it comes down to introduce the
  * next. `levels` gives each name's ink: the difficulty being told at full ink, the others at the second level.
  * `yielded` is how far the centred heading has given way to the name of the first difficulty told under it. */
-const CENTRE_R = 80,
+const CENTRE_R = 100,
   DOCK_Y = 166,
   DOCK_GAP = 12,
   DOCK_R = 16,
@@ -46,7 +46,7 @@ const halfName = (v) => Math.max(...wrapName(v, WRAP).map((line) => measure(line
  * the next name joins. The centre stands wider, where the rings are large and the frame holds nothing else. A name
  * may use the rail up to its neighbours' share less the rail's own gap of 30 px (railNames), so a station's share is
  * its name's width and that gap. */
-const CENTRE_MIN = 210,
+const CENTRE_MIN = 260,
   DOCK_MIN = 120;
 function pitchOf(shown, names, min, gap) {
   let p = min;
@@ -183,8 +183,12 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
  * bias a stage rather than correct a lean of the row. The claims stand 22 px right, which keeps the frame's box at
  * 42–44 px right of x 960 in Chinese and 36 px in English, inside the 50 px still limit (14 December 2026). The
  * summaries, whose request and its names stand at the rail's left under the docked index's first station, stand
- * L(50, 60) px right for the same reason; their box reads +42 px from 69.5 s and 6–10 px in English. */
-const ASIDE = { claims: 22, summaries: L(50, 60) };
+ * L(50, 60) px right for the same reason; their box reads +42 px from 69.5 s and 6–10 px in English. The rail before
+ * them carries the request and its name at its left and only the delivered document at its right until the stations
+ * are named, and English names the delivery last: standing on the centre, the picture gate read its mass 118 px left
+ * of x 960 for 1.5 s in English and 89 px in Chinese on 15 December. It stands 40 px right, which the summaries
+ * keep. */
+const ASIDE = { claims: 22, rail: 40, summaries: L(50, 60) };
 
 scenes["02"] = function (s, t) {
   const c = {};
@@ -339,7 +343,7 @@ scenes["02"] = function (s, t) {
   });
   standStages(s, t, {
     person: stage(stagePerson, "pCut", "rCut"),
-    rail: stage(stageRail, "rCut", "sCut"),
+    rail: stage(stageRail, "rCut", "sCut", { dx: ASIDE.rail }),
     summaries: stage(stageSummaries, "sCut", "gCut", { keeps: "rail", dx: ASIDE.summaries }),
     wrongGoal: stage(stageWrongGoal, "gCut", "second"),
     claims: stage(stageClaims, "eCut", "tCut", { dx: ASIDE.claims }),

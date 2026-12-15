@@ -83,7 +83,9 @@ export function nameText(
     text(line, x + hangOf(line, align, em), top + k * step, size, {
       align,
       ...o,
-      whole: lines.join(" "),
+      // A name given whole is known by itself however it wraps; joined lines would key a wrapped Chinese name with a
+      // space it does not have, as a second name.
+      whole: Array.isArray(v) ? lines.join(" ") : v,
     }),
   );
   return { lines, top: top - em / 2, bottom: top + step * (lines.length - 1) + em / 2 };
