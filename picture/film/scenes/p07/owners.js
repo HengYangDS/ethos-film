@@ -4,13 +4,14 @@
 
 import { ctx } from "../../canvas.js";
 import { flowClock, link } from "../../drawing/links.js";
-import { ethosMark } from "../../drawing/mark.js";
+import { ethosMark, markExtent } from "../../drawing/mark.js";
 import { fill, labelSize, measure, stroke } from "../../drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { kernelIcon, ledger, repoIcon, terminalIcon } from "../../drawing/workspace.js";
-import { KICK_Y, RULE_Y, ruleHeadingLayout } from "../../framing/rules.js";
+import { GLYPH_GAP, KICK_Y, RULE_Y, ruleHeadingLayout } from "../../framing/rules.js";
 import { listIn, named } from "../../naming/lists.js";
 import {
+  LEADING,
   NAME_GAP,
   NOTE,
   nameText,
@@ -23,7 +24,7 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "../../timing/easing.js";
-import { glideShare, voiceTime } from "../../timing/pauses.js";
+import { glideShare, pacedWay, voiceTime } from "../../timing/pauses.js";
 import { card, recordRows } from "../p04/marks.js";
 import { SCRIPT, listRows, nameWidth, taskList } from "./example.js";
 
@@ -64,38 +65,68 @@ export function repoGroup(xs, y, w, h, { alpha = 1, checks = 0 } = {}) {
 }
 
 /* Rule four's heading: its glyph is the complete mark. At rest it stands in the rules' shared place (framing/rules.js)
- * with the rule's illustration below; `q` brings it there from its opening state, where it stands alone in the middle of
+ * with the rule's illustration below; it settles there from its opening state, where it stands alone in the middle of
  * the band, larger, while the rule is spoken. The complete mark at the rule one heading's size of 560 would reach above
- * the action-safe area at the top, so the glyph at rest is 240. Opening, the glyph and the rule's number stand centred
- * by themselves until the statement's words, and the heading glides left, as one unit, to take the statement in. */
+ * the action-safe area at the top, so the glyph at rest is 240. Opening, the glyph stands on the frame's axis with the
+ * rule's number and then its statement centred under it, one column: beside the large mark the statement's single line
+ * of type carried a third of the picture's weight, so a heading centred by its box stood with its mass 217 px left of
+ * x 960 in English on 15 December, and one centred by its mass would have stood its box 200 px right. The opening
+ * glyph is 600, so the column, as narrow as the Chinese statement, still covers a tenth of the band: at 500 it covered
+ * 6% to 9% of it for 3.8 s. */
 const GLYPH = 240,
-  OPENING = 500,
+  OPENING = 600,
   FULL = { datum: 1, passages: 1, boundary: 1 };
 function ruleHeading(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
-  // At rest the heading stands in the rules' shared place; opening, it stands larger in the middle of the band, its glyph
-  // and text centred together there too.
   const rest = ruleHeadingLayout(kick, rule, GLYPH, FULL),
-    lift = 500 - (rest.top + rest.bottom) / 2,
-    // While only the number stands beside the glyph, the heading stands right by half of what the statement adds, and
-    // glides left by that much, by the film's structural glide, as the statement arrives.
-    wider = Math.max(0, Math.max(...rest.lines.map((v) => measure(v))) - measure(kick, NOTE)),
-    aside = (wider / 2) * (1 - glideShare(t, ruleAt + 0.05, wider / 2, 0.7)),
-    open = ruleHeadingLayout(kick, rule, OPENING, FULL, { dy: lift, cx: 960 + aside }),
-    // While the rule is spoken the heading drifts slowly toward its place in voice time; it settles on the next words
-    // by the structural glide over the way its glyph travels.
+    // Opening, the glyph, the number and the statement stand in one column centred on the axis and on y 500, the
+    // glyph's gap to the text the heading's own.
+    e = markExtent(OPENING, FULL),
+    text = RULE_Y + labelSize(LABEL) * (1 + LEADING * (rest.lines.length - 1)) - (KICK_Y - labelSize(NOTE) / 2),
+    top = 500 - (e.bottom - e.top + GLYPH_GAP + text) / 2,
+    open = {
+      mx: 960 - (e.left + e.right) / 2,
+      my: top - e.top,
+      dy: top + e.bottom - e.top + GLYPH_GAP + labelSize(NOTE) / 2 - KICK_Y,
+      kick: 960 - measure(kick, NOTE) / 2,
+      rule: 960 - Math.max(...rest.lines.map((v) => measure(v))) / 2,
+    };
+  // While the rule is spoken the column drifts slowly up, as one, toward the glyph's place in voice time, keeping the
+  // axis. It settles on the next words by the structural glide: the column rises as one and its parts move across
+  // early, and the lines rise the rest of their way late, so they stand clear of the glyph's lower arm before they
+  // rise past it into the heading's row. `place(g, oy)` gives, at the share g of the settle from a column drifted oy,
+  // the glyph's datum, its size, the lines' left ends and their offset from the heading's rows.
+  const place = (g, oy) => {
+    const across = 1 - (1 - g) ** 2,
+      rise = rest.my - open.my - oy,
+      dy = open.dy + oy + rise * across - (open.dy + oy + rise) * g * g;
+    return {
+      mx: mix(open.mx, rest.mx, across),
+      my: open.my + oy + rise * across,
+      size: mix(OPENING, GLYPH, across),
+      kick: mix(open.kick, rest.tx, across),
+      rule: mix(open.rule, rest.tx, across),
+      dy,
+    };
+  };
+  // The settle is timed by the part that moves fastest: a corner of the shrinking glyph or the start of a line.
+  const parts = [
+      ...[e.left, e.right].flatMap((x) =>
+        [e.top, e.bottom].map((y) => (p) => [p.mx + (x * p.size) / OPENING, p.my + (y * p.size) / OPENING]),
+      ),
+      (p) => [p.kick, KICK_Y + p.dy],
+      (p) => [p.rule, RULE_Y + p.dy],
+    ],
+    way = Math.max(...parts.map((part) => pacedWay((g) => part(place(g, 0))))),
     drift = 0.12 * clamp((voiceTime(t) - voiceTime(kickAt)) / 4),
-    way = Math.hypot(open.mx - rest.mx, open.my - rest.my),
-    q = drift + (1 - drift) * glideShare(t, settleAt + 0.05, way, 0.9),
-    dy = mix(lift, 0, q),
-    TX = mix(open.tx, rest.tx, q);
-  ethosMark(mix(open.mx, rest.mx, q), mix(open.my, rest.my, q), mix(OPENING, GLYPH, q), { alpha });
-  nameText(kick, TX, KICK_Y + dy, {
+    p = place(glideShare(t, settleAt + 0.05, way, 0.9), drift * (rest.my - open.my));
+  ethosMark(p.mx, p.my, p.size, { alpha });
+  nameText(kick, p.kick, KICK_Y + p.dy, {
     align: "left",
     size: NOTE,
     color: P.muted,
     alpha: alpha * named(t, kickAt),
   });
-  nameText(rest.lines, TX, RULE_Y + dy, {
+  nameText(rest.lines, p.rule, RULE_Y + p.dy, {
     align: "left",
     valign: "top",
     alpha: alpha * named(t, ruleAt),
@@ -103,10 +134,10 @@ function ruleHeading(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
 }
 
 /* 07.3. Rule four's heading stands in the middle of the band while the rule is spoken, its glyph the complete mark
- * with nothing added, and the rule's restatement joins under its statement on its words, at the name size: every
- * obligation linked to exactly one owner, standing at the foot of the band from its words as the key of the table
- * that builds above it. Once it is said the heading settles at the top, and the table builds on its words: the obligation that is the same
- * for every repository in the first column, owned by ETHOS (the kernel, so the mark keeps its single place in the
+ * with nothing added, and the rule's restatement joins on its words, at the name size: every obligation linked to
+ * exactly one owner, standing at the foot of the band from its words as the key of the table that builds above it.
+ * On its first words the heading settles at the top, and the table builds on its words: the obligation that is the
+ * same for every repository in the first column, owned by ETHOS (the kernel, so the mark keeps its single place in the
  * heading), and each repository's own checks in the second, owned by the repositories. Heading and key frame the
  * columns from the start, centred on the frame. The table of the two columns builds as one unit: while its first
  * column stands alone it stands on the frame's axis under the heading, and on the words that bring the second owner
@@ -124,13 +155,14 @@ export function ruleFour(s, t, a) {
     ["只声明自己特有的检查", "declares only the checks"],
   ]);
   // The statement stands on one line in both editions, authored so, past the width at which headings wrap. The heading
-  // settles once the restatement's second part stands whole, so it is settled before the table's first words.
+  // settles on the restatement's first words, so the restatement arriving at the foot is never read as a line of the
+  // column above it, and it is settled before the table's first words.
   ruleHeading(t, {
     kick: L("第四条准则", "Rule four"),
     kickAt,
     rule: L("义务消失，就让机制退场", ["Retire a mechanism when its obligation disappears"]),
     ruleAt,
-    settleAt: oneAt + 0.25,
+    settleAt: everyAt,
     alpha: a,
   });
   const heads = [everyAt, oneAt],

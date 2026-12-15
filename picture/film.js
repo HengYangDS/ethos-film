@@ -6844,18 +6844,42 @@ function repoGroup(xs, y, w, h, { alpha = 1, checks = 0 } = {}) {
     );
 }
 var GLYPH = 240;
-var OPENING2 = 500;
+var OPENING2 = 600;
 var FULL2 = { datum: 1, passages: 1, boundary: 1 };
 function ruleHeading2(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
-  const rest = ruleHeadingLayout(kick, rule, GLYPH, FULL2), lift = 500 - (rest.top + rest.bottom) / 2, wider = Math.max(0, Math.max(...rest.lines.map((v) => measure(v))) - measure(kick, NOTE)), aside = wider / 2 * (1 - glideShare(t, ruleAt + 0.05, wider / 2, 0.7)), open = ruleHeadingLayout(kick, rule, OPENING2, FULL2, { dy: lift, cx: 960 + aside }), drift = 0.12 * clamp((voiceTime(t) - voiceTime(kickAt)) / 4), way = Math.hypot(open.mx - rest.mx, open.my - rest.my), q = drift + (1 - drift) * glideShare(t, settleAt + 0.05, way, 0.9), dy = mix(lift, 0, q), TX = mix(open.tx, rest.tx, q);
-  ethosMark(mix(open.mx, rest.mx, q), mix(open.my, rest.my, q), mix(OPENING2, GLYPH, q), { alpha });
-  nameText(kick, TX, KICK_Y + dy, {
+  const rest = ruleHeadingLayout(kick, rule, GLYPH, FULL2), e = markExtent(OPENING2, FULL2), text2 = RULE_Y + labelSize(LABEL) * (1 + LEADING * (rest.lines.length - 1)) - (KICK_Y - labelSize(NOTE) / 2), top = 500 - (e.bottom - e.top + GLYPH_GAP + text2) / 2, open = {
+    mx: 960 - (e.left + e.right) / 2,
+    my: top - e.top,
+    dy: top + e.bottom - e.top + GLYPH_GAP + labelSize(NOTE) / 2 - KICK_Y,
+    kick: 960 - measure(kick, NOTE) / 2,
+    rule: 960 - Math.max(...rest.lines.map((v) => measure(v))) / 2
+  };
+  const place = (g, oy) => {
+    const across = 1 - (1 - g) ** 2, rise = rest.my - open.my - oy, dy = open.dy + oy + rise * across - (open.dy + oy + rise) * g * g;
+    return {
+      mx: mix(open.mx, rest.mx, across),
+      my: open.my + oy + rise * across,
+      size: mix(OPENING2, GLYPH, across),
+      kick: mix(open.kick, rest.tx, across),
+      rule: mix(open.rule, rest.tx, across),
+      dy
+    };
+  };
+  const parts = [
+    ...[e.left, e.right].flatMap(
+      (x) => [e.top, e.bottom].map((y) => (p2) => [p2.mx + x * p2.size / OPENING2, p2.my + y * p2.size / OPENING2])
+    ),
+    (p2) => [p2.kick, KICK_Y + p2.dy],
+    (p2) => [p2.rule, RULE_Y + p2.dy]
+  ], way = Math.max(...parts.map((part) => pacedWay((g) => part(place(g, 0))))), drift = 0.12 * clamp((voiceTime(t) - voiceTime(kickAt)) / 4), p = place(glideShare(t, settleAt + 0.05, way, 0.9), drift * (rest.my - open.my));
+  ethosMark(p.mx, p.my, p.size, { alpha });
+  nameText(kick, p.kick, KICK_Y + p.dy, {
     align: "left",
     size: NOTE,
     color: P.muted,
     alpha: alpha * named(t, kickAt)
   });
-  nameText(rest.lines, TX, RULE_Y + dy, {
+  nameText(rest.lines, p.rule, RULE_Y + p.dy, {
     align: "left",
     valign: "top",
     alpha: alpha * named(t, ruleAt)
@@ -6878,7 +6902,7 @@ function ruleFour(s, t, a) {
     kickAt,
     rule: L("义务消失，就让机制退场", ["Retire a mechanism when its obligation disappears"]),
     ruleAt,
-    settleAt: oneAt + 0.25,
+    settleAt: everyAt,
     alpha: a
   });
   const heads = [everyAt, oneAt], duties = [sharedAt, ownAt], owners = [ethosAt, eachAt], flow = flowClock(t), LEG = 770, DUTY = 410, OWN = 580, shift = mix(960 - 690, 0, glideShare(t, eachAt + 0.05, 960 - 690, 0.9)), C1 = 690 + shift, C2 = 1230 + shift, G = [C2 - 110, C2, C2 + 110], KERNEL2 = 34, REPO = [96, 76], ownerTop = rowNameTop([OWN + KERNEL2, OWN + REPO[1] / 2]), e = a * named(t, ethosAt), r = a * named(t, eachAt), o = a * named(t, ownAt);
