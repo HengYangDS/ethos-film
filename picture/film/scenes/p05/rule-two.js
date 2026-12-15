@@ -177,12 +177,17 @@ export function separateStage(s, t, c, g) {
  * The sentence stands under the planes, centred on them, rather than a link's run beside them: a 384 px sentence (489
  * in English) right of the 700 px stack stretched the picture's box 500 px further than its ink reached, and the
  * picture's mass stood 137 px left of the content centre in Chinese and 145 in English for the stage's whole length
- * (14 December 2026). Under the planes the two stand on one column, and the link to the local proof's plane is short. */
+ * (14 December 2026). Under the planes the two stand on one column, and the link to the local proof's plane is short.
+ * Under the refused inference the sentence would end past the safe area's foot at y 920, so the stack rises
+ * VERIFIED_LIFT as it glides aside. */
+const VERIFIED_LIFT = 24;
 export function verifiedStage(s, t, c, g) {
-  const x = mix(separateX(), ASIDE, glideShare(t, c.first3b, separateX() - ASIDE, 0.45)),
-    one = rowOf(TOP, 0);
-  planeStack(t, x, TOP, { alpha: g });
-  nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
+  const aside = glideShare(t, c.first3b, Math.hypot(separateX() - ASIDE, VERIFIED_LIFT), 0.45),
+    x = mix(separateX(), ASIDE, aside),
+    top = TOP - VERIFIED_LIFT * aside,
+    one = rowOf(top, 0);
+  planeStack(t, x, top, { alpha: g });
+  nameText(L("各自独立的证据", "Separate planes of evidence"), x, top - NAME_GAP, {
     align: "left",
     valign: "bottom",
     alpha: g,
@@ -191,20 +196,20 @@ export function verifiedStage(s, t, c, g) {
   rejectedName(
     L("另一样也通过", "Another has passed"),
     x + PLANE_W / 2,
-    TOP + 5 * PLANE_STEP + 18,
+    top + 5 * PLANE_STEP + 18,
     {
       alpha: g * named(t, c.another),
       mark: ramp(t, c.another + 0.35, 0.35),
     },
   );
   // The sentence stands under the stack, centred on it, and its link runs up to the local proof's plane.
-  const refusedAt = TOP + 5 * PLANE_STEP + 18,
+  const refusedAt = top + 5 * PLANE_STEP + 18,
     PX = x + PLANE_W / 2,
     PY = refusedAt + 15 + 12 + CLAIM_H / 2,
     edge = claimPanel(t, PX, PY, { alpha: g }),
     verified = g * named(t, c.verified);
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
-  link(edge.right, edge.top, x + PLANE_W - 36, TOP + 5 * PLANE_STEP, {
+  link(edge.right, edge.top, x + PLANE_W - 36, top + 5 * PLANE_STEP, {
     route: "hv",
     alpha: g * named(t, c.tell),
     draw: { t, at: c.tell + 0.05 },
@@ -239,19 +244,20 @@ export function outcomesStage(s, t, c, g) {
     qualAts = [c.ahead, c.conflict, c.missing],
     headY = top + 5 * PLANE_STEP + 24,
     ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH),
-    // The conditions stand in one column after the widest outcome's name.
-    qualLeft = x + 24 + Math.max(...names.map((v) => measure(v))) + TERM_GAP;
+    // The conditions stand in one column after the widest outcome's name. The heading's qualifier follows its name;
+    // where that place falls within an em of the column, the column moves to it, so the two read as one edge.
+    heading = L(["一次判断的结果"], ["A judgment"]),
+    column = x + 24 + Math.max(...names.map((v) => measure(v))) + TERM_GAP,
+    natural = x + 24 + measure(heading[0]) + TERM_GAP,
+    shared = Math.abs(natural - column) <= em,
+    qualLeft = shared ? Math.max(natural, column) : column,
+    waitsY = ys[2] + labelSize(NOTE) * LEADING;
   planeStack(t, x, top, { alpha: g });
-  termRow(
-    t,
-    L(["一次判断的结果"], ["A judgment"]),
-    [c.first4],
-    L(["只分三种"], ["only three outcomes"]),
-    [c.three],
-    x + 24,
-    headY - em / 2,
-    { alpha: g, width: PLANE_W - 90 },
-  );
+  termRow(t, heading, [c.first4], L(["只分三种"], ["only three outcomes"]), [c.three], x + 24, headY - em / 2, {
+    alpha: g,
+    width: PLANE_W - 90,
+    qualLeft: shared ? qualLeft : null,
+  });
   const restated = [[c.onlyPass], [c.isBlock], [c.isUnknownToo]];
   ats.forEach((at, i) => {
     verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
@@ -263,7 +269,7 @@ export function outcomesStage(s, t, c, g) {
       qualLeft,
     });
   });
-  nameText(L("暂不动手", "it waits"), qualLeft, ys[2] + labelSize(NOTE) * LEADING, {
+  nameText(L("暂不动手", "it waits"), qualLeft, waitsY, {
     align: "left",
     size: NOTE,
     color: P.muted,
@@ -282,10 +288,13 @@ export function outcomesStage(s, t, c, g) {
     flow: flowClock(t),
   });
   // Without a result nobody can say whether there is a problem: the question stands open under the list in the
-  // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack.
+  // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack, the mark 14 px
+  // clear of the waiting under unknown.
   const open = L("是否有问题", "Whether there is a problem"),
-    openY = ys[2] + 64,
-    openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
+    openY = waitsY + labelSize(NOTE) / 2 + 14 + 18,
+    centred = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
+    // A name whose left edge would fall within an em of the conditions' column stands on it instead.
+    openLeft = Math.abs(centred + 36 + NAME_GAP - qualLeft) <= em ? qualLeft - 36 - NAME_GAP : centred,
     asked = g * named(t, c.anyProblem);
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
   nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });

@@ -113,11 +113,12 @@ scenes["05"] = function (s, t) {
   // Stages that lean a little to one side stand that far toward the centre as a whole, within the shifts that cleared
   // them on the picture gate's mass samples of 13 December 2026 and within the reviewers' 50 px for the stage's box:
   // in Chinese the separate planes and what was verified, under the heading that stands left (their mass stood 130 and
-  // 137 px left; the separate planes stand 48 px right and what was verified 12 px right, where its box reaches 46 px;
+  // 137 px left; the separate planes stand 20 px right, so their next steps, which reach 98 px past the stack, keep the
+  // box within 90 px while they build, and what was verified 12 px right, where its box reaches 46 px;
   // the planes' names, which step 58 px left on their own as what was verified comes, then travel under 100 px in all
   // across that cut, as zh-R21-01 asks, where at 55 px they travelled 105) and the results other than pass (104 px
   // left); in both editions the boundary, whose rule-two heading and verified planes stand left (its mass stood up to
-  // 150 px left in Chinese and 120 px in English on 14 December), 40 and 35 px right. The separate planes
+  // 150 px left in Chinese and 120 px in English on 14 December), 46 and 35 px right. The separate planes
   // keep the planes taken apart and the boundary the verified planes' marks, so each glides to its place across its
   // cut. The refusal stands on the content centre through its stage: its bracket and name stand under the five and
   // centred, so there is nothing left for it to glide into place.
@@ -133,7 +134,7 @@ scenes["05"] = function (s, t) {
     apart: stage(apartStage, null, "first3"),
     separate: stage(separateStage, "first3", "first3b", {
       held: headed,
-      dx: L(48, 0),
+      dx: L(20, 0),
       keeps: "apart",
     }),
     verified: stage(verifiedStage, "first3b", "edgeFirst", {
@@ -141,7 +142,7 @@ scenes["05"] = function (s, t) {
       dx: L(12, 0),
       keeps: "separate",
     }),
-    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(40, 35) }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(46, 35) }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
     nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
     refused: stage(refusedStage, "first5", null),

@@ -5511,10 +5511,11 @@ function separateStage(s, t, c, g) {
     alpha: steps
   });
 }
+var VERIFIED_LIFT = 24;
 function verifiedStage(s, t, c, g) {
-  const x = mix(separateX(), ASIDE3, glideShare(t, c.first3b, separateX() - ASIDE3, 0.45)), one = rowOf(TOP, 0);
-  planeStack(t, x, TOP, { alpha: g });
-  nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
+  const aside = glideShare(t, c.first3b, Math.hypot(separateX() - ASIDE3, VERIFIED_LIFT), 0.45), x = mix(separateX(), ASIDE3, aside), top = TOP - VERIFIED_LIFT * aside, one = rowOf(top, 0);
+  planeStack(t, x, top, { alpha: g });
+  nameText(L("各自独立的证据", "Separate planes of evidence"), x, top - NAME_GAP, {
     align: "left",
     valign: "bottom",
     alpha: g
@@ -5523,15 +5524,15 @@ function verifiedStage(s, t, c, g) {
   rejectedName(
     L("另一样也通过", "Another has passed"),
     x + PLANE_W / 2,
-    TOP + 5 * PLANE_STEP + 18,
+    top + 5 * PLANE_STEP + 18,
     {
       alpha: g * named(t, c.another),
       mark: ramp(t, c.another + 0.35, 0.35)
     }
   );
-  const refusedAt = TOP + 5 * PLANE_STEP + 18, PX = x + PLANE_W / 2, PY = refusedAt + 15 + 12 + CLAIM_H / 2, edge = claimPanel(t, PX, PY, { alpha: g }), verified = g * named(t, c.verified);
+  const refusedAt = top + 5 * PLANE_STEP + 18, PX = x + PLANE_W / 2, PY = refusedAt + 15 + 12 + CLAIM_H / 2, edge = claimPanel(t, PX, PY, { alpha: g }), verified = g * named(t, c.verified);
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
-  link(edge.right, edge.top, x + PLANE_W - 36, TOP + 5 * PLANE_STEP, {
+  link(edge.right, edge.top, x + PLANE_W - 36, top + 5 * PLANE_STEP, {
     route: "hv",
     alpha: g * named(t, c.tell),
     draw: { t, at: c.tell + 0.05 },
@@ -5545,18 +5546,13 @@ function verifiedStage(s, t, c, g) {
 var OUTCOMES_TOP = 300;
 var ROW_PITCH = 46;
 function outcomesStage(s, t, c, g) {
-  const top = OUTCOMES_TOP, x = 960 - PLANE_W / 2, mx = x + PLANE_W - 36, em = labelSize(LABEL), names2 = outcomeNames(), quals = outcomeQuals(), kinds = ["pass", "block", "unknown"], ats = [c.pass, c.block, c.unknown], qualAts = [c.ahead, c.conflict, c.missing], headY = top + 5 * PLANE_STEP + 24, ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH), qualLeft = x + 24 + Math.max(...names2.map((v) => measure(v))) + TERM_GAP;
+  const top = OUTCOMES_TOP, x = 960 - PLANE_W / 2, mx = x + PLANE_W - 36, em = labelSize(LABEL), names2 = outcomeNames(), quals = outcomeQuals(), kinds = ["pass", "block", "unknown"], ats = [c.pass, c.block, c.unknown], qualAts = [c.ahead, c.conflict, c.missing], headY = top + 5 * PLANE_STEP + 24, ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH), heading = L(["一次判断的结果"], ["A judgment"]), column = x + 24 + Math.max(...names2.map((v) => measure(v))) + TERM_GAP, natural = x + 24 + measure(heading[0]) + TERM_GAP, shared = Math.abs(natural - column) <= em, qualLeft = shared ? Math.max(natural, column) : column, waitsY = ys[2] + labelSize(NOTE) * LEADING;
   planeStack(t, x, top, { alpha: g });
-  termRow(
-    t,
-    L(["一次判断的结果"], ["A judgment"]),
-    [c.first4],
-    L(["只分三种"], ["only three outcomes"]),
-    [c.three],
-    x + 24,
-    headY - em / 2,
-    { alpha: g, width: PLANE_W - 90 }
-  );
+  termRow(t, heading, [c.first4], L(["只分三种"], ["only three outcomes"]), [c.three], x + 24, headY - em / 2, {
+    alpha: g,
+    width: PLANE_W - 90,
+    qualLeft: shared ? qualLeft : null
+  });
   const restated = [[c.onlyPass], [c.isBlock], [c.isUnknownToo]];
   ats.forEach((at, i) => {
     verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
@@ -5568,7 +5564,7 @@ function outcomesStage(s, t, c, g) {
       qualLeft
     });
   });
-  nameText(L("暂不动手", "it waits"), qualLeft, ys[2] + labelSize(NOTE) * LEADING, {
+  nameText(L("暂不动手", "it waits"), qualLeft, waitsY, {
     align: "left",
     size: NOTE,
     color: P.muted,
@@ -5583,7 +5579,7 @@ function outcomesStage(s, t, c, g) {
     draw: { t, at: c.isUnknown + 0.05 },
     flow: flowClock(t)
   });
-  const open = L("是否有问题", "Whether there is a problem"), openY = ys[2] + 64, openLeft = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2, asked = g * named(t, c.anyProblem);
+  const open = L("是否有问题", "Whether there is a problem"), openY = waitsY + labelSize(NOTE) / 2 + 14 + 18, centred = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2, openLeft = Math.abs(centred + 36 + NAME_GAP - qualLeft) <= em ? qualLeft - 36 - NAME_GAP : centred, asked = g * named(t, c.anyProblem);
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
   nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });
 }
@@ -5638,11 +5634,12 @@ var MARK_R = 18;
 var TICK = 14;
 var LABEL_Y = 249;
 var OUT_Y = 315;
-var BRACKET_Y = 361;
-var NAME_Y = 401;
-var THING_TOP = 475;
+var BRACKET_Y = 391;
+var NAME_Y = 431;
+var THING_TOP = 505;
 var THING_PITCH = 76;
 var COLUMN_GAP = 64;
+var ROW_LEAN = L(0, 5);
 var notPassName = () => L("只要不是通过", "Any result other than pass");
 var thingNames = () => L(
   ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "是否需要人决定"],
@@ -5655,8 +5652,8 @@ var thingNames = () => L(
   ]
 );
 function rowColumns() {
-  const wide = MARK_R * 2 + NAME_GAP + Math.max(...outcomeNames().map((v) => measure(v, LABEL)));
-  return { wide, step: wide + COLUMN_GAP, marks: [0, 1, 2].map((i) => MARK_R + i * (wide + COLUMN_GAP)) };
+  const quals = outcomeQuals(), text2 = outcomeNames().map((v, i) => Math.max(measure(v, LABEL), measure(quals[i].join(""), NOTE))), wide = MARK_R * 2 + NAME_GAP + Math.max(...text2), marks = [0, 1, 2].map((i) => MARK_R + i * (wide + COLUMN_GAP));
+  return { wide, marks, ink: marks[2] + MARK_R + NAME_GAP + text2[2] };
 }
 function thingColumns() {
   const names2 = thingNames(), reach = MARK_R * 2 + NAME_GAP + Math.max(...names2.map((v) => measure(v, LABEL)));
@@ -5676,7 +5673,7 @@ function thingMark(i, x, y, alpha) {
 }
 function nonPassStage(s, t, c, g) {
   if (g <= 0) return;
-  const row = rowColumns(), x = 960 - (row.wide * 3 + COLUMN_GAP * 2) / 2, em = labelSize(LABEL), names2 = outcomeNames(), things = thingNames(), ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person], other = g * named(t, c.notPass), aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
+  const row = rowColumns(), x = 960 - row.ink / 2 + ROW_LEAN, em = labelSize(LABEL), names2 = outcomeNames(), quals = outcomeQuals(), things = thingNames(), ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person], other = g * named(t, c.notPass), aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4)), receding = 1 - ramp(t, c.happened + 0.05, 0.4);
   nameText(L("按 ETHOS 的设计", "By ETHOS's design"), 960, LABEL_Y, {
     align: "center",
     size: NOTE,
@@ -5687,6 +5684,13 @@ function nonPassStage(s, t, c, g) {
     const mx = x + row.marks[i], alpha = g * (i ? 1 : aside);
     verdictMark(kind, mx, OUT_Y, MARK_R, { alpha });
     nameText(names2[i], mx + MARK_R + NAME_GAP, OUT_Y, { align: "left", alpha });
+    nameText(quals[i].join(""), mx + MARK_R + NAME_GAP, OUT_Y + em / 2 + TERM_STACK, {
+      align: "left",
+      valign: "top",
+      size: NOTE,
+      color: P.muted,
+      alpha: alpha * receding
+    });
   });
   const bx0 = x + row.marks[1] - MARK_R, bx1 = x + row.marks[2] + MARK_R;
   stroke(
@@ -5805,7 +5809,7 @@ scenes["05"] = function(s, t) {
     apart: stage(apartStage, null, "first3"),
     separate: stage(separateStage, "first3", "first3b", {
       held: headed,
-      dx: L(48, 0),
+      dx: L(20, 0),
       keeps: "apart"
     }),
     verified: stage(verifiedStage, "first3b", "edgeFirst", {
@@ -5813,7 +5817,7 @@ scenes["05"] = function(s, t) {
       dx: L(12, 0),
       keeps: "separate"
     }),
-    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(40, 35) }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(46, 35) }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
     nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
     refused: stage(refusedStage, "first5", null)
