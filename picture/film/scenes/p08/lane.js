@@ -25,6 +25,14 @@ const REQ = [120, 150],
   REQ_X = 250;
 const requirement = (alpha) =>
   docMark(REQ_X - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 });
+/* The files under version control, two sheets abreast at the rail's end, drawn from the cut: the journey's two ends
+ * carry one weight, so the picture stands on the frame's centre at every instant between them. With the file's one
+ * sheet standing there only from its name, the frame's ink stood 282 px left of centre on 15 December, and no seating
+ * of the stations could reach it, the box being on the centre already. */
+const versionedFiles = (x, alpha) =>
+  [-1, 1].forEach((side) =>
+    docMark(x + (side * (REQ[0] + 14)) / 2 - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 }),
+  );
 
 /* The stations of 08.1 and 08.2 along the rail stand at one pitch from the request to the file, in both editions, so
  * the journey reads at an even step. Each name stands on one line. The English file's name is wider than the share of
@@ -103,7 +111,7 @@ export function lane(s, t, a) {
     end: false,
   });
   writeGate(x3, RAIL_Y, 110, { alpha: shown(3), open: glideShare(t, writeAt + 0.05, 70, 0.6) });
-  docMark(x4 - 45, RAIL_Y - 57, 90, 115, { alpha: shown(4), rows: 3 });
+  versionedFiles(x4, a);
   railNames(STATIONS(), xs, RAIL_Y + 85, {
     alpha: level,
     set: "08.2:stations",

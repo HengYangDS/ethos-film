@@ -7346,6 +7346,9 @@ function droppedPush(s, t, a) {
 var REQ = [120, 150];
 var REQ_X = 250;
 var requirement = (alpha) => docMark(REQ_X - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 });
+var versionedFiles = (x, alpha) => [-1, 1].forEach(
+  (side) => docMark(x + side * (REQ[0] + 14) / 2 - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 })
+);
 var PITCH = (1556 - REQ_X) / 4;
 var XS = () => [0, 1, 2, 3, 4].map((k) => REQ_X + k * PITCH);
 var STATION_WRAP = () => L(240, 340);
@@ -7395,7 +7398,7 @@ function lane(s, t, a) {
     end: false
   });
   writeGate(x3, RAIL_Y, 110, { alpha: shown(3), open: glideShare(t, writeAt + 0.05, 70, 0.6) });
-  docMark(x4 - 45, RAIL_Y - 57, 90, 115, { alpha: shown(4), rows: 3 });
+  versionedFiles(x4, a);
   railNames(STATIONS(), xs, RAIL_Y + 85, {
     alpha: level,
     set: "08.2:stations",
