@@ -12,7 +12,7 @@ import { cross } from "../../drawing/symbols.js";
 import { markLengths } from "../../drawing/mark.js";
 import { dot, drawnShare, labelSize, measure, stroke } from "../../drawing/strokes.js";
 import { ruleHeading } from "../../framing/rules.js";
-import { beats, lastingReach, listLevel, named, reachAt } from "../../naming/lists.js";
+import { beats, listLevel, named, reachAt } from "../../naming/lists.js";
 import {
   LEADING,
   NAME_GAP,
@@ -98,13 +98,6 @@ export function buildingReach(t, parts) {
   const [first, ...rest] = [...parts].sort((a, b) => a[0] - b[0]);
   return reachAt(t, first[1], rest);
 }
-/* Where the stack stands while the outcomes are listed beside it: still, so nothing moves as a part of the list joins.
- * The stack and the list reach from the stack's left edge as far as the parts shown so far; the stack stands midway
- * between where the narrowest and the widest states that last 2 s or more would be centred (lastingReach). */
-const outcomesAt = (c) => {
-  const [near, far] = lastingReach(outcomesParts(c));
-  return 960 - (near + far) / 4;
-};
 
 /* Rule two's heading, in the rules' shared place: its glyph adds the two passages, which draw out from the origin as the
  * rule is named, from the heading's first frame, so the glyph stands whole beside its number before the statement
