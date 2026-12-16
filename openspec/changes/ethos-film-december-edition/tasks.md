@@ -488,7 +488,7 @@ what it waits on. No approved word changes without the owner's word on the exact
 - [x] 9.1 Set `VERSION` to 2.1.0 (design decision 15), declare in each edition's script the
       `release.date` from which filmkit 0.46.0 writes the films' creation time, and record the
       edition in the Changelog. Done when `mise run check` passes.
-- [ ] 9.2 Build both editions with `filmkit build all`. Done when `filmkit verify --technical-only`
+- [x] 9.2 Build both editions with `filmkit build all`. Done when `filmkit verify --technical-only`
       passes both editions, its still scan of each packaged film listing no still run with 3.5 s of
       speech or more, the Chinese run of 2.0.1 that task 8.2 answers included.
 - [ ] 9.3 Prepare review round 22 with `filmkit review prepare`, have each edition reviewed by an
