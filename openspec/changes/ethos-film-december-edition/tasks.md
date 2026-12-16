@@ -468,7 +468,7 @@ what it waits on. No approved word changes without the owner's word on the exact
 - [x] 8.1 After the owner's acceptance in task 7.4, recompose each stage the picture gate refuses on
       the narrated timelines, declaring a finding only with its reason where the composition keeps
       it. Done when `filmkit build audit` passes both editions.
-- [ ] 8.2 Change the Chinese picture on a word inside the still run that 2.0.1 holds over
+- [x] 8.2 Change the Chinese picture on a word inside the still run that 2.0.1 holds over
       「目标和标准要改……不能为了让结果通过，就悄悄放宽。」. Done when the stage over that sentence
       changes its picture on one of its words on the narrated timeline and `filmkit build audit`
       passes the Chinese edition; the still scan of task 9.2 judges the run.
