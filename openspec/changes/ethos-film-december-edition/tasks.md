@@ -506,13 +506,13 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 10. One forge and the ETHOS pin
 
-- [ ] 10.1 Keep GitHub as the release's one publication peer and CI projection (the owner's decision
+- [x] 10.1 Keep GitHub as the release's one publication peer and CI projection (the owner's decision
       of 16 December 2026): remove the `gitlab` peer from `.ethos/release.toml`, the GitLab rows from
       `.config/ci/runners.toml`, `.config/ci/verification.toml` and
       `.config/checks/ci-projection/policy.toml`, delete `.gitlab-ci.yml`, and run
       `ethos lane project`. Done when `ethos status` passes and `.github/workflows/ci.yml` is the
       only projected workflow.
-- [ ] 10.2 Select ETHOS through its GitHub pin in `.config/mise/config.toml`,
+- [x] 10.2 Select ETHOS through its GitHub pin in `.config/mise/config.toml`,
       `"github:HengYangDS/ethos" = "0.2.0-beta.15"` with `locked_verify_provenance = true`, and
       regenerate the lock with `mise lock`. Done when each ETHOS lock entry carries
       `provenance = "github-attestations"`, every other entry keeps its version and checksum, and
