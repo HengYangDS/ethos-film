@@ -367,18 +367,22 @@ scenes["02"] = function (s, t) {
     downs = [c.second + 0.2, Math.max(c.third + 0.2, c.n3name - 0.1)];
   // The difficulty being told at full ink, the others at the second level; on the first words of the last thought, the
   // usual answer, all three stand at full ink together, the problem whole, while that answer is told.
+  // The third name is told last and holds full ink from there: the whole index stands at full ink on the usual
+  // answer's first words, so it keeps its ink across that change rather than crossing it (review round 22's
+  // EN-R22-03).
   const told = [
     [c.n1, c.n2 - 0.15],
     [c.n2 - 0.15, c.n3 - 0.1],
-    [c.n3 - 0.1, c.lCut],
   ];
-  const levels = (t) =>
-    told.map(([from, to]) =>
+  const levels = (t) => [
+    ...told.map(([from, to]) =>
       Math.max(
         ramp(t, from - 0.15, 0.4) * (1 - ramp(t, to - 0.15, 0.4)),
         ramp(t, c.lCut - 0.15, 0.4),
       ),
-    );
+    ),
+    ramp(t, c.n3 - 0.1 - 0.15, 0.4),
+  ];
   // 02.1's picture is the index under its heading. The next thought names the first station in its first clause, so
   // the heading gives way to that name as it is said, and the picture moves on with the words instead of waiting for
   // the index to rise; the docked index takes the heading back as its kicker. The index stays docked until the second

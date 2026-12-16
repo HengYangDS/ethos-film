@@ -3470,15 +3470,17 @@ scenes["02"] = function(s, t) {
   const ups = [c.pCut, c.eCut, c.bCut].map(riseFor), downs = [c.second + 0.2, Math.max(c.third + 0.2, c.n3name - 0.1)];
   const told = [
     [c.n1, c.n2 - 0.15],
-    [c.n2 - 0.15, c.n3 - 0.1],
-    [c.n3 - 0.1, c.lCut]
+    [c.n2 - 0.15, c.n3 - 0.1]
   ];
-  const levels = (t2) => told.map(
-    ([from, to]) => Math.max(
-      ramp(t2, from - 0.15, 0.4) * (1 - ramp(t2, to - 0.15, 0.4)),
-      ramp(t2, c.lCut - 0.15, 0.4)
-    )
-  );
+  const levels = (t2) => [
+    ...told.map(
+      ([from, to]) => Math.max(
+        ramp(t2, from - 0.15, 0.4) * (1 - ramp(t2, to - 0.15, 0.4)),
+        ramp(t2, c.lCut - 0.15, 0.4)
+      )
+    ),
+    ramp(t2, c.n3 - 0.1 - 0.15, 0.4)
+  ];
   const yielded = (t2) => t2 < c.second ? ramp(t2, c.n1 - 0.15, 0.4) : 0;
   const index = (t2) => hardIndex(t2, {
     heading: L("难处", "Three parts"),
@@ -5752,8 +5754,9 @@ function cuesOf2(s) {
   const c = {
     first2: cue(s, "按 ETHOS 的规则", "By ETHOS's rules"),
     apart: cue(s, "拆开分析", "taken apart"),
-    // The sentence's two parts, each built on its words; English returns to the sentence without its first part.
-    said: cue(s, "做完了", "that sentence"),
+    // The sentence's two parts, each built on its words: both editions return to the sentence on those words, then
+    // quote it. Chinese names 做完了 only at 05.3.4, so its first part stands on 那句, as English's on "that sentence".
+    said: cue(s, "那句", "that sentence"),
     allPass: cue(s, "测试全过", "All tests pass"),
     local: cue(s, "在本地做的完整核验", "The local proof"),
     passed: cue(s, "通过了", "has passed"),

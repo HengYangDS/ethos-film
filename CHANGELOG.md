@@ -185,7 +185,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 - 02's index of the problem's three parts stands at full ink as a whole: on the first words of
   02.6, the usual answer, all three parts stand at full ink together while that answer is told, as
-  they never did in 2.0.1 (review round 21's note EN-R21-04).
+  they never did in 2.0.1 (review round 21's note EN-R21-04). The third name keeps its full ink as
+  the index re-inks, where it faded out while the whole index faded in and dipped for a moment
+  (review round 22's note EN-R22-03).
+- In 05.1–05.2 the Chinese edition builds the opening sentence whole on its words: the claim
+  panel's first part 「“做完了」 arrives on 那句, as the English one arrives on "that sentence",
+  where it waited for 做完了, first said at 05.3.4, and showed only 「，测试全过”」 through the
+  stage (review round 22's minor finding zh-R22-01).
 - The Chinese pronunciation lists the source its two homophones cite, measured-misreading: the
   minimal-pair check of 3 November 2026 that adopted 去虫 for 去重 and 就荡 for 就当. No list held
   it, and the check of each normalization's source did not refuse it.

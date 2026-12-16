@@ -29,8 +29,9 @@ function cuesOf(s) {
   const c = {
     first2: cue(s, "按 ETHOS 的规则", "By ETHOS's rules"),
     apart: cue(s, "拆开分析", "taken apart"),
-    // The sentence's two parts, each built on its words; English returns to the sentence without its first part.
-    said: cue(s, "做完了", "that sentence"),
+    // The sentence's two parts, each built on its words: both editions return to the sentence on those words, then
+    // quote it. Chinese names 做完了 only at 05.3.4, so its first part stands on 那句, as English's on "that sentence".
+    said: cue(s, "那句", "that sentence"),
     allPass: cue(s, "测试全过", "All tests pass"),
     local: cue(s, "在本地做的完整核验", "The local proof"),
     passed: cue(s, "通过了", "has passed"),
