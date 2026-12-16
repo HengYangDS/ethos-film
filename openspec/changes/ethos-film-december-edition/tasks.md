@@ -465,7 +465,7 @@ what it waits on. No approved word changes without the owner's word on the exact
 
 ## 8. Picture
 
-- [ ] 8.1 After the owner's acceptance in task 7.4, recompose each stage the picture gate refuses on
+- [x] 8.1 After the owner's acceptance in task 7.4, recompose each stage the picture gate refuses on
       the narrated timelines, declaring a finding only with its reason where the composition keeps
       it. Done when `filmkit build audit` passes both editions.
 - [ ] 8.2 Change the Chinese picture on a word inside the still run that 2.0.1 holds over
