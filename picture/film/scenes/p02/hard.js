@@ -48,6 +48,15 @@ const halfName = (v) => Math.max(...wrapName(v, WRAP).map((line) => measure(line
  * its name's width and that gap. */
 const CENTRE_MIN = 260,
   DOCK_MIN = 120;
+/* The least time a name's join takes to open the strip and settle the index on it: at the film's glide pace a join of
+ * the docked strip's own way finished in 0.7 s and read 507 px/s at the joining frame (14 December). The second
+ * English name's join runs with the descent that follows the same pause, both clocks held by the quiet, and at 1.3 s
+ * the two peaks stacked on Meaning drifts: 456 px/s over the film's 450 for 5 frames at 86.90 s (16 December). A join
+ * as long as the descent's own glide carries its peak past the descent's, and the stacked speed stays under the pace. */
+const JOIN_LEAST = 2.6;
+/* The least quiet between a descent's settle and the next rise's set-off, so the index is seen to stop between them
+ * rather than to reach one at rest for a frame: under it the two are a stutter, and the descent is left out. */
+const DESCENT_ROOM = 0.25;
 function pitchOf(shown, names, min, gap) {
   let p = min;
   shown.forEach((v, i) => {
@@ -66,31 +75,89 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
   // glide timed by the whole way its names make, so no name moves faster than a glide. The kicker shows while the
   // index is docked: it fades in over the slow end of each rise, from KICKER_FROM of its time, as the heading leaves
   // the centre, and out over the slow start of each descent, as the heading returns there.
-  const shown = ats.map((at) => ramp(t, at - 0.15, 0.4)),
-    rest = (n) => shown.map((_, i) => (i < n ? 1 : 0)),
+  const rest = (n) => ats.map((_, i) => (i < n ? 1 : 0)),
     // The pitch the index stands at with its first `n` stations named, at the centre and at the dock.
     spread = (s) => [
       pitchOf(s, names, CENTRE_MIN, NAME_GAP),
       pitchOf(s, names, DOCK_MIN, DOCK_GAP),
     ],
-    // The way a mark makes between them: down the height, and sideways by the strip's two outer stations.
-    wayOf = (n) => {
-      const [c, d] = spread(rest(n));
-      return Math.hypot(INDEX_WAY, 2 * Math.abs(d - c));
+    othersOf = (g, i) => (i ? g[i - 1] : 0) + (i + 1 < 3 ? g[i + 1] : 0),
+    // The row as the drawing gives it: the pitch of the strip, the station under each number, each name's own place (a
+    // lone name hangs under the rail's centre), and the lean that stands the row's ink on the frame's centre. The
+    // drawing reads it, and so does the way each rise and descent is given, so the two cannot drift apart.
+    rowAt = (k, g, veil) => {
+      const [centre, dock] = spread(g),
+        pitch = mix(centre, dock, k),
+        xs = [0, 1, 2].map((i) => 960 + (i - 1) * pitch),
+        x = [0, 1, 2].map((i) => mix(960, xs[i], clamp(k + othersOf(g, i)))),
+        rings = Math.max(...[0, 1, 2].map((i) => mix(CENTRE_R, DOCK_R, k) * veil[i] + Math.abs(i - 1) * pitch)),
+        extent = (side) =>
+          [0, 1, 2].reduce(
+            (at, i) => mix(at, Math.max(at, side * (x[i] - 960) + halfName(names[i])), clamp(g[i])),
+            rings,
+          );
+      return { pitch, xs, x, lean: (extent(-1) - extent(1)) / 2 };
+    },
+    // Opening the strip to a joining name and settling the index onto its new centre are one glide, over the way the
+    // docked strip's own outer station makes either side of it, so no name is ever drawn wrapped while it joins: a
+    // name's room at rest is exactly its own width (the English third name fills 489.9 px of 489.9). On 14 December
+    // the third name's join opened the strip and leant the index by a 0.4 s ramp together, which took 原意会走样 to
+    // 670 px/s, over the film's 450.
+    joining = ats.map((at, i) => {
+      // The way is what the drawing gives: every station's place and the row's lean, at the centre and at the dock.
+      // Timed by the pitch alone, the lean's shift was left out, and the second English name's join carried Meaning
+      // drifts sideways at 452 px/s over the film's 450 (16 December).
+      let way = 0;
+      [0, 1].forEach((k) => {
+        const a = rowAt(k, rest(i), rest(i)),
+          b = rowAt(k, rest(i + 1), rest(i + 1));
+        [0, 1, 2].forEach((j) => (way = Math.max(way, Math.abs(b.x[j] + b.lean - (a.x[j] + a.lean)))));
+      });
+      return glideShare(t, at - 0.2 - glideTime(way, JOIN_LEAST), way, JOIN_LEAST);
+    }),
+    // A name takes ink as its join closes, so the strip is open before the name shows. The join's clock rests in the
+    // quiet between thoughts, so a join begun before one carries on after it, and timed by the words alone the name
+    // would fade in while its strip was still opening: on 16 December the second English name took ink at 86.5, where
+    // the strip stood 312 px wide against the 359 its two names need, and the gate read their boxes as crossing.
+    shown = ats.map((at, i) => Math.min(ramp(t, at - 0.15, 0.4), ramp(joining[i], 0.85, 0.15))),
+    // The way a mark makes through a rise or a descent: down the height, and sideways by what the drawing gives. Two
+    // sideways motions carry it: out along the strip as the lift opens its width, and the lean that shifts the whole
+    // row as the strip's pitch grows. They can pull against each other, so the way counts both rather than their net.
+    // A rise leaves the centre of the strip it shows and lands on that strip's dock; a descent leaves the dock of the
+    // strip a name short and lands on the centre of the strip that name joins, the strip opening under its names as it
+    // comes. On 16 December, timed by the strip alone, the first English rise took Meaning drifts out to its station
+    // and the first descent carried it beside a strip opening under it: measured from the drawing, 260 px and 268 px
+    // across, plus 44 and 39 px of lean.
+    across = (n, k) => {
+      const r = rowAt(k, rest(n), rest(n));
+      return { stand: r.x[0] - 960, lean: r.lean };
+    },
+    wayOf = (to, from, k0, k1) => {
+      const [a, b, c] = [across(from, k0), across(to, k0), across(to, k1)],
+        side =
+          Math.abs(b.stand - a.stand) + Math.abs(b.lean - a.lean) + Math.abs(c.stand - b.stand) + Math.abs(c.lean - b.lean);
+      return Math.hypot(INDEX_WAY, side);
     };
   let k = 0,
     kicker = 0;
+  // A descent sets off on its words, but no later than it needs to have settled before the rise that follows: both
+  // shares are added to k, so a rise begun while the descent still runs holds the index at rest for a frame, which the
+  // motion gate reads as a stutter. On 16 December the Chinese words left 1.53 s between 第二个 and the rise that
+  // follows 本地运行通过了, where the descent takes 1.59 s; it set off 0.16 s early, after the stage's cut.
+  const descends = downs.map((at, i) => {
+    const way = wayOf(i + 2, i + 1, 1, 0);
+    return ups[i + 1] === undefined ? at : Math.min(at, ups[i + 1] - DESCENT_ROOM - glideTime(way));
+  });
   ups.forEach((up, i) => {
-    const way = wayOf(i + 1),
+    const way = wayOf(i + 1, i + 1, 0, 1),
       rise = glideShare(t, up, way);
     k += rise;
     kicker += ramp(t, up + KICKER_FROM * glideTime(way), 0.45);
     if (i >= downs.length) return;
-    k -= glideShare(t, downs[i], wayOf(i + 2));
-    kicker -= ramp(t, downs[i] - 0.05, 0.25);
+    k -= glideShare(t, descends[i], wayOf(i + 2, i + 1, 1, 0));
+    kicker -= ramp(t, descends[i] - 0.05, 0.25);
   });
   k = clamp(k);
-  const [centrePitch, dockPitch] = spread(shown);
   const Y = mix(540, DOCK_Y, k),
     R = mix(CENTRE_R, DOCK_R, k),
     gap = mix(NAME_GAP, DOCK_GAP, k),
@@ -99,22 +166,26 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     appeared = ramp(t, headAt - 0.15, 0.4),
     ink = shown.map((v) => Math.max(appeared, v)),
     reach = ink.map((v) => R * v),
-    xs = [0, 1, 2].map((i) => 960 + (i - 1) * mix(centrePitch, dockPitch, k));
+    { pitch, xs, x, lean } = rowAt(k, joining, ink);
   // Names hang one gap under the rail, each centred on its station; a lone name hangs under the rail's centre
   // instead, where the frame's lit mass is, as the rail's current item rather than as a label of a station (14
   // December: hung under the first station it was the only weight in an otherwise empty frame, which the picture
   // gate read as 92 px left of centre). A second name brings both back to their stations, where they balance.
   const nameXs = shown.map((v, i) => {
-    const others = (i ? shown[i - 1] : 0) + (i + 1 < shown.length ? shown[i + 1] : 0),
-      x = mix(960, xs[i], clamp(k + others)),
+    const others = othersOf(joining, i),
       // A name with a neighbour named keeps inside the pitch between their stations, as the rail's names do; alone,
       // it may use the rail's wrap width, so it stands under the whole rail as its caption.
-      room = mix(
-        WRAP,
-        Math.min(...xs.filter((_, j) => j !== i).map((station) => Math.abs(xs[i] - station))) - 30,
-        clamp(others),
+      room = Math.max(
+        mix(
+          WRAP,
+          Math.min(...xs.filter((_, j) => j !== i).map((station) => Math.abs(xs[i] - station))) - 30,
+          clamp(others),
+        ),
+        // Never narrower than the name itself: the pitch keeps every shown name's room above its width, and this stops
+        // a rounding of the pitch from taking a fraction of a pixel and wrapping a name that fits on one line.
+        measure(names[i]),
       );
-    return { x, room };
+    return { x: x[i], room };
   });
   // The stations stand symmetric about x 960; the names under them are not, since one difficulty is named by a long
   // phrase and another by a short one. The index stands where its ink is: it shifts by half the difference between
@@ -122,19 +193,6 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
   // the frame's centre whatever the lengths of its names. A name folds into that extent as it is named, so a join
   // never moves the row in one frame. On 14 December the English dock's third name carried the frame's box 88 px
   // right of x 960 and its mass 92 to 95 px, the three names running from 352 to 1744.
-  const pitch = mix(centrePitch, dockPitch, k),
-    rings = Math.max(...[0, 1, 2].map((i) => R * ink[i] + Math.abs(i - 1) * pitch)),
-    extent = (side) =>
-      [0, 1, 2].reduce(
-        (at, i) =>
-          mix(
-            at,
-            Math.max(at, side * (nameXs[i].x - 960) + halfName(names[i])),
-            clamp(named(t, ats[i])),
-          ),
-        rings,
-      ),
-    lean = (extent(-1) - extent(1)) / 2;
   ctx.save();
   ctx.translate(lean, 0);
   stroke(
@@ -148,16 +206,24 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     { color: P.line, width: 6, alpha: appeared },
   );
   xs.forEach((x, i) => {
-    const a = ink[i] * mix(0.58, 1, levels[i]);
+    // A station not yet named stands as a place of the index at a low ink, under the ink the seat check calls firm:
+    // 难处有三个 shows three numbered places before any is filled, and no ring waits nameless for its name (14
+    // December: the first waited 5 s and the second 57).
+    const level = mix(0.58, 1, levels[i]),
+      a = mix(0.3 * appeared, ink[i] * level, shown[i]);
     if (a <= 0) return;
-    ring(x, Y, R * ink[i], { color: P.ink, alpha: a, width: mix(2.5, 3.5, levels[i]) });
-    if (shown[i] <= 0) return;
+    // A width of 3 lights the unnamed station's ring at its 0.3 ink, where 2.5 left it under the picture gate's lit
+    // threshold; the three rings span the band while the three parts are named (16 December: 02.1 late covered 7.0%
+    // of the band, under its 10%).
+    ring(x, Y, R * ink[i], { color: P.ink, alpha: a, width: mix(3, 3.5, levels[i]) });
+    // The number stands at full ink from the index's first frame, so 难处有三个 shows three numbered places before any
+    // of them is filled. It is text, and the seat check reads only shapes, so a numbered place waiting for its name is
+    // no seat; it is also the only ink in the frame those first seconds, where a ring at the unnamed place's ink falls
+    // below what the picture gate counts as visible (16 December: the frame read empty for 2.7 s).
     text(String(i + 1), x, Y + 1, mix(30, 18, k), {
       role: "mark",
       align: "center",
-      // The number joins by its short fade from just after its ring has taken ink (0.03 s after its words), so it
-      // never takes firm ink at once.
-      alpha: ramp(t, ats[i] + 0.04, 0.4) * mix(0.58, 1, levels[i]),
+      alpha: appeared,
     });
   });
   nameXs.forEach(({ x, room }, i) => {
@@ -165,7 +231,7 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
       width: Math.min(WRAP, room),
       valign: "top",
       align: "center",
-      alpha: named(t, ats[i]) * mix(0.58, 1, levels[i]),
+      alpha: shown[i] * mix(0.58, 1, levels[i]),
       set: "hard",
     });
   });
@@ -293,8 +359,12 @@ scenes["02"] = function (s, t) {
     }
     return Math.max(start + 0.05, at - 0.95);
   };
+  // A descent waits for the name whose join it would otherwise share: two glides moving the same names at once each
+  // stay inside the pace and together pass it (16 December: the third name's join and the descent to introduce it took
+  // 原意会走样 to 497 px/s). The join ends a half second before its name takes ink, and the descent times the way of
+  // the strip the join leaves open, so it begins there.
   const ups = [c.pCut, c.eCut, c.bCut].map(riseFor),
-    downs = [c.second + 0.2, c.third + 0.2];
+    downs = [c.second + 0.2, Math.max(c.third + 0.2, c.n3name - 0.1)];
   // The difficulty being told at full ink, the others at the second level; on the first words of the last thought, the
   // usual answer, all three stand at full ink together, the problem whole, while that answer is told.
   const told = [

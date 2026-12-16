@@ -17,13 +17,48 @@ import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
-import { DRAW_LEAD, glideShare, glideSteps } from "../../timing/pauses.js";
+import { DRAW_LEAD, glideSteps } from "../../timing/pauses.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
 
-/* The platforms' card, and how far left of the rail's centring the release stage stands. */
+/* The platforms' card, and the rail's ends: the journey runs from just inside the frame's left margin to just inside
+ * its right, mirrored about the frame's axis so the picture's box holds the centre at every moment. */
 const PLATFORM = [140, 80],
-  LEAN = L(30, 5),
-  LATE = L(0, 42);
+  RAIL = [158, L(1704, 1756)];
+
+/* The proof chain's places, set by its names in either edition: the commit a little left of the axis, its attestation
+ * beyond the proof's name by a word's space (the picture gate's 1.5 em), the maintainer's name beyond the attestation's
+ * in a 300-wide column, the Agent clear of the commit's name; the names over the upper row end on one line clear of the
+ * tallest of their marks, and those under the rail hang from one line clear of the commit's ring. */
+const PROOF = L("本地的完整核验", "A full local proof"),
+  STORED = L("存证", "Attestation"),
+  MAINT = L("维护者审阅、授权", "A maintainer reviews and authorizes"),
+  BETWEEN = 44,
+  CX = 800,
+  AX = CX + Math.max(220, nameWidth(PROOF) / 2 + nameWidth(STORED) / 2 + BETWEEN),
+  MX = AX + Math.max(200, nameWidth(STORED) / 2 + (en ? 150 : nameWidth(MAINT) / 2) + BETWEEN),
+  WORK = CX + (en ? 300 : 170),
+  UP = 410,
+  above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP,
+  below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]);
+
+/* The maintainer of the work, reviewing and authorizing it on the rail: English names the person and sets what it does
+ * as the name's qualifier, under it. */
+function maintainer(t, at, a) {
+  const m = a * named(t, at);
+  person(MX, UP + 4, { size: 1.15, alpha: m });
+  link(MX, UP + 40, MX, RAIL_Y - 12, { alpha: m, draw: { t, at: at + 0.05 } });
+  if (en) {
+    const term = ["A maintainer"],
+      qual = ["reviews and authorizes"],
+      { height } = termRowLayout(term, qual, 300, false);
+    termRow(t, term, [at], qual, [at], MX, above - height, {
+      width: 300,
+      alpha: a,
+      align: "center",
+      inline: false,
+    });
+  } else nameText(MAINT, MX, above, { valign: "bottom", width: 300, alpha: m });
+}
 
 /* The proof: a check in its ring, the executed check of one commit. */
 function proofMark(x, y, alpha) {
@@ -31,108 +66,81 @@ function proofMark(x, y, alpha) {
   check(x, y + 1, 26, { alpha, width: 3.5 });
 }
 
-/* 08.4. The finished work stands at the rail's start; on its words the commit it became is proved, the proof standing
- * over it and leaving its attestation beside; the maintainer reviews and authorizes it on the rail, and it joins the
- * protected development branch under its lock. It is then published: on the words that name each platform, the two
- * platforms arrive as one group with their name, a link drawing out to each, and each platform's result is ticked on
- * its own, one after the other. The names over the upper row, the
- * proof's, the attestation's and the maintainer's, end on one line clear of the tallest of their marks, the names
- * under the rail hang from one line clear of the commit's ring, and neighbouring names keep at least a word's space
- * between them; the branch's name stands on one line, and the links to the platforms turn just past its end, the
- * platforms a short run beyond. The platforms' name stands over the upper platform and their result's under the
- * lower, so the rail runs on between them to its far end: the journey goes on past publication. The finished work's
- * name leaves with the Agent it stands under. The rail is centred on the frame, its two ends mirrored about the axis,
- * so the picture's box holds the centre at every moment, and the stage stands LEAN px left of that, which keeps the
- * weight of the platforms' group within the frame's centre. In English the branch's name and the platforms' are
- * longer, so the picture weighs more on the left before the platforms' words and more on the right after them: the
- * stage stands less far left at first and steps LATE px further left by the film's structural glide as the links to
- * the platforms set off, 0.6 s before their words. */
+/* 08.4a, the proof. The commit stands a little left of the frame's axis, its proof over it and its attestation beside;
+ * the Agent that finished the work stands right of the commit under its own name, and the maintainer reviews and
+ * authorizes it beyond the attestation. The work's point becomes the commit on the words that name it and travels on to
+ * the review. The proofs stand about the axis and the rail's ends are mirrored about it, so the picture holds the centre
+ * while they build; the names over the upper row end on one line clear of the tallest of their marks, those under the
+ * rail hang from one line clear of the commit's ring, and neighbouring names keep at least a word's space between them.
+ * Publication is a stage of its own (below): the chain of proofs leaves the picture as the work joins the branch, so
+ * each picture holds the centre with what it alone carries. */
 export function release(s, t, a) {
   if (a <= 0) return;
-  const [doneAt, commitAt, proofAt, attestAt, reviewAt, branchAt, publishAt, eachAt, ownAt] = cues(
-    s,
-    [
-      ["改完以后", "When the work is committed"],
-      ["这次提交", "that exact commit"],
-      ["完整的核验", "a full local proof"],
-      ["留下存证", "leaves an attestation"],
-      ["维护者审阅", "A maintainer reviews"],
-      ["受保护的开发分支", "the protected development branch"],
-      ["分别发布", "published to each platform"],
-      ["每一个平台", "each platform"],
-      ["单独确认", "confirmed on its own"],
-    ],
-  );
+  const [doneAt, commitAt, proofAt, attestAt, reviewAt] = cues(s, [
+    ["改完以后", "When the work is committed"],
+    ["这次提交", "that exact commit"],
+    ["完整的核验", "a full local proof"],
+    ["留下存证", "leaves an attestation"],
+    ["维护者审阅", "A maintainer reviews"],
+  ]);
   const DONE = L("改完以后", "When the work is committed"),
-    BRANCH = L("受保护的开发分支", "The protected development branch"),
-    OWN = L("单独确认", "Confirmed on its own"),
-    EACH = L("每一个平台", "Each platform"),
-    // In English the finished work stands 60 px further along the rail: the stage comes in from the handover 64 px
-    // left of its place (08.3 steps left for its longest note), and its first name, two lines under the Agent, keeps
-    // inside the safe area there.
-    WORK = L(260, 320),
-    // The rail's far end: in English the branch's name is longer, so the platforms stand further along and the rail
-    // reaches further too.
-    REACH = L(1766, 1818),
-    S = 960 - (220 - 2 + REACH) / 2 - LEAN - LATE * glideShare(t, eachAt - 0.6, LATE || 1);
-  const WX = WORK + S,
-    CX = 570 + S,
-    AX = 820 + S,
-    MX = 1070 + S,
-    BX = 1270 + S,
-    // The links leave the branch, run on the rail and turn a gap past the branch's name; the platforms stand one run
-    // further on, each link reaching its platform's near edge.
-    TURN = BX + nameWidth(BRANCH, 480) / 2 + 24,
-    PX = TURN + 40 + PLATFORM[0] / 2 + 12,
-    UP = 410,
-    // The two platforms stand well clear of the rail, one above it and one below.
-    PY = [345, 655],
-    // The maintainer's head is the tallest of the upper row's marks; the commit's ring reaches lowest under the rail.
-    above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP,
-    below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]),
+    COMMIT = L("这次提交", "That exact commit"),
     c = a * named(t, commitAt),
     p = a * named(t, proofAt),
-    at = a * named(t, attestAt),
-    m = a * named(t, reviewAt),
-    br = a * named(t, branchAt),
-    each = a * named(t, eachAt);
-  journeyRail(220 + S, REACH + S, { alpha: a });
-  railFlow(t, 220 + S, REACH + S, { alpha: a, longest: REACH - 220 });
-  // The finished work under the Agent that finished it, then the commit it became, proved and attested; the Agent
-  // steps back as the proof begins and the work moves on, and the name of the finished work leaves with them.
-  const finisher = a * (1 - ramp(t, proofAt + 0.3, 0.5));
+    at = a * named(t, attestAt);
+  journeyRail(RAIL[0], RAIL[1], { alpha: a });
+  railFlow(t, RAIL[0], RAIL[1], { alpha: a, longest: RAIL[1] - RAIL[0] });
+  // The Agent that finished the work, its name under it, and the commit the work became on the words that name it,
+  // proved and attested; the Agent stands by while the proves build, so the frame keeps ink on both sides of its axis.
   // Its diamond is sized apart from the rings of the commit, proof and seal, so it is not read as one of them.
-  agent(WX, UP, { size: 1.45, alpha: finisher });
-  link(WX, UP + 36, WX, RAIL_Y - 22, { alpha: finisher, end: false });
-  nameText(DONE, WX, below, {
-    valign: "top",
-    width: 300,
-    alpha: finisher * named(t, doneAt),
-  });
+  agent(WORK, UP, { size: 1.45, alpha: a });
+  link(WORK, UP + 36, WORK, RAIL_Y - 22, { alpha: a, end: false });
+  nameText(DONE, WORK, below, { valign: "top", width: 300, alpha: a * named(t, doneAt) });
   // The commit is larger than the work's point, so the two are never read as one list of points.
   commitDot(CX, RAIL_Y, { alpha: c, r: 14, picked: c });
-  nameText(L("这次提交", "That exact commit"), CX, below, { valign: "top", alpha: c });
+  nameText(COMMIT, CX, below, { valign: "top", alpha: c });
   proofMark(CX, UP, p);
   link(CX, UP + 30, CX, RAIL_Y - 24, { alpha: p, draw: { t, at: proofAt + 0.05 } });
-  nameText(L("本地的完整核验", "A full local proof"), CX, above, { valign: "bottom", alpha: p });
+  nameText(PROOF, CX, above, { valign: "bottom", alpha: p });
   link(CX + 30, UP, AX - 34, UP, { alpha: at, draw: { t, at: attestAt + 0.05 } });
   seal(AX, UP, 22, { alpha: at, color: P.ink });
-  nameText(L("存证", "Attestation"), AX, above, { valign: "bottom", alpha: at });
-  // Review and authorization on the rail, then the protected branch.
-  person(MX, UP + 4, { size: 1.15, alpha: m });
-  link(MX, UP + 40, MX, RAIL_Y - 12, { alpha: m, draw: { t, at: reviewAt + 0.05 } });
-  // English names the person and sets what the maintainer does as the name's qualifier, under it.
-  if (en) {
-    const term = ["A maintainer"],
-      qual = ["reviews and authorizes"],
-      { height } = termRowLayout(term, qual, 300, false);
-    termRow(t, term, [reviewAt], qual, [reviewAt], MX, above - height, {
-      width: 300,
-      alpha: a,
-      align: "center",
-      inline: false,
-    });
-  } else nameText("维护者审阅、授权", MX, above, { valign: "bottom", width: 300, alpha: m });
+  nameText(STORED, AX, above, { valign: "bottom", alpha: at });
+  // Review and authorization on the rail; it stands on into publication (below) and leaves as the platforms arrive.
+  maintainer(t, reviewAt, a);
+  // The work travels on from its commit to the review by the film's structural glide, so it keeps one pace on the rail.
+  work(glideSteps(t, CX + 36, [[reviewAt, MX + 30]], 0.9), RAIL_Y, a);
+}
+
+/* 08.4b, publication. The work joins the protected development branch under its lock on the words that name the branch;
+ * on the words that name each platform the two platforms arrive as one group with their name, a link drawing out to
+ * each, and each platform's result is ticked on its own, one after the other. The branch stands a little left of the
+ * axis under its name and the platforms one run beyond it, and the rail runs on past them to its far end, so the
+ * journey goes on past publication and the picture holds the centre while the work arrives and goes out. */
+export function publish(s, t, a) {
+  if (a <= 0) return;
+  const [reviewAt, branchAt, publishAt, eachAt, ownAt] = cues(s, [
+    ["维护者审阅", "A maintainer reviews"],
+    ["受保护的开发分支", "the protected development branch"],
+    ["分别发布", "published to each platform"],
+    ["每一个平台", "each platform"],
+    ["单独确认", "confirmed on its own"],
+  ]);
+  const BRANCH = L("受保护的开发分支", "The protected development branch"),
+    EACH = L("每一个平台", "Each platform"),
+    OWN = L("单独确认", "Confirmed on its own"),
+    // The branch stands a little left of the axis; the links leave it, run on the rail and turn a gap past its name,
+    // and the platforms stand one run further on, each link reaching its platform's near edge. The platforms' cards
+    // end clear of the maintainer's name, which stands on from the review until they arrive.
+    BX = 720,
+    TURN = BX + nameWidth(BRANCH, 480) / 2 + 24,
+    PX = TURN + 12 + PLATFORM[0] / 2 + 12,
+    // The two platforms stand well clear of the rail, one above it and one below.
+    PY = [345, 655],
+    below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]),
+    br = a * named(t, branchAt),
+    each = a * named(t, eachAt);
+  journeyRail(RAIL[0], RAIL[1], { alpha: a });
+  railFlow(t, RAIL[0], RAIL[1], { alpha: a, longest: RAIL[1] - RAIL[0] });
   commitRow(BX - 60, 40, RAIL_Y, 4, { alpha: br, single: true });
   lock(BX, RAIL_Y - 52, { alpha: br, color: P.ink, size: 0.9 });
   nameText(BRANCH, BX, below, {
@@ -140,9 +148,12 @@ export function release(s, t, a) {
     width: 480,
     alpha: br,
   });
-  // Published to each platform along its own link: the platforms stand from the stage's cut, the links draw out to them
-  // on the words that name each platform, and their name, over the upper platform, 0.2 s later; each result is ticked
-  // on its own.
+  // The maintainer stands on from the review, so the work's point and the work's author never leave the frame across
+  // their cut, and leaves as the platforms arrive.
+  maintainer(t, reviewAt, a * (1 - ramp(t, eachAt, 0.4)));
+  // Published to each platform along its own link: the platforms arrive on the words that name each platform, the links
+  // drawing out to them a moment before, and their name, over the upper platform, 0.2 s later; each result is ticked
+  // on its own. A platform no one has named waits in its place, so they come no earlier than the reading.
   PY.forEach((y, i) =>
     link(BX + 102, RAIL_Y, PX - 82, y, {
       route: "hvh",
@@ -153,7 +164,7 @@ export function release(s, t, a) {
       flowEvery: FLOW_EVERY,
     }),
   );
-  platforms(PX, PY, { alpha: a, w: PLATFORM[0], h: PLATFORM[1] });
+  platforms(PX, PY, { alpha: a * named(t, eachAt), w: PLATFORM[0], h: PLATFORM[1] });
   nameText(EACH, PX, PY[0] - PLATFORM[1] / 2 - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, eachAt + 0.2),
@@ -165,21 +176,21 @@ export function release(s, t, a) {
     valign: "top",
     alpha: a * named(t, ownAt),
   });
-  // The work travels on: proved, reviewed, onto the protected branch and out to publication, each leg by the film's
-  // structural glide, so the work keeps one pace on the rail.
-  const wx = glideSteps(
-    t,
-    WX,
-    [
-      [proofAt, CX + 36],
-      [reviewAt, MX + 30],
-      [branchAt, BX + 90],
-      [publishAt, BX + 70],
-    ],
-    0.9,
+  // The work comes from the review to the branch as its name is read, then leaves the rail as the links draw out from
+  // where it stops.
+  work(
+    glideSteps(
+      t,
+      MX + 30,
+      [
+        [publishAt, BX + 90],
+        [publishAt + 0.6, BX + 70],
+      ],
+      0.9,
+    ),
+    RAIL_Y,
+    a * (1 - ramp(t, Math.max(publishAt + 0.6, eachAt), 0.4)),
   );
-  // It leaves the rail as the links to the platforms draw out from where it stops.
-  work(wx, RAIL_Y, a * (1 - ramp(t, Math.max(publishAt + 0.6, eachAt), 0.4)));
 }
 
 /* The four things a claim of actual benefit needs, each a mark and its words. */
@@ -200,11 +211,13 @@ const NEEDS = () => [
   L("约定的一段时间", "A set period"),
 ];
 /* The rail's ends, mirrored about the frame's axis, and its three stations at one spacing about it: the version going
- * live, real use and the question. The needs stand in one row of equal cells about the axis, under their rule. */
+ * live, real use and the question. The needs stand in one row of equal cells about the axis, under their rule, at a
+ * pitch that holds the longest need — the English "How things were done before" — on one line, so no need is a wrap
+ * that leaves a short line above. */
 const LIVE_RAIL = [240, 1680],
   STATIONS = [600, 960, 1320],
-  CELL_X = [510, 810, 1110, 1410],
-  CELL_W = 300,
+  CELL_X = [315, 745, 1175, 1605],
+  CELL_W = 400,
   BUS_Y = 630,
   MARK_Y = 690;
 
@@ -286,6 +299,8 @@ const RAIL_ENDS = [240, 1680],
   PATH_START = 880,
   NAMES_APART = 56,
   NAME_WRAP = 280,
+  // The handover's name is the widest of the three and stands on one line of its own, so it wraps at its own width.
+  HANDOVER_WRAP = 360,
   DOCS_X = 1400;
 const HANDOVER = L("换 Agent 接手那一段", "Handover to another Agent"),
   DROPPED = L("断线再推送那一段", "The dropped push"),
@@ -294,7 +309,8 @@ const HANDOVER = L("换 Agent 接手那一段", "Handover to another Agent"),
 function stretches() {
   const here = PATH_START + 40,
     pathLeft = here + 20,
-    [wB, wE, wP] = [HANDOVER, DROPPED, PATH].map((v) => nameWidth(v, NAME_WRAP)),
+    wB = nameWidth(HANDOVER, HANDOVER_WRAP),
+    [wE, wP] = [DROPPED, PATH].map((v) => nameWidth(v, NAME_WRAP)),
     PX = pathLeft + wP / 2,
     EX = pathLeft - NAMES_APART - wE / 2,
     BX = EX - wE / 2 - NAMES_APART - wB / 2,
@@ -360,9 +376,13 @@ export function overview(s, t, a) {
   const db = nameText(PATH, PX, RAIL_Y + 30, {
     valign: "top",
     width: NAME_WRAP,
-    alpha: a * ramp(t, pathAt - (en ? 1.35 : 0.15), 0.4),
+    alpha: a * ramp(t, pathAt - (en ? 1.15 : 0.15), 0.4),
   });
-  const hb = nameText(HANDOVER, BX, RAIL_Y + 30, { valign: "top", width: NAME_WRAP, alpha: h });
+  const hb = nameText(HANDOVER, BX, RAIL_Y + 30, {
+    valign: "top",
+    width: HANDOVER_WRAP,
+    alpha: h,
+  });
   const eb = nameText(DROPPED, EX, RAIL_Y + 30, { valign: "top", width: NAME_WRAP, alpha: dp });
   // No stretch has completed acceptance, as its own documents say. One rule leaves the documents leftwards under the
   // names and rises to each: to the path ETHOS is designed for, already named, as they arrive, and to the handover and

@@ -38,12 +38,12 @@ const X0 = 240,
   CUT_GAP = 34,
   FROM = 620,
   STOP = CUT - 70,
-  // The widest line of the platform's names, so a long gloss stands under it in two lines.
-  FIRST_WRAP = 200,
+  // One line wide enough for the platform's gloss, which reads as one clause and has no balanced break.
+  FIRST_WRAP = 330,
   ASK_Y = 350,
   ASK_R = 28,
   // The clear ground either side of the report's link, between the cut's name and the platform's.
-  CLEAR = 48,
+  CLEAR = 24,
   // The row under the rail, a long write's note and report and the safe next action, on one centre line.
   ROW_Y = 700,
   DOC = [44, 56],
@@ -53,8 +53,8 @@ const X0 = 240,
   STEP_R = 17;
 const CUT_NAME = L("推送到一半，断线", "The connection drops"),
   FIRST = L("上一次", "The first push"),
-  // The gloss in its phrases, so a long one breaks between them under the platform.
-  LANDED = L(["也许已经成功"], ["may already", " have succeeded"]);
+  // The gloss is one clause with no balanced break of its own, so it stands on one line under the platform.
+  LANDED = L("也许已经成功", "may already have succeeded");
 const widest = (parts, size) =>
   Math.max(
     ...growTexts(parts, FIRST_WRAP, size).map((line) =>
@@ -82,7 +82,7 @@ export function droppedPush(s, t, a) {
     firstAt = cueFrom(s, "上一次", "The first push", againAt);
   // The report's link rises between the cut's name and the platform's, and the platform stands beyond it.
   const REPORT_X = CUT + nameWidth(CUT_NAME) / 2 + CLEAR,
-    PX = REPORT_X + CLEAR + Math.max(PLATFORM[0], widest([FIRST], LABEL), widest(LANDED, NOTE)) / 2,
+    PX = REPORT_X + CLEAR + Math.max(PLATFORM[0], widest([FIRST], LABEL), widest([LANDED], NOTE)) / 2,
     NEXT_X = REPORT_X + NEXT_STEP,
     near = PX - PLATFORM[0] / 2 - 8,
     far = PX + PLATFORM[0] / 2 + 8;
@@ -116,7 +116,7 @@ export function droppedPush(s, t, a) {
   // with the unknown mark, on those words.
   const first = a * named(t, firstAt);
   platforms(PX, [RAIL_Y], { alpha: first, w: PLATFORM[0], h: PLATFORM[1] });
-  termRow(t, [FIRST], [firstAt], LANDED, [landedAt], PX, below, {
+  termRow(t, [FIRST], [firstAt], [LANDED], [landedAt], PX, below, {
     alpha: a,
     align: "center",
     inline: false,

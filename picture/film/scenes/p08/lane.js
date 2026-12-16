@@ -4,8 +4,8 @@
  * next takes over by reading, in ETHOS's order, fresh facts, the Change and the attestations on record. */
 
 import { ctx } from "../../canvas.js";
-import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
-import { dot, labelSize, ring, stroke } from "../../drawing/strokes.js";
+import { link } from "../../drawing/links.js";
+import { dot, fill, labelSize, measure, ring, stroke } from "../../drawing/strokes.js";
 import { agent, clock, seal } from "../../drawing/symbols.js";
 import { bubble, folderIcon } from "../../drawing/workspace.js";
 import { writeGate } from "../../drawing/lanes.js";
@@ -25,17 +25,51 @@ const REQ = [120, 150],
   REQ_X = 250;
 const requirement = (alpha) =>
   docMark(REQ_X - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 });
-/* The files under version control, two sheets abreast at the rail's end, drawn from the cut: the journey's two ends
- * carry one weight, so the picture stands on the frame's centre at every instant between them. With the file's one
- * sheet standing there only from its name, the frame's ink stood 282 px left of centre on 15 December, and no seating
- * of the stations could reach it, the box being on the centre already. */
-const versionedFiles = (x, alpha) =>
-  [-1, 1].forEach((side) =>
-    docMark(x + (side * (REQ[0] + 14)) / 2 - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], {
-      alpha,
-      rows: 4,
-    }),
+/* The files under version control, two sheets abreast at the rail's end, drawn as one mark: their outlines, fills,
+ * folds and ruled rows are one stroke each, as a group of platforms is, so the pair takes the one name it is given
+ * rather than each sheet waiting for a name of its own (16 December: the left sheet waited 10.67 s). Drawn from the
+ * cut, the journey's two ends carry one weight, so the picture stands on the frame's centre at every instant between
+ * them: with the file's one sheet standing there only from its name, the frame's ink stood 282 px left of centre on
+ * 15 December, and no seating of the stations could reach it, the box being on the centre already. */
+const FILE_ROWS = 4;
+function versionedFiles(x, alpha) {
+  if (alpha < 0.01) return;
+  const c = Math.min(22, REQ[0] * 0.2),
+    sheets = [-1, 1].map((side) => [
+      x + (side * (REQ[0] + 14)) / 2 - REQ[0] / 2,
+      RAIL_Y - REQ[1] / 2,
+    ]);
+  const outline = ([sx, sy]) => {
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx + REQ[0] - c, sy);
+    ctx.lineTo(sx + REQ[0], sy + c);
+    ctx.lineTo(sx + REQ[0], sy + REQ[1]);
+    ctx.lineTo(sx, sy + REQ[1]);
+    ctx.closePath();
+  };
+  fill(() => sheets.forEach(outline), { color: P.row, alpha });
+  stroke(() => sheets.forEach(outline), { color: P.ink, alpha, width: 2 });
+  stroke(
+    () =>
+      sheets.forEach(([sx, sy]) => {
+        ctx.moveTo(sx + REQ[0] - c, sy);
+        ctx.lineTo(sx + REQ[0] - c, sy + c);
+        ctx.lineTo(sx + REQ[0], sy + c);
+      }),
+    { color: P.ink, alpha, width: 1.5 },
   );
+  stroke(
+    () =>
+      sheets.forEach(([sx, sy]) => {
+        for (let i = 0; i < FILE_ROWS; i++) {
+          const ry = sy + REQ[1] * (0.3 + (i * 0.55) / FILE_ROWS);
+          ctx.moveTo(sx + REQ[0] * 0.14, ry);
+          ctx.lineTo(sx + REQ[0] * (i % 2 ? 0.62 : 0.82), ry);
+        }
+      }),
+    { color: P.muted, alpha: alpha * 0.8, width: 2 },
+  );
+}
 
 /* The stations of 08.1 and 08.2 along the rail stand at one pitch from the request to the file, in both editions, so
  * the journey reads at an even step. Each name stands on one line. The English file's name is wider than the share of
@@ -183,10 +217,15 @@ const SOURCES = () => [
     L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed"),
   ],
 ];
-const CELL_X = [660, 960, 1260],
-  CELL_W = 300,
-  CELL_Y = 700,
-  BUS_Y = 656;
+/* The cells stand wide enough for the longest of what the sources tell — the English "what has been done and which
+ * proofs have passed", 560 px at its size — on one line, so no telling is a wrap that leaves a short line or ends on a
+ * lead word. Two stand on one line either side of the frame's axis and the third centred beneath them: the sources
+ * light in the order they are read, and a single row of three would have stood two of its cells left of centre for the
+ * seven seconds before the last. */
+const CELL_PITCH = 560,
+  CELL_W = 580,
+  TOP_Y = 679,
+  MID_Y = 815;
 function sourceMark(i, x, y, alpha) {
   if (i === 0) {
     ring(x, y, 18, { color: P.ink, alpha, width: 2.5 });
@@ -198,11 +237,10 @@ function sourceMark(i, x, y, alpha) {
 /* 08.3. Halfway along, the work stands under its Agent on the rail; the Agent's session ends on its words and the
  * Agent dims, and the Agent that takes over arrives on its words as the work passes to it. The last one's memory is
  * refused between them. The handover stands centred on the frame, the rail reaching about as far either side of it;
- * the three sources the new Agent reads, in ETHOS's order, then arrive in one row of equal cells under the rail, the
- * row's bus standing from the stage's cut so the picture's extent holds both sides at every moment, and each source
- * standing in its place from its words, so nothing moves as the next one joins. One link leaves the new Agent, turns
- * down clear of the rail's end and runs along the bus, with a stub down into each ordinal, so no line crosses a name.
- * Each source's term stands on its mark's line from its first word, and what it tells hangs beneath. */
+ * the three sources the new Agent reads, in ETHOS's order, then stand under the rail, two on one line either side of
+ * the frame's axis and the third centred beneath them, each in its place from its own words, so nothing moves as the
+ * next one joins and the picture stays about the centre wherever the reading has got to. Each source's term stands on
+ * its mark's line from its first word, and what it tells hangs beneath. */
 export function handoff(s, t, a) {
   if (a <= 0) return;
   const [halfAt, endsAt, overAt, memoryAt, factsAt, nowAt, changeAt, doneAt, attestAt, passedAt] =
@@ -221,6 +259,14 @@ export function handoff(s, t, a) {
   const sources = SOURCES(),
     terms = [factsAt, changeAt, attestAt],
     tells = [nowAt, doneAt, passedAt];
+  // The two upper tells differ in width, so the pair stands a quarter of that difference left of its even pitch and
+  // the lit pair's own extent centres on the frame's axis.
+  const shift = (measure(sources[1][1], NOTE) - measure(sources[0][1], NOTE)) / 4,
+    cells = [
+      [960 - CELL_PITCH / 2 - shift, TOP_Y],
+      [960 + CELL_PITCH / 2 - shift, TOP_Y],
+      [960, MID_Y],
+    ];
   // The handover stands on the frame's centre: the two Agents' pair is centred on it, and the sources' row below is
   // placed about the same axis, so neither half of the stage leans. The marks lean left of the rail they stand on, so
   // the stage stands 20 px right of that centring.
@@ -228,7 +274,9 @@ export function handoff(s, t, a) {
     AX = 560 + off,
     BX = 820 + off,
     AY = 410,
-    railEnd = BX + 60,
+    // The rail runs a little further left of the first Agent than right of the second, so it is cut symmetric about
+    // the frame's axis and the picture stands centred through the handover before any source has arrived.
+    railEnd = 2 * 960 - (AX - 320),
     ended = ramp(t, endsAt - 0.15, 1.2),
     passed = glideShare(t, overAt + 0.05, 820 - 560, 0.9),
     b = a * named(t, overAt),
@@ -271,51 +319,27 @@ export function handoff(s, t, a) {
     alpha: m,
     mark: ramp(t, memoryAt + 0.3, 0.4),
   });
-  // What the Agent taking over reads, in order, each on its words: the bus stands from the cut on the cells' axes, and
-  // one link out of the new Agent, clear of the rail's end, reaches its right end as the first source arrives, its stubs
-  // dropping into the cells.
-  const first = a * named(t, terms[0]);
-  link(BX + 30, AY, CELL_X[2], BUS_Y, {
-    route: "hvh",
-    mid: CELL_X[2],
-    alpha: first,
-    draw: { t, at: factsAt + 0.05 },
-    flow: flowClock(t, 0),
-    flowEvery: FLOW_EVERY,
-  });
-  // The row's rule spans the rail's own reach, mirrored about the axis, so the picture's extent holds both sides at
-  // every moment of the reading.
-  const busFrom = AX - 320,
-    busTo = 2 * 960 - busFrom;
-  stroke(
-    () => {
-      ctx.moveTo(busFrom, BUS_Y);
-      ctx.lineTo(busTo, BUS_Y);
-      CELL_X.forEach((x) => {
-        ctx.moveTo(x, BUS_Y);
-        ctx.lineTo(x, CELL_Y - 28);
-      });
-    },
-    { color: P.line, alpha: a, width: 2 },
-  );
+  // What the Agent taking over reads, in order, each standing in its place from its own words.
   sources.forEach(([term, tell], i) => {
-    const x = CELL_X[i],
-      r = a * named(t, terms[i]);
-    ordinal(i + 1, x - 72, CELL_Y, r);
-    sourceMark(i, x - 22, CELL_Y, r);
-    nameText(term, x, CELL_Y + 34, {
+    const [x, y] = cells[i],
+      r = a * named(t, terms[i]),
+      told = a * listIn(t, tells, i),
+      tellTop = y + 34 + labelSize(LABEL) + 10;
+    ordinal(i + 1, x - 72, y, r);
+    sourceMark(i, x - 22, y, r);
+    nameText(term, x, y + 34, {
       valign: "top",
       width: CELL_W,
       alpha: a * listIn(t, terms, i),
       set: "08.3:order",
     });
-    nameText(tell, x, CELL_Y + 34 + labelSize(LABEL) + 10, {
+    nameText(tell, x, tellTop, {
       align: "center",
       valign: "top",
       width: CELL_W,
       size: NOTE,
       color: P.muted,
-      alpha: a * listIn(t, tells, i),
+      alpha: told,
       set: "08.3:tells",
     });
   });

@@ -84,16 +84,19 @@ function handlers(seen) {
   agent(xs[1], 646, { alpha: seen[1] });
   person(xs[2], 640, { size: 1.1, alpha: seen[2] });
 }
-/* The request: a document whose foot stands on the rail's start; the delivery: the same document standing on the
- * rail's end, the thing the chain hands over. The two ends carry the same mark so that the rail's mass stands on the
- * centre at every instant of the journey between them: with the request alone at the left and a target point at the
- * right, the picture gate read the rail's frame 167 px left of x 960 on 14 December. */
+/* The request: a document whose foot stands on the rail's start; the delivery: a sheet standing on the rail's end,
+ * the thing the chain hands over. The two ends carry a document each so that the rail's mass stands on the centre at
+ * every instant of the journey between them: with the request alone at the left and a target point at the right, the
+ * picture gate read the rail's frame 167 px left of x 960 on 14 December.
+ * The delivery stands 14 px wider, the one measure by which it differs: the seat check reads two sheets of one kind
+ * and size that do not touch as a list, each owing a name while it stands, and English says "delivery" last. The two
+ * names share one baseline because the two sheets share their height, and the width shows at 1100 px apart. */
 const DOC_W = 72,
   DOC_H = 96,
+  DEL_W = 86,
   DOC_TOP = RAIL.y - 4 - DOC_H;
 const requestDoc = (alpha) => paper(RAIL.x0 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
-const deliveredDoc = (alpha) =>
-  paper(RAIL.x1 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
+const deliveredDoc = (alpha) => paper(RAIL.x1 - DEL_W / 2, DOC_TOP, DEL_W, DOC_H, { alpha, rows: 4 });
 function railEnd(alpha) {
   ring(RAIL.x1, RAIL.y, 14, { color: P.ink, alpha, width: 2.5 });
   dot(RAIL.x1, RAIL.y, 5, { color: P.ink, alpha });
@@ -113,7 +116,8 @@ export function stagePerson(t, a, c) {
     reach = glideShare(t, c.span - 0.05, SPAN, 3),
     ends = [X - SPAN * reach, X + SPAN * reach],
     work = a * ramp(t, c.work - 0.15, 0.4),
-    who = a * ramp(t, c.person - 0.15, 0.4);
+    // The person stands on the stage's own cut as well as on its name: where the first word names the work (Chinese), the cut brings the whole figure, so the incoming stage clears the firm-ink share of a stage cut.
+    who = a * ramp(t, Math.min(c.person, c.pCut) - 0.15, 0.4);
   // The track and its two end ticks are one stroke; its ink runs over it to each end as the span is drawn.
   stroke(
     () => {
@@ -171,20 +175,31 @@ export function stageRail(t, a, c) {
     stations = [c.st1, c.st2, c.st3];
   railLine(a);
   requestDoc(a);
-  nameText(L("一项需求", "A request"), x0, y + NAME_GAP, {
-    valign: "top",
+  // The request and the delivery are named over their own sheets, as the summaries stage names the request it keeps:
+  // hanging under the rail, a name stands nearer the rail than the document it names, and the seat check gave it to
+  // the rail (16 December: the request waited 2.67 s for a name and the delivery 0.93). The delivery stands on its own
+  // words, as every part of the picture does.
+  nameText(L("一项需求", "A request"), x0, DOC_TOP - NAME_GAP, {
+    valign: "bottom",
     alpha: a * named(t, c.rCut),
   });
+  // English names delivery last, and with the sheet standing only on its word the request alone read 147 px left for
+  // 2.5 s (16 December). The sheet stands from the cut, keeping the rail's mass on the centre while the request
+  // travels, and takes its name on its own word.
+  const came = a * ramp(t, c.delivery - 0.15, 0.4);
   deliveredDoc(a);
-  railEnd(a * ramp(t, c.delivery - 0.15, 0.4));
-  // The stations and the end, named in the order they are said.
-  const ats = [...stations, c.delivery],
-    order = [...ats].sort((p, q) => p - q);
+  nameText(L("交付", "Delivery"), x1, DOC_TOP - NAME_GAP, {
+    valign: "bottom",
+    alpha: a * named(t, c.delivery),
+  });
+  railEnd(came);
+  // The stations, named in the order they are said.
+  const order = [...stations].sort((p, q) => p - q);
   railNames(
-    L(["理解", "转述", "交接", "交付"], ["Interpretation", "Retelling", "Handoffs", "Delivery"]),
-    [...xs, x1],
+    L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]),
+    xs,
     y,
-    { gap: NAME_GAP, alpha: (i) => a * listIn(t, order, order.indexOf(ats[i])), set: "stations" },
+    { gap: NAME_GAP, alpha: (i) => a * listIn(t, order, order.indexOf(stations[i])), set: "stations" },
   );
   const seen = stations.map((at) => a * ramp(t, at - 0.15, 0.4));
   handlers(seen);
@@ -245,13 +260,19 @@ export function stageSummaries(t, a, c) {
     alpha: a * named(t, c.orig - 0.1),
   });
   // The chain's names stay from 02.2 until the words that say a summary takes their place, and leave together as the
-  // summaries arrive.
+  // summaries arrive. The delivery's name stands over its sheet, where 02.3 puts it, so it never appears at a new place
+  // at the cut.
+  const gone = a * (1 - ramp(t, c.summary - 0.15, 0.4));
   railNames(
-    L(["理解", "转述", "交接", "交付"], ["Interpretation", "Retelling", "Handoffs", "Delivery"]),
-    [...xs, x1],
+    L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]),
+    xs,
     y,
-    { gap: NAME_GAP, alpha: () => a * (1 - ramp(t, c.summary - 0.15, 0.4)), set: "stations" },
+    { gap: NAME_GAP, alpha: () => gone, set: "stations" },
   );
+  nameText(L("交付", "Delivery"), x1, DOC_TOP - NAME_GAP, {
+    valign: "bottom",
+    alpha: gone,
+  });
   papers(sheets, a * ramp(t, c.summary - 0.15, 0.4));
   nameText(L("原话被一份总结顶替", "A summary takes their place"), (xs[0] + x1) / 2, above, {
     valign: "bottom",
@@ -287,8 +308,11 @@ export function stageSummaries(t, a, c) {
  * says the goal before what is wrong with it, which joins under it as its qualifier. */
 export function stageWrongGoal(t, a, c) {
   if (a <= 0) return;
+  // The aim and its two ends stand 30 px below the band's middle-and-a-half: with the docked index in the box from
+  // y 120, the still panel read 53.4 px high for 2.37 s (16 December), and the names' second line is what reaches
+  // lowest.
   const DX = 750,
-    DY = 580,
+    DY = 610,
     TX = 1280,
     q = flowClock(t),
     aim = a * ramp(t, c.wrong - 0.15, 0.4);

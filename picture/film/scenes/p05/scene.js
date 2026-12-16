@@ -11,7 +11,8 @@ import { scenes } from "../registry.js";
 import { cue, cueFrom } from "../../timing/cues.js";
 import { inkBox } from "../../framing/standing.js";
 import { L } from "../../timeline.js";
-import { stageIn, stageOut, standStages } from "../../timing/stages.js";
+import { STAGE_CUT, stageIn, stageOut, standStages } from "../../timing/stages.js";
+import { ramp } from "../../timing/easing.js";
 import { boundaryStage } from "./boundary.js";
 import { nonPassStage } from "./non-pass.js";
 import { apartStage } from "./planes.js";
@@ -149,5 +150,7 @@ scenes["05"] = function (s, t) {
   });
   // The opening sentence's scenario is made up: its chip stands while the sentence is taken apart and while it stands
   // beside the planes as the "done" that names what was verified.
-  illustrative(A + G2);
+  // The chip returns with the "done" beside the planes; it rises on those words' cut rather than standing at full ink
+  // in the cut's first frame (16 December: 186 ink within one frame).
+  illustrative(A + G2 * ramp(t, c.first3b + STAGE_CUT, 0.4));
 };

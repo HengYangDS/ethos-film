@@ -3,7 +3,7 @@
 import { ctx } from "../canvas.js";
 import { blend } from "./colour.js";
 import { FLOW_EVERY, flowAlong, link } from "./links.js";
-import { box, dashed, dot, line, path, ring, stroke } from "./strokes.js";
+import { box, dashed, dot, line, path, stroke } from "./strokes.js";
 import { P } from "../palette.js";
 import { clamp, mix } from "../timing/easing.js";
 
@@ -42,8 +42,9 @@ export function pipelineMark(
     loop: y + storeH / 2 + 60 * k,
   };
   if (alpha < 0.01) return place;
-  ring(feedX, y, r, { color, alpha, width: 2.5 });
-  dot(feedX, y, r * 0.32, { color, alpha });
+  // The feed is a filled source dot, not a ring: a ring of this size stands beside the actor's diamond (44 across)
+  // and the branch's commit ring as a repeated pair under the seat check, and a member of one owes its own name.
+  dot(feedX, y, r, { color, alpha });
   box(x - runW / 2, y - runH / 2, runW, runH, {
     fill: P.row,
     stroke: color,

@@ -290,11 +290,12 @@ export function noWayAround(s, t, a) {
       set: "08.8:refused",
     }),
   );
-  // Each dashed way draws on as every stroke's tip does, at most 820 px/s.
+  // Each dashed way draws on as every stroke's tip does, at most 820 px/s, once its name is read there: a way that
+  // inks in with the words would stand before its name is legible, a mark waiting in its place.
   rows.forEach((y, i) =>
     link(edge[i], y, NX - 16, y, {
       alpha: a * named(t, ats[i]) * 0.9,
-      upto: drawShare(t, ats[i] + 0.05, NX - 16 - edge[i], 0.5),
+      upto: drawShare(t, ats[i] + 0.5, NX - 16 - edge[i], 0.5),
       dash: [6, 6],
       end: false,
     }),
@@ -446,7 +447,13 @@ export function goalKept(s, t, a) {
     valign: "bottom",
     alpha: a * named(t, goalAt),
   });
-  nameText(L("目标", "The goal"), x0 - 24, LY, { align: "right", alpha: a * named(t, keptAt) });
+  // The level's own name stands over its left end, on the same line as its words, so the picture's ink runs from
+  // the bar's start to the authority that may move it.
+  nameText(L("目标", "The goal"), x0, LY - NAME_GAP, {
+    align: "left",
+    valign: "bottom",
+    alpha: a * named(t, keptAt),
+  });
   // The records the goal keeps free of duplicates, under the level.
   link(AXIS, 482, AXIS, LY + 12, { alpha: a, flow });
   resultCard(AXIS, 545, 4, { alpha: a, w: 170, h: 120 });

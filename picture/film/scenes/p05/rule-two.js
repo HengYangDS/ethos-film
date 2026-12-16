@@ -26,6 +26,7 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { mix, ramp, soon } from "../../timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
+import { STAGE_CUT } from "../../timing/stages.js";
 import { card, linkSet, verdictMark } from "../p04/marks.js";
 import { CLAIM_DATUM, CLAIM_H, claimPanel } from "../claim.js";
 import { PLANE_H, PLANE_STEP, PLANE_W, PLANES_TOP, planeStack, planeTop } from "./planes.js";
@@ -172,7 +173,10 @@ export function separateStage(s, t, c, g) {
  * VERIFIED_LIFT as it glides aside. */
 const VERIFIED_LIFT = 24;
 export function verifiedStage(s, t, c, g) {
-  const aside = glideShare(t, c.first3b, Math.hypot(separateX() - ASIDE, VERIFIED_LIFT), 0.45),
+  // The stage stands from its cut, so the stack sets off from where the separate stage left it on the cut's own frame,
+  // not 0.18 s into the glide (16 December: the first frame moved it 4 px across and 9 px up, a jump of 12 px).
+  const cut = c.first3b + STAGE_CUT,
+    aside = glideShare(t, cut, Math.hypot(separateX() - ASIDE, VERIFIED_LIFT), 0.45),
     x = mix(separateX(), ASIDE, aside),
     top = TOP - VERIFIED_LIFT * aside,
     one = rowOf(top, 0);
@@ -182,7 +186,9 @@ export function verifiedStage(s, t, c, g) {
     valign: "bottom",
     alpha: g,
   });
-  beats(t, x + PLANE_W - 36, one, 24, [c.first3b], { alpha: g });
+  // The check beats on the cut, where its stage stands: on the word it beat 0.18 s before the stage was drawn, so its
+  // ring rose to 98 ink in the stage's first frame (16 December).
+  beats(t, x + PLANE_W - 36, one, 24, [cut], { alpha: g });
   rejectedName(
     L("另一样也通过", "Another has passed"),
     x + PLANE_W / 2,
@@ -195,8 +201,12 @@ export function verifiedStage(s, t, c, g) {
   // The sentence stands under the stack, centred on it, and its link runs up to the local proof's plane.
   const refusedAt = top + 5 * PLANE_STEP + 18,
     PX = x + PLANE_W / 2,
-    PY = refusedAt + 15 + 12 + CLAIM_H / 2,
-    edge = claimPanel(t, PX, PY, { alpha: g }),
+    // The sentence's foot cleared the safe area only once the glide's lift reached it: on the cut's frames, before the
+    // lift, its second line ended at y 922 against the safe area's 920 (16 December). It stands 8 px higher.
+    PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 8,
+    // The panel and its sentence rise from the cut rather than stand at full ink in the cut's first frame (16
+    // December: 232 ink within one frame at a declared cut).
+    edge = claimPanel(t, PX, PY, { alpha: g * ramp(t, cut, 0.4) }),
     verified = g * named(t, c.verified);
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
   link(edge.right, edge.top, x + PLANE_W - 36, top + 5 * PLANE_STEP, {
@@ -225,7 +235,11 @@ const OUTCOMES_TOP = 300,
 export function outcomesStage(s, t, c, g) {
   const top = OUTCOMES_TOP,
     x = 960 - PLANE_W / 2,
-    mx = x + PLANE_W - 36,
+    // Each outcome's mark stands before its name, where 05.6 returns the row. A mark at the row's far end reached no
+    // name within the 240 px a name covers along its row (16 December: block and unknown waited 9.03 s).
+    mx = x + 42,
+    nameLeft = mx + 18 + NAME_GAP,
+    stateMark = x + PLANE_W - 36,
     em = labelSize(LABEL),
     names = outcomeNames(),
     quals = outcomeQuals(),
@@ -237,19 +251,20 @@ export function outcomesStage(s, t, c, g) {
     // The conditions stand in one column after the widest outcome's name. The heading's qualifier follows its name;
     // where that place falls within an em of the column, the column moves to it, so the two read as one edge.
     heading = L(["一次判断的结果"], ["A judgment"]),
-    column = x + 24 + Math.max(...names.map((v) => measure(v))) + TERM_GAP,
-    natural = x + 24 + measure(heading[0]) + TERM_GAP,
+    column = nameLeft + Math.max(...names.map((v) => measure(v))) + TERM_GAP,
+    natural = nameLeft + measure(heading[0]) + TERM_GAP,
     shared = Math.abs(natural - column) <= em,
     qualLeft = shared ? Math.max(natural, column) : column,
     waitsY = ys[2] + labelSize(NOTE) * LEADING;
   planeStack(t, x, top, { alpha: g });
+  // The heading opens the names' column, so the marks stand in a gutter of their own.
   termRow(
     t,
     heading,
     [c.first4],
     L(["只分三种"], ["only three outcomes"]),
     [c.three],
-    x + 24,
+    nameLeft,
     headY - em / 2,
     {
       alpha: g,
@@ -261,7 +276,7 @@ export function outcomesStage(s, t, c, g) {
   ats.forEach((at, i) => {
     verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
     beats(t, mx, ys[i], 26, restated[i], { alpha: g });
-    termRow(t, [names[i]], [at], quals[i], [qualAts[i]], x + 24, ys[i] - em / 2, {
+    termRow(t, [names[i]], [at], quals[i], [qualAts[i]], nameLeft, ys[i] - em / 2, {
       alpha: g * listLevel(t, ats, i),
       set: "outcomes",
       width: PLANE_W - 90,
@@ -274,18 +289,10 @@ export function outcomesStage(s, t, c, g) {
     color: P.muted,
     alpha: g * named(t, c.never),
   });
-  // The example: the checks on GitLab and GitHub, with no result yet, are unknown. The link leaves the plane's state
-  // mark and runs down the 10 px margin between the marks and the planes' right edge, so it crosses no plane.
-  const two = rowOf(top, 1),
-    example = g * named(t, c.isUnknown);
-  beats(t, mx, two, 22, [c.example, c.notYet], { alpha: g });
-  link(mx + 18, two, mx + 18, ys[2], {
-    route: "hvh",
-    mid: mx + 46,
-    alpha: example,
-    draw: { t, at: c.isUnknown + 0.05 },
-    flow: flowClock(t),
-  });
+  // The example: the checks on GitLab and GitHub, with no result yet, are unknown. Its state mark flashes on the
+  // words, the same unknown ring the outcomes' row carries, so the one names the other without a drawn link.
+  const two = rowOf(top, 1);
+  beats(t, stateMark, two, 22, [c.example, c.notYet], { alpha: g });
   // Without a result nobody can say whether there is a problem: the question stands open under the list in the
   // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack, the mark 14 px
   // clear of the waiting under unknown.

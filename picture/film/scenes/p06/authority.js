@@ -229,7 +229,7 @@ function viewIcon(i, x, y, a) {
  * a view kept on alone sets `at`, the time its words bring it back, instead of its place in the list, and a `role`
  * ({name, text, at}) is what 06.5 says of it: the name it takes there, its role as the name's gloss under it, and the
  * name is its set, so each stage's dashboard is a set of its own rather than the green one or the stale one before it. */
-function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
+function views(t, c, g, place, { only = null, role = null, at = null, iconAt = null, lower = 0 } = {}) {
   const ats = c.views,
     names = VIEWS().map((v, i) => (role && i === 1 ? role.name : v)),
     v = viewsOf(place),
@@ -239,7 +239,7 @@ function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
     const when = at ?? ats[i],
       cx = only === null ? v.cells[i] : AXIS,
       [iconY, nameY] = only === null ? [VIEW_ICON_Y, VIEW_NAME_Y] : [ALONE_ICON_Y, ALONE_NAME_Y];
-    viewIcon(i, cx, iconY, g * ramp(t, when - 0.15, 0.4));
+    viewIcon(i, cx, iconY, g * ramp(t, (iconAt ?? when) - 0.15, 0.4));
     if (i === 1)
       termRow(
         t,
@@ -248,7 +248,7 @@ function views(t, c, g, place, { only = null, role = null, at = null } = {}) {
         role ? role.text : GREEN(),
         [role ? role.at : c.thatGreen],
         cx,
-        nameY,
+        nameY + lower,
         {
           align: "center",
           inline: only === null,
@@ -348,14 +348,18 @@ export function staleViewStage(s, t, c, g) {
     back = { cut, at: Math.max(c.computed, cut + 0.25) };
   boundaryMark(t, c, g, place);
   // The Chinese name is the clause itself, whose words have begun by the cut, so it stands from the cut; the English
-  // name is its one word.
+  // name is its one word. What the view does not show is said under it on its own words: the Chinese name is the clause
+  // the condition completes, so the condition waits for "看不出来" (16 December: it stood 2.5 s ahead of its clause).
   views(t, c, g, place, {
     only: 1,
     at: back.at,
+    // The condition waits for its words, so the name stands alone under the view for 2.4 s; it stands lower by that
+    // much so the stage's ink stays on the content centre while one line is missing (16 December: 59 px above).
+    lower: 30,
     role: {
       name: L("视图算出来以后", "Computed"),
       text: L(["看不出来"], ["Not shown"]),
-      at: L(cut + 0.15, back.at),
+      at: L(c.notShown, back.at),
     },
   });
   link(v.mouth[0], v.mouth[1], cx, top, {
@@ -388,9 +392,14 @@ export function notAuthorityStage(s, t, c, g) {
     cx = AXIS,
     top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - 6;
   boundaryMark(t, c, g, place);
-  // The view is named from the cut, on the stage's first words, and its role joins under it on its own words.
+  // The view is named from the cut, on the stage's first words, and its role joins under it on its own words. The
+  // dashboard stands as 06.5 left it, at full ink through the cut; the name is new in this stage's set, so it rises on
+  // the cut like the stage it stands in rather than appearing at full ink in one frame (16 December: 232 ink within a
+  // frame).
   views(t, c, g, place, {
     only: 1,
+    at: c.first5b + STAGE_CUT + 0.15,
+    iconAt: c.first5b - 0.3,
     role: {
       name: KEPT(),
       text: ROLE(),

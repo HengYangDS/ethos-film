@@ -11,14 +11,15 @@ import { glideTime } from "../../timing/pauses.js";
 import { standStages } from "../../timing/stages.js";
 import { droppedPush } from "./dropped-push.js";
 import { handoff, lane } from "./lane.js";
-import { liveUse, overview, release } from "./release.js";
+import { liveUse, overview, publish, release } from "./release.js";
 import { corrections, judgement } from "./feedback.js";
 import { faultApart, goalKept, meanwhile, modelRevision, noWayAround } from "./model.js";
 
 scenes["08"] = function (s, t) {
-  const [halfAt, proofAt, dropAt, liveAt, hereAt, daysAt] = cues(s, [
+  const [halfAt, proofAt, branchAt, dropAt, liveAt, hereAt, daysAt] = cues(s, [
     ["做到一半", "Halfway through"],
     ["改完以后", "When the work is committed"],
+    ["受保护的开发分支", "the protected development branch"],
     ["推送到一半断线", "If the connection drops"],
     ["版本上线以后", "Once the version is live"],
     ["从这里往后", "From here on"],
@@ -37,29 +38,30 @@ scenes["08"] = function (s, t) {
   // glides from its place to its own across their cut. Stages that lean a little to one side stand that far toward the
   // centre as a whole, within the shifts that cleared them on the picture gate's mass samples and within the reviewers'
   // 50 px for a stage's box: the Chinese faults told apart (121 px right on 13 December 2026, still 94 px with a 35 px
-  // shift on 14 December) 45 px left; the Chinese judgement (up to 137 px left) 40 px right, and 15 px across the words
-  // that name the vendor's corrections, between the stage's own glides, so the remedy's panel at its right keeps inside
-  // the safe area; the English meanwhile (105 px left on 14 December, standing 22 px left as it then did) 18 px right.
-  // The goal kept steps aside as its authorized alignment comes, on a word before it, 60 px left in Chinese (138 px
-  // right) and 45 px in English (127 px right), where it stands 6 px right before (its box 52 px left) and 20 px left
-  // from the words that say how it may not move (81 px right). The handover, the dropped push and live use need no
-  // shift: their rail, or the handover's row rule, runs whole between ends mirrored about the frame's axis, and what
-  // stands on it is placed about that axis: the handover's sources and live use's needs in one row of equal cells, the
-  // longest English names wrapping inside their cells, live use's stations at one spacing, and the dropped push's
-  // stations where their names leave room, so both editions hold the centre through the reading.
-  const [alignAt, vendorAt, quietAt] = cues(s, [
+  // shift on 14 December) 45 px left; the Chinese judgement (up to 137 px left) 40 px right, and 15 px across the
+  // words that name the authorized realignment, between the stage's own glides, so the remedy's panel at its right
+  // keeps inside the safe area; the English meanwhile (105 px left on 14 December, standing 22 px left as it then did)
+  // 18 px right.
+  // The goal kept steps aside 60 px in both editions as the words come that say what counts as done, where its own
+  // name has moved over its level's left end and the lock, the authority and its name stand at the right: the level's
+  // ink runs from its start to that authority, and the step keeps the whole of it about the frame's centre. The
+  // handover, the dropped push and live use need no shift: their rail, or the handover's row rule, runs whole between
+  // ends mirrored about the frame's axis, and what stands on it is placed about that axis: the handover's sources and
+  // live use's needs in one row of equal cells, the longest English names wrapping inside their cells, live use's
+  // stations at one spacing, and the dropped push's stations where their names leave room, so both editions hold the
+  // centre through the reading.
+  const [doneAt, alignAt] = cues(s, [
     ["做到什么样才算完", "what counts as done"],
     ["经授权重新对齐意图", "authorized intent alignment"],
-    ["厂商会多次更正", "the vendor can correct"],
-    ["悄悄放宽", "silently loosened"],
   ]);
   illustrative(1);
   const stage = (draw, at, until, o = {}) => ({ at, until, draw: (t, a) => draw(s, t, a), ...o });
   standStages(s, t, {
     lane: stage(lane, null, halfAt),
     handoff: stage(handoff, halfAt, proofAt, { keeps: "lane" }),
-    release: stage(release, proofAt, dropAt, { keeps: "handoff" }),
-    droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "release" }),
+    release: stage(release, proofAt, branchAt, { keeps: "handoff" }),
+    publish: stage(publish, branchAt, dropAt, { keeps: "release" }),
+    droppedPush: stage(droppedPush, dropAt, liveAt, { keeps: "publish" }),
     liveUse: stage(liveUse, liveAt, hereAt, { keeps: "droppedPush" }),
     overview: stage(overview, hereAt, daysAt, { keeps: "liveUse" }),
     corrections: stage(corrections, daysAt, peopleAt),
@@ -67,7 +69,7 @@ scenes["08"] = function (s, t) {
       dx: L(
         [
           [null, 40],
-          [vendorAt + glideTime(25), 15],
+          [alignAt + glideTime(25), 15],
         ],
         0,
       ),
@@ -77,17 +79,10 @@ scenes["08"] = function (s, t) {
     noWayAround: stage(noWayAround, noneAt, meanAt),
     meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, 18) }),
     goalKept: stage(goalKept, goalAt, null, {
-      dx: L(
-        [
-          [null, 0],
-          [alignAt, -60],
-        ],
-        [
-          [null, 6],
-          [alignAt, -45],
-          [quietAt, -20],
-        ],
-      ),
+      dx: [
+        [null, 0],
+        [doneAt, -60],
+      ],
     }),
   });
 };

@@ -76,7 +76,7 @@ const contextName = () => L("行情数据管线", "Market-data pipeline"),
 function contextAt(x, settle, marks = { alpha: 0 }) {
   const m = pipelineMark(mix(x, PIPE_X, settle), mix(Y, 222, settle), mix(700, 400, settle), marks),
     w = measure(contextName());
-  return [mix(m.runX, m.feedX - 34 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
+  return [mix(m.runX, m.feedX - 46 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
 }
 /* The way that times the context's settling: its name travels furthest, and fastest early on, where it leaves the
  * pipeline's top while the pipeline still shrinks under it, so the glide is timed by that stretch (pacedWay). Read
@@ -141,8 +141,9 @@ export function staleStage(s, t, c, g) {
   exampleContext(t, c, g, { settle, alone: 960 - shift });
   const ax = mix(AX + AGENT_IN, AX, settle);
   secondAgent(t, c, g, ax);
-  // What it remembers: the branch standing at yesterday's commit.
-  const mem = g * named(t, c.yesterday);
+  // What it remembers: the branch standing at yesterday's commit. Its name begins with its words rather than a beat
+  // ahead, once the pipeline settling to the top has cleared the name's place.
+  const mem = g * named(t, c.yesterday + 0.15);
   const MY = Y - 118;
   card(560, MY - 32, 210, 64, { alpha: mem });
   commitRow(596, 70, MY, 3, { alpha: mem, single: true });

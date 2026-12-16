@@ -9,7 +9,7 @@ import { dot, labelSize, line, measure, ring, stroke } from "../../drawing/strok
 import { person } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
 import { listIn, named } from "../../naming/lists.js";
-import { NAME_GAP, NOTE, TERM_STACK, nameText } from "../../naming/names.js";
+import { NAME_GAP, NOTE, nameText, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { mix, ramp } from "../../timing/easing.js";
@@ -17,10 +17,10 @@ import { docMark } from "../p08/rail.js";
 import { verdictMark } from "../p04/marks.js";
 import { outcomeNames, outcomeQuals } from "./rule-two.js";
 
-/* One column down the frame's centre: the design's label, the outcomes' row, each outcome's condition under its name
- * as the outcomes stood in 05.5, the bracket under block and unknown, its name, then the five things' rows at one
- * pitch. The conditions give the row its width and height while it stands alone, and leave as the five things begin,
- * so no more than twelve names stand at once. */
+/* One column down the frame's centre: the design's label, the outcomes' row, each outcome's condition on its name's
+ * line as the outcomes stood in 05.5, the bracket under block and unknown, its name, then the five things' rows at one
+ * pitch. The conditions give the row its width and height, and stay as the five things begin, so no more than twelve
+ * names stand at once. */
 const KINDS = ["pass", "block", "unknown"],
   MARK_R = 18,
   // The bracket's ticks.
@@ -93,9 +93,7 @@ export function nonPassStage(s, t, c, g) {
     things = thingNames(),
     ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person],
     other = g * named(t, c.notPass),
-    aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4)),
-    // The conditions leave as the five things begin, so no more than twelve names stand at once.
-    receding = 1 - ramp(t, c.happened + 0.05, 0.4);
+    aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
   nameText(L("按 ETHOS 的设计", "By ETHOS's design"), 960, LABEL_Y, {
     align: "center",
     size: NOTE,
@@ -106,13 +104,13 @@ export function nonPassStage(s, t, c, g) {
     const mx = x + row.marks[i],
       alpha = g * (i ? 1 : aside);
     verdictMark(kind, mx, OUT_Y, MARK_R, { alpha });
-    nameText(names[i], mx + MARK_R + NAME_GAP, OUT_Y, { align: "left", alpha });
-    nameText(quals[i].join(""), mx + MARK_R + NAME_GAP, OUT_Y + em / 2 + TERM_STACK, {
+    // The row returns as 05.5 left it, one label per outcome: each name with its condition, the condition under it in
+    // the column its width makes. Drawn as a name and a condition of its own, every name stood as a new one at the cut,
+    // off its words (16 December: unknown 4.3 s after its last, pass 1.8 before its next).
+    termRow(t, [names[i]], [c.nonPassFirst], quals[i], [c.nonPassFirst], mx + MARK_R + NAME_GAP, OUT_Y - em / 2, {
       align: "left",
-      valign: "top",
-      size: NOTE,
-      color: P.muted,
-      alpha: alpha * receding,
+      alpha,
+      inline: false,
     });
   });
   // Block and unknown bracketed under as one, and the name of what they are.
