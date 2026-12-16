@@ -85,6 +85,10 @@ caption_terms = [
 # No render reads a capture: a native canvas draws the picture. `software` is the one capture
 # under which each edition's uncaptioned picture is derived from its captioned picture.
 capture = "software"
+# Scene 05's claim panel rises across the caption band's rows for six frames as its verified stage
+# starts (zh 420.500-420.667 s, en 423.700-423.867 s), which the derived picture's band audit
+# refuses, so both editions' uncaptioned pictures are rendered from their own stages.
+native_uncaptioned = ["zh", "en"]
 fonts = [
   "assets/fonts/noto-sans-cjk-sc-subset-regular.otf",
   "assets/fonts/noto-sans-cjk-sc-subset-bold.otf",
