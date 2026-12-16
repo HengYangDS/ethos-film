@@ -59,7 +59,7 @@ The check confirms that the locks are current, runs the picture and Python suite
 ethos prove --host --execute --full --json
 ```
 
-GitHub Actions and GitLab CI run the same portable proof, each after `filmkit supply source tokenizer` has placed the pinned source and the voice's tokenizer files alone.
+GitHub Actions runs the portable proof, after `filmkit supply source tokenizer` has placed the pinned source and the voice's tokenizer files alone.
 
 ## Rebuild the films
 
@@ -81,7 +81,7 @@ Sign every commit with your own SSH key; ETHOS's hooks check each commit's signa
 
 ## Release
 
-`VERSION` holds the version, and `CHANGELOG.md` follows Keep a Changelog: record each change under `Unreleased` as it lands, and date its heading only when the release is cut. `filmkit release` records the delivered build's release in [`content/release.json`](content/release.json), every asset and the sources that the declaration's `[release] sources` lists, and stages its assets. A release is a signed `v*` tag that `ethos land --release` cuts from the accepted head, and `ethos publish` sends the branches and the tag to each peer that [`.ethos/release.toml`](.ethos/release.toml) declares, GitHub and GitLab. Each release's page on both forges carries what the README's [The films](README.md#the-films) states; until ETHOS publishes release pages itself, filmkit's maintainer uploads each page's assets. A release that changes only how the films are built publishes no film and names the release whose films it rebuilds.
+`VERSION` holds the version, and `CHANGELOG.md` follows Keep a Changelog: record each change under `Unreleased` as it lands, and date its heading only when the release is cut. `filmkit release` records the delivered build's release in [`content/release.json`](content/release.json), every asset and the sources that the declaration's `[release] sources` lists, and stages its assets. A release is a signed `v*` tag that `ethos land --release` cuts from the accepted head, and `ethos publish` sends the branches and the tag to each peer that [`.ethos/release.toml`](.ethos/release.toml) declares, GitHub. Each release's page on GitHub carries what the README's [The films](README.md#the-films) states; until ETHOS publishes release pages itself, filmkit's maintainer uploads each page's assets. A release that changes only how the films are built publishes no film and names the release whose films it rebuilds.
 
 ## License
 

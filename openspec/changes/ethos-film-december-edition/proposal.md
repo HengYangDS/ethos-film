@@ -105,7 +105,7 @@ None.
 - `picture/`: the cues and labels the approved words move, the stages the picture gate refuses, the
   still run, and the template without the timeline library.
 - `pyproject.toml`, `uv.lock`, `package.json`, `package-lock.json`, `.config/mise/`, `.config/ci/`,
-  `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `openspec/config.yaml`, `system/gates.toml`,
+  `.github/workflows/ci.yml`, `openspec/config.yaml`, `system/gates.toml`,
   `tests/`, `README.md`, `CONTRIBUTING.md`, `NOTICE`, `VERSION`, `CHANGELOG.md` and
   `content/release.json`.
 - Both editions are narrated, assembled, rendered, reviewed, delivered and released again; release

@@ -18,16 +18,16 @@ A release SHALL record each edition's four films, at UHD and at 1080p, each with
 
 ### Requirement: A release page carries the record and the current films
 
-On GitHub and GitLab alike, every release page SHALL carry the release's record: its review records, captions, transcripts, covers and `SHA256SUMS`, and the report of each clean-clone rebuild of the release. The current edition's page SHALL also carry each edition's 1080p captioned film and no other film. A superseded page SHALL lose its films and keep its record, and only once a clean-clone rebuild of its release has met the reproduction standard.
+On GitHub, every release page SHALL carry the release's record: its review records, captions, transcripts, covers and `SHA256SUMS`, and the report of each clean-clone rebuild of the release. The current edition's page SHALL also carry each edition's 1080p captioned film and no other film. A superseded page SHALL lose its films and keep its record, and only once a clean-clone rebuild of its release has met the reproduction standard.
 
 #### Scenario: The current page carries the viewing films
 
-- **WHEN** the current release's page is read on either forge
+- **WHEN** the current release's page is read on GitHub
 - **THEN** it lists the release's record and each edition's 1080p captioned film
 - **AND** it lists no UHD film and no film without captions
 
 #### Scenario: A superseded page keeps its record
 
 - **WHEN** a later edition has been published
-- **THEN** the earlier release's page on either forge lists its record and no film
+- **THEN** the earlier release's page on GitHub lists its record and no film
 - **AND** the page carries the report of a passing clean-clone rebuild of the earlier release

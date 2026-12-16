@@ -504,10 +504,24 @@ what it waits on. No approved word changes without the owner's word on the exact
       edition's assets and the sources `[release] sources` declares, and `filmkit verify --release`
       passes against the staged release folder.
 
+## 10. One forge and the ETHOS pin
+
+- [ ] 10.1 Keep GitHub as the release's one publication peer and CI projection (the owner's decision
+      of 16 December 2026): remove the `gitlab` peer from `.ethos/release.toml`, the GitLab rows from
+      `.config/ci/runners.toml`, `.config/ci/verification.toml` and
+      `.config/checks/ci-projection/policy.toml`, delete `.gitlab-ci.yml`, and run
+      `ethos lane project`. Done when `ethos status` passes and `.github/workflows/ci.yml` is the
+      only projected workflow.
+- [ ] 10.2 Select ETHOS through its GitHub pin in `.config/mise/config.toml`,
+      `"github:HengYangDS/ethos" = "0.2.0-beta.15"` with `locked_verify_provenance = true`, and
+      regenerate the lock with `mise lock`. Done when each ETHOS lock entry carries
+      `provenance = "github-attestations"`, every other entry keeps its version and checksum, and
+      `mise lock --check` exits 0.
+
 ## Workflow follow-up
 
-- Archive this Change and prove the archived head once; then publish the proposal, read both forges'
-  review runs, the source-only supply (task 2.7) and `film-sources` (task 4.3) among their steps,
+- Archive this Change and prove the archived head once; then publish the proposal, read GitHub's
+  review run, the source-only supply (task 2.7) and `film-sources` (task 4.3) among its steps,
   land, tag and publish `dev` and `main`.
 - Publish the release pages as design decision 11 states, with the kit's release-asset upload,
   design decision 3's one declared exception until ETHOS's R-12 is released: the new page with the
@@ -515,6 +529,6 @@ what it waits on. No approved word changes without the owner's word on the exact
   `report.json` (`build/evidence/reproduction/v2.0.1-clean-clone/`) and loses its two films.
 - Rebuild the tag from a clean clone by the engine's rebuild guide and compare it under the
   reproduction standard with `filmkit verify --release <staged folder> --clean-clone --report <file>`;
-  add the report to the release's page beside its record on both forges; the owner's own listening of the delivered films
+  add the report to the release's page beside its record on GitHub; the owner's own listening of the delivered films
   is a separate acceptance.
 - Retire the lane and the proposal ref under the owner's standing words for release closeouts.

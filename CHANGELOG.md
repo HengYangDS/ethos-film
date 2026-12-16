@@ -4,6 +4,16 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- GitHub is the release's one publication peer and CI projection (the owner's decision of 16 December
+  2026): the `gitlab` peer leaves `.ethos/release.toml`, the GitLab rows leave
+  `.config/ci/runners.toml`, `.config/ci/verification.toml` and
+  `.config/checks/ci-projection/policy.toml`, and `.gitlab-ci.yml` is gone.
+- ETHOS is selected through its GitHub pin, `"github:HengYangDS/ethos" = "0.2.0-beta.15"`, with
+  `locked_verify_provenance = true`: an install checks each archive against the release's GitHub
+  artifact attestation as well as its digest. The version does not move.
+
 ## [2.1.0] - 2026-12-15
 
 ### Added
