@@ -5557,7 +5557,7 @@ function verifiedStage(s, t, c, g) {
       mark: ramp(t, c.another + 0.35, 0.35)
     }
   );
-  const refusedAt = top + 5 * PLANE_STEP + 18, PX = x + PLANE_W / 2, PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 8, edge = claimPanel(t, PX, PY, { alpha: g * ramp(t, cut, 0.4) }), verified = g * named(t, c.verified);
+  const refusedAt = top + 5 * PLANE_STEP + 18, PX = x + PLANE_W / 2, PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 8, edge = claimPanel(t, PX, PY, { alpha: g * ramp(t, cut + 0.28, 0.4) }), verified = g * named(t, c.verified);
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
   link(edge.right, edge.top, x + PLANE_W - 36, top + 5 * PLANE_STEP, {
     route: "hv",

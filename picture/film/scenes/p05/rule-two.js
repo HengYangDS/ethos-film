@@ -204,9 +204,12 @@ export function verifiedStage(s, t, c, g) {
     // The sentence's foot cleared the safe area only once the glide's lift reached it: on the cut's frames, before the
     // lift, its second line ended at y 922 against the safe area's 920 (16 December). It stands 8 px higher.
     PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 8,
-    // The panel and its sentence rise from the cut rather than stand at full ink in the cut's first frame (16
-    // December: 232 ink within one frame at a declared cut).
-    edge = claimPanel(t, PX, PY, { alpha: g * ramp(t, cut, 0.4) }),
+    // The panel and its sentence rise rather than stand at full ink in the cut's first frame (16 December: 232 ink
+    // within one frame at a declared cut). From the cut its outline crossed the caption band's rows for 0.2 s while
+    // the stack rose (60 fps frames, zh 420.500–420.683 s and en 423.700–423.867 s; 17 December), which the rendered
+    // pair's band scan refused, so the fade starts 0.28 s after the cut: its first painted frame stands 6 px clear of
+    // the band's top row (zh y 921.7, en y 921.3).
+    edge = claimPanel(t, PX, PY, { alpha: g * ramp(t, cut + 0.28, 0.4) }),
     verified = g * named(t, c.verified);
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
   link(edge.right, edge.top, x + PLANE_W - 36, top + 5 * PLANE_STEP, {
