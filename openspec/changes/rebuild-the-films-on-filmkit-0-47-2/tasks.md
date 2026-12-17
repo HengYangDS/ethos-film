@@ -67,8 +67,12 @@ cover, composition, page, test or gate.
       07:20; `filmkit review record` exit 0: zh 100.0 (minimum 100, no findings), en 99.7 (minimum
       99; four notes EN-R24-01 to EN-R24-04, no material or minor finding); 信, 达 and 雅 pass in
       both.
-- [ ] 3.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
-      back with every digest matching.
+- [x] 3.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
+      back with every digest matching. Met: exit 0 under ticket
+      `01797551695769306000-43618-f15db2773b8c4f00.json` (queued 07:54:55, admitted 07:54:55,
+      released 07:56:43): 25 members copied to `/Users/yheng/Movies/ethos-introduction-film`,
+      `all_match: true`, the player pages pass, the replaced delivery kept at
+      `build/artifacts/delivery/predecessors/20261217T235614555957Z`.
 - [ ] 3.3 Record the release with `filmkit release`. Done when `content/release.json` states version
       2.1.1, records the editions' assets and the declared sources, and `filmkit verify --release`
       passes against the staged release folder.
