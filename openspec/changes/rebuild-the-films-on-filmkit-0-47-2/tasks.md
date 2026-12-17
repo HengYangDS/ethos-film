@@ -1,0 +1,64 @@
+Every heavy command named here runs as the child of one host ticket, `ethos host run --wait 14400
+--root <lane> -- <command>`, queued under host rules 2, 8 and 9; light commands run outside any
+ticket at nice 10 or more. No task changes a film source, script, cast, pronunciation, manifest,
+cover, composition, page, test or gate.
+
+## 1. Pin the engine
+
+- [ ] 1.1 Pin filmkit v0.47.2 in `pyproject.toml` and update `uv.lock` for that tag, then install the
+      supply with `mise install --locked` and `mise run bootstrap`. Done when `pyproject.toml` and
+      `uv.lock` name filmkit at tag v0.47.2, `mise run check:dependencies` passes offline, and the
+      installed engine reports 0.47.2.
+- [ ] 1.2 Set `VERSION` to 2.1.1 and record the release under a dated `## [2.1.1] - 2026-12-18`
+      heading in the Changelog: filmkit v0.47.2 in place of v0.47.1, the films rebuilt under it with
+      2.1.0's words and picture, review round 24, and the clean-clone report the page carries; name
+      `v2.1.0` as the release whose films this release rebuilds. Done when
+      `npm run format:markdown:check` passes and the dated section starts with `### `.
+- [ ] 1.3 Run the repository's check on the lane head as the child of one host ticket. Done when
+      `mise run check` passes and its counts are recorded here.
+
+## 2. Rebuild under filmkit v0.47.2
+
+- [ ] 2.1 Copy the tool cache `build/runtime/tool-cache/` from the December lane's checkout into the
+      lane's `build/runtime/`, then run `filmkit supply` and `filmkit check`. Done when
+      `filmkit supply` exits 0 keeping the copied tools and source, and `filmkit check` passes.
+- [ ] 2.2 Run `filmkit narrate --edition all` under a host ticket of its own. Done when both
+      editions are narrated and the narration's records pass.
+- [ ] 2.3 Run `filmkit plan all` outside any ticket, build the light nodes it names outside any
+      ticket where any is stale, run the heavy nodes as the children of host tickets, then run
+      `filmkit verify --technical-only`. Done when verify passes both editions with every node fresh
+      and passed, and the still scan of each packaged film lists no still run of 3.5 s of speech or
+      more.
+- [ ] 2.4 Compare the rebuilt films with 2.1.0's staged release films: video and audio stream
+      digests, the creation date and the `Information` tag. Done when every stream digest and the
+      creation date equal 2.1.0's and the only difference is the version the `Information` tag
+      states, 2.1.1 against 2.1.0.
+
+## 3. Review, deliver and record the release
+
+- [ ] 3.1 Prepare review round 24 with `filmkit review prepare --round 24` and `--previous` pointing
+      at `build/evidence/reviews/round-23`, with round 23's dispositions and a changes note stating
+      the engine move and the version tag, have each edition reviewed by an independent reviewer on
+      Opus, and record both reviews with `filmkit review record --round-dir
+build/evidence/reviews/round-24`. Done when in the round every dimension and each overall
+      score is 95 or more, each of 信, 达 and 雅 passes and no material or minor finding stands.
+- [ ] 3.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
+      back with every digest matching.
+- [ ] 3.3 Record the release with `filmkit release`. Done when `content/release.json` states version
+      2.1.1, records the editions' assets and the declared sources, and `filmkit verify --release`
+      passes against the staged release folder.
+
+## Workflow follow-up
+
+- Commit, run `ethos prove --host --gate film-media --gate film-reproduction --execute` on the lane
+  head as the child of one host ticket, archive this Change, prove the archived head once, land on
+  `dev`, cut the signed tag `v2.1.1` with `ethos land --release`, publish `dev`, `main` and the tag,
+  and read the hosted checks back.
+- Publish the `v2.1.1` page with the record's thirteen text assets and the notes composed from the
+  tagged Changelog; the page carries no film.
+- Rebuild tag `v2.1.1` from a clean clone by the engine's rebuild guide, with
+  `filmkit verify --release <assets> --clean-clone --report <file>` under a host ticket, keep the
+  report and logs in `build/evidence/reproduction/v2.1.1-clean-clone/`, and upload `report.json` to
+  the page beside the record.
+- Retire the lane and the proposal ref where any stands, and update the owner-words record and the
+  plan status.
