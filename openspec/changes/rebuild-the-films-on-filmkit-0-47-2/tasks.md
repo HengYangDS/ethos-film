@@ -56,12 +56,17 @@ cover, composition, page, test or gate.
 
 ## 3. Review, deliver and record the release
 
-- [ ] 3.1 Prepare review round 24 with `filmkit review prepare --round 24` and `--previous` pointing
+- [x] 3.1 Prepare review round 24 with `filmkit review prepare --round 24` and `--previous` pointing
       at `build/evidence/reviews/round-23`, with round 23's dispositions and a changes note stating
       the engine move and the version tag, have each edition reviewed by an independent reviewer on
       Opus, and record both reviews by running `filmkit review record --round-dir` on
       `build/evidence/reviews/round-24`. Done when in the round every dimension and each overall
-      score is 95 or more, each of 信, 达 and 雅 passes and no material or minor finding stands.
+      score is 95 or more, each of 信, 达 and 雅 passes and no material or minor finding stands. Met:
+      round 24 prepared under ticket `01797545590719117000-49788-fe8918ecdf5f0c26.json` (round 23's
+      four notes disposed as declared); the two Opus reviewers wrote their reviews on 06:48 and
+      07:20; `filmkit review record` exit 0: zh 100.0 (minimum 100, no findings), en 99.7 (minimum
+      99; four notes EN-R24-01 to EN-R24-04, no material or minor finding); 信, 达 and 雅 pass in
+      both.
 - [ ] 3.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
       back with every digest matching.
 - [ ] 3.3 Record the release with `filmkit release`. Done when `content/release.json` states version
