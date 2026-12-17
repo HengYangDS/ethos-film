@@ -5,23 +5,32 @@ cover, composition, page, test or gate.
 
 ## 1. Pin the engine
 
-- [ ] 1.1 Pin filmkit v0.47.2 in `pyproject.toml` and update `uv.lock` for that tag, then install the
+- [x] 1.1 Pin filmkit v0.47.2 in `pyproject.toml` and update `uv.lock` for that tag, then install the
       supply with `mise install --locked` and `mise run bootstrap`. Done when `pyproject.toml` and
       `uv.lock` name filmkit at tag v0.47.2, `mise run check:dependencies` passes offline, and the
-      installed engine reports 0.47.2.
+      installed engine reports 0.47.2. Met (`75ceb47`): `uv.lock` pins tag v0.47.2 at `28d072b9ac11…`;
+      `mise install --locked` installed 0 tools (7 already installed); `mise run bootstrap` and
+      `mise run check:dependencies` pass; `.venv` holds filmkit 0.47.2.
 - [ ] 1.2 Set `VERSION` to 2.1.1 and record the release under a dated `## [2.1.1] - 2026-12-18`
       heading in the Changelog: filmkit v0.47.2 in place of v0.47.1, the films rebuilt under it with
       2.1.0's words and picture, review round 24, and the clean-clone report the page carries; name
       `v2.1.0` as the release whose films this release rebuilds. Done when
-      `npm run format:markdown:check` passes and the dated section starts with `### `.
-- [ ] 1.3 Run the repository's check on the lane head as the child of one host ticket. Done when
-      `mise run check` passes and its counts are recorded here.
+      `npm run format:markdown:check` passes and the dated section starts with `### `. Met
+      (`501c544`): `format:markdown:check` passes and the section's first heading is `### Changed`.
+- [x] 1.3 Run the repository's check on the lane head as the child of one host ticket. Done when
+      `mise run check` passes and its counts are recorded here. Met: exit 0 under ticket
+      `01797532185861434000-55878-db6dcbfa0a697a1d.json` (queued 02:29:45, admitted 03:15:48,
+      released 03:16:10): npm tests 28 passed, 0 failed; format check passed; pytest 11 passed;
+      `check:dependencies` offline passed.
 
 ## 2. Rebuild under filmkit v0.47.2
 
-- [ ] 2.1 Copy the tool cache `build/runtime/tool-cache/` from the December lane's checkout into the
+- [x] 2.1 Copy the tool cache `build/runtime/tool-cache/` from the December lane's checkout into the
       lane's `build/runtime/`, then run `filmkit supply` and `filmkit check`. Done when
-      `filmkit supply` exits 0 keeping the copied tools and source, and `filmkit check` passes.
+      `filmkit supply` exits 0 keeping the copied tools and source, and `filmkit check` passes. Met:
+      8.0 GB copied (APFS clones, 468 files); `filmkit supply` exit 0 in 10.0 s keeping the copied
+      tools and the source; `filmkit check` exit 0 in 14.7 s (source at `cdb51d469930…`: 17
+      documents, 41 section names, 23 quotations).
 - [ ] 2.2 Run `filmkit narrate --edition all` under a host ticket of its own. Done when both
       editions are narrated and the narration's records pass.
 - [ ] 2.3 Run `filmkit plan all` outside any ticket, build the light nodes it names outside any
@@ -39,8 +48,8 @@ cover, composition, page, test or gate.
 - [ ] 3.1 Prepare review round 24 with `filmkit review prepare --round 24` and `--previous` pointing
       at `build/evidence/reviews/round-23`, with round 23's dispositions and a changes note stating
       the engine move and the version tag, have each edition reviewed by an independent reviewer on
-      Opus, and record both reviews with `filmkit review record --round-dir
-build/evidence/reviews/round-24`. Done when in the round every dimension and each overall
+      Opus, and record both reviews by running `filmkit review record --round-dir` on
+      `build/evidence/reviews/round-24`. Done when in the round every dimension and each overall
       score is 95 or more, each of 信, 达 and 雅 passes and no material or minor finding stands.
 - [ ] 3.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads
       back with every digest matching.
