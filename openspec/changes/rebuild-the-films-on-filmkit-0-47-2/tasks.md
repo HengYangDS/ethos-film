@@ -31,8 +31,11 @@ cover, composition, page, test or gate.
       8.0 GB copied (APFS clones, 468 files); `filmkit supply` exit 0 in 10.0 s keeping the copied
       tools and the source; `filmkit check` exit 0 in 14.7 s (source at `cdb51d469930…`: 17
       documents, 41 section names, 23 quotations).
-- [ ] 2.2 Run `filmkit narrate --edition all` under a host ticket of its own. Done when both
-      editions are narrated and the narration's records pass.
+- [x] 2.2 Run `filmkit narrate --edition all` under a host ticket of its own. Done when both
+      editions are narrated and the narration's records pass. Met: exit 0 under ticket
+      `01797535197826039000-84590-7000f248fa6ed6bd.json` (queued 03:19:57, admitted 03:49:30,
+      released 03:59:28); both editions settled on their first take (57 thoughts each, judge
+      refused 0, `fit: fits`), zh runtime 866 s and en 883 s.
 - [ ] 2.3 Run `filmkit plan all` outside any ticket, build the light nodes it names outside any
       ticket where any is stale, run the heavy nodes as the children of host tickets, then run
       `filmkit verify --technical-only`. Done when verify passes both editions with every node fresh
