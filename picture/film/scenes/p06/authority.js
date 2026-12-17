@@ -229,7 +229,13 @@ function viewIcon(i, x, y, a) {
  * a view kept on alone sets `at`, the time its words bring it back, instead of its place in the list, and a `role`
  * ({name, text, at}) is what 06.5 says of it: the name it takes there, its role as the name's gloss under it, and the
  * name is its set, so each stage's dashboard is a set of its own rather than the green one or the stale one before it. */
-function views(t, c, g, place, { only = null, role = null, at = null, iconAt = null, lower = 0 } = {}) {
+function views(
+  t,
+  c,
+  g,
+  place,
+  { only = null, role = null, at = null, iconAt = null, lower = 0 } = {},
+) {
   const ats = c.views,
     names = VIEWS().map((v, i) => (role && i === 1 ? role.name : v)),
     v = viewsOf(place),

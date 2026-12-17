@@ -96,7 +96,8 @@ const DOC_W = 72,
   DEL_W = 86,
   DOC_TOP = RAIL.y - 4 - DOC_H;
 const requestDoc = (alpha) => paper(RAIL.x0 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
-const deliveredDoc = (alpha) => paper(RAIL.x1 - DEL_W / 2, DOC_TOP, DEL_W, DOC_H, { alpha, rows: 4 });
+const deliveredDoc = (alpha) =>
+  paper(RAIL.x1 - DEL_W / 2, DOC_TOP, DEL_W, DOC_H, { alpha, rows: 4 });
 function railEnd(alpha) {
   ring(RAIL.x1, RAIL.y, 14, { color: P.ink, alpha, width: 2.5 });
   dot(RAIL.x1, RAIL.y, 5, { color: P.ink, alpha });
@@ -195,12 +196,11 @@ export function stageRail(t, a, c) {
   railEnd(came);
   // The stations, named in the order they are said.
   const order = [...stations].sort((p, q) => p - q);
-  railNames(
-    L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]),
-    xs,
-    y,
-    { gap: NAME_GAP, alpha: (i) => a * listIn(t, order, order.indexOf(stations[i])), set: "stations" },
-  );
+  railNames(L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]), xs, y, {
+    gap: NAME_GAP,
+    alpha: (i) => a * listIn(t, order, order.indexOf(stations[i])),
+    set: "stations",
+  });
   const seen = stations.map((at) => a * ramp(t, at - 0.15, 0.4));
   handlers(seen);
   beats(t, xs[0], 634, 46, [c.people], { alpha: seen[0] });
@@ -263,12 +263,11 @@ export function stageSummaries(t, a, c) {
   // summaries arrive. The delivery's name stands over its sheet, where 02.3 puts it, so it never appears at a new place
   // at the cut.
   const gone = a * (1 - ramp(t, c.summary - 0.15, 0.4));
-  railNames(
-    L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]),
-    xs,
-    y,
-    { gap: NAME_GAP, alpha: () => gone, set: "stations" },
-  );
+  railNames(L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]), xs, y, {
+    gap: NAME_GAP,
+    alpha: () => gone,
+    set: "stations",
+  });
   nameText(L("交付", "Delivery"), x1, DOC_TOP - NAME_GAP, {
     valign: "bottom",
     alpha: gone,

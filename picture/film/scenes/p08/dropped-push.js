@@ -82,7 +82,8 @@ export function droppedPush(s, t, a) {
     firstAt = cueFrom(s, "上一次", "The first push", againAt);
   // The report's link rises between the cut's name and the platform's, and the platform stands beyond it.
   const REPORT_X = CUT + nameWidth(CUT_NAME) / 2 + CLEAR,
-    PX = REPORT_X + CLEAR + Math.max(PLATFORM[0], widest([FIRST], LABEL), widest([LANDED], NOTE)) / 2,
+    PX =
+      REPORT_X + CLEAR + Math.max(PLATFORM[0], widest([FIRST], LABEL), widest([LANDED], NOTE)) / 2,
     NEXT_X = REPORT_X + NEXT_STEP,
     near = PX - PLATFORM[0] / 2 - 8,
     far = PX + PLATFORM[0] / 2 + 8;

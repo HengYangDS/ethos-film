@@ -39,7 +39,8 @@ test("en 02 holds the third name at full ink as the index re-inks", async () => 
     composition = openComposition("en", film),
     segment = film.segments.find((v) => v.id === "02");
   const cut = startOf(segment, "usual answer", "en");
-  const hard = (t) => composition.render(t).texts.filter((v) => v.scene === "02" && v.set === "hard");
+  const hard = (t) =>
+    composition.render(t).texts.filter((v) => v.scene === "02" && v.set === "hard");
   const third = hard(cut - 1)
     .filter((v) => v.alpha > 0.99)
     .map((v) => v.text);

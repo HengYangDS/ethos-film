@@ -90,7 +90,9 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
         pitch = mix(centre, dock, k),
         xs = [0, 1, 2].map((i) => 960 + (i - 1) * pitch),
         x = [0, 1, 2].map((i) => mix(960, xs[i], clamp(k + othersOf(g, i)))),
-        rings = Math.max(...[0, 1, 2].map((i) => mix(CENTRE_R, DOCK_R, k) * veil[i] + Math.abs(i - 1) * pitch)),
+        rings = Math.max(
+          ...[0, 1, 2].map((i) => mix(CENTRE_R, DOCK_R, k) * veil[i] + Math.abs(i - 1) * pitch),
+        ),
         extent = (side) =>
           [0, 1, 2].reduce(
             (at, i) => mix(at, Math.max(at, side * (x[i] - 960) + halfName(names[i])), clamp(g[i])),
@@ -111,7 +113,9 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
       [0, 1].forEach((k) => {
         const a = rowAt(k, rest(i), rest(i)),
           b = rowAt(k, rest(i + 1), rest(i + 1));
-        [0, 1, 2].forEach((j) => (way = Math.max(way, Math.abs(b.x[j] + b.lean - (a.x[j] + a.lean)))));
+        [0, 1, 2].forEach(
+          (j) => (way = Math.max(way, Math.abs(b.x[j] + b.lean - (a.x[j] + a.lean)))),
+        );
       });
       return glideShare(t, at - 0.2 - glideTime(way, JOIN_LEAST), way, JOIN_LEAST);
     }),
@@ -135,7 +139,10 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     wayOf = (to, from, k0, k1) => {
       const [a, b, c] = [across(from, k0), across(to, k0), across(to, k1)],
         side =
-          Math.abs(b.stand - a.stand) + Math.abs(b.lean - a.lean) + Math.abs(c.stand - b.stand) + Math.abs(c.lean - b.lean);
+          Math.abs(b.stand - a.stand) +
+          Math.abs(b.lean - a.lean) +
+          Math.abs(c.stand - b.stand) +
+          Math.abs(c.lean - b.lean);
       return Math.hypot(INDEX_WAY, side);
     };
   let k = 0,
@@ -178,7 +185,8 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
       room = Math.max(
         mix(
           WRAP,
-          Math.min(...xs.filter((_, j) => j !== i).map((station) => Math.abs(xs[i] - station))) - 30,
+          Math.min(...xs.filter((_, j) => j !== i).map((station) => Math.abs(xs[i] - station))) -
+            30,
           clamp(others),
         ),
         // Never narrower than the name itself: the pitch keeps every shown name's room above its width, and this stops

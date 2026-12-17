@@ -107,11 +107,20 @@ export function nonPassStage(s, t, c, g) {
     // The row returns as 05.5 left it, one label per outcome: each name with its condition, the condition under it in
     // the column its width makes. Drawn as a name and a condition of its own, every name stood as a new one at the cut,
     // off its words (16 December: unknown 4.3 s after its last, pass 1.8 before its next).
-    termRow(t, [names[i]], [c.nonPassFirst], quals[i], [c.nonPassFirst], mx + MARK_R + NAME_GAP, OUT_Y - em / 2, {
-      align: "left",
-      alpha,
-      inline: false,
-    });
+    termRow(
+      t,
+      [names[i]],
+      [c.nonPassFirst],
+      quals[i],
+      [c.nonPassFirst],
+      mx + MARK_R + NAME_GAP,
+      OUT_Y - em / 2,
+      {
+        align: "left",
+        alpha,
+        inline: false,
+      },
+    );
   });
   // Block and unknown bracketed under as one, and the name of what they are.
   const bx0 = x + row.marks[1] - MARK_R,
