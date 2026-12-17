@@ -499,7 +499,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       of round 22 and of each further round is repaired by design decision 10's rule; waits on task
       5.2 and on task 2.6, whose filmkit 0.40.0 carries `judge-a-thought-only-by-a-declared-line`
       (design decision 6).
-- [ ] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads back with every digest matching.
+- [x] 9.4 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder reads back with every digest matching.
 - [ ] 9.5 Record the release with `filmkit release`. Done when `content/release.json` records the
       edition's assets and the sources `[release] sources` declares, and `filmkit verify --release`
       passes against the staged release folder.
