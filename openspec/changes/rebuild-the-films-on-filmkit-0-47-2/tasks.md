@@ -11,7 +11,7 @@ cover, composition, page, test or gate.
       installed engine reports 0.47.2. Met (`75ceb47`): `uv.lock` pins tag v0.47.2 at `28d072b9ac11…`;
       `mise install --locked` installed 0 tools (7 already installed); `mise run bootstrap` and
       `mise run check:dependencies` pass; `.venv` holds filmkit 0.47.2.
-- [ ] 1.2 Set `VERSION` to 2.1.1 and record the release under a dated `## [2.1.1] - 2026-12-18`
+- [x] 1.2 Set `VERSION` to 2.1.1 and record the release under a dated `## [2.1.1] - 2026-12-18`
       heading in the Changelog: filmkit v0.47.2 in place of v0.47.1, the films rebuilt under it with
       2.1.0's words and picture, review round 24, and the clean-clone report the page carries; name
       `v2.1.0` as the release whose films this release rebuilds. Done when
@@ -36,15 +36,23 @@ cover, composition, page, test or gate.
       `01797535197826039000-84590-7000f248fa6ed6bd.json` (queued 03:19:57, admitted 03:49:30,
       released 03:59:28); both editions settled on their first take (57 thoughts each, judge
       refused 0, `fit: fits`), zh runtime 866 s and en 883 s.
-- [ ] 2.3 Run `filmkit plan all` outside any ticket, build the light nodes it names outside any
+- [x] 2.3 Run `filmkit plan all` outside any ticket, build the light nodes it names outside any
       ticket where any is stale, run the heavy nodes as the children of host tickets, then run
       `filmkit verify --technical-only`. Done when verify passes both editions with every node fresh
       and passed, and the still scan of each packaged film lists no still run of 3.5 s of speech or
-      more.
-- [ ] 2.4 Compare the rebuilt films with 2.1.0's staged release films: video and audio stream
+      more. Met: the light nodes ran outside any ticket at nice 10 (72.2 s, then 6.2 s, rc 0); the
+      eight heavy kinds ran as host tickets in the plan's order, all exit 0
+      (`build/evidence/rebuild-2.1.1/tickets.md`); `filmkit verify --technical-only` exit 0: every
+      node fresh and passed, 666 files hashed, still scans 2.48 s (zh) and 2.72 s (en) against the
+      3.5 s limit. Note: verify ran outside a ticket and took 112 s at about 8.5 cores, a host rule 2
+      breach recorded in the ledger.
+- [x] 2.4 Compare the rebuilt films with 2.1.0's staged release films: video and audio stream
       digests, the creation date and the `Information` tag. Done when every stream digest and the
       creation date equal 2.1.0's and the only difference is the version the `Information` tag
-      states, 2.1.1 against 2.1.0.
+      states, 2.1.1 against 2.1.0. Met: all eight films' video and audio stream digests equal
+      2.1.0's staged films, creation_time `2026-12-15T00:00:00Z` equal, and the only tag difference
+      is `com.apple.quicktime.information` (zh `版本号 2.1.0` to `版本号 2.1.1`, en `Version 2.1.0` to
+      `Version 2.1.1`); comparison in `build/evidence/rebuild-2.1.1/compare-2.1.0.json`.
 
 ## 3. Review, deliver and record the release
 
