@@ -3,8 +3,8 @@
   "editions": {
     "zh": {
       "soundtrack_sha256": "332fe8a31c5451be337c9c4053d5da6869a1449d81ed8d4736dce54418e6f128",
-      "stage_sha256": "d13d187f51b570e00c375798e53bf95f7a2c4cbbd88f1c17f43bd107b324255d",
-      "uncaptioned_stage_sha256": "d4b1030d09ca21bffbdded00390baac98b6cdcad3308decd45477be203338bdc",
+      "stage_sha256": "9ae03e3bdda0b757c1d7f2db09413fc2a1f367ac084022a9e80430a92ad4d763",
+      "uncaptioned_stage_sha256": "79916d0813a4334b6aff33d087fed5bd3e77b02427604605606310619e080151",
       "picture_floor_db": {
         "ethos-zh-uhd.mp4": 45.0,
         "ethos-zh-1080p-captioned.mp4": 45.0,
@@ -24,8 +24,8 @@
     },
     "en": {
       "soundtrack_sha256": "36bed4884966fc1cd04b87069362012ad8f427807605a4d7a7eb6f415aa473f3",
-      "stage_sha256": "45b4742e2c8a72a5a357892d9c888458ed0cce698c4e402809b22707d80b22cb",
-      "uncaptioned_stage_sha256": "55bc2d3e17ad0f08ea3f836dae9096fa0148ebadca8e79fa38fd196c23258b0d",
+      "stage_sha256": "f08b0b34b1513dd4bd34673d2994148b2dd17fd2828e9cfd550633c6ac7ffbae",
+      "uncaptioned_stage_sha256": "582a45f0802220c00209f0c2a5281fe00054f600d1afeb8f41a288532e0b114f",
       "picture_floor_db": {
         "ethos-en-uhd.mp4": 45.0,
         "ethos-en-1080p-captioned.mp4": 45.0,
@@ -62,7 +62,7 @@
     "content/zh/pronunciation.json": "de97fb15cb66c1d891de4c781d2a764da7b6830908914312bbb36955242131d4",
     "content/zh/voice-reference.json": "cd4d126623249d611a74eb3f816ac2059bb0eb149ae297068d2e75cb345bbd6e",
     "picture/film.css": "69b0566258ef384a65ab8d4cf6f80344690a75942cb53a5c2cec7db6d5f25f64",
-    "picture/film.js": "46045ae73568d1e617365ec78d5ef48bf462876edcc263aa792289a7e28774d5",
+    "picture/film.js": "a2f94dcb486aa49902027f15991a9060ff7d84dec78f81d6cbed6bb44aaaa11f",
     "picture/index.html": "d0cb0d06d8e59b3dd70e182759ad9beeed0a0752bae62b83bcecc45b2738f251"
   },
   "assets": [
@@ -109,7 +109,7 @@
     {
       "name": "ethos-zh-production-review.json",
       "bytes": 7083,
-      "sha256": "e308fdf55a3aee87613b9d342afa4ef60f7b059832afda5d04b2bd7daa65744b"
+      "sha256": "9acdc1b71e3f743ae30e7e7cf72a039082306de6b531ef717ee685050bcee8c5"
     },
     {
       "name": "ethos-zh-production-review.md",
@@ -159,7 +159,7 @@
     {
       "name": "ethos-en-production-review.json",
       "bytes": 16527,
-      "sha256": "a70117d8feef2625065d76511f94c1346797da72d1b186a5cf11e9a4c5ce917b"
+      "sha256": "06ddf54315aa26b676871b6768342d224840e2d2315a65ebb813159773c55f71"
     },
     {
       "name": "ethos-en-production-review.md",
@@ -169,7 +169,7 @@
     {
       "name": "SHA256SUMS",
       "bytes": 1792,
-      "sha256": "6f8017eb32c5ed46afb4f004d6dc43a8b4620525afee5b97310824779c4cd3bc"
+      "sha256": "56effd5d5d4f39794ec071cfd815fcc79a6bfb1c9602b588e24ed765c9fb6214"
     }
   ]
 }
