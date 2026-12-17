@@ -491,7 +491,7 @@ what it waits on. No approved word changes without the owner's word on the exact
 - [x] 9.2 Build both editions with `filmkit build all`. Done when `filmkit verify --technical-only`
       passes both editions, its still scan of each packaged film listing no still run with 3.5 s of
       speech or more, the Chinese run of 2.0.1 that task 8.2 answers included.
-- [ ] 9.3 Prepare review round 22 with `filmkit review prepare`, have each edition reviewed by an
+- [x] 9.3 Prepare review round 22 with `filmkit review prepare`, have each edition reviewed by an
       independent reviewer, and record both reviews with `filmkit review record`; where a repair
       changes the films, build them again as task 9.2 does and hold a further round the same way.
       Done when, in the last round, every dimension and each overall score is 95 or more, each of
