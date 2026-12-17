@@ -4,15 +4,20 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-18
+
 ### Changed
 
-- GitHub is the release's one publication peer and CI projection (the owner's decision of 16 December
-  2026): the `gitlab` peer leaves `.ethos/release.toml`, the GitLab rows leave
-  `.config/ci/runners.toml`, `.config/ci/verification.toml` and
-  `.config/checks/ci-projection/policy.toml`, and `.gitlab-ci.yml` is gone.
-- ETHOS is selected through its GitHub pin, `"github:HengYangDS/ethos" = "0.2.0-beta.15"`, with
-  `locked_verify_provenance = true`: an install checks each archive against the release's GitHub
-  artifact attestation as well as its digest. The version does not move.
+- Both editions are rebuilt with `filmkit` 0.47.2 instead of 0.47.1, the 0.47 line's fix to the
+  clean-clone check: a clean clone of a tag rebuilds the films and verifies its own records again.
+  filmkit 0.47.2 changes no delivered byte. The films take the version 2.1.1 in their metadata;
+  their words, narration, captions, picture, creation date and every stream stay 2.1.0's. Review
+  round 24 reviewed the rebuilt films, and the review records `ethos-zh-production-review.md` and
+  `ethos-en-production-review.md` on the page record it.
+- Release 2.1.1 changes only how the films are built: it publishes no film of its own and names
+  2.1.0 as the release whose films it rebuilds. The 2.1.0 page keeps its record and its 1080p
+  captioned films; the 2.1.1 page carries the release's record and the report of its clean-clone
+  rebuild, `report.json`.
 
 ## [2.1.0] - 2026-12-15
 
@@ -162,6 +167,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
   the owner chose for both forges on 25 November 2026, where they selected `ci-macos-arm64-review`
   and `ci-macos-arm64-shell`. The CI files stay generated from `.config/ci/`, and GitHub's comes out
   unchanged.
+- GitHub is the release's one publication peer and CI projection (the owner's decision of 16 December
+  2026): the `gitlab` peer leaves `.ethos/release.toml`, the GitLab rows leave
+  `.config/ci/runners.toml`, `.config/ci/verification.toml` and
+  `.config/checks/ci-projection/policy.toml`, and `.gitlab-ci.yml` is gone.
+- ETHOS is selected through its GitHub pin, `"github:HengYangDS/ethos" = "0.2.0-beta.15"`, with
+  `locked_verify_provenance = true`: an install checks each archive against the release's GitHub
+  artifact attestation as well as its digest. The version does not move.
 
 ### Removed
 
@@ -281,8 +293,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
 - ETHOS governance, with its portable proof projected into GitHub Actions and GitLab CI.
 - The MIT License for the code and CC BY 4.0 for the films' content, with the third-party notices and the narrator's provenance in `NOTICE`.
 
+[2.1.1]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
-[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.1...HEAD
 [2.0.1]: https://github.com/HengYangDS/ethos-film/releases/tag/v2.0.1
 [2.0.0]: https://github.com/HengYangDS/ethos-film/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/HengYangDS/ethos-film/compare/v1.0.0...v1.0.1
