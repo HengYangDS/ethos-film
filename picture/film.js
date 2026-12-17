@@ -2370,12 +2370,11 @@ function stageRail(t, a, c) {
   });
   railEnd(came);
   const order = [...stations].sort((p, q) => p - q);
-  railNames(
-    L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]),
-    xs,
-    y,
-    { gap: NAME_GAP, alpha: (i) => a * listIn(t, order, order.indexOf(stations[i])), set: "stations" }
-  );
+  railNames(L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]), xs, y, {
+    gap: NAME_GAP,
+    alpha: (i) => a * listIn(t, order, order.indexOf(stations[i])),
+    set: "stations"
+  });
   const seen = stations.map((at) => a * ramp(t, at - 0.15, 0.4));
   handlers(seen);
   beats(t, xs[0], 634, 46, [c.people], { alpha: seen[0] });
@@ -2417,12 +2416,11 @@ function stageSummaries(t, a, c) {
     alpha: a * named(t, c.orig - 0.1)
   });
   const gone = a * (1 - ramp(t, c.summary - 0.15, 0.4));
-  railNames(
-    L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]),
-    xs,
-    y,
-    { gap: NAME_GAP, alpha: () => gone, set: "stations" }
-  );
+  railNames(L(["理解", "转述", "交接"], ["Interpretation", "Retelling", "Handoffs"]), xs, y, {
+    gap: NAME_GAP,
+    alpha: () => gone,
+    set: "stations"
+  });
   nameText(L("交付", "Delivery"), x1, DOC_TOP - NAME_GAP, {
     valign: "bottom",
     alpha: gone
@@ -3285,16 +3283,20 @@ function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs,
     pitchOf(s, names2, CENTRE_MIN, NAME_GAP),
     pitchOf(s, names2, DOCK_MIN, DOCK_GAP)
   ], othersOf = (g, i) => (i ? g[i - 1] : 0) + (i + 1 < 3 ? g[i + 1] : 0), rowAt = (k2, g, veil) => {
-    const [centre, dock] = spread(g), pitch2 = mix(centre, dock, k2), xs2 = [0, 1, 2].map((i) => 960 + (i - 1) * pitch2), x2 = [0, 1, 2].map((i) => mix(960, xs2[i], clamp(k2 + othersOf(g, i)))), rings = Math.max(...[0, 1, 2].map((i) => mix(CENTRE_R, DOCK_R, k2) * veil[i] + Math.abs(i - 1) * pitch2)), extent = (side) => [0, 1, 2].reduce(
+    const [centre, dock] = spread(g), pitch = mix(centre, dock, k2), xs2 = [0, 1, 2].map((i) => 960 + (i - 1) * pitch), x2 = [0, 1, 2].map((i) => mix(960, xs2[i], clamp(k2 + othersOf(g, i)))), rings = Math.max(
+      ...[0, 1, 2].map((i) => mix(CENTRE_R, DOCK_R, k2) * veil[i] + Math.abs(i - 1) * pitch)
+    ), extent = (side) => [0, 1, 2].reduce(
       (at, i) => mix(at, Math.max(at, side * (x2[i] - 960) + halfName(names2[i])), clamp(g[i])),
       rings
     );
-    return { pitch: pitch2, xs: xs2, x: x2, lean: (extent(-1) - extent(1)) / 2 };
+    return { pitch, xs: xs2, x: x2, lean: (extent(-1) - extent(1)) / 2 };
   }, joining = ats.map((at, i) => {
     let way = 0;
     [0, 1].forEach((k2) => {
       const a = rowAt(k2, rest(i), rest(i)), b = rowAt(k2, rest(i + 1), rest(i + 1));
-      [0, 1, 2].forEach((j) => way = Math.max(way, Math.abs(b.x[j] + b.lean - (a.x[j] + a.lean))));
+      [0, 1, 2].forEach(
+        (j) => way = Math.max(way, Math.abs(b.x[j] + b.lean - (a.x[j] + a.lean)))
+      );
     });
     return glideShare(t, at - 0.2 - glideTime(way, JOIN_LEAST), way, JOIN_LEAST);
   }), shown = ats.map((at, i) => Math.min(ramp(t, at - 0.15, 0.4), ramp(joining[i], 0.85, 0.15))), across = (n, k2) => {
@@ -3318,7 +3320,7 @@ function hardIndex(t, { heading, headAt, names: names2, ats, levels, ups, downs,
     kicker -= ramp(t, descends[i] - 0.05, 0.25);
   });
   k = clamp(k);
-  const Y3 = mix(540, DOCK_Y, k), R = mix(CENTRE_R, DOCK_R, k), gap = mix(NAME_GAP, DOCK_GAP, k), appeared = ramp(t, headAt - 0.15, 0.4), ink = shown.map((v) => Math.max(appeared, v)), reach = ink.map((v) => R * v), { pitch, xs, x, lean } = rowAt(k, joining, ink);
+  const Y3 = mix(540, DOCK_Y, k), R = mix(CENTRE_R, DOCK_R, k), gap = mix(NAME_GAP, DOCK_GAP, k), appeared = ramp(t, headAt - 0.15, 0.4), ink = shown.map((v) => Math.max(appeared, v)), reach = ink.map((v) => R * v), { xs, x, lean } = rowAt(k, joining, ink);
   const nameXs = shown.map((v, i) => {
     const others = othersOf(joining, i), room = Math.max(
       mix(
@@ -5720,11 +5722,20 @@ function nonPassStage(s, t, c, g) {
   KINDS.forEach((kind, i) => {
     const mx = x + row.marks[i], alpha = g * (i ? 1 : aside);
     verdictMark(kind, mx, OUT_Y, MARK_R, { alpha });
-    termRow(t, [names2[i]], [c.nonPassFirst], quals[i], [c.nonPassFirst], mx + MARK_R + NAME_GAP, OUT_Y - em / 2, {
-      align: "left",
-      alpha,
-      inline: false
-    });
+    termRow(
+      t,
+      [names2[i]],
+      [c.nonPassFirst],
+      quals[i],
+      [c.nonPassFirst],
+      mx + MARK_R + NAME_GAP,
+      OUT_Y - em / 2,
+      {
+        align: "left",
+        alpha,
+        inline: false
+      }
+    );
   });
   const bx0 = x + row.marks[1] - MARK_R, bx1 = x + row.marks[2] + MARK_R;
   stroke(

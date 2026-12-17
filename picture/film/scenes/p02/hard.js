@@ -173,7 +173,7 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     appeared = ramp(t, headAt - 0.15, 0.4),
     ink = shown.map((v) => Math.max(appeared, v)),
     reach = ink.map((v) => R * v),
-    { pitch, xs, x, lean } = rowAt(k, joining, ink);
+    { xs, x, lean } = rowAt(k, joining, ink);
   // Names hang one gap under the rail, each centred on its station; a lone name hangs under the rail's centre
   // instead, where the frame's lit mass is, as the rail's current item rather than as a label of a station (14
   // December: hung under the first station it was the only weight in an otherwise empty frame, which the picture

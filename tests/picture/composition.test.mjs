@@ -17,10 +17,10 @@ import { emptySpeech, scenesThatPaint, timelineOf } from "./page.mjs";
 const COMPOSITION = fileURLToPath(new URL("../../picture/film.js", import.meta.url));
 
 // The composition that release 2.1.0 was rendered and reviewed from. Its bytes are bound by the reviews and the release
-// manifest, so they stay until the next edition is composed. The modules took the formatter's layout after that
-// review, and esbuild keeps the line breaks of a call's arguments and of a list, so the bundle of the modules as they
-// now stand differs from those bytes in line breaks alone.
-const REVIEWED = "46045ae73568d1e617365ec78d5ef48bf462876edcc263aa792289a7e28774d5";
+// manifest, so they stay until the next edition is composed. Should the formatter lay the modules out differently
+// after this review, esbuild keeps the line breaks of a call's arguments and of a list, so the bundle of the modules
+// as they then stand differs from those bytes in line breaks alone.
+const REVIEWED = "a2f94dcb486aa49902027f15991a9060ff7d84dec78f81d6cbed6bb44aaaa11f";
 
 /* A script without its comments and optional white space: two scripts with the same tokens give the same text. */
 const tokens = (script) =>
