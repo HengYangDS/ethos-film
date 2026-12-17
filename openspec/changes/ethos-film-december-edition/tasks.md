@@ -472,7 +472,7 @@ what it waits on. No approved word changes without the owner's word on the exact
       「目标和标准要改……不能为了让结果通过，就悄悄放宽。」. Done when the stage over that sentence
       changes its picture on one of its words on the narrated timeline and `filmkit build audit`
       passes the Chinese edition; the still scan of task 9.2 judges the run.
-- [ ] 8.3 Put the 30 places of design decision 9 to the owner as one sheet with a recommendation, on
+- [x] 8.3 Put the 30 places of design decision 9 to the owner as one sheet with a recommendation, on
       the pinned release, which lets a caption follow the speech (0.37.1). Done when his answer is
       recorded and each place draws the words he approved or keeps its current words by his answer,
       with only the wrapping exceptions he grants declared. His answer (1 December 2026): all 30
