@@ -73,9 +73,15 @@ cover, composition, page, test or gate.
       released 07:56:43): 25 members copied to `/Users/yheng/Movies/ethos-introduction-film`,
       `all_match: true`, the player pages pass, the replaced delivery kept at
       `build/artifacts/delivery/predecessors/20261217T235614555957Z`.
-- [ ] 3.3 Record the release with `filmkit release`. Done when `content/release.json` states version
+- [x] 3.3 Record the release with `filmkit release`. Done when `content/release.json` states version
       2.1.1, records the editions' assets and the declared sources, and `filmkit verify --release`
-      passes against the staged release folder.
+      passes against the staged release folder. Met: `filmkit release` exit 0 under ticket
+      `01797552068083314000-16851-bcef784e38c5ffd8.json` (queued 08:01:08, admitted 08:15:59,
+      released 08:16:05): the record of 2.1.1 replaces 2.1.0 and states 21 assets and 19 declared
+      sources, all eight films pass the 45.0 dB picture floor, and `build/artifacts/release` holds
+      the 21 assets; `filmkit verify --release` exit 0 under ticket
+      `01797553072704543000-26561-c3759cb96c89ec2c.json` (queued 08:17:52, admitted 08:31:58,
+      released 08:32:02): every node fresh and passed, 666 files hashed, verdict pass for 2.1.1.
 
 ## Workflow follow-up
 
