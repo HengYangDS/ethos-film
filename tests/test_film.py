@@ -46,7 +46,13 @@ def test_the_declaration_holds_the_palette_of_the_players():
     }
 
 
-def test_no_edition_holds_a_player_of_its_own():
-    # The engine renders each edition's player from the declaration.
+def test_each_edition_folder_holds_its_declared_sources():
+    # The engine renders each edition's player from the declaration, outside the edition's folder.
     for code in api.editions():
-        assert not (api.ROOT / api.Edition(code).places.folder / "player.html").exists()
+        folder = api.ROOT / api.Edition(code).places.folder
+        assert sorted(path.name for path in folder.iterdir()) == [
+            "film-script.json",
+            "pronunciation.json",
+            "readings.json",
+            "voice-reference.json",
+        ]
