@@ -6,11 +6,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
-- Both editions are rebuilt with `filmkit` 0.49.0 instead of 0.47.2. The engine composes the
+- Both editions are rebuilt with `filmkit` 0.49.1 instead of 0.47.2. The engine composes the
   picture from the modules under `picture/film/` over its own drawing library into
   `build/runtime/work/composition/film.js`, so `picture/film.js` and `picture/bundle.mjs` leave the
   repository; the film's chapters and segments are declared once in `content/film.toml`; the
-  withdrawn picture keys leave. filmkit 0.49.0 changes no delivered picture, word or narration
+  withdrawn picture keys leave. 0.49.1 is the 0.49 line's patch: the stage check resolves the
+  composed script by the place rule, so `filmkit build check-picture` accepts a composed picture.
+  filmkit 0.49.1 changes no delivered picture, word or narration
   take. The films take the version {{version}} in their metadata; their words, narration,
   captions, creation date and every stream stay 2.1.1's. Review round 25 reviewed the rebuilt
   films: the Chinese review scored {{zh score}} with {{zh notes}}, the English review {{en score}}

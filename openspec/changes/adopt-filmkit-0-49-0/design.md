@@ -1,6 +1,7 @@
 ## Context
 
-See [proposal.md](proposal.md). filmkit 0.49.0 (tag `v0.49.0`, published 2026-12-20) is the
+See [proposal.md](proposal.md). filmkit 0.49.0 (tag `v0.49.0`) and its patch 0.49.1 (tag
+`v0.49.1`, commit `5a987a5d`, published 2026-12-20) are the
 release whose Changes landed after v0.48.0. Of its breaking Changes, two change this film's
 sources and one changes a record's law:
 
@@ -17,6 +18,14 @@ sources and one changes a record's law:
 - `qualify-a-reference-voice` makes the `reference` edit bind only a qualified recording; a cast
   bound before this release keeps passing, with its line as not judged. This Change binds no new
   reference.
+
+0.49.1 fixes one defect found while rebuilding this Change under 0.49.0: `filmkit build
+check-picture` refused every stage with `Staged member differs from its record or source: film.js`,
+because `require_staged_members` compared the copied member with the composition at its place of
+today while the composed output stands in its key folder (`member_source` resolves it by the place
+rule, as the stage's copy does). The defect went to the filmkit session, was fixed there in commit
+`5a987a5d` with a regression test, and shipped as the signed tag `v0.49.1`. The lane relocks to
+v0.49.1; every node 0.49.0 recorded is stale under another engine and re-runs.
 
 0.48.0's layout release, which 2.1.1 did not adopt, must be adopted with 0.49.0: the film
 declares its chapters and segments once in `content/film.toml` (`[[chapters]]`, each with its
@@ -43,7 +52,7 @@ functions whose law agrees, the film keeps its own laws as arguments or wrappers
 
 **Goals:**
 
-- Both editions are rebuilt under filmkit v0.49.0 from the modules over the engine's library; the
+- Both editions are rebuilt under filmkit v0.49.1 from the modules over the engine's library; the
   rebuilt films' streams and metadata differ from 2.1.1's only in the version tag.
 - Review round 25 covers the rebuilt films and the composed picture's digest; release 2.1.2 is
   recorded, delivered and tagged; the clean-clone report passes on tag `v2.1.2`.
@@ -57,10 +66,10 @@ functions whose law agrees, the film keeps its own laws as arguments or wrappers
 
 ## Decisions
 
-1. **The engine is filmkit v0.49.0; the pin and document versions are written with
-   `filmkit adopt`.** `filmkit adopt v0.49.0` reads the release record at the tag and writes each
+1. **The engine is filmkit v0.49.1; the pin and document versions are written with
+   `filmkit adopt`.** `filmkit adopt v0.49.1` reads the release record at the tag and writes each
    npm package the record names into `package.json` and each version `NOTICE`, `README.md` and
-   `CONTRIBUTING.md` state, so `NOTICE`'s stale filmkit 0.46.0 line becomes 0.49.0. `uv lock` and
+   `CONTRIBUTING.md` state, so `NOTICE`'s stale filmkit 0.46.0 line becomes 0.49.1. `uv lock` and
    `mise run bootstrap` follow as the film's steps.
 2. **The picture migrates to the engine's library with the film's own laws kept as wrappers.**
    `picture/film/palette.js` gains `FRAME_WIDTH` 1920, `FACES` (Ethos, EthosBold, EthosLatin,
@@ -109,7 +118,7 @@ all` reuses every take (checked in 4.2).
 
 ## Migration Plan
 
-Pin v0.49.0 and adopt the release's versions; migrate `picture/film/` onto the library and remove
+Pin v0.49.1 and adopt the release's versions; migrate `picture/film/` onto the library and remove
 the bundle and the `compose` script; remove the withdrawn keys and restate the declared sources;
 update policies, tests, configuration, CI and documents; compose the picture and run `filmkit
 check`; set `VERSION` 2.1.2 and write the changelog's `[Unreleased]` text; rebuild both editions

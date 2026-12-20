@@ -5,13 +5,14 @@ palette value.
 
 ## 1. Pin the engine
 
-- [x] 1.1 Pin filmkit `v0.49.0` in `pyproject.toml`, update `uv.lock` for that tag, run
-      `mise install --locked` and `mise run bootstrap`, then run `filmkit adopt v0.49.0` and
-      `filmkit adopt v0.49.0 --dry-run`. Done when `pyproject.toml` and `uv.lock` name filmkit at
-      tag v0.49.0, the installed engine reports 0.49.0, `filmkit adopt v0.49.0 --dry-run` reports
-      no change, and `mise run check:dependencies` passes offline.
-- [x] 1.2 Record the release in the changelog and bump `VERSION`; write the `v0.49.0` Change's
-      steps if any document differs. Done when `npm run format:markdown:check` passes.
+- [x] 1.1 Pin filmkit `v0.49.1` (the v0.49.0 release and its stage-check patch) in `pyproject.toml`,
+      update `uv.lock` for that tag, run `mise install --locked` and `mise run bootstrap`, then run
+      `filmkit adopt v0.49.1` and `filmkit adopt v0.49.1 --dry-run`. Done when `pyproject.toml`
+      and `uv.lock` name filmkit at tag v0.49.1, the installed engine reports 0.49.1,
+      `filmkit adopt v0.49.1 --dry-run` reports no change, and `mise run check:dependencies` passes
+      offline.
+- [x] 1.2 Record the release in the changelog and bump `VERSION`; write the release's steps if any
+      document differs. Done when `npm run format:markdown:check` passes.
 - [x] 1.3 Adopt the 0.48.0 skeleton that 2.1.1 carried past: run `filmkit edit --successors` to
       remove each script's `source` and `timing_state`; move the chapters and segments into
       `[[chapters]]` and `[[chapters.segments]]` in `content/film.toml` and key both scripts'
@@ -50,7 +51,7 @@ palette value.
 
 - [ ] 4.1 Run `filmkit check` and `filmkit verify --technical-only` after a rebuild. Done when
       `filmkit check --read-only` passes both editions and `verify` passes with every node fresh.
-- [ ] 4.2 Rebuild both editions under filmkit v0.49.0 (light nodes outside any ticket, each heavy
+- [ ] 4.2 Rebuild both editions under filmkit v0.49.1 (light nodes outside any ticket, each heavy
       kind under a host ticket in `filmkit plan all`'s order). Done when every node is fresh and
       passed and `filmkit verify --technical-only` exits 0.
 - [ ] 4.3 Compare the rebuilt films with 2.1.1's staged release films: video and audio stream
