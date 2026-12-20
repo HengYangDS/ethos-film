@@ -17,7 +17,11 @@ NPM_CONFIG_USERCONFIG = "{{ config_root }}/.config/npm/npmrc"
 [tasks.bootstrap]
 description = "Prepare the frozen Python environment and the locked npm packages"
 run = ["uv sync --python 3.14 --frozen --group dev", "npm ci --include=dev"]
-depends_post = ["check:dependencies"]
+depends_post = ["check:dependencies", "build:compose-picture"]
+
+[tasks."build:compose-picture"]
+description = "Compose the picture from picture/film/ over the engine's library below build/runtime/work/composition"
+run = "uv run --python 3.14 --frozen --offline filmkit build compose-picture"
 
 [tasks."check:dependencies"]
 description = "Verify that the lock is current and the installed dependency graphs match the frozen inputs"

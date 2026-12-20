@@ -22,11 +22,216 @@ concepts = "content/concepts.toml"
 # and analyst readings stand in content/<code>/, its reference recording at
 # assets/audio/<code>/narration-reference.wav and its 16:9 cover at
 # assets/cover/ethos-cover-<code>.png.
+# The film's chapters and segments, once for every edition, in the film's order: each segment
+# states the sections of the source it explains and the concepts it says.
+
+[[chapters]]
+id = "question"
+
+[[chapters.segments]]
+id = "01"
+source_sections = [
+  "README:opening",
+  "product-design-contract:Product",
+]
+concepts = [
+  "interchangeable-agents",
+]
+
+[[chapters.segments]]
+id = "02"
+source_sections = [
+  "product-design-contract:Feedback Intent Preservation",
+  "product-design-contract:Evidence Planes And Completion Claims",
+  "product-design-contract:Product",
+  "modern-engineering-foundations:Irreducible Obligations",
+  "runner-and-mutation:Runner And Mutation Boundary",
+  "command-plane:Assurance And Evidence Boundary",
+  "dr-0010-source-budget-non-compensation:Decision",
+  "dr-0016-change-closure-scope:Decision",
+  "dr-0017-one-obligation-one-owner:Decision",
+]
+concepts = [
+  "meaning",
+  "actual-benefit",
+]
+
+[[chapters]]
+id = "what-ethos-is"
+
+[[chapters.segments]]
+id = "03"
+source_sections = [
+  "README:opening",
+  "product-design-contract:Product",
+  "product-design-contract:Construction And Evolution Discipline",
+  "product-design-contract:Semantic Kernel",
+  "product-design-contract:Invariants",
+  "modern-engineering-foundations:Irreducible Obligations",
+  "kernel-model:Semantic Kernel",
+  "glossary:Change",
+  "glossary:Commitment",
+  "glossary:Facts",
+  "glossary:TransitionPlan",
+  "glossary:Attestation",
+]
+concepts = [
+  "meaning",
+  "interchangeable-agents",
+  "intent",
+  "change",
+  "fresh-facts",
+  "plan",
+  "attestation",
+  "model",
+]
+
+[[chapters]]
+id = "why-this-design"
+
+[[chapters.segments]]
+id = "04"
+source_sections = [
+  "product-design-contract:Root Constraint",
+  "product-design-contract:Construction And Evolution Discipline",
+  "product-design-contract:Feedback Intent Preservation",
+  "product-design-contract:Model Promotion",
+  "glossary:Change",
+  "transition-plan:Transition Plan",
+]
+concepts = [
+  "meaning",
+  "model",
+  "intent",
+  "change",
+]
+
+[[chapters.segments]]
+id = "05"
+source_sections = [
+  "product-design-contract:Root Constraint",
+  "product-design-contract:Evidence Planes And Completion Claims",
+  "product-design-contract:Product",
+  "product-design-contract:Invalid-State Taxonomy",
+  "product-design-contract:First-Hour UX",
+  "dr-0006-proof-trust-boundary:Decision",
+  "runner-and-mutation:Runner And Mutation Boundary",
+  "glossary:Required Gap",
+]
+concepts = [
+  "proof",
+  "evidence-planes",
+  "verdict",
+  "actual-benefit",
+  "safe-next-action",
+]
+
+[[chapters.segments]]
+id = "06"
+source_sections = [
+  "glossary:Authority",
+  "glossary:Projection",
+  "glossary:Exact CAS",
+  "README:opening",
+  "product-design-contract:Root Constraint",
+  "product-design-contract:Invariants",
+  "product-design-contract:Invalid-State Taxonomy",
+  "product-design-contract:Projection Homomorphism",
+  "runner-and-mutation:Runner And Mutation Boundary",
+]
+concepts = [
+  "authority",
+  "view",
+  "change",
+  "fresh-facts",
+  "attestation",
+  "plan",
+  "verdict",
+]
+
+[[chapters.segments]]
+id = "07"
+source_sections = [
+  "product-design-contract:Root Constraint",
+  "product-design-contract:Construction And Evolution Discipline",
+  "product-design-contract:Invariants",
+  "product-design-contract:Change Relations And Learning",
+  "evolution-campaign:Learning And Change Relations",
+  "dr-0017-one-obligation-one-owner:Decision",
+  "dr-0014-comparative-correction:Decision",
+  "dr-0016-change-closure-scope:Decision",
+  "dr-0010-source-budget-non-compensation:Decision",
+]
+concepts = [
+  "obligation",
+  "owner",
+  "change",
+]
+
+[[chapters]]
+id = "one-requirement"
+
+[[chapters.segments]]
+id = "08"
+source_sections = [
+  "glossary:Work Lane",
+  "glossary:Lease",
+  "runner-and-mutation:Runner And Mutation Boundary",
+  "product-design-contract:Change Relations And Learning",
+  "product-design-contract:Evidence Planes And Completion Claims",
+  "product-design-contract:Product",
+  "product-design-contract:Recursive Domain Feedback",
+  "product-design-contract:Model Promotion",
+  "product-design-contract:Feedback Intent Preservation",
+  "agents:Rules",
+  "evolution-campaign:Learning And Change Relations",
+  "evolution-campaign:Session-Independent Continuation",
+  "evolution-campaign:Recursive Feedback In Each Repository",
+  "README:opening",
+  "product-design-contract:First-Hour UX",
+  "terminal-governance-product-design:Remaining Dependencies And Delivery Order",
+]
+concepts = [
+  "change",
+  "work-lane",
+  "fresh-facts",
+  "proof",
+  "attestation",
+  "actual-benefit",
+  "observation",
+  "inference",
+  "remedy",
+  "model",
+  "model-promotion",
+  "authorized-intent-alignment",
+  "safe-next-action",
+]
+
+[[chapters]]
+id = "back-to-the-beginning"
+
+[[chapters.segments]]
+id = "09"
+source_sections = [
+  "brand-kit:Mark Rationale",
+  "product-design-contract:Root Constraint",
+  "product-design-contract:Evidence Planes And Completion Claims",
+  "product-design-contract:Product",
+  "glossary:Attestation",
+]
+concepts = [
+  "meaning",
+  "attestation",
+  "proof",
+]
+
 [editions.zh]
 summary = "这部影片介绍 ETHOS。一个 Agent 交回一句“做完了，测试全过”，这句话究竟说明了多少？影片先说人和可以互相替换的 Agent 一起改代码时难在哪里，再说 ETHOS 是什么、为什么这样设计，用一项行情数据需求讲它的四条准则：留住原意，只区分会改变行动的，把权威依据和视图分开，义务消失就让机制退场；最后回到开头那句话和 ETHOS 的标志。片中的行情数据管线是假设的例子；规划中的能力按设计说明。"
+clarity_minimum_db = 18.0
 
 [editions.en]
 summary = "This film introduces ETHOS. An Agent hands back one sentence: “Done. All tests pass.” How much does that sentence actually show? The film shows why relying on such a report is hard when people and interchangeable Agents change one repository, what ETHOS is, and why it is designed around four rules: preserve meaning with the smallest model, distinguish only what changes action, keep authority separate from views, and retire a mechanism when its obligation disappears. One market-data requirement carries the rules from request to real use, and the film returns to the opening sentence and the ETHOS mark. The pipeline is illustrative; planned capabilities are described as design."
+clarity_minimum_db = 18.0
 # A term that reads as one name stays on one caption line, as does a modifier and the noun it
 # qualifies, or a phrase whose parts would leave a caption too short to read. The engine matches each
 # term whatever its case.
@@ -82,13 +287,6 @@ caption_terms = [
 # characters the film draws, for any text with a Chinese character, and IBM Plex Sans, unmodified,
 # for Latin-only text.
 [picture]
-# No render reads a capture: a native canvas draws the picture. `software` is the one capture
-# under which each edition's uncaptioned picture is derived from its captioned picture.
-capture = "software"
-# Scene 05's claim panel rises across the caption band's rows for six frames as its verified stage
-# starts (zh 420.500-420.667 s, en 423.700-423.867 s), which the derived picture's band audit
-# refuses, so both editions' uncaptioned pictures are rendered from their own stages.
-native_uncaptioned = ["zh", "en"]
 fonts = [
   "assets/fonts/noto-sans-cjk-sc-subset-regular.otf",
   "assets/fonts/noto-sans-cjk-sc-subset-bold.otf",
@@ -171,7 +369,64 @@ sources = [
   "content/zh/pronunciation.json",
   "content/zh/voice-reference.json",
   "picture/film.css",
-  "picture/film.js",
+  "picture/film/canvas.js",
+  "picture/film/drawing/examples.js",
+  "picture/film/drawing/history.js",
+  "picture/film/drawing/lanes.js",
+  "picture/film/drawing/links.js",
+  "picture/film/drawing/mark.js",
+  "picture/film/drawing/models.js",
+  "picture/film/drawing/strokes.js",
+  "picture/film/drawing/symbols.js",
+  "picture/film/drawing/workspace.js",
+  "picture/film/framing/captions.js",
+  "picture/film/framing/chapters.js",
+  "picture/film/framing/rules.js",
+  "picture/film/framing/standing.js",
+  "picture/film/framing/titles.js",
+  "picture/film/naming/lists.js",
+  "picture/film/naming/names.js",
+  "picture/film/naming/placement.js",
+  "picture/film/palette.js",
+  "picture/film/playback.js",
+  "picture/film/scenes/claim.js",
+  "picture/film/scenes/p01/done.js",
+  "picture/film/scenes/p02/beyond.js",
+  "picture/film/scenes/p02/drift.js",
+  "picture/film/scenes/p02/facts.js",
+  "picture/film/scenes/p02/hard.js",
+  "picture/film/scenes/p02/process.js",
+  "picture/film/scenes/p03/kernel.js",
+  "picture/film/scenes/p03/path.js",
+  "picture/film/scenes/p03/tools.js",
+  "picture/film/scenes/p03/what.js",
+  "picture/film/scenes/p04/accounting.js",
+  "picture/film/scenes/p04/example.js",
+  "picture/film/scenes/p04/marks.js",
+  "picture/film/scenes/p04/rule-one.js",
+  "picture/film/scenes/p04/scene.js",
+  "picture/film/scenes/p05/boundary.js",
+  "picture/film/scenes/p05/non-pass.js",
+  "picture/film/scenes/p05/planes.js",
+  "picture/film/scenes/p05/rule-two.js",
+  "picture/film/scenes/p05/scene.js",
+  "picture/film/scenes/p06/authority.js",
+  "picture/film/scenes/p06/example.js",
+  "picture/film/scenes/p06/scene.js",
+  "picture/film/scenes/p07/example.js",
+  "picture/film/scenes/p07/owners.js",
+  "picture/film/scenes/p07/retire.js",
+  "picture/film/scenes/p08/dropped-push.js",
+  "picture/film/scenes/p08/feedback.js",
+  "picture/film/scenes/p08/lane.js",
+  "picture/film/scenes/p08/life.js",
+  "picture/film/scenes/p08/model.js",
+  "picture/film/scenes/p08/rail.js",
+  "picture/film/scenes/p08/release.js",
+  "picture/film/scenes/p09/close.js",
+  "picture/film/timing/cues.js",
+  "picture/film/timing/pauses.js",
+  "picture/film/timing/stages.js",
   "picture/index.html",
 ]
 
@@ -222,13 +477,6 @@ prompt = "content/review/prompt.md"
 # The verifier's floor: the overall score and every dimension at least this.
 overall_minimum = 95
 dimension_minimum = 95
-# The voice-clarity floors: the median cepstral peak prominence, in dB, that each edition's voice
-# should reach over its loud speech frames. The review's measurement records each soundtrack's
-# and each segment's clarity against them. Both editions' floor is 18.0 dB, for the whole
-# soundtrack and for each segment; the film declares no line for a single thought, so a thought's
-# clarity is recorded and not judged (D-79).
-clarity_minimum_db = { zh = 18.0, en = 18.0 }
-
 # The scored dimensions in record order, with what each one asks reviewers to judge. Each states what an
 # excellent film shows; the verifier refuses a review that scores any of them below dimension_minimum.
 [review.dimensions]

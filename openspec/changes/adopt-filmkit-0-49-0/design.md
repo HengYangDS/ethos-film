@@ -18,6 +18,16 @@ sources and one changes a record's law:
   bound before this release keeps passing, with its line as not judged. This Change binds no new
   reference.
 
+0.48.0's layout release, which 2.1.1 did not adopt, must be adopted with 0.49.0: the film
+declares its chapters and segments once in `content/film.toml` (`[[chapters]]`, each with its
+`[[chapters.segments]]` and each segment's `source_sections` and `concepts`), each edition's
+script keys its `chapters` and `segments` by those ids, each edition states its
+`clarity_minimum_db` in `[editions.<code>]`, the scripts lose their `source` and `timing_state`
+through `filmkit edit --successors`, and `[review] clarity_minimum_db`, `[picture] capture` and
+`[picture] native_uncaptioned` leave. The film states no `[sound] clarity_thought_margin_db`, no
+`[[sound.clarity_exceptions]]`, no `[narration.flow] speaking_rate_limit` and no concept-contract
+`[number]` table, so those withdrawn keys do not arise.
+
 filmkit's comparison of 2026-12-19 (`build/evidence/compose-the-picture/frames-2026-12-19.md` in
 the engine repository) already drew every frame of both editions through the engine's library on
 a migrated copy of this film's modules at `0d4e561` and matched the tracked composition's frames
@@ -78,6 +88,11 @@ functions whose law agrees, the film keeps its own laws as arguments or wrappers
    `{{version}}`, `{{lowest dimension}}` and each edition's `{{<code> score}}` and
    `{{<code> notes}}` from the recorded reviews; the `[Unreleased]` text carries those fields and
    no hard-coded scores.
+8. **The 0.48.0 skeleton moves into the declaration in the same Change.** The skeleton is stated
+   once in `content/film.toml` and each script keys its `chapters` and `segments` by its ids after
+   `filmkit edit --successors` removes `source` and `timing_state`; each edition carries its own
+   `clarity_minimum_db`. No word, title or narration take changes, so `filmkit narrate --edition
+all` reuses every take (checked in 4.2).
 
 ## Risks / Trade-offs
 

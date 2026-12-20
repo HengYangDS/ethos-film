@@ -1,35 +1,23 @@
-/* 07.3-07.4 rule four itself: its heading with the complete mark as its glyph, nothing added; every obligation finds
- * its one owner; ETHOS holds its own repository to the same obligations, a replacement is never weaker, the declared
- * check catching every duplicate the script caught, and a Change closes on what it delivered. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { flowClock, link } from "../../drawing/links.js";
 import { ethosMark, markExtent } from "../../drawing/mark.js";
-import { fill, labelSize, measure, stroke } from "../../drawing/strokes.js";
+import { fill, labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { kernelIcon, ledger, repoIcon, terminalIcon } from "../../drawing/workspace.js";
 import { GLYPH_GAP, KICK_Y, RULE_Y, ruleHeadingLayout } from "../../framing/rules.js";
-import { listIn, named } from "../../naming/lists.js";
-import {
-  LEADING,
-  NAME_GAP,
-  NOTE,
-  nameText,
-  rejectedName,
-  termRow,
-  termRowLayout,
-} from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { listIn } from "../../naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { LEADING, nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
-import { clamp, mix, ramp } from "../../timing/easing.js";
-import { glideShare, pacedWay, voiceTime } from "../../timing/pauses.js";
+import { clamp, mix, ramp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { glideShare, pacedWay } from "../../timing/pauses.js";
 import { card, recordRows } from "../p04/marks.js";
 import { SCRIPT, listRows, nameWidth, taskList } from "./example.js";
-
-/* Repositories of one group drawn as one mark: their stores one fill, their outlines and branch glyphs one stroke, so
- * one name names the group. `checks` ticks each with a check of its own, again in one stroke. */
 export function repoGroup(xs, y, w, h, { alpha = 1, checks = 0 } = {}) {
   if (alpha < 0.01) return;
   fill(() => xs.forEach((x) => ctx.roundRect(x - w / 2, y - h / 2, w, h, 12)), {
@@ -63,16 +51,6 @@ export function repoGroup(xs, y, w, h, { alpha = 1, checks = 0 } = {}) {
       { color: P.ink, alpha: alpha * checks, width: 3.5 },
     );
 }
-
-/* Rule four's heading: its glyph is the complete mark. At rest it stands in the rules' shared place (framing/rules.js)
- * with the rule's illustration below; it settles there from its opening state, where it stands alone in the middle of
- * the band, larger, while the rule is spoken. The complete mark at the rule one heading's size of 560 would reach above
- * the action-safe area at the top, so the glyph at rest is 240. Opening, the glyph stands on the frame's axis with the
- * rule's number and then its statement centred under it, one column: beside the large mark the statement's single line
- * of type carried a third of the picture's weight, so a heading centred by its box stood with its mass 217 px left of
- * x 960 in English on 15 December, and one centred by its mass would have stood its box 200 px right. The opening
- * glyph is 600, so the column, as narrow as the Chinese statement, still covers a tenth of the band: at 500 it covered
- * 6% to 9% of it for 3.8 s. */
 const GLYPH = 240,
   OPENING = 600,
   FULL = { datum: 1, passages: 1, boundary: 1 };
@@ -138,16 +116,6 @@ function ruleHeading(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
     alpha: alpha * named(t, ruleAt),
   });
 }
-
-/* 07.3. Rule four's heading stands in the middle of the band while the rule is spoken, its glyph the complete mark
- * with nothing added, and the rule's restatement joins on its words, at the name size: every obligation linked to
- * exactly one owner, standing at the foot of the band from its words as the key of the table that builds above it.
- * On its first words the heading settles at the top, and the table builds on its words: the obligation that is the
- * same for every repository in the first column, owned by ETHOS (the kernel, so the mark keeps its single place in the
- * heading), and each repository's own checks in the second, owned by the repositories. Heading and key frame the
- * columns from the start, centred on the frame. The table of the two columns builds as one unit: while its first
- * column stands alone it stands on the frame's axis under the heading, and on the words that bring the second owner
- * the table glides to its place, the two columns at one distance either side of the axis. */
 export function ruleFour(s, t, a) {
   if (a <= 0) return;
   const [kickAt, ruleAt, everyAt, oneAt, sharedAt, ethosAt, eachAt, ownAt] = cues(s, [
@@ -252,18 +220,10 @@ export function ruleFour(s, t, a) {
     set: "07.3:owners",
   });
 }
-
-/* ETHOS's own repository, ticked by the obligations it ships. */
 function ownRepo(x, y, alpha, ticked) {
   repoIcon(x, y, 180, 110, { alpha });
   check(x + 30, y + 10, 40, { alpha: alpha * ticked, width: 4 });
 }
-
-/* 07.4, first: ETHOS, as its kernel, judges its own repository on its words; the same obligations it ships stand
- * between on theirs, linked on to every other repository, and each repository is ticked by them. The two branches,
- * its own repository above and every other one below, stand on one axis, and the picture is centred on the frame. The
- * obligations' name stands on one line, since broken by measure the English would leave "obligations" alone on its
- * last line, and the branches turn 25 px clear of its end. */
 export function ownRepository(s, t, a) {
   if (a <= 0) return;
   const [ethosAt, ownAt, allAt, sameAt] = cues(s, [
@@ -320,33 +280,11 @@ export function ownRepository(s, t, a) {
     alpha: l,
   });
 }
-
-/* 07.4, second: a replacement may never be weaker, said in the example's terms: the declared check, which replaced the
- * script, must catch every duplicate the script caught. The replacement, the example's declared check, stands large on
- * the frame's axis from the cut, the rule over it as its name, its term from the cut and never weaker under it on its
- * words: the stage cuts in on the words that open the rule, which are its term in English, and 换上的 before the term
- * 新做法 in Chinese, so there the term stands within its clause about a third of a second before its word, and the
- * check never waits for its name. The check's own name joins under it on its words. It is the stage's largest mark, a
- * repository with its check written in it as code and the tick it passes, so it alone covers the picture while only
- * the rule is said: English names the example's parts after the rule, two seconds and more into the stage. The script
- * and the duplicates it caught stand in a row below, the script left of the axis and the duplicates as far right of
- * it, each named on its words: what the script caught runs from it to the duplicates, and the duplicates run straight
- * up into the declared check, which must catch every one. Each mark stands in its place from its first frame, and the
- * picture stays centred across the frame while it builds: the check and its rule on the axis, then the row, whose two
- * ends are said within a second of each other. */
-/* The check is 460 px wide, so with the rule over it the first state covers a tenth of the band, as it must for the
- * two seconds and more that Chinese says the rule before the script joins it. */
 const DUPLICATES = [200, 104],
   ROW_GAP = 18,
   CHECK = [460, 240];
-/* The frame's centre line, about which the reviewers measure a still state's balance, and the line the row's names end
- * on at the lowest: the caption's ink begins at about y 956, and with the scene's camera the names then end about
- * 85 px above it. They ended 54 px above it, 32 px further from their own figure than now, so the caption read as the
- * figure's third row (zh-R19-05). */
 const FRAME_CY = 540,
   ROW_NAMES_BOTTOM = 864;
-/* The replacement: the declared check (example.js) drawn large, its check as four lines of code under the repository's
- * branch and its tick right of them, at the declared check's place for its tick. */
 function replacementCheck(x, y, alpha) {
   if (alpha < 0.01) return;
   const [w, h] = CHECK,
@@ -420,20 +358,6 @@ export function replacement(s, t, a) {
     flow: flowClock(t, 0.5),
   });
 }
-
-/* 07.4, third: an official Change closes on what it delivered: its delivered rows are ticked and bracketed under their name,
- * its unfinished rows go on record in a ledger beside it, and passing them for done is refused. The Change and the
- * record hang their names from one baseline. The Change stands from its words where it and its delivered rows,
- * arriving a moment later, stand balanced on the frame (English, whose delivered rows come more than a second later,
- * stands the Change alone centred until 'what it delivered' and glides there with its rows); on the words
- * that bring the record
- * the picture glides, as one unit, to where the whole is centred by its outer edges, the Change on the left and the
- * record on the right. The record's ledger stands a fixed run right of the Change, or further where the delivered
- * rows' name would come within two gaps of its edge, so that name, one gap from its own bracket, reads with the
- * bracket alone. The Change is the stage's largest mark: with the short names of its parts it alone keeps the picture
- * from thinning out before the record arrives, and it stands wide, its list 400 px across with its rows reaching
- * further, so with its name it covers a tenth of the band while it stands alone, where the thought's late instant
- * falls in both editions. */
 export function closing(s, t, a) {
   if (a <= 0) return;
   const [changeAt, deliveredAt, recordAt, passAt] = cues(s, [

@@ -1,14 +1,9 @@
-/* Work Lanes: a lane's track, a group of lanes drawn as one mark, and the check before writing that stands on a lane. */
-
-import { ctx } from "../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { FLOW_EVERY, flowAlong, link } from "./links.js";
-import { box, fill, line, stroke } from "./strokes.js";
+import { box, fill, line, stroke } from "filmkit/drawing/strokes.js";
 import { folderIcon } from "./workspace.js";
 import { P } from "../palette.js";
-import { clamp } from "../timing/easing.js";
-
-/* A work lane: its folder, the worktree, at the start of a track, and points of work moving along it: `flow` is the
- * flow's clock (flowClock). */
+import { clamp } from "filmkit/timing/easing.js";
 export function laneTrack(
   x0,
   x1,
@@ -29,9 +24,6 @@ export function laneTrack(
       { color: tone, alpha },
     );
 }
-/* Several lanes of one group: their folders and tracks are drawn as one stroke each, so one name names them together,
- * and points of work move along each, the lanes' flows setting off in turn from the flow clock `q`. Two groups side by
- * side differ in `size`, so each reads as its own group. */
 export function laneGroup(x0, x1, ys, { alpha = 1, q = 0, tones = [], size = 1 } = {}) {
   if (alpha < 0.01) return;
   const W = 62 * size,
@@ -71,8 +63,6 @@ export function laneGroup(x0, x1, ys, { alpha = 1, q = 0, tones = [], size = 1 }
     ),
   );
 }
-/* The gate before a write: two posts with a bar that lifts when the check passes. `open` is the share the bar has
- * lifted; callers drive it by the structural glide over the bar's way, h - 40 px (glideShare). */
 export function writeGate(
   x,
   y,

@@ -1,11 +1,6 @@
-/* 08.8-08.9 the feedback reaches the model: a failed implementation is told apart from a wrong model; the concept
- * "the same record" lacks a dimension, and a new Change revises the model at the smallest boundary, recompiling what
- * depends on it, with no exception, side path or second definition; dependent work waits while unrelated work
- * goes on; and the goal stays as it was, changed only by an authorized realignment of intent, never loosened. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { FLOW_EVERY, FLOW_PACE, flowAlong, flowClock, link } from "../../drawing/links.js";
-import { box, dot, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { lock, person, seal } from "../../drawing/symbols.js";
 import { writeGate } from "../../drawing/lanes.js";
 import { modelGrid } from "../../drawing/models.js";
@@ -13,23 +8,16 @@ import { folderIcon, terminalIcon } from "../../drawing/workspace.js";
 import { nameWidth, resultCard } from "../p07/example.js";
 import { recordRows, valueCell } from "../p04/marks.js";
 import { docMark, ordinal } from "./rail.js";
-import { beats, named } from "../../naming/lists.js";
-import { NAME_GAP, nameText, rejectedName } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { beats } from "../../naming/lists.js";
+import { NAME_GAP } from "filmkit/naming/names.js";
+import { nameText, rejectedName } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
-import { mix, ramp, soon } from "../../timing/easing.js";
+import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { drawShare, drawTime, glideShare, glideTime, glideYield } from "../../timing/pauses.js";
-
-/* 08.9, first: the failed implementation and the model stand apart, a line between them as they are told apart, solid
- * since the film keeps dashes for what is unknown, missing or refused; this time the fault is in the model, which
- * takes the full ink while the code steps back. The two stand at one distance either side of the line on the frame's
- * axis; until the model is named the code stands alone on that axis, and it steps left into its place as the model
- * arrives on its words. The model leads its words by a third of a second, within a label's lead of them: English says
- * them just past two seconds into the thought, the reviewers' first instant, and the Chinese 模型 comes about 1.7 s
- * after 代码出错, so without the lead the code would stand alone over a sparse frame for longer than the picture
- * check allows. */
 export function faultApart(s, t, a) {
   if (a <= 0) return;
   const [codeAt, modelAt, apartAt, faultAt] = cues(s, [
@@ -67,9 +55,6 @@ export function faultApart(s, t, a) {
     alpha: a * named(t, faultAt),
   });
 }
-
-/* Three checks drawn as one mark, their frames one stroke and their ticks another, so one name names them; `at`
- * compiles them again, a ring passing over each in turn. */
 function checkGroup(t, x, ys, { alpha = 1, at = Infinity } = {}) {
   if (alpha < 0.01) return;
   stroke(() => ys.forEach((y) => ctx.roundRect(x - 26, y - 22, 52, 44, 8)), {
@@ -88,16 +73,6 @@ function checkGroup(t, x, ys, { alpha = 1, at = Infinity } = {}) {
   );
   ys.forEach((y, i) => beats(t, x, y, 34, [at + 0.45 * i], { alpha }));
 }
-
-/* 08.8, second: the model with its concept of the same record, a cell that lacks a dimension and grows one on its
- * words, filling as it grows with what the new dimension separates: two revisions of one record, the same code and
- * date with two values, numbered in the cell's new part; a new Change revises the model at the smallest boundary drawn
- * around that cell, and the checks that depend
- * on the model are compiled again, re-lighting one after another. The Change and the checks are drawn as tall as the
- * model, so the names over the row end on one line and the names under it hang from one line, one gap under each of
- * their marks whichever has arrived, and neighbouring names keep a word's space between them. The model stands from the
- * cut where both its states before the Change stand near the centre, and the stage steps left twice, as the Change and
- * then the checks arrive, so each later state stands centred on the frame by its outer names. */
 const SEAT = 40;
 export function modelRevision(s, t, a) {
   if (a <= 0) return;
@@ -246,11 +221,6 @@ export function modelRevision(s, t, a) {
   });
   ctx.restore();
 }
-
-/* 08.8, third: the one model, and beside it the ways around it, each refused on its words. The refusals are one
- * left-aligned list, each name carrying its cross one fixed gap after it, as every refused name of the film does. The
- * picture stands centred on the model and the first two refusals, which hold most of the thought, and glides as one to
- * centre on all three as the third, the widest, is said. */
 export function noWayAround(s, t, a) {
   if (a <= 0) return;
   const ats = cues(s, [
@@ -302,9 +272,6 @@ export function noWayAround(s, t, a) {
   );
   ctx.restore();
 }
-
-/* A lane of work: its folder, its track, and the points of work on it: a point held at `held`, or points flowing on
- * the flow clock `flow` (flowClock), from the flow clock `since`. */
 function workLane(
   x0,
   x1,
@@ -328,12 +295,6 @@ function workLane(
       { every: (x1 - x0 - 80) / FLOW_PACE / 3, since, color: P.ink, alpha },
     );
 }
-
-/* 08.8, last: meanwhile two lanes: the changes that depend on the concept wait at a closed gate under the model being
- * revised, linked to it, and the work unrelated to it keeps flowing below. Each lane's outcome is named on the lane's
- * own axis, one gap after its track. Until the second lane comes, the first stands alone, centred on the frame from its
- * folder to its outcome; the whole picture glides as the second arrives, so the finished picture, from the lanes'
- * folders to the name of the work going on, is centred on the frame. */
 export function meanwhile(s, t, a) {
   if (a <= 0) return;
   const [dependAt, waitAt, otherAt, onAt] = cues(s, [
@@ -409,13 +370,6 @@ export function meanwhile(s, t, a) {
   });
   ctx.restore();
 }
-
-/* 08.9. The goal stands as a level over the records it keeps free of duplicates, under its words, and is not
- * relaxed: a lock at its end holds it. It can change only by an explicit, authorized realignment of intent, drawn as the
- * link from the authority's seal up to the lock; lowering the level quietly so a result passes is refused, the quiet
- * lower level dashed and crossed. The goal's words, the stem and the records stand on the level's axis; each name
- * under the level is centred on what it names: the refusal on its dashed level, "not relaxed" between the stem and
- * the authority's link, and the realignment under the person and the seal that make it. */
 export function goalKept(s, t, a) {
   if (a <= 0) return;
   const [goalAt, keptAt, notAt, alignAt, explicitAt, quietAt] = cues(s, [

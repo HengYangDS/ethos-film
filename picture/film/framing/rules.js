@@ -1,23 +1,13 @@
-/* The four rules' headings share one place and one alignment: the rule's number in small muted type, its statement
- * below, and at their left the rule's glyph, the mark as far as the film has built it. The glyph and the text are
- * centred together on the frame by their ink, the number's centre line at KICK_Y and the statement's first line hung
- * from RULE_Y, and the glyph's origin, its cinnabar datum, is centred on the text block. A rule whose stage is the mark itself sets its heading
- * without a glyph, its text alone centred in the same place. */
-
 import { ethosMark, markExtent } from "../drawing/mark.js";
-import { labelSize, measure } from "../drawing/strokes.js";
-import { named } from "../naming/lists.js";
-import { LEADING, NOTE, nameText, wrapName } from "../naming/names.js";
+import { labelSize, measure } from "filmkit/drawing/strokes.js";
+import { named } from "filmkit/naming/lists.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { LEADING, nameText, wrapName } from "../naming/names.js";
 import { LABEL, P } from "../palette.js";
-
 export const KICK_Y = 196,
   RULE_Y = 218,
   RULE_WRAP = 600,
   GLYPH_GAP = 40;
-
-/* Where a rule's heading stands for a glyph of `size` built of the parts in `glyph` (a size of 0 sets no glyph): the
- * glyph's origin (mx, my), the text's left edge tx, its lines, and the block's top and bottom. `cx` and `dy` move the
- * whole heading, for a heading that settles into this place. */
 export function ruleHeadingLayout(
   number,
   statement,
@@ -41,9 +31,6 @@ export function ruleHeadingLayout(
     bottom,
   };
 }
-
-/* A rule's heading drawn in its place. `shares` are the glyph's parts as they draw on (see ethosMark); the number and
- * the statement each stand whole from their words. Returns the layout. */
 export function ruleHeading(
   t,
   {

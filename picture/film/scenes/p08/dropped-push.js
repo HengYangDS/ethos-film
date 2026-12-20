@@ -1,36 +1,19 @@
-/* 08.5 the dropped push: the journey's rail runs on towards a platform, the work on its way. The connection drops
- * midway: a cross stands in the rail, the work stops short of it and the stretch beyond turns dashed. A second push
- * rises from the work, dashed, and stops at a stop sign; it is not safe because the first may already have landed, and
- * the platform, where it would have landed, arrives on the rail with the first push's name and shows that unknown.
- * ETHOS is designed so that the rail, a long write, is bracketed from below: before it, a note of what it is about to
- * do, standing under the long write's name; after it, a report on the uncertain stretch, whether the write is still
- * running and whether anything was written, leading to the one safe next action. The rail stands whole from the
- * stage's first frame, its two ends mirrored about the frame's axis, so the picture's reach holds the centre whatever
- * joins it; where the platform will stand, the rail draws back as it arrives, and it runs on past it to its end. The
- * report's link rises in the clear ground between the cut's name and the platform's names, and the platform stands
- * beyond it, both placed by those names' widths; an English gloss breaks into two lines under the platform, so the
- * platform stands no further from the axis than its names need. The stop sign stands above the work it stops. The cut
- * stands near the middle, 50 px left of the axis, so the stretches either side of it differ in length and are not read
- * as a pair of one length that each wait for a name. The names under the rail hang from one line, and so do those of
- * the row below. */
-
 import { flowClock, link } from "../../drawing/links.js";
-import { dot, measure, ring } from "../../drawing/strokes.js";
+import { dot, measure } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { cross, stopSign } from "../../drawing/symbols.js";
-import { named } from "../../naming/lists.js";
-import { NAME_GAP, NOTE, growTexts, nameText, termRow } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { growTexts, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { nameWidth } from "../p07/example.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare } from "../../timing/pauses.js";
 import { verdictMark } from "../p04/marks.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
-
-/* The rail from its start, its two ends mirrored about the frame's axis, the platform inside its reach, the cut near
- * the middle and the work's place on either side of its travel. */
 const X0 = 240,
   X1 = 1920 - X0,
   PLATFORM = [140, 76],
@@ -38,22 +21,17 @@ const X0 = 240,
   CUT_GAP = 34,
   FROM = 620,
   STOP = CUT - 70,
-  // One line wide enough for the platform's gloss, which reads as one clause and has no balanced break.
   FIRST_WRAP = 330,
   ASK_Y = 350,
   ASK_R = 28,
-  // The clear ground either side of the report's link, between the cut's name and the platform's.
   CLEAR = 24,
-  // The row under the rail, a long write's note and report and the safe next action, on one centre line.
   ROW_Y = 700,
   DOC = [44, 56],
-  // The note stands under the long write's name, in the middle of the stretch the work travels.
   NOTE_X = (X0 + STOP) / 2,
   NEXT_STEP = 370,
   STEP_R = 17;
 const CUT_NAME = L("推送到一半，断线", "The connection drops"),
   FIRST = L("上一次", "The first push"),
-  // The gloss is one clause with no balanced break of its own, so it stands on one line under the platform.
   LANDED = L("也许已经成功", "may already have succeeded");
 const widest = (parts, size) =>
   Math.max(
@@ -61,7 +39,6 @@ const widest = (parts, size) =>
       measure(line.map(([, v]) => v).join(""), size),
     ),
   );
-
 export function droppedPush(s, t, a) {
   if (a <= 0) return;
   const [nameAt, dropAt, againAt, landedAt, writeAt, noteAt, afterAt, stillAt, writtenAt, nextAt] =

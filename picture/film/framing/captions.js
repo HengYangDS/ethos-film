@@ -1,17 +1,8 @@
-/* The single-line captions. From ddwg-film v1.0.0 (c4e8aac), picture/film.js. */
-
-import { text } from "../drawing/strokes.js";
+import { text } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
-import { film } from "../timeline.js";
-import { ramp } from "../timing/easing.js";
-
-/* Cues closer than this are lines of one speech: the earlier holds through the gap and the next replaces it in place,
- * so the caption band does not blink to ground between them. A cue fades only beside a longer quiet. */
+import { film } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
 const CAPTION_JOIN = 0.3;
-/* A Chinese line that ends in a full-width closing mark sets that mark in the left half of its em, so its ink ends half
- * an em short of its advance, and one that opens with a full-width opening mark sets it in the right half, so its ink
- * starts half an em late. Such a line is centred with that half hung past its edge, so its ink stands on the frame's
- * centre: the size is 26 px, and half of a 13 px hang moves the line 6.5 px, each way. */
 const HANGING =
   /[\u4e00-\u9fff].*[\u3001\uff0c\u3002\uff1b\uff1a\uff01\uff1f\uff09\u300d\u300f\u201d\u300b\u3011]$/u;
 const OPENING = /^[\uff08\u300c\u300e\u201c\u300a\u3010].*[\u4e00-\u9fff]/u;

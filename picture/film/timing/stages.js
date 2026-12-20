@@ -1,18 +1,8 @@
-/* Stage cuts: one stage hands the picture to the next on a word, and where each stage stands. The cuts from ddwg-film
- * v1.0.0 (c4e8aac), picture/film.js. */
-
-import { layout } from "../canvas.js";
+import { STAGE_CUT, stageCuts, stageIn, stageOut } from "filmkit/timing/stages.js";
+import { layout } from "filmkit/canvas.js";
 import { shifted, standing } from "../framing/standing.js";
-import { mix } from "./easing.js";
+import { mix } from "filmkit/timing/easing.js";
 import { glideShare, glideTime } from "./pauses.js";
-
-/* Within a scene one stage hands the picture to the next in a cut on the word that names the incoming stage's first
- * mark: the outgoing stage holds its words and marks until 0.18 s after that word begins, and the incoming stage
- * replaces it from that frame. The two stages never stand together, so no label meets the other stage's marks and
- * nothing ghosts, and the frame never passes through bare ground. */
-export const STAGE_CUT = 0.18;
-/* Every cut a scene declares is kept per scene, so a list can be whole again before the stage that holds it leaves. */
-export const stageCuts = new Map();
 const declareCut = (at) => {
   const id = layout.scene;
   if (id === null) return;
@@ -20,27 +10,7 @@ const declareCut = (at) => {
   v.add(at);
   stageCuts.set(id, v);
 };
-export const stageOut = (t, word) => {
-  declareCut(word + STAGE_CUT);
-  return t < word + STAGE_CUT ? 1 : 0;
-};
-export const stageIn = (t, word) => {
-  declareCut(word + STAGE_CUT);
-  return t < word + STAGE_CUT ? 0 : 1;
-};
-/* A scene's stages drawn where they stand: each moved up or down by the offset derived from its own drawing
- * (framing/standing.js), so that its still states stand on the frame's centre as it builds, and across by its `dx`:
- * in px, as a function of t, or as steps, [[at, px], ...]. `stages` maps each stage's key to { at, until, draw, dx,
- * dy, held, keeps, alpha }: `at` and `until` are the words its own cut and the next stage's fall on (null where the
- * scene's start or end bounds it), `draw(t, a)` draws it at alpha a, `alpha(t)` replaces the alpha the two cuts give,
- * `dy` replaces the derived offset, `held()` returns the boxes of what stands in the frame with it without moving (a
- * docked index, a heading), and `keeps` names the stage before it whose marks it keeps across their cut: its place,
- * across and up or down, glides from where that stage stood at the cut to its own from the cut, so nothing it keeps
- * jumps. Every stage whose alpha at t is above 0 is drawn. A stage that must move within its span to keep a state that
- * arrives on the centre sets off on a word before it, so the state arrives in a picture standing still
- * (framing/standing.js `lead`). */
 const LEAD = 1.6,
-  // The film's review counts a name as standing between two glides once it stands for 0.15 s (round 21, zh-R21-01).
   SETTLED = 0.2;
 export function standStages(s, t, stages) {
   const alphaOf = (v, t) =>

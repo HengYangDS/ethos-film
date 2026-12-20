@@ -21,6 +21,11 @@ v0.49.0, and this Change moves the film to it.
 - Remove the withdrawn keys `[picture] capture` and `[picture] native_uncaptioned` from
   `content/film.toml`; state the tracked picture modules in `[release] sources` in place of
   `picture/film.js`, and follow the same set in the format policy.
+- Adopt the 0.48.0 declaration skeleton that 2.1.1 carried past: `filmkit edit --successors`
+  removes each script's `source` and `timing_state`; `content/film.toml` declares `[[chapters]]`
+  and `[[chapters.segments]]` once and both scripts key their `chapters` and `segments` by those
+  ids; each edition states its `clarity_minimum_db` in `[editions.<code>]`. The film declares no
+  `[sound]` clarity lines and no concept-contract `[number]` table, so those moves do not arise.
 - Update the picture tests, ESLint policy, CI, bootstrap and documents for the composed picture at
   `build/runtime/work/composition/film.js`, which `filmkit build compose-picture` produces.
 - Set `VERSION` to 2.1.2, write the release's changelog text under `[Unreleased]` as fields, rebuild
@@ -42,7 +47,8 @@ changes how the picture is composed and how the films are built, so `.openspec.y
 ## Impact
 
 Tracked: `pyproject.toml`, `uv.lock`, `package.json`, `package-lock.json`, `NOTICE`, `README.md`,
-`CONTRIBUTING.md`, `VERSION`, `CHANGELOG.md`, `content/film.toml`, `content/release.json`,
+`CONTRIBUTING.md`, `VERSION`, `CHANGELOG.md`, `content/film.toml`,
+`content/en/film-script.json`, `content/zh/film-script.json`, `content/release.json`,
 `picture/film/**/*.js`, `picture/film.js` (deleted), `picture/bundle.mjs` (deleted),
 `package.json` scripts, `tests/picture/*`, `.config/checks/format-selection/policy.toml`,
 `.config/checks/eslint/policy.toml`, `.config/mise/config.toml`, `.github/workflows/ci.yml` and

@@ -1,36 +1,26 @@
-/* 08.1-08.3 one requirement's life, from the request to the handover: the rail of its journey stands as the chapter
- * card leaves, and the request is named at its start; the request is written into a Change and worked in a Work Lane
- * of its own, held on record and checked again before each write; halfway through, one Agent's session ends and the
- * next takes over by reading, in ETHOS's order, fresh facts, the Change and the attestations on record. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { link } from "../../drawing/links.js";
-import { dot, fill, labelSize, measure, ring, stroke } from "../../drawing/strokes.js";
+import { dot, fill, labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { agent, clock, seal } from "../../drawing/symbols.js";
 import { bubble, folderIcon } from "../../drawing/workspace.js";
 import { writeGate } from "../../drawing/lanes.js";
-import { listIn, named } from "../../naming/lists.js";
-import { NOTE, nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { listIn } from "../../naming/lists.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { railNames } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
-import { mix, ramp, soon } from "../../timing/easing.js";
+import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { glideShare, glideSteps } from "../../timing/pauses.js";
 import { nameWidth } from "../p07/example.js";
 import { RAIL_Y, docMark, journeyRail, ordinal, railFlow, work } from "./rail.js";
-
-/* The requirement's document at the start of the rail, where the request is named. */
 const REQ = [120, 150],
   REQ_X = 250;
 const requirement = (alpha) =>
   docMark(REQ_X - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 });
-/* The files under version control, two sheets abreast at the rail's end, drawn as one mark: their outlines, fills,
- * folds and ruled rows are one stroke each, as a group of platforms is, so the pair takes the one name it is given
- * rather than each sheet waiting for a name of its own (16 December: the left sheet waited 10.67 s). Drawn from the
- * cut, the journey's two ends carry one weight, so the picture stands on the frame's centre at every instant between
- * them: with the file's one sheet standing there only from its name, the frame's ink stood 282 px left of centre on
- * 15 December, and no seating of the stations could reach it, the box being on the centre already. */
 const FILE_ROWS = 4;
 function versionedFiles(x, alpha) {
   if (alpha < 0.01) return;
@@ -70,13 +60,6 @@ function versionedFiles(x, alpha) {
     { color: P.muted, alpha: alpha * 0.8, width: 2 },
   );
 }
-
-/* The stations of 08.1 and 08.2 along the rail stand at one pitch from the request to the file, in both editions, so
- * the journey reads at an even step. Each name stands on one line. The English file's name is wider than the share of
- * the pitch that railNames gives a name between two neighbours, so it is set as its one line: as railStations pitches
- * a rail, it and its one neighbour's name keep half of each name's width and more than a gap between their stations
- * (about 58 px between their inks). The Work Lane's span runs between its folder and its gate within one pitch, and
- * its two records stand above it a fifth of a pitch from either end, so their names stand apart. */
 const PITCH = (1556 - REQ_X) / 4;
 const XS = () => [0, 1, 2, 3, 4].map((k) => REQ_X + k * PITCH),
   STATION_WRAP = () => L(240, 340);
@@ -87,8 +70,6 @@ const STATIONS = () => [
   L("再查一次", "One more check"),
   L("受版本管理的文件", ["File under version control"]),
 ];
-/* How far the stations' picture stands right of its drawn place: from the request's name to the rail's end or the
- * file's name, whichever reaches further, it is centred on the frame. A name wraps as railNames wraps it. */
 function stationsShift() {
   const names = STATIONS(),
     xs = XS(),
@@ -98,16 +79,6 @@ function stationsShift() {
   return 960 - (left + right) / 2;
 }
 const LEASE_Y = 405;
-
-/* 08.1-08.2. The rail of the journey, the requirement's document at its start and the work the requirement has become
- * appear across the band as the chapter card, which names the requirement's life, leaves, so the picture stands
- * balanced and firm on the first word; on the request's first words its
- * document is named, and a point travels the rail in voice time. The work then travels the rail station by station on
- * the words that name each:
- * into the Change, into its own Work Lane, whose holder and term stand above it on record, up to the gate before a
- * tracked file, which checks again and opens on the words that let the write go ahead. The request and its Change are
- * named in 08.1, and the lane, the file and its check in 08.2, so each thought's stations build as a list of their own
- * and are whole again by its end. */
 export function lane(s, t, a) {
   if (a <= 0) return;
   const [reqAt, changeAt, laneAt, holdAt, untilAt, fileAt, checkAt, writeAt] = cues(s, [
@@ -204,8 +175,6 @@ export function lane(s, t, a) {
   work(wx, RAIL_Y, a);
   ctx.restore();
 }
-
-/* The sources the Agent taking over reads, in ETHOS's order: each a term with what it tells, and its mark. */
 const SOURCES = () => [
   [L("刚观察到的事实", "Fresh facts"), L("仓库现在是什么样子", "the repository as it is now")],
   [
@@ -217,11 +186,6 @@ const SOURCES = () => [
     L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed"),
   ],
 ];
-/* The cells stand wide enough for the longest of what the sources tell — the English "what has been done and which
- * proofs have passed", 560 px at its size — on one line, so no telling is a wrap that leaves a short line or ends on a
- * lead word. Two stand on one line either side of the frame's axis and the third centred beneath them: the sources
- * light in the order they are read, and a single row of three would have stood two of its cells left of centre for the
- * seven seconds before the last. */
 const CELL_PITCH = 560,
   CELL_W = 580,
   TOP_Y = 679,
@@ -233,14 +197,6 @@ function sourceMark(i, x, y, alpha) {
   } else if (i === 1) docMark(x - 18, y - 24, 36, 48, { alpha, rows: 2 });
   else seal(x, y, 20, { alpha, color: P.ink });
 }
-
-/* 08.3. Halfway along, the work stands under its Agent on the rail; the Agent's session ends on its words and the
- * Agent dims, and the Agent that takes over arrives on its words as the work passes to it. The last one's memory is
- * refused between them. The handover stands centred on the frame, the rail reaching about as far either side of it;
- * the three sources the new Agent reads, in ETHOS's order, then stand under the rail, two on one line either side of
- * the frame's axis and the third centred beneath them, each in its place from its own words, so nothing moves as the
- * next one joins and the picture stays about the centre wherever the reading has got to. Each source's term stands on
- * its mark's line from its first word, and what it tells hangs beneath. */
 export function handoff(s, t, a) {
   if (a <= 0) return;
   const [halfAt, endsAt, overAt, memoryAt, factsAt, nowAt, changeAt, doneAt, attestAt, passedAt] =

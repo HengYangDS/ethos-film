@@ -1,29 +1,20 @@
-/* 05.6 What every result other than pass says. By ETHOS's design: a judgment's three outcomes return in one row, as
- * they stood, and block and unknown, every result other than pass, are bracketed under as one and named; under that
- * name the five things they say stand in a column of five rows, each a mark and its name, built on its words. The
- * column stands on the frame's centre from its first state: every row is centred with the part above it, so nothing
- * moves as the list builds. */
-
-import { ctx } from "../../canvas.js";
-import { dot, labelSize, line, measure, ring, stroke } from "../../drawing/strokes.js";
+import { ctx } from "filmkit/canvas.js";
+import { dot, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
-import { listIn, named } from "../../naming/lists.js";
-import { NAME_GAP, NOTE, nameText, termRow } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { listIn } from "../../naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { nameText, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { L } from "filmkit/timeline.js";
+import { mix, ramp } from "filmkit/timing/easing.js";
 import { docMark } from "../p08/rail.js";
 import { verdictMark } from "../p04/marks.js";
 import { outcomeNames, outcomeQuals } from "./rule-two.js";
-
-/* One column down the frame's centre: the design's label, the outcomes' row, each outcome's condition on its name's
- * line as the outcomes stood in 05.5, the bracket under block and unknown, its name, then the five things' rows at one
- * pitch. The conditions give the row its width and height, and stay as the five things begin, so no more than twelve
- * names stand at once. */
 const KINDS = ["pass", "block", "unknown"],
   MARK_R = 18,
-  // The bracket's ticks.
   TICK = 14,
   LABEL_Y = 249,
   OUT_Y = 315,
@@ -31,7 +22,6 @@ const KINDS = ["pass", "block", "unknown"],
   NAME_Y = 431,
   THING_TOP = 505,
   THING_PITCH = 76,
-  // The space between the outcomes' three columns.
   COLUMN_GAP = 64,
   ROW_LEAN = L(0, 5);
 const notPassName = () => L("只要不是通过", "Any result other than pass");
@@ -46,10 +36,6 @@ const thingNames = () =>
       "Whether a person has to decide",
     ],
   );
-
-/* The outcomes' row: one column a mark and its name or its condition wide, every column the widest's, so the marks
- * stand at one pitch and the bracket beneath block and unknown spans their two columns; `ink` is how far the row's
- * ink reaches from its left edge, to the end of the last column's longer line, so the row centres on what it shows. */
 function rowColumns() {
   const quals = outcomeQuals(),
     text = outcomeNames().map((v, i) =>
@@ -59,15 +45,11 @@ function rowColumns() {
     marks = [0, 1, 2].map((i) => MARK_R + i * (wide + COLUMN_GAP));
   return { wide, marks, ink: marks[2] + MARK_R + NAME_GAP + text[2] };
 }
-/* The five things' column: their marks at one x, their names after the widest mark. */
 function thingColumns() {
   const names = thingNames(),
     reach = MARK_R * 2 + NAME_GAP + Math.max(...names.map((v) => measure(v, LABEL)));
   return { left: 960 - reach / 2, names: 960 - reach / 2 + MARK_R * 2 + NAME_GAP };
 }
-
-/* The five marks: what happened an event, a point on a short line of time; why a step stopped a question raised, its
- * evidence or the missing fact a document, the safe next action the open step of 05.3, and a decision a person. */
 function thingMark(i, x, y, alpha) {
   if (alpha < 0.01) return;
   if (i === 0) {
@@ -80,7 +62,6 @@ function thingMark(i, x, y, alpha) {
     dot(x, y, 7, { color: P.ink, alpha });
   } else person(x, y + 5, { alpha, size: 0.8 });
 }
-
 export function nonPassStage(s, t, c, g) {
   if (g <= 0) return;
   const row = rowColumns(),

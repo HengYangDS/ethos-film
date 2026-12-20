@@ -1,56 +1,27 @@
-/** This film's composition on the installed engine's headless runtime, opened through the engine's test entry: film.js
- * as staging inlines it, the tracked bundle of the modules under picture/film/. The engine's own tools are tested in
+/** This film's composition on the installed engine's headless runtime, opened through the engine's test entry: the
+ * engine composes the modules under picture/film/ with its drawing library. The engine's own tools are tested in
  * filmkit. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
-import { transformSync } from "esbuild";
-
-import { bundle } from "../../picture/bundle.mjs";
 import { openComposition } from "../engine.mjs";
 import { emptySpeech, scenesThatPaint, timelineOf } from "./page.mjs";
 
-// Scripts run in a context keep their file name, so coverage attributes them to their sources.
-const COMPOSITION = fileURLToPath(new URL("../../picture/film.js", import.meta.url));
-
-// The composition that release 2.1.0 was rendered and reviewed from. Its bytes are bound by the reviews and the release
-// manifest, so they stay until the next edition is composed. Should the formatter lay the modules out differently
-// after this review, esbuild keeps the line breaks of a call's arguments and of a list, so the bundle of the modules
-// as they then stand differs from those bytes in line breaks alone.
-const REVIEWED = "a2f94dcb486aa49902027f15991a9060ff7d84dec78f81d6cbed6bb44aaaa11f";
-
-/* A script without its comments and optional white space: two scripts with the same tokens give the same text. */
-const tokens = (script) =>
-  transformSync(script, { minifyWhitespace: true, legalComments: "none", charset: "utf8" }).code;
-
-test("picture/film.js is the bundle of the modules under picture/film/", async () => {
-  const tracked = await readFile(COMPOSITION),
-    script = tracked.toString("utf8"),
-    bundled = await bundle();
-  // The reviewed bytes hold the bundle's tokens; any other composition is the bundle byte for byte.
-  if (createHash("sha256").update(tracked).digest("hex") === REVIEWED)
-    assert.equal(tokens(script), tokens(bundled));
-  else assert.equal(script, bundled);
-});
-
 for (const code of ["zh", "en"]) {
-  test(`${code} bundle paints every authored scene and its credits`, () => {
+  test(`${code} composition paints every authored scene and its credits`, () => {
     const film = timelineOf(code),
       composition = openComposition(code, film);
     assert.equal(scenesThatPaint(composition, film).size, film.segments.length);
     assert.ok(composition.render(film.duration - 1).texts.some((v) => v.text === "Yang HENG"));
   });
 
-  test(`${code} bundle never plays speech over an empty picture`, () => {
+  test(`${code} composition never plays speech over an empty picture`, () => {
     const film = timelineOf(code);
     assert.deepEqual(emptySpeech(openComposition(code, film), film), []);
   });
 }
 
-test("every paint of a scene is traced to its line of film.js, however deep its helpers", async () => {
+test("every paint of a scene is traced to its line of film.js, however deep its helpers", () => {
   const film = timelineOf("en"),
     origins = [];
   const composition = openComposition("en", film);
@@ -60,18 +31,11 @@ test("every paint of a scene is traced to its line of film.js, however deep its 
     composition.render(scene.voice_start + q * (scene.voice_end - scene.voice_start), (paint) =>
       origins.push([paint.scene, composition.origin()]),
     );
-  const lines = (await readFile(COMPOSITION, "utf8")).split("\n");
   const traced = origins.filter(([scene]) => scene).map(([, origin]) => origin);
   assert.ok(traced.length > 0 && traced.every(Boolean));
-  // A scene's own code is its body or a module the bundle places below picture/film/scenes/; since
-  // filmkit 0.12.0 a paint no scene drew takes the innermost line of film.js that drew it.
-  const sceneCode = (origin) => {
-    const line = Number(/^film\.js:(\d+)$/.exec(origin)[1]),
-      above = lines.slice(0, line);
-    const opened = above.findLastIndex((v) => /^scenes\["\d+"\] = function/.test(v));
-    const inBody = opened >= 0 && opened > above.slice(0, -1).lastIndexOf("};");
-    return inBody || /(^|\/)scenes\/[^/]+\//.test(composition.module(origin) ?? "");
-  };
+  // A scene's own code is a module the composition places below picture/film/scenes/; a paint no scene drew takes
+  // the innermost line of the composition that drew it.
+  const sceneCode = (origin) => /(^|\/)scenes\/[^/]+\//.test(composition.module(origin) ?? "");
   for (const origin of traced.filter(Boolean)) assert.ok(sceneCode(origin), origin);
   // The caption and the running head are painted outside every scene.
   const outside = origins.filter(([scene]) => !scene).map(([, origin]) => origin);

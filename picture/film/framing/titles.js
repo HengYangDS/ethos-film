@@ -1,10 +1,7 @@
-/* The title signature and the credits. */
-
-import { line, text } from "../drawing/strokes.js";
+import { line, text } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
-import { L, en, film } from "../timeline.js";
-import { ramp } from "../timing/easing.js";
-
+import { L, en, film } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
 export function titleSignature(alpha, signed = alpha) {
   text("ETHOS", 237, 300, 300, { bold: true, tracking: -4, alpha, baseline: "top", role: "title" });
   line(260, 652, 1624, 652, { color: P.line, width: 1, alpha });

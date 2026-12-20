@@ -1,16 +1,16 @@
-/* The scene loop: which scene is on screen at each time, its cuts and fades, and the frame it draws. */
-
-import { ctx, layout, measuring, resolution, sceneFade, setDrawing, wordFade } from "./canvas.js";
-import { contrastOf } from "./drawing/colour.js";
-import { push } from "./framing/camera.js";
+import { ctx, layout, measuring, sceneFade, setDrawing } from "filmkit/canvas.js";
+import { resolution } from "./canvas.js";
+import { wordFade } from "filmkit/canvas.js";
+import { contrastOf } from "filmkit/drawing/colour.js";
+import { push } from "filmkit/framing/camera.js";
 import { caption } from "./framing/captions.js";
-import { chapterCard, opening, opensChapter, runningHead } from "./framing/chapters.js";
-import { measuringContext } from "./framing/measuring.js";
+import { chapterCard, opening, opensChapter, runningHead } from "filmkit/framing/chapters.js";
+import { measuringContext } from "filmkit/framing/measuring.js";
 import { credits, titleSignature } from "./framing/titles.js";
 import { P } from "./palette.js";
-import { scenes } from "./scenes/registry.js";
-import { film } from "./timeline.js";
-import { ramp } from "./timing/easing.js";
+import { scenes } from "filmkit/scenes/registry.js";
+import { film } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
 import "./scenes/p01/done.js";
 import "./scenes/p02/hard.js";
 import "./scenes/p03/what.js";
@@ -20,12 +20,6 @@ import "./scenes/p06/scene.js";
 import "./scenes/p07/retire.js";
 import "./scenes/p08/life.js";
 import "./scenes/p09/close.js";
-
-/* Within a chapter the picture changes as the next voice begins, in the same cut as a stage within a scene: the
- * outgoing scene holds and the incoming one replaces it in one frame, so the change reads as one cut rather than a
- * double exposure or a blink. The cut falls on the incoming scene's first label at reading contrast, no earlier than its
- * first word and at most CUT_LAG after it, so the outgoing picture holds over the first syllables instead of leaving
- * the frame without a legible mark while the new scene waits for its first named place. */
 const CUT_LAG = 0.6;
 const continues = (i) => i > 0 && film.segments[i - 1].chapter === film.segments[i].chapter;
 const firstTexts = new Map();
@@ -56,15 +50,12 @@ function firstTextOf(s) {
   firstTexts.set(s.id, found);
   return found;
 }
-/* A scene that carries objects across the cut changes on its first word: it draws them where the previous scene
- * left them, so the frame stays continuous, and they leave their old places only once the new scene has been cut in. */
 const cutAt = (v) => {
   // The voice clip may open a few hundredths before its first aligned word; the cut waits for the word itself.
   const voice = Math.max(v.start, v.voice_start, v.words?.[0]?.start ?? -Infinity);
   return scenes[v.id]?.carries ? voice : Math.min(voice + CUT_LAG, Math.max(voice, firstTextOf(v)));
 };
 const visualStart = (i) => (continues(i) ? cutAt(film.segments[i]) : film.segments[i].start);
-/* Marks fade with `fade`; words with `words`, so a stage can keep its marks while its words wait. */
 function drawScene(s, t, fade, words = fade) {
   const scene = scenes[s.id];
   if (!scene) throw Error(`Unimplemented scene ${s.id}`);
@@ -80,9 +71,6 @@ function drawScene(s, t, fade, words = fade) {
   setDrawing({ sceneFade: 1, wordFade: 1 });
   window.__sceneId = null;
 }
-/* What a scene declares outside itself (`scenes[id].outside`, as the opening's signature): drawn with the scene's fades
- * and just before it, so the frame is painted in the same order, but outside every scene, as the cover and the credits
- * are, so that a check that weighs a scene's marks does not weigh it. From ddwg-film's playback.js. */
 function drawOutside(s, t, fade, words = fade) {
   const outside = scenes[s.id]?.outside;
   if (!outside) return;

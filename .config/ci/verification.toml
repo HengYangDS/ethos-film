@@ -7,9 +7,14 @@ timeout_minutes = 45
 mise_version = "2026.12.4"
 
 # After the bootstrap, each hosted job places the source that the film's manifest pins and the
-# voice's three tokenizer files, and no model, where `filmkit check` reads them.
+# voice's three tokenizer files, and no model, where `filmkit check` reads them, then composes the
+# picture that its `subsets` question reads.
 [supply.checks]
-github = ["mise run bootstrap", "mise exec --locked -- uv run --python 3.14 --frozen --offline filmkit supply source tokenizer"]
+github = [
+  "mise run bootstrap",
+  "mise exec --locked -- uv run --python 3.14 --frozen --offline filmkit supply source tokenizer",
+  "mise exec --locked -- uv run --python 3.14 --frozen --offline filmkit build compose-picture",
+]
 
 # CI runs only on Apple-silicon macOS, on GitHub's hosted `macos-latest` (the owner's decision of
 # 2026-11-25); GitHub is the one forge since the owner's decision of 2026-12-16.

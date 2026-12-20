@@ -4,6 +4,23 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- Both editions are rebuilt with `filmkit` 0.49.0 instead of 0.47.2. The engine composes the
+  picture from the modules under `picture/film/` over its own drawing library into
+  `build/runtime/work/composition/film.js`, so `picture/film.js` and `picture/bundle.mjs` leave the
+  repository; the film's chapters and segments are declared once in `content/film.toml`; the
+  withdrawn picture keys leave. filmkit 0.49.0 changes no delivered picture, word or narration
+  take. The films take the version {{version}} in their metadata; their words, narration,
+  captions, creation date and every stream stay 2.1.1's. Review round 25 reviewed the rebuilt
+  films: the Chinese review scored {{zh score}} with {{zh notes}}, the English review {{en score}}
+  with {{en notes}}, and the lowest dimension score is {{lowest dimension}}; the review records
+  `ethos-zh-production-review.md` and `ethos-en-production-review.md` on the page record it.
+- Release {{version}} changes only how the films are built: it publishes no film of its own and
+  names 2.1.1 as the release whose films it rebuilds. The 2.1.1 page keeps its record and its
+  1080p captioned films; the {{version}} page carries the release's record and the report of its
+  clean-clone rebuild, `report.json`.
+
 ## [2.1.1] - 2026-12-18
 
 ### Changed

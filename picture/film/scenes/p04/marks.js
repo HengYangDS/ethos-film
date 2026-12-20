@@ -1,20 +1,14 @@
-/* Marks shared by parts 04-06: an outlined card that holds words or records, rows of records drawn as one mark, and
- * the three verdict shapes. Panels are outlines, never fills, and every mark here is paper or line on the ink field. */
-
-import { ctx } from "../../canvas.js";
-import { FLOW_EVERY, along, flowAlong, rounded } from "../../drawing/links.js";
-import { box, drawnShare, lengthOf, ring, stroke, text } from "../../drawing/strokes.js";
+import { ctx } from "filmkit/canvas.js";
+import { along, rounded } from "filmkit/drawing/links.js";
+import { FLOW_EVERY, flowAlong } from "../../drawing/links.js";
+import { box, lengthOf, stroke, text } from "filmkit/drawing/strokes.js";
+import { drawnShare, ring } from "../../drawing/strokes.js";
 import { check, stopSign } from "../../drawing/symbols.js";
 import { P } from "../../palette.js";
-import { clamp, ease } from "../../timing/easing.js";
-
-/* A card: a rounded outline that holds a text or a few records. */
+import { clamp, ease } from "filmkit/timing/easing.js";
 export function card(x, y, w, h, { alpha = 1, color = P.line, dash = null, width = 2.5 } = {}) {
   box(x, y, w, h, { stroke: color, alpha, radius: 12, width, dash });
 }
-
-/* Records as rows of three cells (a code, a date, a value), drawn as one stroke so a table reads as one mark rather
- * than a list of rows that each wait for a name. `rows` are the row indices to draw, `step` px apart from `y`. */
 const CELLS = [0.2, 0.34, 0.22];
 export function recordRows(
   x,
@@ -38,11 +32,7 @@ export function recordRows(
     { color, alpha, width },
   );
 }
-/* Where a record row's value cell sits, for marks drawn on it. */
 export const valueCell = (x, w) => [x + w * 0.7, x + w * 0.92];
-
-/* Several Agents drawn as one mark (their diamonds one stroke, their cores one fill), so a group named once does not
- * read as members that each wait for a name. */
 export function agents(points, { alpha = 1, size = 1, color = P.ink } = {}) {
   if (alpha < 0.01 || !points.length) return;
   const r = 22 * size;
@@ -67,12 +57,6 @@ export function agents(points, { alpha = 1, size = 1, color = P.ink } = {}) {
     { color, alpha, width: 4.5 * size },
   );
 }
-
-/* Several relations drawn as one mark: their orthogonal routes one stroke, so links that leave one source together are
- * named once rather than waiting as members, and their quiet end points small discs, each drawn where its route lands.
- * Each route is [x1, y1, x2, y2, kind, mid] as `link` takes them; `flow`, a flow's clock (flowClock), runs a flow along
- * each, the routes' flows setting off in turn. With `draw` ({t, at}) the routes draw on together from `at` at the
- * film's tip pace by the longest route's length (drawnShare), so no tip races. */
 export function linkSet(
   routes,
   { alpha = 1, upto = 1, draw = null, color = P.line, width = 2, flow = null, end = true } = {},
@@ -135,9 +119,6 @@ export function linkSet(
       flowAlong(points, flow + (k / paths.length) * FLOW_EVERY, width + 2, { upto, color, alpha }),
     );
 }
-
-/* The three verdicts as shapes, each beside its name: pass a check, block a stop bar, unknown a question mark in a
- * ring. `kind` is "pass", "block" or "unknown"; `r` is the shape's radius. */
 export function verdictMark(kind, x, y, r = 22, { alpha = 1, color = P.ink } = {}) {
   if (alpha < 0.01) return;
   if (kind === "pass") check(x, y + r * 0.08, r * 1.4, { color, alpha, width: 4 });

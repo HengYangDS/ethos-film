@@ -1,15 +1,10 @@
-/* 03 What ETHOS is: a path and a small kernel. The name, the path it offers and its promises; the kernel that supports
- * the path, what it keeps and for how long; the tools and systems it relies on rather than replaces; and that all of
- * this is a design aim. */
-
 import { stageKernel, stageLifetimes, stageScope } from "./kernel.js";
 import { stageAims, stageName, stagePath } from "./path.js";
 import { stageLayer, stageSystems, stageTools } from "./tools.js";
-import { scenes } from "../registry.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { cueFrom, cues } from "../../timing/cues.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { standStages } from "../../timing/stages.js";
-
 scenes["03"] = function (s, t) {
   const c = { first: s.words[0].start };
   const take = (pairs) =>

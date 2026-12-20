@@ -1,15 +1,9 @@
-/* 06 Rule three, authority and views. Back in the example, a second Agent's stale view meets ETHOS's check at the
- * write, and the platforms' outcomes are recorded as they are (06.1-06.2); rule three is named over that example, and
- * its statement closes the mark's boundary around what a judgment may rest on, with the views derived from it outside
- * (06.3-06.4); and a stale view is refused as authority (06.5). The Illustrative chip stands on every stage that
- * draws the example: the second Agent's case, and the views from 06.4 on, which hold the example's dashboard and its
- * opening sentence. */
-
 import { illustrative } from "../../framing/chapters.js";
-import { scenes } from "../registry.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { cue, cueFrom, cues } from "../../timing/cues.js";
-import { L } from "../../timeline.js";
-import { stageIn, stageOut, standStages } from "../../timing/stages.js";
+import { L } from "filmkit/timeline.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { standStages } from "../../timing/stages.js";
 import {
   authorityStage,
   notAuthorityStage,
@@ -18,8 +12,6 @@ import {
   viewsStage,
 } from "./authority.js";
 import { checkStage, oneStepStage, platformsStage, staleStage } from "./example.js";
-
-/* The spoken cues, in the order they are said. */
 function cuesOf(s) {
   const c = {
     example: cue(s, "仍是那条行情数据管线", "On the market-data pipeline"),
@@ -108,7 +100,6 @@ function cuesOf(s) {
   ];
   return c;
 }
-
 scenes["06"] = function (s, t) {
   const c = cuesOf(s);
   const J1 = stageOut(t, c.first1b),

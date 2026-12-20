@@ -1,46 +1,23 @@
-/* Part 04 before rule one (04.1-04.3): ETHOS's design contract holds four rules of judgment, and one made-up example
- * carries them. A market-data pipeline may be run again; a researcher asks that a rerun adds no duplicate records and
- * keeps every vendor correction. Two handoffs shrink that request to one line, the line would delete exactly the
- * corrections, and once it takes the place of the original words no one goes back to them. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { pipelineMark } from "../../drawing/examples.js";
-import { along, flowClock, link, linkPoints } from "../../drawing/links.js";
-import { blend } from "../../drawing/colour.js";
-import { dot, drawnShare, labelSize, lengthOf, measure, stroke } from "../../drawing/strokes.js";
+import { along } from "filmkit/drawing/links.js";
+import { flowClock, link, linkPoints } from "../../drawing/links.js";
+import { blend } from "filmkit/drawing/colour.js";
+import { dot, labelSize, lengthOf, measure, stroke } from "filmkit/drawing/strokes.js";
+import { drawnShare } from "../../drawing/strokes.js";
 import { check, documentIcon, person } from "../../drawing/symbols.js";
-import { listIn, named, reachAt } from "../../naming/lists.js";
-import {
-  NAME_GAP,
-  NOTE,
-  nameText,
-  rejectedName,
-  termRow,
-  termRowLayout,
-} from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { listIn, reachAt } from "../../naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
-import { ease, mix, ramp, soon } from "../../timing/easing.js";
-import {
-  crossYield,
-  drawShare,
-  drawStart,
-  drawTime,
-  glideShare,
-  glideTime,
-  yieldingShare,
-} from "../../timing/pauses.js";
+import { L } from "filmkit/timeline.js";
+import { ease, mix, ramp, soon } from "filmkit/timing/easing.js";
+import { crossYield, drawShare, drawStart, drawTime, glideShare, glideTime, yieldingShare } from "../../timing/pauses.js";
 import { agents, card, recordRows, valueCell } from "./marks.js";
-
-/* The request in the researcher's words and the line two handoffs leave of it. The Chinese first line keeps the
- * wording the film's later statements of the goal use, 不能多出重复记录; the second is the spoken clause without 但,
- * its comma and the vendor, as the English Corrections stay leaves the vendor. */
 export const REQUEST = () =>
   L(["不能多出重复记录", "更正过的数据一定要留下"], ["No duplicate records", "Corrections stay"]);
 export const QUOTE = () => L("按股票代码和日期去重", "Deduplicate by stock code and date");
-
-/* 04.1 The contract: a wide document whose four rows are its rules, named ETHOS's Product Design Contract; the rows
- * brighten as its four rules of judgment are named. */
 export function contractStage(s, t, c, g) {
   const W = 520,
     H = 250,
@@ -69,11 +46,6 @@ export function contractStage(s, t, c, g) {
     alpha: a * named(t, c.rules),
   });
 }
-
-/* 04.1 The example: the pipeline at the centre, its data flowing; it is there only to show the idea, and a measured
- * case is refused. The idea stands centred under the pipeline while it is alone; the refusal joins it at its place in
- * the row, dimmed with its cross from its first frame, since the voice refuses it before it names it, and the row
- * glides as one unit to centre on the pipeline's axis. */
 export function exampleStage(s, t, c, g) {
   const m = pipelineMark(960, 470, 900, { alpha: g, flow: flowClock(t) });
   nameText(L("一个例子", "One example"), 960, m.top - NAME_GAP, {
@@ -93,13 +65,6 @@ export function exampleStage(s, t, c, g) {
     mark: 1,
   });
 }
-
-/* 04.2 The pipeline rises to make room; its rerun loop draws on "run again", and what that says of the pipeline joins
- * under its name as its qualifier, the name standing one qualifier higher from its first word so it never moves; below
- * it the researcher's request builds as two lines, each on its words. The lines start clear of the researcher's name
- * as well as the figure. The researcher stands centred under the pipeline while alone; on the words of each line that
- * reaches further than those before it, the figure glides with its name and lines as one unit to where what stands is
- * centred. */
 export function requestStage(s, t, c, g) {
   const Y = mix(470, 400, glideShare(t, c.researcher + 0.05, 70, 0.6));
   const m = pipelineMark(960, Y, 900, {
@@ -142,8 +107,6 @@ export function requestStage(s, t, c, g) {
     }),
   );
 }
-
-/* The request as a card: the two lines inside a rounded outline. */
 const requestWidth = () => Math.max(...REQUEST().map((v) => measure(v))) + 56;
 function requestCard(x, y, { alpha = 1, ink = 1, frame = alpha, dash = 0 } = {}) {
   const w = requestWidth();
@@ -154,7 +117,6 @@ function requestCard(x, y, { alpha = 1, ink = 1, frame = alpha, dash = 0 } = {})
   );
   return w;
 }
-/* The summary as a card: its one line inside a brighter outline. */
 const quoteWidth = () => measure(QUOTE()) + 56;
 function quoteCard(x, y, { alpha = 1, words = alpha } = {}) {
   const w = quoteWidth();
@@ -162,12 +124,6 @@ function quoteCard(x, y, { alpha = 1, words = alpha } = {}) {
   nameText(QUOTE(), x + w / 2, y, { alpha: words });
   return w;
 }
-
-/* 04.3 Two handoffs: the request steps down through two Agents and leaves the second as one line, the summary. The
- * chain descends so the stage stands as a block, not a strip; the summary shows its words when they are said. The
- * chain stands centred on what it shows: the card and the two Agents, then the summary's name, then the line's card.
- * Each that reaches further glides the chain as one unit so that the glide is halfway as that part arrives on its
- * words, so the stage stays balanced while it widens instead of standing aside for a part before it comes. */
 export function handoffStage(s, t, c, g) {
   const cw = requestWidth(),
     qw = quoteWidth(),
@@ -254,11 +210,6 @@ export function handoffStage(s, t, c, g) {
     alpha: g * named(t, c.oneLine),
   });
 }
-
-/* 04.3 The line followed to the letter, on a table of records: rows 2 and 4 are corrections of the rows above them
- * (the same code and date, a new value), and deduplicating by code and date strikes exactly those rows. What happens
- * to the corrections joins under their name as its qualifier: on its own word in Chinese, and with the name in
- * English, which says the deletion before it names them. */
 export function deleteStage(s, t, c, g) {
   const TW = 560,
     TH = 226,
@@ -323,13 +274,6 @@ export function deleteStage(s, t, c, g) {
     { alpha: g, inline: false },
   );
 }
-
-/* 04.3 The summary made reading faster, which is fine; the trouble is that it takes the place of the original words.
- * The original stands upper left and the summary lower right, named at its right from the words that open the
- * thought; on "takes the place" that joins under the summary's name, and the summary moves into the original's place
- * while the original steps down and aside, and when no one goes back to it its words fade, leaving its dashed place,
- * which keeps its name until the stage leaves. Each name travels with its card, and both states stand centred with
- * their names. */
 export function replaceStage(s, t, c, g) {
   const cw = requestWidth(),
     qw = quoteWidth(),

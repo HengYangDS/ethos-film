@@ -27,7 +27,7 @@ mise install --locked
 mise run bootstrap
 ```
 
-`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.14 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins and the voice's tokenizer files:
+`bootstrap` prepares the frozen Python environment, which holds the engine's command `filmkit`, and the locked npm packages, then composes the picture from the modules under `picture/film/` over the engine's library with `filmkit build compose-picture` into `build/runtime/work/composition/film.js`. Run ETHOS and uv through `mise exec --locked --` or with Mise activated in your shell, so that the declared release answers rather than another installation. Each verb of the engine runs in the repository's folder as the gates and the hosted runs call it, `uv run --python 3.14 --frozen --offline filmkit <verb>`. Then place the source that the film's manifest pins and the voice's tokenizer files:
 
 ```bash
 uv run --python 3.14 --frozen --offline filmkit supply source tokenizer
@@ -45,7 +45,7 @@ Every change is an OpenSpec Change, worked in its own ETHOS Work Lane:
 4. Adopt the complete bilingual text of a script change before any narration, qualify the new recordings before the picture follows them, and rebuild, review and accept the films before release. A change to a script, cast or the composition reopens the independent review; a rebuild inherits the published films' review only by meeting the reproduction standard in [`openspec/specs/film-reproduction`](openspec/specs/film-reproduction).
 5. When the tasks are done, archive the Change, prove the archived head once, then land it and close out as `ethos status` directs.
 
-The narration and the texts a viewer reads outside it, the titles, synopses and player summaries among them, change through `filmkit edit`, from an edits file or from the sheets the author approved, and `filmkit subset` then cuts the Chinese font subsets again to the characters the film draws. The picture's source is the modules under `picture/film/`; `npm run compose` bundles them into `picture/film.js`, which the engine reads. Edit the modules, never the bundle. Generated output belongs under the ignored `build/`; the tracked tree holds sources only, and the release pages carry the films as the README's [The films](README.md#the-films) states.
+The narration and the texts a viewer reads outside it, the titles, synopses and player summaries among them, change through `filmkit edit`, from an edits file or from the sheets the author approved, and `filmkit subset` then cuts the Chinese font subsets again to the characters the film draws. The picture's source is the modules under `picture/film/`; the engine composes them with its drawing library into `build/runtime/work/composition/film.js` with `filmkit build compose-picture`, which `mise run bootstrap` runs. Edit the modules, never the composed script. Generated output belongs under the ignored `build/`; the tracked tree holds sources only, and the release pages carry the films as the README's [The films](README.md#the-films) states.
 
 ## Verify a change
 
@@ -59,7 +59,7 @@ The check confirms that the locks are current, runs the picture and Python suite
 ethos prove --host --execute --full --json
 ```
 
-GitHub Actions runs the portable proof, after `filmkit supply source tokenizer` has placed the pinned source and the voice's tokenizer files alone.
+GitHub Actions runs the portable proof, after `filmkit supply source tokenizer` has placed the pinned source and the voice's tokenizer files alone and `filmkit build compose-picture` has composed the picture.
 
 ## Rebuild the films
 

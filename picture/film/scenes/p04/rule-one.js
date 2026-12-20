@@ -1,30 +1,19 @@
-/* Part 04, rule one (04.4-04.5): preserve meaning with the smallest model that is enough. The rule's heading brings
- * the mark's origin: the cinnabar datum gains its ink hole and the start of its two passages. Below it a model is
- * drawn as concept boxes and their links, too big and too small on either side; then the intent goes into one Change,
- * whose three fields are named, and everyone who picks up the work later reads that one copy. The heading stands at the
- * top through 04.6, so each stage below it reaches down to about y 800 and the whole stays balanced. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { flowAlong, flowClock, link } from "../../drawing/links.js";
 import { modelGrid } from "../../drawing/models.js";
-import { box, dot, measure, stroke } from "../../drawing/strokes.js";
+import { box, dot, measure, stroke } from "filmkit/drawing/strokes.js";
 import { agent, documentIcon, person } from "../../drawing/symbols.js";
 import { ruleHeading, ruleHeadingLayout } from "../../framing/rules.js";
-import { beats, listIn, named } from "../../naming/lists.js";
-import { NAME_GAP, NOTE, nameText, termRow } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { beats, listIn } from "../../naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { L } from "filmkit/timeline.js";
+import { mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideTime, glideYield } from "../../timing/pauses.js";
-import { STAGE_CUT } from "../../timing/stages.js";
-
-/* Rule one's heading, in the rules' shared place: its glyph is the datum alone, which arrives with the number while
- * its ink hole opens as it settles, the one part rule one adds (the passages are rule two's). It beats once on the
- * statement's last words, 留住原意 and "that is enough". The English statement stands whole in the statement's size on
- * one line, wrapped at RULE_ONE_WRAP, so its relative clause keeps its phrase, no line ends on "the" and no short line
- * stands over a long one (M5-22). The scene draws it once over the stages of 04.4-04.6, which stand under it on the
- * frame's centre while it stays in its place. Returns the heading's bottom. */
+import { STAGE_CUT } from "filmkit/timing/stages.js";
 const RULE_ONE_WRAP = 780;
 const ruleOne = () => ({
   number: L("第一条准则", "Rule one"),
@@ -36,7 +25,6 @@ const ruleOne = () => ({
   size: 560,
   glyph: { datum: 1, passages: 0, boundary: 0 },
 });
-/* The bottom of rule one's heading, where the stages under it hang their own headings. */
 export function ruleOneBottom() {
   const { number, statement, size, glyph, wrap } = ruleOne();
   return ruleHeadingLayout(number, statement, size, glyph, { wrap }).bottom;
@@ -53,10 +41,6 @@ export function ruleOneHeading(t, c, g) {
   beats(t, h.mx, h.my, 26, [c.keep], { color: P.ink, alpha: g });
   return h.bottom;
 }
-
-/* A model of the right size: three concepts and the two links of their structure, one stroke each, with the meaning
- * held in its top concept. Once the model is explained, a point runs along its structure; `given` is the voice time
- * its clock has given up to the glide that carries the model (glideYield). */
 function enoughModel(t, x, y, a, flowing, given = 0) {
   const cells = [
     [x - 78, y + 28],
@@ -93,25 +77,8 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
       alpha: a * flowing,
     });
 }
-
-/* 04.4 The model: concepts and structure. The one of the right size stands with the statement; one too big, with
- * concepts no one needs, joins at its right, and one too small, which drops the meaning on the way, at its left. The
- * three stand at one pitch. The first stands MODEL_LEAD px left of the centre, less MODEL_SEAT, from its first word,
- * and the second joins it there, so no shown name moves as the pair forms (EN-R19-03): centred alone, the first glided
- * 227 px left on the second's words and back on the third's. The seat and the row's end are set by the picture's weight
- * (MODEL_SEAT, MODEL_END). The three spread to their places as the third joins: standing in those places from the first
- * word, the pair would stand 106 px right of the centre in English and 176 px in Chinese for about 3 s. The point that
- * runs along the first model's structure runs the way the spread carries it, so it gives its pace up to the spread's
- * and is never seen faster than a glide (605 px/s in Chinese, 556 in English, over the spread of 196 px). Each model's
- * name centres on it from its first word, its qualifier under it, and the names of the row hang from one line under its
- * tallest model, the grid. */
 const MODEL_PITCH = 450,
   MODEL_LEAD = 196,
-  // How far right of its lead the first model stands alone, and where the three end from the centre: the grid too big
-  // outweighs the model too small, so the three end 50 and 60 px left of the centre (their mass stood 104 to 128 px
-  // right in Chinese and 135 to 166 px in English with the first on the centre, 14 December 2026), and the first alone
-  // stands 8 and 20 px right of its lead (its mass stood up to 95 and 98 px left); the spread shortens to 138 and 116
-  // px.
   MODEL_SEAT = L(8, 20),
   MODEL_END = L(-50, -60);
 export function modelStage(s, t, c, g) {
@@ -170,13 +137,8 @@ export function modelStage(s, t, c, g) {
     row,
   );
 }
-
-/* Half the width of a term row centred on its mark, its qualifier under the term: what a group's centring takes for a
- * name wider than its mark. */
 export const rowHalf = (term, qual = []) =>
   Math.max(measure(term.join("")), qual.length ? measure(qual.join(""), NOTE) : 0) / 2;
-
-/* The Change: a document that holds the intent at its head and, on their words, its three fields. */
 export const CHANGE_W = 150,
   CHANGE_H = 240;
 const fieldNames = () =>
@@ -199,17 +161,10 @@ export function changeDocument(x, y, { alpha = 1, fields = [1, 1, 1], intent = 1
       );
   });
 }
-
-/* The Change's name in 04.4, its term and qualifier. */
 const changeName = () => [
   L(["正式变更"], ["One official Change"]),
   L(["只写在那里"], ["only there"]),
 ];
-/* Where the Change's left edge stands in 04.4 at t, the place 04.5 carries it from. The group spans the Change's name
- * where it is wider than the document, at either side, and the field names: it reaches `over` left of the Change and
- * right to the end of its name or of the widest field name. The Change stands centred alone, then glides once to where
- * the finished group stands centred, the glide ending as the first field name begins to show, so each field name
- * stands in its place from its words. */
 function changeX(t, c) {
   const [term, qual] = changeName(),
     over = Math.max(0, rowHalf(term, qual) - CHANGE_W / 2),
@@ -219,11 +174,6 @@ function changeX(t, c) {
     reach = mix(alone, whole, glideShare(t, c.f1 - 0.15 - glideTime(way, 0.7), way, 0.7));
   return 960 - (reach - over) / 2;
 }
-
-/* 04.4 One Change: the intent, named, moves into a Change, which is named with "only there"; then its three fields
- * arrive on their words, each a row of the document linked to its name at the right. The Change stands centred while
- * it is alone, the intent named at its left and moving into it; just before the first field is named, the Change
- * glides once with its name to stand centred together with all three field names, which then arrive in place. */
 export function changeStage(s, t, c, g) {
   const names = fieldNames(),
     [term, qual] = changeName(),
@@ -263,12 +213,6 @@ export function changeStage(s, t, c, g) {
     nameText(v, FX, fieldY(DY, i), { align: "left", alpha: g * listIn(t, ats, i), set: "fields" });
   });
 }
-
-/* 04.5 One copy: the Change and, at its left, a person and an Agent who pick the work up later; each reads it along
- * a link, and what they read is the same. The readers' name and the Change's hang from one line under the lower of
- * their marks, the Agent. The readers and what they read join the Change where they stand: the group stands still midway
- * between where the readers and the Change, and the whole with what they read, would be centred, so no name moves as
- * they join (EN-R16-05). The stage stands on under 04.5's heading until its first example is named. */
 export function readersStage(s, t, c, g) {
   // The English readers' name is their noun, and its relative clause joins under it as a smaller gloss on its own
   // words, so no line ends on "who".

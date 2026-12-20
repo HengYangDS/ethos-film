@@ -1,33 +1,25 @@
-/* 03.1, 03.2 and 03.8: ETHOS's name and the different path it takes, the reliable path it offers people and
- * interchangeable Agents with its three promises, and, last, that path again as a design aim the kernel alone does not
- * prove. */
-
 import { datumMark } from "../claim.js";
 import { paper } from "../p02/drift.js";
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { flowAlong, flowClock, link } from "../../drawing/links.js";
-import { dot, line, measure, ring, stroke, text } from "../../drawing/strokes.js";
+import { dot, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { agent, check, person } from "../../drawing/symbols.js";
 import { kernelIcon, recoverIcon } from "../../drawing/workspace.js";
-import { listIn, named, speaking } from "../../naming/lists.js";
-import { NAME_GAP, growName, nameText, rejectedName } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { listIn, speaking } from "../../naming/lists.js";
+import { NAME_GAP } from "filmkit/naming/names.js";
+import { growName, nameText, rejectedName } from "../../naming/names.js";
 import { railNames, railStations, rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
-import { ease, mix, ramp } from "../../timing/easing.js";
-import { drawShare, drawTime, glideShare, glideTime, voiceTime } from "../../timing/pauses.js";
-
-/* The point at a path's end. It stands where the stroke will end and lands as the stroke arrives, growing to its size
- * over the last tenth of the drawing as a link's point does: carried on the stroke's tip it moved at the tip's pace,
- * which only a tip may (768 px/s in 03.1, 744 in the English 03.2). */
+import { L, en } from "filmkit/timeline.js";
+import { ease, mix, ramp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { drawShare, drawTime, glideShare, glideTime } from "../../timing/pauses.js";
 const endPoint = (x, y, drawn, alpha) => {
   const r = 7 * ease((drawn - 0.9) / 0.1);
   if (r > 0.3) dot(x, y, r, { color: P.ink, alpha });
 };
-/* A path from x0 to x1 at y, in pieces that leave the rings of the stations at `gaps` clear, so no line runs under a
- * station's glyph; `dash` draws it dashed from `split` on. A gap is a station's x, clear by the ring's 28 px either
- * side, or [x, half] while its station arrives: the line gives way from the station's centre as the ring's ink rises,
- * so no stretch of it leaves within a frame (zh-R20-02). */
 function pathLine(x0, x1, y, gaps, { alpha = 1, split = Infinity } = {}) {
   const ends = [
       x0,
@@ -59,12 +51,9 @@ function pathLine(x0, x1, y, gaps, { alpha = 1, split = Infinity } = {}) {
       { color: P.ink, alpha: alpha * 0.85, width: 3, dash: [9, 9] },
     );
 }
-/* The path's three stations: a problem, a repository, real use, each a ring with its glyph. */
 const STATION_NAMES = () =>
   L(["一个问题", "一个仓库", "使用中的效果"], ["A problem", "A repository", "In use"]);
-/* The height of 03.1's path: it stands low enough that its name keeps clear of the last initial's word. */
 const NAME_PATH_Y = () => 600;
-/* `glyph` is the glyph's own ink where it arrives later than its ring. */
 function station(x, y, i, alpha, glyph = alpha) {
   if (alpha < 0.01) return;
   dot(x, y, 28, { color: P.ground, alpha });
@@ -83,13 +72,6 @@ function station(x, y, i, alpha, glyph = alpha) {
   }
   if (i === 2) person(x, y + 6, { size: 0.55, alpha: glyph });
 }
-
-/* 03.1 ETHOS takes a different path: the chapter opens on the first word with the name and its five initials, five
- * rings drawn as one mark; the path draws out on its words from the datum, the claim's point, and is named at its end.
- * Each initial lights on the words it stands for and its word stands under it as it is said: in Chinese the words of
- * the meaning, said in another order than the letters', so the list builds in the order it is spoken. The path runs
- * centred under the letters, from the gap after the first to the gap before the last, and its name hangs past its end,
- * so the picture stays centred with it; it stands low enough that that name keeps clear of the last initial's word. */
 export function stageName(s, t, a, c) {
   if (a <= 0) return;
   // The chapter opens on the first word: the name and its five initials, one mark of rings, stand together.
@@ -161,31 +143,10 @@ export function stageName(s, t, a, c) {
     },
   );
 }
-
-/* 03.2 One reliable path for people and interchangeable Agents: the travellers from the cut, standing a little way in
- * from the path's start, clear of its first station, and named as they are said; the path draws out from under them to
- * its end as the stage opens, as 03.1's path drew out, its name standing at that end on its words, and its three
- * stations arrive on their words. On the words that say it promises three things the path rises and the promises build
- * under it, each with its mark; more governance stands under them, refused. Each state stands centred on what it shows:
- * the travellers alone, by what of their heading stands; then the path draws out under them, and once its end passes
- * the heading's end the picture glides left as it moves right, so the travellers and the path, with the name at its end
- * once it is said, stand centred together throughout. The travellers' heading starts on the person's left edge. The
- * promises hang from the path itself, their markers' column on its centre with their names running right, so the list
- * reads as the path's own promise and not as any station's heading, and the picture's ink stays on the content's
- * centre as the list builds; the refusal shares that column, one and a half pitches after the last promise, so it reads
- * as set apart from the list rather than as a fourth promise. The path stands PATH_RISE px under its last place from
- * the cut and rises that far on the promises' words: its travellers, its name and its stations are named by then, and
- * from the place where they alone are centred they rose 183 px while the voice spoke (zh-R19-04). It cannot stand at
- * one height throughout: under the promises the path must stand at 380 for the refusal to keep 96 px above the
- * caption, and there the path alone would stand 156 px above the content's centre line for the 11 s before the
- * promises, past the 8% a thought's late instant allows. From PATH_RISE under it the path alone stands 66 px above
- * that line, within the limit, and the rise is under 100 px. */
 const PATH_LEN = 1080,
   PROMISE_PITCH = 80,
   PATH_Y = 380,
   PATH_RISE = 90;
-/* The larger of two reaches, joined over about `s` px so that a picture centred on it never sets off at speed when
- * one reach passes the other. */
 const softMax = (a, b, s = 80) => (a + b + Math.hypot(a - b, s)) / 2;
 export function stagePath(t, a, c) {
   if (a <= 0) return;
@@ -334,17 +295,6 @@ export function stagePath(t, a, c) {
     mark: ramp(t, c.notPromise + 0.1, 0.4),
   });
 }
-
-/* 03.8 The design aim: the path with its stations, named the whole path at its end as 03.2 names it, its stretch beyond
- * the kernel dashed and named as an aim; the kernel holds up only the path's start, and ETHOS's own documents say the
- * kernel alone does not prove the whole path has been delivered: that claim, with its subject, stands refused beside
- * them, named on its words and carrying its cross from its first frame, since the voice refuses it before it names it.
- * The stations stand centred on the dashed stretch, 50 px inside its ends, and the aim is named over the middle one,
- * the stretch's centre; the solid start is centred on the kernel. The kernel's and the documents' names stand on one
- * baseline, under the taller of the two. The path, its stations and its name stand from the thought's first words, the
- * whole path, so the repositories of 03.7 never hold into the thought (EN-R16-06); the aim, the documents and the
- * kernel join on their words, and the refused claim at its end. The picture stands midway between where the path with
- * its name and the finished picture are centred: neither stands more than half their difference off the centre. */
 export function stageAims(t, a, c) {
   if (a <= 0) return;
   const names = STATION_NAMES(),

@@ -21,29 +21,23 @@
       "narration": "English narration"
     }
   },
-  "source": "content/source-manifest.json",
-  "chapters": [
-    {
-      "id": "question",
+  "chapters": {
+    "question": {
       "title": "The question"
     },
-    {
-      "id": "what-ethos-is",
+    "what-ethos-is": {
       "title": "What ETHOS is"
     },
-    {
-      "id": "why-this-design",
+    "why-this-design": {
       "title": "Why it is designed this way"
     },
-    {
-      "id": "one-requirement",
+    "one-requirement": {
       "title": "One request's life"
     },
-    {
-      "id": "back-to-the-beginning",
+    "back-to-the-beginning": {
       "title": "Back to the beginning"
     }
-  ],
+  },
   "editorial_intent": {
     "purpose": "Explain ETHOS to a first-time listener in natively authored spoken English, essence first: what one \"done\" from an Agent establishes, why relying on it is hard, what ETHOS is and why it is designed around four rules, each shown in one illustrative requirement; source conditions, modalities and actors preserved; planned capabilities stated as design; the illustration marked as illustrative."
   },
@@ -88,19 +82,9 @@
     "short_cue_lead_seconds": 0.1,
     "hold_mode": "full-interval"
   },
-  "timing_state": "Unrecorded ear-first script; timing is derived after narration.",
-  "segments": [
-    {
-      "id": "01",
-      "chapter": "question",
+  "segments": {
+    "01": {
       "title": "\"Done\"",
-      "source_sections": [
-        "README:opening",
-        "product-design-contract:Product"
-      ],
-      "concepts": [
-        "interchangeable-agents"
-      ],
       "utterance_groups": [
         "An Agent hands back one sentence: \"Done. All tests pass.\" ",
         "How much does that sentence actually show? ",
@@ -111,25 +95,8 @@
       ],
       "text": "An Agent hands back one sentence: \"Done. All tests pass.\" How much does that sentence actually show? Which commit is it talking about? Which tests ran, and where? Did it build the thing that was really asked for? And if it got something wrong, can the result be recovered? More and more code is now changed by interchangeable Agents on people's behalf: when one session ends, another picks up the work. Writing code keeps getting easier. Knowing whether the code can be relied on does not. Faced with a sentence like that, people usually do one of two things: take it on trust, or check everything again themselves. Taking it on trust is a gamble. Checking everything again stops working once there are many Agents. ETHOS is built for that problem."
     },
-    {
-      "id": "02",
-      "chapter": "question",
+    "02": {
       "title": "Where it is hard",
-      "source_sections": [
-        "product-design-contract:Feedback Intent Preservation",
-        "product-design-contract:Evidence Planes And Completion Claims",
-        "product-design-contract:Product",
-        "modern-engineering-foundations:Irreducible Obligations",
-        "runner-and-mutation:Runner And Mutation Boundary",
-        "command-plane:Assurance And Evidence Boundary",
-        "dr-0010-source-budget-non-compensation:Decision",
-        "dr-0016-change-closure-scope:Decision",
-        "dr-0017-one-obligation-one-owner:Decision"
-      ],
-      "concepts": [
-        "meaning",
-        "actual-benefit"
-      ],
       "utterance_groups": [
         "The problem has three parts. ",
         "The first is that meaning drifts. Not long ago, one person often carried a piece of work from start to finish, and the whole story lived in that one head. Now a request passes through interpretation, retelling and handoffs on its way to delivery, and through several people and several Agents. ",
@@ -140,34 +107,8 @@
       ],
       "text": "The problem has three parts. The first is that meaning drifts. Not long ago, one person often carried a piece of work from start to finish, and the whole story lived in that one head. Now a request passes through interpretation, retelling and handoffs on its way to delivery, and through several people and several Agents. At every handoff a summary takes the place of the words before it, and when a session ends, any constraint that was never written down ends with it. What gets lost may be a constraint on what must not be done, or the benefit the request was meant to bring. A specification can be complete and well formed and still be aimed at the wrong goal. The second is that claims go beyond their evidence. A run that passed on one machine becomes \"everything passes\". A merge is treated as a release, and a deployment as actual benefit. Each of these steps proves only its own part. Even \"all tests pass\" shows only that the tests someone wrote have passed. Whether those tests are enough is another question. The third is that changes are made before the facts are checked. Two Agents work on the same branch; one writes from an outdated memory, and the other one's work is overwritten. The same version is pushed to two code-hosting platforms, GitLab and GitHub. The push succeeds on one and reports an error on the other, and nobody can say what state things are in. The error may mean the push failed, or that it went through and only the reply was lost. Simply trying again cannot tell which; only looking at that platform can. The usual answer is more process: another register, another ledger, another copy of the same rule. Each of these needs someone to maintain it. Over time they go stale and contradict each other, and they turn into a burden of their own."
     },
-    {
-      "id": "03",
-      "chapter": "what-ethos-is",
+    "03": {
       "title": "A path and a small kernel",
-      "source_sections": [
-        "README:opening",
-        "product-design-contract:Product",
-        "product-design-contract:Construction And Evolution Discipline",
-        "product-design-contract:Semantic Kernel",
-        "product-design-contract:Invariants",
-        "modern-engineering-foundations:Irreducible Obligations",
-        "kernel-model:Semantic Kernel",
-        "glossary:Change",
-        "glossary:Commitment",
-        "glossary:Facts",
-        "glossary:TransitionPlan",
-        "glossary:Attestation"
-      ],
-      "concepts": [
-        "meaning",
-        "interchangeable-agents",
-        "intent",
-        "change",
-        "fresh-facts",
-        "plan",
-        "attestation",
-        "model"
-      ],
       "utterance_groups": [
         "ETHOS takes a different path. Its name stands for Evidence-grounded Trust for Human-Agent Operational Stewardship. ",
         "It aims to give people and interchangeable Agents one reliable path: from understanding a problem, to changing a repository, to seeing how that work turns out once it is in use. It promises three things: meaning is kept; uncertainty is stated plainly, so that someone can act on it; and when something goes wrong, the result can be recovered. More governance is not one of its promises. ",
@@ -236,24 +177,8 @@
         "does not prove the whole path has been delivered."
       ]
     },
-    {
-      "id": "04",
-      "chapter": "why-this-design",
+    "04": {
       "title": "Keep the meaning",
-      "source_sections": [
-        "product-design-contract:Root Constraint",
-        "product-design-contract:Construction And Evolution Discipline",
-        "product-design-contract:Feedback Intent Preservation",
-        "product-design-contract:Model Promotion",
-        "glossary:Change",
-        "transition-plan:Transition Plan"
-      ],
-      "concepts": [
-        "meaning",
-        "model",
-        "intent",
-        "change"
-      ],
       "utterance_groups": [
         "Why is ETHOS designed this way? Its Product Design Contract sets out four rules of judgment, and one example carries most of them. The example is made up to show the idea; it is not a measured case. ",
         "There is a market-data pipeline that can be run again whenever it is needed. A researcher asks for one thing: running the same batch again must not add duplicate records, but any value the vendor has corrected must stay. ",
@@ -264,27 +189,8 @@
       ],
       "text": "Why is ETHOS designed this way? Its Product Design Contract sets out four rules of judgment, and one example carries most of them. The example is made up to show the idea; it is not a measured case. There is a market-data pipeline that can be run again whenever it is needed. A researcher asks for one thing: running the same batch again must not add duplicate records, but any value the vendor has corrected must stay. After two handoffs, an Agent's summary has shrunk to a single line: \"Deduplicate by stock code and date.\" Followed to the letter, that line would delete exactly the corrections that had to stay. The summary made reading faster. The trouble starts when it takes the place of the original words and no one goes back to them. Rule one: preserve meaning with the smallest model that is enough. Here, a model consists of the concepts and structure that express the meaning. If the model is bigger than it needs to be, everyone has to learn concepts they do not need; if it is too small to hold the meaning, the meaning is lost along the way. The intent goes into one official Change, and only there: what is to be solved, why, and what counts as solved. With one copy, everyone who picks up the work later reads the same thing. Then positive and negative examples test how it has been understood. An exact repeat is dropped. A correction to the same stock on the same day stays. \"Deduplicate by stock code and date\" fails that second example, so the corrections are saved. Every relevant constraint in the original words has to be accounted for: kept, excluded by an authorized decision, or marked as unresolved. The interpretation always stays open to challenge. Only what a person has confirmed and accepted is compiled into checks, by fixed rules. Compiling guarantees that the same input always yields the same checks; it cannot prove the understanding behind them is right. Conversations, memories and summaries are only leads."
     },
-    {
-      "id": "05",
-      "chapter": "why-this-design",
+    "05": {
       "title": "Distinguish only what changes action",
-      "source_sections": [
-        "product-design-contract:Root Constraint",
-        "product-design-contract:Evidence Planes And Completion Claims",
-        "product-design-contract:Product",
-        "product-design-contract:Invalid-State Taxonomy",
-        "product-design-contract:First-Hour UX",
-        "dr-0006-proof-trust-boundary:Decision",
-        "runner-and-mutation:Runner And Mutation Boundary",
-        "glossary:Required Gap"
-      ],
-      "concepts": [
-        "proof",
-        "evidence-planes",
-        "verdict",
-        "actual-benefit",
-        "safe-next-action"
-      ],
       "utterance_groups": [
         "The story returns to that sentence: \"All tests pass.\" ",
         "By ETHOS's rules, that sentence has to be taken apart. The local proof, the full set of checks run on this one commit, has passed, so the work may move forward locally. The automated checks on GitLab and GitHub have no result yet. Nothing has been released. No one is using it. And as for actual benefit, there is no observation at all. ",
@@ -296,30 +202,8 @@
       ],
       "text": "The story returns to that sentence: \"All tests pass.\" By ETHOS's rules, that sentence has to be taken apart. The local proof, the full set of checks run on this one commit, has passed, so the work may move forward locally. The automated checks on GitLab and GitHub have no result yet. Nothing has been released. No one is using it. And as for actual benefit, there is no observation at all. That is rule two: distinguish only what changes action. These are separate planes of evidence: each one, once it passes, permits a different next step. One of them passing never means another has passed. Therefore, whenever someone says \"done\", they need to say which of these were verified this time. Local proof has one more boundary: the same identity can alter both what produces the evidence and what checks it, so local proof alone cannot rule out forgery. Ruling that out takes a re-run under an independently controlled identity, and whether one is needed depends on risk, policy and the scope of the claim. A judgment, too, has only three outcomes: pass, block and unknown. Missing or unverifiable required facts make it unknown; a conflict, an explicit failure or a warning makes it block. Only pass lets the work go ahead; unknown means it waits. For example, the checks on GitLab and GitHub have not reported yet: their result is unknown, and without a result, nobody can say whether there is a problem. ETHOS is designed so that any result other than pass says what happened and why that step stopped, gives its evidence or the fact that is missing, names the one safe next action, and says whether a person has to decide. Conversely, ETHOS never adds a distinction that would not change any action. Every distinction is one more thing to keep track of, and one that changes no action only makes the ones that matter harder to see."
     },
-    {
-      "id": "06",
-      "chapter": "why-this-design",
+    "06": {
       "title": "Authority and views",
-      "source_sections": [
-        "glossary:Authority",
-        "glossary:Projection",
-        "glossary:Exact CAS",
-        "README:opening",
-        "product-design-contract:Root Constraint",
-        "product-design-contract:Invariants",
-        "product-design-contract:Invalid-State Taxonomy",
-        "product-design-contract:Projection Homomorphism",
-        "runner-and-mutation:Runner And Mutation Boundary"
-      ],
-      "concepts": [
-        "authority",
-        "view",
-        "change",
-        "fresh-facts",
-        "attestation",
-        "plan",
-        "verdict"
-      ],
       "utterance_groups": [
         "On the market-data pipeline, a second Agent is also at work. It remembers the branch sitting at yesterday's commit, and its dashboard is all green. But between compiling a plan and writing, someone else may have changed things. At the very moment it is about to write, ETHOS checks again, and the branch has moved on. The target is no longer what the plan expected, so nothing is written, and the plan is compiled again from fresh facts. ",
         "Checking and writing happen as one step, and afterwards the result is read back to confirm what happened. When a version is pushed to several platforms, which succeeded, which failed, whose result is unknown, and which are still pending are all recorded as they are. ETHOS never claims that several platforms succeed or fail together. ",
@@ -329,26 +213,8 @@
       ],
       "text": "On the market-data pipeline, a second Agent is also at work. It remembers the branch sitting at yesterday's commit, and its dashboard is all green. But between compiling a plan and writing, someone else may have changed things. At the very moment it is about to write, ETHOS checks again, and the branch has moved on. The target is no longer what the plan expected, so nothing is written, and the plan is compiled again from fresh facts. Checking and writing happen as one step, and afterwards the result is read back to confirm what happened. When a version is pushed to several platforms, which succeeded, which failed, whose result is unknown, and which are still pending are all recorded as they are. ETHOS never claims that several platforms succeed or fail together. That is rule three: keep authority separate from views. In ETHOS, authority means what a judgment may rest on: the user's current instruction, what the repository actually contains, the accepted Change, fresh facts, the applicable policy, and the attestations that are still valid. Summaries, dashboards, status output and an Agent's report are views; so was that green dashboard. They are derived for people to read. The opening sentence is just such a report. Once a view has been computed, the facts can change without the view showing it: that dashboard turned green before the branch moved on. A view helps people see, but it never counts as authority. Acting on what a view shows can overwrite someone else's work. When authority is ambiguous, or an expected state has gone stale, the judgment cannot pass."
     },
-    {
-      "id": "07",
-      "chapter": "why-this-design",
+    "07": {
       "title": "Retire what has no obligation",
-      "source_sections": [
-        "product-design-contract:Root Constraint",
-        "product-design-contract:Construction And Evolution Discipline",
-        "product-design-contract:Invariants",
-        "product-design-contract:Change Relations And Learning",
-        "evolution-campaign:Learning And Change Relations",
-        "dr-0017-one-obligation-one-owner:Decision",
-        "dr-0014-comparative-correction:Decision",
-        "dr-0016-change-closure-scope:Decision",
-        "dr-0010-source-budget-non-compensation:Decision"
-      ],
-      "concepts": [
-        "obligation",
-        "owner",
-        "change"
-      ],
       "utterance_groups": [
         "In the example, the first Agent wrote a temporary deduplication script and kept a progress sheet of its own. Once the repository's own declared check carries the obligation to deduplicate, and the official Change's task list carries the progress, the script and the sheet are retired, not kept \"just in case\". ",
         "If the script stays, someone may find it months later and use it, and if its results differ from the repository's own declared check, no one can say which to trust. ",
@@ -358,43 +224,8 @@
       ],
       "text": "In the example, the first Agent wrote a temporary deduplication script and kept a progress sheet of its own. Once the repository's own declared check carries the obligation to deduplicate, and the official Change's task list carries the progress, the script and the sheet are retired, not kept \"just in case\". If the script stays, someone may find it months later and use it, and if its results differ from the repository's own declared check, no one can say which to trust. That is rule four: retire a mechanism when its obligation disappears. Every obligation has exactly one owner. An obligation that is the same for every repository belongs to ETHOS; each repository declares only the checks that are its own. ETHOS judges its own repository by the same obligations it ships to every other one. A replacement may never be weaker: the declared check must catch every duplicate the script caught. An official Change closes on what it delivered: unfinished work stays on the record instead of passing for done. Every mechanism needs someone to maintain it and explain it, or in time it goes stale. If mechanisms whose obligation is gone are kept, governance itself becomes the burden."
     },
-    {
-      "id": "08",
-      "chapter": "one-requirement",
+    "08": {
       "title": "From request to real use",
-      "source_sections": [
-        "glossary:Work Lane",
-        "glossary:Lease",
-        "runner-and-mutation:Runner And Mutation Boundary",
-        "product-design-contract:Change Relations And Learning",
-        "product-design-contract:Evidence Planes And Completion Claims",
-        "product-design-contract:Product",
-        "product-design-contract:Recursive Domain Feedback",
-        "product-design-contract:Model Promotion",
-        "product-design-contract:Feedback Intent Preservation",
-        "agents:Rules",
-        "evolution-campaign:Learning And Change Relations",
-        "evolution-campaign:Session-Independent Continuation",
-        "evolution-campaign:Recursive Feedback In Each Repository",
-        "README:opening",
-        "product-design-contract:First-Hour UX",
-        "terminal-governance-product-design:Remaining Dependencies And Delivery Order"
-      ],
-      "concepts": [
-        "change",
-        "work-lane",
-        "fresh-facts",
-        "proof",
-        "attestation",
-        "actual-benefit",
-        "observation",
-        "inference",
-        "remedy",
-        "model",
-        "model-promotion",
-        "authorized-intent-alignment",
-        "safe-next-action"
-      ],
       "utterance_groups": [
         "The researcher's request is first written into an official Change. ",
         "The work is done in a Work Lane of its own, and who holds that lane, and until when, is on record. Before any file under version control is edited, ETHOS checks once more, against the state at that moment, whether the write may go ahead. ",
@@ -483,22 +314,8 @@
         "and is never silently loosened so that a result can pass."
       ]
     },
-    {
-      "id": "09",
-      "chapter": "back-to-the-beginning",
+    "09": {
       "title": "One origin, two passages, one boundary",
-      "source_sections": [
-        "brand-kit:Mark Rationale",
-        "product-design-contract:Root Constraint",
-        "product-design-contract:Evidence Planes And Completion Claims",
-        "product-design-contract:Product",
-        "glossary:Attestation"
-      ],
-      "concepts": [
-        "meaning",
-        "attestation",
-        "proof"
-      ],
       "utterance_groups": [
         "The story returns to its opening sentence: \"Done. All tests pass.\" ",
         "In ETHOS, that sentence has to come with attestations behind it: which commit it means, what the proof checked, and what still has no result can all be looked up. ",
@@ -507,5 +324,5 @@
       ],
       "text": "The story returns to its opening sentence: \"Done. All tests pass.\" In ETHOS, that sentence has to come with attestations behind it: which commit it means, what the proof checked, and what still has no result can all be looked up. Whether that sentence can be trusted does not depend on who said it, or on how much process stood behind it. It depends on whether the meaning can be found in one place, whether the claim stays within its evidence, and whether the result can be recovered after a mistake. The ETHOS mark shows three ideas. One origin: a question bounded before it becomes a change. Two passages: distinctions made only where they decide action. One boundary: evidence and claims each keeping to their scope. And the single cinnabar-red point is where a claim must be bound to its evidence."
     }
-  ]
+  }
 }

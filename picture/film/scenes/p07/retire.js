@@ -1,25 +1,24 @@
-/* 07 rule four, retire what has no obligation: the scene's stages on the first words of its thoughts, and 07.5, where
- * every mechanism needs keeping and the ones kept without an obligation pile up into the burden. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { flowClock, link } from "../../drawing/links.js";
-import { ring, stroke } from "../../drawing/strokes.js";
+import { stroke } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
-import { named } from "../../naming/lists.js";
-import { NAME_GAP, nameText } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { NAME_GAP } from "filmkit/naming/names.js";
+import { nameText } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
-import { ramp } from "../../timing/easing.js";
-import { glideShare, voiceTime } from "../../timing/pauses.js";
-import { stageIn, stageOut, standStages } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { ramp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { glideShare } from "../../timing/pauses.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { standStages } from "../../timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { ghost, makings, nameWidth } from "./example.js";
 import { closing, ownRepository, replacement, ruleFour } from "./owners.js";
-
-/* A mechanism: a gear of eight teeth, traced into the current path, turned by `turn`; its hub is drawn apart. */
 function gearPath(x, y, r, turn = 0) {
   const teeth = 8,
     step = (Math.PI * 2) / teeth;
@@ -40,15 +39,7 @@ function gearPath(x, y, r, turn = 0) {
   }
   ctx.closePath();
 }
-
-/* How far a person drawn at y reaches below it: the ends of its shoulders' arc. */
 const personBottom = (y, size) => y + 22.7 * size;
-
-/* 07.5, first: a mechanism turns between the people who keep it, one maintaining and one explaining, each linked to
- * it as the clause that names both is said; as it goes stale it stops and turns to a dashed outline under that word.
- * The three stand on one centre line, and their names hang from one baseline under the row's tallest mark, the
- * mechanism. The two people flank the mechanism, so the second joins at most 0.4 s after the first, within their
- * clause, and the row is lopsided only while it forms. */
 function upkeep(s, t, a) {
   if (a <= 0) return;
   const [mechAt, maintainAt, explainAt, staleAt] = cues(s, [
@@ -96,9 +87,6 @@ function upkeep(s, t, a) {
   });
   nameText(L("有人解释", "Someone to explain it"), 1280, top, { valign: "top", alpha: e });
 }
-
-/* The stale mechanisms of the pile, touching one another so the pile reads as one mark: their centres, sizes and
- * turns, in the order they are kept. Each stays under the size of a frame, so the pile is not read as an empty panel. */
 const PILE = [
   [840, 550, 50, 0.1],
   [940, 550, 50, 0.5],
@@ -110,11 +98,6 @@ const PILE = [
   [940, 370, 50, 0.45],
   [1040, 370, 50, 0.25],
 ];
-/* 07.5, second: the mechanisms whose obligation is gone are kept one after another on their words, piling row on row
- * on a shelf as one dashed mark; as governance becomes the burden, the shelf bends under them and the pile sinks with
- * it. The pile's name stands beside it at the height of its middle row and sinks with it, on one line in both
- * editions: wrapped by measure, the English name would break after "without", which no line may end on. The shelf is
- * named as governance itself under it, and the picture, the name and the shelf, is centred on the frame. */
 const PILE_WRAP = 460;
 function burden(s, t, a) {
   if (a <= 0) return;
@@ -170,7 +153,6 @@ function burden(s, t, a) {
   });
   ctx.restore();
 }
-
 scenes["07"] = function (s, t) {
   const [retireAt, ghostAt, ruleAt, ownAt, replAt, changeAt, mechAt, goneAt] = cues(s, [
     ["撤除", "are retired"],

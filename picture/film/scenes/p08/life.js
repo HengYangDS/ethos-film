@@ -1,12 +1,7 @@
-/* 08 one requirement's life: the scene's stages, each cut in on the first words of its idea. The chapter card names
- * the requirement's life, and the journey's rail draws on with the request's first words and runs through 08.1-08.6
- * on the content centre line; the corrections, their judgement, the revised model and the goal kept unchanged follow
- * as stages of their own. The whole part shows the illustrative example. */
-
 import { illustrative } from "../../framing/chapters.js";
-import { scenes } from "../registry.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { cues } from "../../timing/cues.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { glideTime } from "../../timing/pauses.js";
 import { standStages } from "../../timing/stages.js";
 import { droppedPush } from "./dropped-push.js";
@@ -14,7 +9,6 @@ import { handoff, lane } from "./lane.js";
 import { liveUse, overview, publish, release } from "./release.js";
 import { corrections, judgement } from "./feedback.js";
 import { faultApart, goalKept, meanwhile, modelRevision, noWayAround } from "./model.js";
-
 scenes["08"] = function (s, t) {
   const [halfAt, proofAt, branchAt, dropAt, liveAt, hereAt, daysAt] = cues(s, [
     ["做到一半", "Halfway through"],

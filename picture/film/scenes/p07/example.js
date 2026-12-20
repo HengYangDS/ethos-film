@@ -1,31 +1,20 @@
-/* 07.1-07.2 rule four in the example: the first Agent's script and sheet hand their obligations to the owners that
- * carry them and are retired; a script kept anyway returns months later and disagrees with the declared check. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { pipelineMark } from "../../drawing/examples.js";
 import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
-import { box, dot, line, measure, ring, stroke } from "../../drawing/strokes.js";
+import { box, dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { agent, check, clock, documentIcon, person } from "../../drawing/symbols.js";
 import { askIcon, ledger, repoIcon, terminalIcon } from "../../drawing/workspace.js";
-import { named } from "../../naming/lists.js";
-import {
-  NAME_GAP,
-  NOTE,
-  growName,
-  nameText,
-  rejectedName,
-  termRow,
-  termRowLayout,
-  wrapName,
-} from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { growName, nameText, rejectedName, termRow, termRowLayout, wrapName } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
-import { mix, ramp } from "../../timing/easing.js";
-import { glideShare, glideStart, glideYield, voiceTime } from "../../timing/pauses.js";
-
-/* The rows of the example's two makings and two owners, and the sizes of their marks. */
+import { mix, ramp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { glideShare, glideStart, glideYield } from "../../timing/pauses.js";
 const R1 = 370,
   R2 = 620,
   SCRIPT = [200, 120],
@@ -33,11 +22,6 @@ const R1 = 370,
   OWNER = [170, 120],
   LIST = [140, 170];
 export { SCRIPT };
-
-/* A Change's task list: a document whose rows are tick boxes and lines, drawn as one stroke; its first `done` rows
- * are ticked at the ink `tick`, the last of them at `last`, so a list ticked one row at a time fades each tick in. Its
- * rows run from `first` of its height over `span` of it, and their lines end `reach` of its width right of its axis; a
- * list as large as a panel spreads its rows further, so they fill it. */
 export const listRows = (y, h, rows = 4, first = 0.3, span = 0.55) =>
   Array.from({ length: rows }, (_, i) => y - h / 2 + h * (first + (span * i) / (rows - 1)));
 export function taskList(
@@ -72,8 +56,6 @@ export function taskList(
     check(x - w * 0.32 + 7, ry, 18, { alpha: alpha * (i === done - 1 ? last : tick), width: 3 }),
   );
 }
-
-/* A result: a small table whose rows are bars, drawn as one stroke inside its outline. */
 export function resultCard(x, y, rows, { alpha = 1, w = 170, h = 120 } = {}) {
   if (alpha < 0.01) return;
   box(x - w / 2, y - h / 2, w, h, { fill: P.row, stroke: P.ink, alpha, radius: 8, width: 2.5 });
@@ -88,22 +70,12 @@ export function resultCard(x, y, rows, { alpha = 1, w = 170, h = 120 } = {}) {
     { color: P.muted, alpha, width: 2.5 },
   );
 }
-
-/* The declared check: the repository with its check inside, the owner of the obligation to deduplicate. */
 function declaredCheck(x, y, alpha) {
   repoIcon(x, y, OWNER[0], OWNER[1], { alpha });
   check(x + 24, y + 10, 46, { alpha, width: 4 });
 }
 const CHECK_NAME = () => L("仓库自己声明的检查", "The repository's own declared check");
-/* The width within which the script's and the task list's names stand on one line in both editions. */
 const NAME_WRAP = 420;
-
-/* The example's context, its market-data pipeline, small at the top of the frame as 06.1 shows it once the second
- * Agent's view builds, and named as the example on the same side as there, one gap before its feed in the feed's row;
- * the two are centred together on the frame. It stands while the first Agent and its makings are told and leaves as
- * the owners arrive, before the obligations' names take the band under it. Its height keeps the opening, the context
- * over the first Agent, about 9% above the content centre two seconds into the thought, inside the reviewers' 12%, and
- * its records about 30 px clear of the script that arrives under them. */
 const CONTEXT_W = 400,
   CONTEXT_Y = 250;
 function exampleContext(alpha, flow) {
@@ -113,15 +85,6 @@ function exampleContext(alpha, flow) {
   pipelineMark(x, CONTEXT_Y, CONTEXT_W, { alpha, flow });
   nameText(name, x - CONTEXT_W / 2 - NAME_GAP, CONTEXT_Y, { align: "right", alpha });
 }
-
-/* 07.1. In the example, whose pipeline stands named at the top from the scene's first words until the owners arrive,
- * the first Agent stands centred on the frame, and each of its makings arrives on its own words at the end of a link that draws out from the
- * Agent with it, so no link stands without its making; the picture steps left as the owners arrive. Each obligation
- * passes from its making to its owner along a link on its words, a point flowing along it under the obligation's name. The makings and the Agent step back together on their word and leave
- * as keeping them just in case is refused where they stood; with the refusal each link draws back to a short lead into
- * its owner and the owners settle to the centre. Each of the three pictures, the Agent with its makings, the same with the owners, and the
- * owners with the refusal, is centred on the frame by its outer names; the Agent's picture glides left, as one unit,
- * from its centre alone on the words that bring the script. */
 export function makings(s, t, a) {
   if (a <= 0) return;
   const [
@@ -312,9 +275,6 @@ export function makings(s, t, a) {
     mark: ramp(t, caseAt + 0.3, 0.4),
   });
 }
-
-/* How far the Agent with its owners stands shifted so that, from the Agent's name to the owners' widest name, it is
- * centred on the frame. */
 function ownersShift() {
   const agentHalf = Math.max(53, measure(L("最早那个 Agent", "The first Agent")) / 2),
     ownerHalf = Math.max(
@@ -324,8 +284,6 @@ function ownersShift() {
     );
   return 960 - (400 - agentHalf + 1330 + ownerHalf) / 2;
 }
-
-/* A kept script: its window as a dashed outline, an obsolete mark that no owner carries. */
 function ghostScript(x, y, alpha) {
   const [w, h] = SCRIPT;
   box(x - w / 2, y - h / 2, w, h, {
@@ -344,18 +302,8 @@ function ghostScript(x, y, alpha) {
     dot(x - w / 2 + 20 + i * 18, y - h / 2 + 15, 4, { color: P.muted, alpha }),
   );
 }
-
-/* The width of a name as nameText sets it: its widest line once wrapped to `width`. */
 export const nameWidth = (v, width = Infinity, size = LABEL) =>
   Math.max(...wrapName(v, width, size).map((line) => measure(line, size)));
-
-/* 07.2. The declared check keeps its name and steps right; the script, kept, comes back as a ghost on its words,
- * months passing on a clock at its corner, and someone takes it up. Each result stands under its source, the second
- * named as differing, and a question between them asks which to trust. The finished picture is centred on the frame
- * by its outer names, the finder's on the left and the check's on the right. Until the finder comes, the script and
- * the check stand alone in their places of that picture, the two centred on the frame: the check steps there from
- * where 07.1 left it as the script returns, rising to the script's row so their names share one baseline, and the
- * picture glides to its own centre, as one unit, on the words that bring the finder. */
 export function ghost(s, t, a) {
   if (a <= 0) return;
   const [backAt, monthsAt, foundAt, useAt, resultAt, differAt, trustAt] = cues(s, [

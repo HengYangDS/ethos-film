@@ -4,6 +4,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { registerHooks } from "node:module";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+import { LIBRARY } from "../engine.mjs";
 
 const words = [{ text: "one", start: 1, end: 1.2 }];
 globalThis.window = {
@@ -15,6 +20,27 @@ globalThis.window = {
     segments: [{ id: "01", text: "one", utterance_groups: ["one"], words, start: 0, end: 100 }],
   },
 };
+/* The film's own module imports the engine's library as filmkit/<path>; resolve it as the engine's test entry does. */
+const hooks = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    const library = /^filmkit\/(.+)$/.exec(specifier);
+    if (library)
+      return { url: new URL(library[1], LIBRARY).href, shortCircuit: true };
+    const film = /^film\/(.+)$/.exec(specifier);
+    if (film)
+      return {
+        url: pathToFileURL(join(process.cwd(), "picture/film", film[1])).href,
+        shortCircuit: true,
+      };
+    return nextResolve(specifier, context);
+  },
+});
+let helpers;
+try {
+  helpers = await import("../../picture/film/timing/pauses.js");
+} finally {
+  hooks.deregister();
+}
 const {
   GLIDE_PACE,
   GLIDE_PEAK,
@@ -25,7 +51,7 @@ const {
   glideYield,
   pacedWay,
   yieldingShare,
-} = await import("../../picture/film/timing/pauses.js");
+} = helpers;
 
 const DT = 1 / 600;
 /* The fastest pace of the place x(t), a number or a point, over [a, b], in px/s. */

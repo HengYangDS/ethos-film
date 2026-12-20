@@ -1,28 +1,20 @@
-/* 05.4 The trust boundary of local proof. The local proof's plane stands alone, and on its words a boundary closes
- * around it: inside, one account (in English, one identity) reaches both the program that produces the evidence and
- * the one that checks it, and each program feeds the plane, so local proof alone cannot rule out forgery, a claim
- * refused under the boundary. A second, independently controlled identity stands outside it and re-runs the proof along
- * a dashed link through the boundary, dashed because this layer is taken only when it is needed; under that identity,
- * on their words, stand whether it is needed and what decides that. The boundary stands centred until the identity
- * arrives, then the two glide together to where they stand centred as one group. */
-
-import { ctx } from "../../canvas.js";
+import { ctx } from "filmkit/canvas.js";
 import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
-import { labelSize, measure, ring, stroke } from "../../drawing/strokes.js";
+import { labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
+import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { terminalIcon } from "../../drawing/workspace.js";
-import { beats, named } from "../../naming/lists.js";
-import { LEADING, NAME_GAP, NOTE, nameText, rejectedName, termRow } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { beats } from "../../naming/lists.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { LEADING, nameText, rejectedName, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { L } from "filmkit/timeline.js";
+import { mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare, glideYield } from "../../timing/pauses.js";
 import { card } from "../p04/marks.js";
 import { PLANE_H, PLANE_W, plane } from "./planes.js";
-
-/* The boundary's geometry: its top, the padding that keeps the row's outer names one gap inside it, the plane's top,
- * and the row of the account and the programs under the plane, whose outer edges keep the plane's. */
 const FRAME_TOP = 340,
   PAD = 44,
   PLANE_TOP = FRAME_TOP + 30,
@@ -31,7 +23,6 @@ const FRAME_TOP = 340,
   PROGRAM = [160, 84],
   IDENTITY_R = 34,
   FRAME_W = PLANE_W + 2 * PAD,
-  // The re-run's link runs this far between the boundary and the identity's ring, room for its name over it.
   RUN = 160;
 const names = () => ({
   produces: L("产生证据的程序", ["What produces", "the evidence"]),
@@ -45,26 +36,20 @@ const names = () => ({
     ["depends on risk, policy", "and the scope of the claim"],
   ),
 });
-/* How far the column under the identity reaches either side of its axis. */
 function columnHalf() {
   const n = names(),
     identity = [n.identity].flat().map((v) => measure(v));
   return Math.max(...identity, measure(n.whether), ...n.decides.map((v) => measure(v, NOTE))) / 2;
 }
-/* The plane's glide: its left edge alone on the centre until the identity arrives, then where the boundary and the
- * column stand centred together, and when the glide between them sets off. */
 function planeGlide(c) {
   const alone = 960 - PLANE_W / 2,
     whole = FRAME_W + RUN + IDENTITY_R + Math.max(IDENTITY_R, columnHalf());
   return { alone, together: 960 - whole / 2 + PAD, at: Math.min(c.independent, c.rerun) + 0.05 };
 }
-/* The plane's left edge at t. */
 function planeAt(t, c) {
   const { alone, together, at } = planeGlide(c);
   return mix(alone, together, glideShare(t, at, alone - together, 0.8));
 }
-
-/* A program: the film's window for code, with two ruled lines in it, drawn as one mark. */
 function program(x, y, alpha) {
   if (alpha < 0.01) return;
   const [w, h] = PROGRAM;
@@ -79,13 +64,11 @@ function program(x, y, alpha) {
     { color: P.muted, alpha: alpha * 0.8, width: 2.5 },
   );
 }
-/* An identity: a person in a ring, the account (in English, the identity) something acts as. */
 function identity(x, y, alpha) {
   if (alpha < 0.01) return;
   ring(x, y, IDENTITY_R, { color: P.ink, alpha, width: 2.5 });
   person(x, y + 4, { alpha, size: 0.85 });
 }
-
 export function boundaryStage(s, t, c, g) {
   if (g <= 0) return;
   const px = planeAt(t, c),

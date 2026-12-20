@@ -22,3 +22,6 @@ const ENTRY = execFileSync(
 export const { derivedTimeline, openComposition, openModules } = await import(
   pathToFileURL(ENTRY).href
 );
+
+/* The engine's drawing library, which the film's modules import as filmkit/<path>. */
+export const LIBRARY = new URL("./library/", pathToFileURL(ENTRY));

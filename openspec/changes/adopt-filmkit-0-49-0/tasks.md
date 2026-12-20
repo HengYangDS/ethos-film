@@ -5,36 +5,42 @@ palette value.
 
 ## 1. Pin the engine
 
-- [ ] 1.1 Pin filmkit `v0.49.0` in `pyproject.toml`, update `uv.lock` for that tag, run
+- [x] 1.1 Pin filmkit `v0.49.0` in `pyproject.toml`, update `uv.lock` for that tag, run
       `mise install --locked` and `mise run bootstrap`, then run `filmkit adopt v0.49.0` and
       `filmkit adopt v0.49.0 --dry-run`. Done when `pyproject.toml` and `uv.lock` name filmkit at
       tag v0.49.0, the installed engine reports 0.49.0, `filmkit adopt v0.49.0 --dry-run` reports
       no change, and `mise run check:dependencies` passes offline.
-- [ ] 1.2 Record the release in the changelog and bump `VERSION`; write the `v0.49.0` Change's
+- [x] 1.2 Record the release in the changelog and bump `VERSION`; write the `v0.49.0` Change's
       steps if any document differs. Done when `npm run format:markdown:check` passes.
+- [x] 1.3 Adopt the 0.48.0 skeleton that 2.1.1 carried past: run `filmkit edit --successors` to
+      remove each script's `source` and `timing_state`; move the chapters and segments into
+      `[[chapters]]` and `[[chapters.segments]]` in `content/film.toml` and key both scripts'
+      `chapters` and `segments` by their ids; state each edition's `clarity_minimum_db` in
+      `[editions.<code>]`. Done when `filmkit check --read-only` reports no declaration finding;
+      `filmkit narrate --edition all` reuses every take in 4.2.
 
 ## 2. Migrate the picture onto the engine library
 
-- [ ] 2.1 Add the library's values to `picture/film/palette.js` (`FRAME_WIDTH`, `FACES`, `CAMERA`,
+- [x] 2.1 Add the library's values to `picture/film/palette.js` (`FRAME_WIDTH`, `FACES`, `CAMERA`,
       `HEAD_INK`, `MEASURING_FONT`) and rewrite each `picture/film/` module to import what the
       library holds from `filmkit/<path>` and what the film alone holds in place, wrapping
       `listIn`, `speaking`, `illustrative` and `hangOf` where the library takes the film's law as
       an argument. Done when no module declares a name the library holds as its own copy, and
       `filmkit build compose-picture` composes without a missing import.
-- [ ] 2.2 Delete `picture/film.js`, `picture/bundle.mjs` and the `compose` script, and remove
+- [x] 2.2 Delete `picture/film.js`, `picture/bundle.mjs` and the `compose` script, and remove
       `picture/film.js` from the ESLint policy. Done when no tracked file names `picture/film.js`
       as the composition and the picture tests load the modules through `filmkit.api.TEST_ENTRY`.
 
 ## 3. Declaration, policy, tests, configuration and documents
 
-- [ ] 3.1 Remove `capture` and `native_uncaptioned` from `[picture]` in `content/film.toml`; list
+- [x] 3.1 Remove `capture` and `native_uncaptioned` from `[picture]` in `content/film.toml`; list
       the tracked `picture/film/**/*.js` modules in `[release] sources` in place of
       `picture/film.js`, and make the format policy's `film-media-bound-sources` set equal to it.
       Done when `filmkit check`'s `declaration` and `documents` questions pass and the delivery
       test holds the sets equal.
-- [ ] 3.2 Update `tests/picture/` (drop the bundle test and its `REVIEWED` digest; keep the module
+- [x] 3.2 Update `tests/picture/` (drop the bundle test and its `REVIEWED` digest; keep the module
       and composition tests through the engine's test entry). Done when `npm test` passes.
-- [ ] 3.3 Add a bootstrap task running `filmkit build compose-picture` in the film's folder after
+- [x] 3.3 Add a bootstrap task running `filmkit build compose-picture` in the film's folder after
       the dependency check, add the command to `.github/workflows/ci.yml` (via the CI projection
       declaration where one owns the workflow) after the supply and before the proof, and update
       `README.md`, `CONTRIBUTING.md` and `docs/architecture/sources-and-engine.md` for the

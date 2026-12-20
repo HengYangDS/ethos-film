@@ -1,48 +1,28 @@
-/* 01 "Done": an Agent hands back one sentence, the sentence leaves four questions open, the work is now done by
- * interchangeable Agents, and the two usual answers to such a sentence both fail; ETHOS is built for that. The opening
- * quiet shows the title signature, as the first edition's opening did, and hands the picture to the Agent in one cut
- * just before the first word. */
-
 import { CLAIM_H, claimPanel, claimWidth } from "../claim.js";
-import { ctx } from "../../canvas.js";
-import { FLOW_EVERY, flowAlong, flowClock, link, rounded, sharedRun } from "../../drawing/links.js";
-import {
-  box,
-  dot,
-  drawnShare,
-  fill,
-  labelSize,
-  lengthOf,
-  line,
-  measure,
-  path,
-  ring,
-  stroke,
-} from "../../drawing/strokes.js";
+import { ctx } from "filmkit/canvas.js";
+import { rounded } from "filmkit/drawing/links.js";
+import { FLOW_EVERY, flowAlong, flowClock, link, sharedRun } from "../../drawing/links.js";
+import { box, dot, fill, labelSize, lengthOf, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import { drawnShare, path, ring } from "../../drawing/strokes.js";
 import { agent, agentRow, check, die, documentIcon, person } from "../../drawing/symbols.js";
 import { commitDot, recoverIcon, repoIcon } from "../../drawing/workspace.js";
 import { illustrative } from "../../framing/chapters.js";
 import { shifted, standing } from "../../framing/standing.js";
 import { titleSignature } from "../../framing/titles.js";
-import { beats, listIn, listLevel, named, speaking } from "../../naming/lists.js";
-import { NAME_GAP, NOTE, TERM_STACK, growName, nameText, wrapName } from "../../naming/names.js";
+import { named } from "filmkit/naming/lists.js";
+import { beats, listIn, listLevel, speaking } from "../../naming/lists.js";
+import { NAME_GAP, NOTE, TERM_STACK } from "filmkit/naming/names.js";
+import { growName, nameText, wrapName } from "../../naming/names.js";
 import { railStations, rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { scenes } from "../registry.js";
-import { L, en } from "../../timeline.js";
+import { scenes } from "filmkit/scenes/registry.js";
+import { L, en } from "filmkit/timeline.js";
 import { cue, cues } from "../../timing/cues.js";
-import { clamp, ease, mix, ramp, soon } from "../../timing/easing.js";
-import { glideShare, voiceTime } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-
-/* An orthogonal route as link() draws it, for a flow that runs along it in the scene's own colour and size. */
+import { clamp, ease, mix, ramp, soon } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { glideShare } from "../../timing/pauses.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
 const route = (corners) => rounded(corners, 14);
-/* Checks that multiply with the Agents: `n` columns of a small Agent over the check it must redo, drawn as one mark of
- * outlines, one of cores and one of checks, so the grid reads as one growing mark. The row stands centred on x for its
- * `n` columns as n grows, so it re-centres continuously, and the column arriving at its open end grows in by its size,
- * easing in and out over the step of n that brings it. Grown in step with n, a column could be caught a third grown in
- * the first frame that draws it: in Chinese the sixth Agent's 9 px outline appeared whole within one frame, a pop at
- * full ink (filmkit 0.21). */
 function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
   if (alpha < 0.01) return;
   const cols = Array.from({ length: Math.ceil(n - 1e-6) }, (_, i) => [
@@ -80,24 +60,8 @@ function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
     { color: P.ink, alpha, width: 2.5 },
   );
 }
-
-/* Two stages lean to one side while they wait for their last part, and stand aside toward the centre for that time, as
- * a waiting stage does in ddwg-film (scenes/f07/six.js): the claim and its first questions, whose mass stood 101 to 127
- * px left of x 960 until the last question came, stand ASIDE.claim px right and glide back on its words; the two lines,
- * whose mass stood 102 to 111 px right once the second was drawn, glide ASIDE.lines px left as it draws, in Chinese as
- * its name is said, once the first line's name has risen into place, so that rise stays its own length. A shift of 25
- * to 40 px cleared each in both editions on the picture gate's mass samples of 13 December 2026; the questions spread
- * by their whole widths since 14 December, and the Chinese claim's mass then stood 115 px left with the claim 32 px
- * aside and its box 13 px right of x 960, so it stands 60 px aside (preview of 14 December). Held for the whole stage,
- * it took the finished claim's box and the first line's past the reviewers' 50 px, so each stands aside only while its
- * mass leans. */
 const ASIDE = { claim: 60, lines: 32 };
-
-/* The opening quiet: the title signature stands until one cut hands the picture to the Agent. It is drawn outside the
- * scene (playback.js), as the cover and the credits are, so that a check that weighs the scene's marks does not weigh
- * it, as ddwg-film draws its own (scenes/f01/scene.js). */
 const titleCut = (s) => s.words[0].start - 0.12;
-
 scenes["01"] = function (s, t) {
   if (t < titleCut(s)) return;
   const first = s.words[0].start;
