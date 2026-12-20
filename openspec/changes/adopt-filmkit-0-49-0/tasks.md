@@ -49,12 +49,12 @@ palette value.
 
 ## 4. Rebuild, compare and verify
 
-- [ ] 4.1 Run `filmkit check` and `filmkit verify --technical-only` after a rebuild. Done when
+- [x] 4.1 Run `filmkit check` and `filmkit verify --technical-only` after a rebuild. Done when
       `filmkit check --read-only` passes both editions and `verify` passes with every node fresh.
-- [ ] 4.2 Rebuild both editions under filmkit v0.49.1 (light nodes outside any ticket, each heavy
+- [x] 4.2 Rebuild both editions under filmkit v0.49.1 (light nodes outside any ticket, each heavy
       kind under a host ticket in `filmkit plan all`'s order). Done when every node is fresh and
       passed and `filmkit verify --technical-only` exits 0.
-- [ ] 4.3 Compare the rebuilt films with 2.1.1's staged release films: video and audio stream
+- [x] 4.3 Compare the rebuilt films with 2.1.1's staged release films: video and audio stream
       digests, creation date and the `Information` tag. Done when every stream digest and the
       creation date equal 2.1.1's and the only difference is the version the `Information` tag
       states, 2.1.2 against 2.1.1; a difference stops the release and goes to the owner.
