@@ -1,3 +1,5 @@
+/* The film's two running examples: the market-data pipeline and the stock-selection signal. */
+
 import { ctx } from "filmkit/canvas.js";
 import { blend } from "filmkit/drawing/colour.js";
 import { FLOW_EVERY, flowAlong, link } from "./links.js";
@@ -5,6 +7,10 @@ import { box, dashed, dot, line, stroke } from "filmkit/drawing/strokes.js";
 import { path } from "./strokes.js";
 import { P } from "../palette.js";
 import { clamp, mix } from "filmkit/timing/easing.js";
+/* The film's two running examples. A pipeline: a feed, one run and the stored records. `flow`, a flow's clock
+ * (flowClock), moves points along it, and
+ * `back` draws the way a rerun returns from the records to the feed, the share of it drawn; with `backDraw` ({t, at})
+ * that way draws on from `at` at the film's tip pace by its own length. Returns where its parts stand. */
 export function pipelineMark(
   x,
   y,
@@ -99,6 +105,9 @@ export function pipelineMark(
     );
   return place;
 }
+/* A signal study: the backtest's curve over a time axis, with the moment of decision at share `at` of it. Information
+ * before that moment stands in the colour of evidence; information after it could not have been known, so it stands in
+ * the colour of the unknown. `seen` is the share of those points shown. */
 const SIGNAL_CURVE = [0.3, 0.46, 0.38, 0.58, 0.5, 0.66, 0.56, 0.74, 0.62, 0.82, 0.7, 0.92];
 export function signalMark(
   x,

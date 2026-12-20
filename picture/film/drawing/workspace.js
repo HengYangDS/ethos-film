@@ -1,9 +1,15 @@
+/* The objects of an ETHOS workspace: repositories, worktrees, terminals, the kernel, tags, commits, a ledger of obligations and the chat bubble of a transcript. */
+
 import { ctx } from "filmkit/canvas.js";
 import { box, dot, fill, line, stroke, text } from "filmkit/drawing/strokes.js";
 import { ring } from "./strokes.js";
 import { documentIcon } from "./symbols.js";
 import { P } from "../palette.js";
 import { clamp, ease } from "filmkit/timing/easing.js";
+/* Shared marks of this film: a repository, a worktree folder, a terminal, the trust kernel, a tag, a recovery
+ * arrow and a question bubble. Each is drawn from the primitives above, so it fades with its stage and the checks
+ * attribute it to the scene that draws it. */
+/* A repository: a rounded store with a branch glyph in its corner. */
 export function repoIcon(x, y, w, h, { alpha = 1, color = P.ink, fillColor = P.row } = {}) {
   if (alpha < 0.01) return;
   box(x - w / 2, y - h / 2, w, h, {
@@ -27,6 +33,7 @@ export function repoIcon(x, y, w, h, { alpha = 1, color = P.ink, fillColor = P.r
   dot(gx, gy + 34, 4.5, { color, alpha });
   dot(gx + 20, gy + 8, 4.5, { color, alpha });
 }
+/* A worktree: a folder whose tab sits on its upper left. */
 export function folderIcon(x, y, w, h, { alpha = 1, color = P.ink, fillColor = P.row } = {}) {
   if (alpha < 0.01) return;
   const tab = Math.min(46, w * 0.4);
@@ -43,6 +50,7 @@ export function folderIcon(x, y, w, h, { alpha = 1, color = P.ink, fillColor = P
   fill(build, { color: fillColor, alpha });
   stroke(build, { color, alpha, width: 2.5 });
 }
+/* A terminal: a window with a prompt line, where a command is shown as a mark. */
 export function terminalIcon(
   x,
   y,
@@ -67,6 +75,8 @@ export function terminalIcon(
     });
   }
 }
+/* The trust kernel: a small hexagon with a core, the one centre that compiles plans. `beat` lights its core; `turn`
+ * turns the hexagon by that many radians, for a kernel shown at work. */
 export function kernelIcon(x, y, r, { alpha = 1, color = P.authority, beat = 0, turn = 0 } = {}) {
   if (alpha < 0.01) return;
   const build = () => {
@@ -83,6 +93,7 @@ export function kernelIcon(x, y, r, { alpha = 1, color = P.authority, beat = 0, 
   dot(x, y, r * 0.26 * (1 + 0.25 * clamp(beat)), { color, alpha });
   ring(x, y, r * 0.52, { color, alpha: alpha * 0.5, width: 2 });
 }
+/* A release tag: a label with a hole, its point toward the left. */
 export function tagIcon(x, y, w, h, { alpha = 1, color = P.authority } = {}) {
   if (alpha < 0.01) return;
   const build = () => {
@@ -97,6 +108,7 @@ export function tagIcon(x, y, w, h, { alpha = 1, color = P.authority } = {}) {
   stroke(build, { color, alpha, width: 2.5 });
   dot(x + h / 2 + 2, y, 4, { color, alpha });
 }
+/* Recovery: an arc that turns back on itself and ends in a quiet point. */
 export function recoverIcon(x, y, r, { alpha = 1, color = P.evidence, upto = 1 } = {}) {
   if (alpha < 0.01) return;
   ring(x, y, r, { color, alpha, width: 3, upto: 0.78 * clamp(upto), start: -Math.PI * 0.35 });
@@ -104,6 +116,7 @@ export function recoverIcon(x, y, r, { alpha = 1, color = P.evidence, upto = 1 }
   const point = 5 * ease((upto - 0.9) / 0.1);
   if (point > 0.3) dot(x + r * Math.cos(a), y + r * Math.sin(a), point, { color, alpha });
 }
+/* A question raised aloud: a bubble with a question mark in it. */
 export function askIcon(x, y, r, { alpha = 1, color = P.evidence } = {}) {
   if (alpha < 0.01) return;
   stroke(
@@ -116,6 +129,7 @@ export function askIcon(x, y, r, { alpha = 1, color = P.evidence } = {}) {
   );
   text("?", x, y + 1, 26, { role: "mark", align: "center", color, alpha });
 }
+/* A stack of layers drawn as one mark: three slabs, each resting on the next. */
 export function layersIcon(
   x,
   y,
@@ -143,12 +157,14 @@ export function layersIcon(
     { color, alpha: alpha * 0.6, width: 2 },
   );
 }
+/* A commit: a dot on a branch, ringed when it is the one named. */
 export function commitDot(x, y, { alpha = 1, color = P.ink, picked = 0, r = 9 } = {}) {
   if (alpha < 0.01) return;
   dot(x, y, r, { color: P.ground, alpha });
   ring(x, y, r, { color, alpha, width: 3 });
   if (picked > 0.01) ring(x, y, r + 9, { color: P.evidence, alpha: alpha * picked, width: 2.5 });
 }
+/* A chat bubble, the mark of something said. */
 export function bubble(x, y, r, { alpha = 1, color = P.muted } = {}) {
   if (alpha < 0.01) return;
   const build = () => {
@@ -166,6 +182,8 @@ export function bubble(x, y, r, { alpha = 1, color = P.muted } = {}) {
     { color, alpha, width: 2 },
   );
 }
+/* A ledger of obligations: a record whose rows are drawn as one stroke, so its rows read as one list; the row at its
+ * middle, the obligation being followed, is drawn in the colour of authority. */
 export function ledger(x, y, w, h, { alpha = 1 } = {}) {
   if (alpha < 0.01) return;
   documentIcon(x - w / 2, y - h / 2, w, h, { alpha, rows: 0 });

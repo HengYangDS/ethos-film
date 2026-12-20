@@ -1,3 +1,5 @@
+/* Drawn relations: orthogonal links that end in a quiet point, and the flows that run along them. From ddwg-film v1.0.0 (c4e8aac), picture/film.js. */
+
 import { rounded } from "filmkit/drawing/links.js";
 import { ctx } from "filmkit/canvas.js";
 import { along, dot, lengthOf, stroke } from "filmkit/drawing/strokes.js";
@@ -6,6 +8,9 @@ import { P } from "../palette.js";
 import { clamp, ease } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 export { along } from "filmkit/drawing/links.js";
+/* How far the polyline `way` runs from its start over `others`, polylines that leave from the same point: its length up
+ * to where it leaves the one it follows furthest, so a link that sets off along the ink of earlier ones draws on from
+ * where it leaves them. */
 export function sharedRun(way, others) {
   const total = lengthOf(way),
     near = ([x, y], other) =>
@@ -32,11 +37,30 @@ export function sharedRun(way, others) {
   }
   return run;
 }
+/* A flow shows the way a relation runs: dots that cross the path at FLOW_PACE px/s, whatever its length, so every flow
+ * in the film moves at one calm, even pace, and rest with the voice in the quiet between thoughts. On a path that takes
+ * up to FLOW_EVERY seconds to cross, the next dot sets off as the last one leaves, so the flow never stands empty; a
+ * longer path carries a dot every FLOW_EVERY seconds, more than one at a time, and a very short one a dot every
+ * FLOW_SOONEST seconds, so it never pulses. Each dot enters at the start and leaves at the end by its size, over
+ * FLOW_EDGE seconds; a dot under half a pixel is not drawn. A dot stands at its distance along the path, so a path that
+ * grows or shrinks never moves the dots already on it. */
 export const FLOW_PACE = 180,
   FLOW_EVERY = 2.2,
   FLOW_SOONEST = 1,
   FLOW_EDGE = 0.25;
+/* A flow's clock at t: voice time, shifted by `stagger` shares of FLOW_EVERY so that flows side by side set off in
+ * turn. */
 export const flowClock = (t, stagger = 0) => voiceTime(t) + stagger * FLOW_EVERY;
+/* The dots of a flow along the polyline `points` at the flow clock `clock`, `r` px when whole. A relation still
+ * drawing on (`upto` under 1) holds its flow: its dots grow in where they stand over the last tenth of the drawing, so
+ * none appears whole part way along. `since`, a flow clock, starts a flow later: only the dots that set off from then
+ * on are drawn, so a flow that begins enters from its start. `every` sets the seconds between dots, a constant, so a
+ * path whose length changes never moves its dots; by default it follows the path's own length as above, which suits a
+ * path of fixed length or one that only draws on (its dots stay put while it grows, since a path that has not finished
+ * drawing holds its flow). A `single` flow carries one dot at a time, however long its path. `clear` lists places, as
+ * [x, y, r, presence], that a dot leaves by its size as it nears them and enters again past them, so it never crosses a
+ * mark standing on its path; a place that is arriving clears its way over the first 0.3 of its presence, before it
+ * is firm. */
 export function flowAlong(
   points,
   clock,
@@ -80,6 +104,8 @@ export function flowAlong(
     dot(x, y, r * size, { color, alpha });
   }
 }
+/* The way a link from (x1, y1) to (x2, y2) takes on the screen, as the polyline it draws, so a mark that lands with a
+ * link, or a share drawn of it, can be paced by its length. */
 export function linkPoints(x1, y1, x2, y2, { route = null, mid = null, r = 14 } = {}) {
   const kind = route ?? (Math.abs(x1 - x2) < 0.5 || Math.abs(y1 - y2) < 0.5 ? "straight" : "vhv");
   const m = mid ?? (kind === "vhv" ? (y1 + y2) / 2 : (x1 + x2) / 2);

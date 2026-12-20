@@ -1,3 +1,8 @@
+/* 04 Rule one, keep the meaning. The design contract's four rules and the made-up example that carries them (04.1-04.3),
+ * then rule one: the mark's origin, the smallest model that is enough, one Change, the examples that test it, the
+ * constraints accounted for and the leads that are not authority (04.4-04.6). Each stage cuts in on its thought's first
+ * words; the Illustrative chip stands wherever the example's own objects show. */
+
 import { illustrative } from "../../framing/chapters.js";
 import { inkBox } from "../../framing/standing.js";
 import { L } from "filmkit/timeline.js";
@@ -22,6 +27,7 @@ import {
   leadsStage,
 } from "./accounting.js";
 import { changeStage, modelStage, readersStage, ruleOneHeading } from "./rule-one.js";
+/* The spoken cues of each stage, in the order they are said. */
 function cuesOf(s) {
   const c = {
     ethos: cue(s, "ETHOS", "Why is ETHOS"),

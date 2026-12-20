@@ -1,3 +1,5 @@
+/* 02 Where it is hard: an index of the three difficulties, and under it, while each is told, its illustration. */
+
 import { stageClaims, stageTests } from "./beyond.js";
 import { stagePerson, stageRail, stageSummaries, stageWrongGoal } from "./drift.js";
 import { stageBranch, stageCheck, stageFork, stagePlatforms } from "./facts.js";
@@ -17,17 +19,45 @@ import { glideShare, glideTime } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
 import { standStages } from "../../timing/stages.js";
 import { inkBox } from "../../framing/standing.js";
+/* The index: a rail of three stations under its heading. While a difficulty is introduced the index stands at the
+ * centre with large rings (`k` 0); while it is shown the index stands at the top with small rings (`k` 1), and the
+ * illustration fills the band below. All three stations stand a ring from the index's first frame, the ones not yet
+ * named at the second ink and without their numbers, so that 难处有三个 shows three places before any is filled; a
+ * named station is a numbered ring with its name beneath. The rail runs between the rings, never under a number. The
+ * heading never travels across the rings: it rises with the rail as it fades from the centre, and as the index lands
+ * it fades in as the docked index's kicker, small and muted over the first station, where the index begins, so it
+ * reads as the index's heading rather than as a second name stepped beside the first station's. The kicker fades only
+ * while the rail moves slowly and overlaps the heading at the centre in both directions, so the heading never goes
+ * unread.
+ * `ups` are the times the index rises to tell each difficulty and `downs` the times it comes down to introduce the
+ * next. `levels` gives each name's ink: the difficulty being told at full ink, the others at the second level.
+ * `yielded` is how far the centred heading has given way to the name of the first difficulty told under it. */
 const CENTRE_R = 100,
   DOCK_Y = 166,
   DOCK_GAP = 12,
   DOCK_R = 16,
   WRAP = 520;
+/* The longest way a mark of the index makes between the centre and the dock: the names beneath the stations rise with
+ * the rail and close up to it as its rings shrink, so the index's glide is timed by their way, not the rail's. */
 const INDEX_WAY = 540 - DOCK_Y + CENTRE_R - DOCK_R + NAME_GAP - DOCK_GAP,
   KICKER_FROM = 0.6;
 const halfName = (v) => Math.max(...wrapName(v, WRAP).map((line) => measure(line))) / 2;
+/* The index closes up to the names it shows, standing at the centre and at the dock alike: its pitch is the smallest
+ * that keeps every name it shows on one line and clear of its neighbours, so the difficulty being told stands beside
+ * the frame's centre instead of at the far left of a rail that runs on over cells of nothing, and the strip opens as
+ * the next name joins. The centre stands wider, where the rings are large and the frame holds nothing else. A name
+ * may use the rail up to its neighbours' share less the rail's own gap of 30 px (railNames), so a station's share is
+ * its name's width and that gap. */
 const CENTRE_MIN = 260,
   DOCK_MIN = 120;
+/* The least time a name's join takes to open the strip and settle the index on it: at the film's glide pace a join of
+ * the docked strip's own way finished in 0.7 s and read 507 px/s at the joining frame (14 December). The second
+ * English name's join runs with the descent that follows the same pause, both clocks held by the quiet, and at 1.3 s
+ * the two peaks stacked on Meaning drifts: 456 px/s over the film's 450 for 5 frames at 86.90 s (16 December). A join
+ * as long as the descent's own glide carries its peak past the descent's, and the stacked speed stays under the pace. */
 const JOIN_LEAST = 2.6;
+/* The least quiet between a descent's settle and the next rise's set-off, so the index is seen to stop between them
+ * rather than to reach one at rest for a frame: under it the two are a stutter, and the descent is left out. */
 const DESCENT_ROOM = 0.25;
 function pitchOf(shown, names, min, gap) {
   let p = min;
@@ -228,6 +258,15 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
   });
   ctx.restore();
 }
+/* The index centres its own ink (hardIndex's lean: the stations' rings and the names it shows), so these offsets only
+ * bias a stage rather than correct a lean of the row. The claims stand 22 px right, which keeps the frame's box at
+ * 42–44 px right of x 960 in Chinese and 36 px in English, inside the 50 px still limit (14 December 2026). The
+ * summaries, whose request and its names stand at the rail's left under the docked index's first station, stand
+ * L(50, 60) px right for the same reason; their box reads +42 px from 69.5 s and 6–10 px in English. The rail before
+ * them carries the request and its name at its left and only the delivered document at its right until the stations
+ * are named, and English names the delivery last: standing on the centre, the picture gate read its mass 118 px left
+ * of x 960 for 1.5 s in English and 89 px in Chinese on 15 December. It stands 40 px right, which the summaries
+ * keep. */
 const ASIDE = { claims: 22, rail: 40, summaries: L(50, 60) };
 scenes["02"] = function (s, t) {
   const c = {};

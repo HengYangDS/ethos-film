@@ -1,3 +1,6 @@
+/* 03.3-03.5 The trust kernel: what it takes in and gives out, how long each of these lasts, and the attestation, the
+ * one thing it keeps, with the scope outside which it does not count. */
+
 import { paper, papers } from "../p02/drift.js";
 import { ctx } from "filmkit/canvas.js";
 import { writeGate } from "../../drawing/lanes.js";
@@ -16,8 +19,28 @@ import { L, en } from "filmkit/timeline.js";
 import { clamp, ease, mix, ramp, soon } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { drawShare, drawStart, drawTime, glideShare, glideSteps } from "../../timing/pauses.js";
+/* 03.3 A small trust kernel supports the path: the path at the top, the kernel under it on its words. Its three inputs
+ * stand at its left, each linked to it on its words: the accepted intent, the fresh facts, the attestations on record.
+ * By fixed rules it compiles a plan; at the moment it writes, the write passes a gate that checks again; and what it
+ * observed, decided and did becomes a new attestation, which returns to the inputs.
+ *
+ * Layout. The path and the picture's centring follow what stands from moment to moment, so every state of the build
+ * keeps the ink it holds on the frame's centre (D-187): at the cut the kernel alone stands under a stretch of the path
+ * centred on it, the inputs' names reaching in extend it left, and the plan, the gate and the record extend it right, each
+ * just after the word that brings it. A path drawn over a half that holds nothing yet stands the mass of the frame
+ * 300 px left of its centre; the finished extent alone is where every state used to stand (zh-R16-08).
+ * The diagram hangs under the path far enough that the record's first line stands more than a gap
+ * clear of the path that runs over it. The inputs' names end on one edge, the English intent's qualifier under its
+ * term. The names under the kernel, the plan, the gate and the new attestation hang from one baseline, one gap under
+ * the tallest of them, the kernel; the gate is named by the moment it stands for, 写入 / "The moment it writes", and
+ * what it does then, checks again, joins under that name on its words. What the kernel records stands over the new
+ * attestation, one clause to a line, each line centred on it, the last one gap over it: each line stands in its place
+ * from its words, as a list written on a board grows, and the new attestation's ring draws on a third on each, its
+ * stamp landing on the words that name it; the loop turns down clear of the new attestation's name and runs back under
+ * the gate's. */
 const KERNEL = { IX: 560, KX: 860, PX: 1180, GX: 1387, SX: 1627 },
   PATH_REACH = [280, 220];
+/* The shift that centres the extent from x0 to x1 on the frame. */
 export const centring = (x0, x1) => 960 - (x0 + x1) / 2;
 export function stageKernel(t, a, c) {
   if (a <= 0) return;
@@ -228,10 +251,19 @@ export function stageKernel(t, a, c) {
     alpha: loopInk,
   });
 }
+/* The facts row of 03.4: its ticks, the pace of the lit run along them in ticks per second of voice time (156 px/s),
+ * and the run's full core and soft edge either side of its middle, in ticks. */
 const FACT_TICKS = 13,
   FACT_PACE = 3,
   FACT_CORE = 1.2,
   FACT_EDGE = 1;
+/* 03.4 These things last for different lengths of time: three rows over one stroke of lines, named by the heading from
+ * the cut. Intent stays, one bar from its Change, which copies drop from each time the kernel compiles it; facts are
+ * marks seen afresh, a lit run of them passing that never stays; plans end, one carried out and one discarded, and are
+ * not kept, and a new one is compiled again. Each row's marks touch its line, so the rows are one mark with the
+ * lines; a point runs along each row once its term is said. The lines stand centred on the frame; the heading shares
+ * their left edge with the rows' terms, one line height above the first term, so it heads the rows rather than the
+ * intent's folder under the frame's centre; the qualifiers stand in one column one em after the widest term. */
 export function stageLifetimes(t, a, c) {
   if (a <= 0) return;
   const ys = [440, 590, 740],
@@ -363,6 +395,20 @@ export function stageLifetimes(t, a, c) {
     });
   });
 }
+/* 03.5 The kernel keeps one thing for the long term: from the cut the kernel at the left, and over the place of what
+ * it keeps, "for the long term" on its words; what it keeps, a card with its seal, the attestation, arrives whole with
+ * its name, linked from the kernel, so no empty card or hollow seal waits for it. Its two fields fill in on their
+ * words, who verified it and where it holds, and its scope is drawn around it, a thin solid outline, since the film
+ * keeps dashes for what is unknown, missing or refused; someone later checks it from below; a copy outside the scope,
+ * named by where it stands, fades and is struck as its verdict joins that name. The kernel and the heading stand
+ * centred until the card comes; the picture then glides to centre the kernel and its card with the scope, and as the
+ * copy is said it glides as one to centre the whole; the copy stands 100 px outside the scope. The heading stands one
+ * gap above the card, then above the scope, which it lifts clear of in the half second before the scope arrives:
+ * Chinese sets it on one line, 长期留下的存证, the attestation's name joining it on its words; English sets "For the
+ * long term" over "The attestation", and a first line that would stand alone 1.5 s or more takes the second line's
+ * place until that line's name joins it. The kernel's and the copy's names stand on one baseline; the reader and its
+ * check are named from one left edge. English says the attestation's name 2.3 s into the thought, so its card comes
+ * 0.45 s ahead of the name, keeping the kernel and the heading alone under 2 s. */
 export function stageScope(t, a, c) {
   if (a <= 0) return;
   // The card pads its content equally on both sides: 24 px, the seal, 24 px, the fields, 24 px. The kernel stands

@@ -1,3 +1,11 @@
+/* Part 05, rule two (05.3, 05.5 and 05.7): distinguish only what changes action. Its heading brings the mark's two
+ * passages, drawn out from the origin on its words, one per kind of next step. The planes are separate planes of
+ * evidence, each permitting its own next step; one passing never means another has; a "done" names what was verified.
+ * A judgment has three outcomes and only pass lets the work go ahead; the checks with no result are unknown, so whether
+ * there is a problem stays open. A sixth distinction that changes no action is never added. The stack of planes moves aside once
+ * and then only shifts as each stage builds beside it, so what stands is balanced on the content centre and the
+ * argument reads as one picture changing on its words. */
+
 import { ctx } from "filmkit/canvas.js";
 import { flowClock, link } from "../../drawing/links.js";
 import { cross } from "../../drawing/symbols.js";
@@ -19,11 +27,24 @@ import { CLAIM_DATUM, CLAIM_H, claimPanel } from "../claim.js";
 import { PLANE_H, PLANE_STEP, PLANE_W, PLANES_TOP, planeStack, planeTop } from "./planes.js";
 const TOP = PLANES_TOP,
   ASIDE = 600;
+/* The middle of plane `i`'s row, the local proof at the base (planeTop), and the middle of the stack's `k`-th row from
+ * its top, for a list that reads down beside it. */
 const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
+/* The planes' next steps: each plane's step stands `STEPS[i]` px beyond the stack's right edge on its row, a ring of
+ * STEP_R, so the steps rise as a staircase from the local proof's, the nearest, at the base. Their heading hangs over
+ * the staircase, left-aligned on the first step's left edge as the stack's heading is on the stack's, on the same
+ * line. */
 const STEPS = [14, 32, 50, 68, 86],
   STEP_R = 12;
 const stepsName = () => L("下一步都不同", "A different next step");
+/* How far right of the stack's right edge the staircase reaches. The steps stay within the margin the frame's box
+ * gate leaves a 700 px stack on the content centre (50 px each side): fanned to 280 px they reached 300 px past the
+ * stack, and centring the stack with them slid it 201 px left, where its ink stood 134 px left of the centre for the
+ * stage's last second (English, 15 December 2026). */
+/* The stack stands on the content centre through the scene: its own ink sits 63 px left of its box, and the steps'
+ * light ink cannot balance a slide sideways. */
 const separateX = () => 960 - PLANE_W / 2;
+/* A judgment's three outcomes and their conditions, in each edition. */
 export const outcomeNames = () => L(["通过", "拦下", "未知"], ["Pass", "Block", "Unknown"]);
 export const outcomeQuals = () =>
   L(
@@ -34,6 +55,9 @@ export const outcomeQuals = () =>
       ["missing or unverifiable"],
     ],
   );
+/* The outcomes list's columns, from the stack's left edge: the list's mark at `mark`, the names after it, and the
+ * conditions in one column after the widest name. The heading's qualifier stands in that column (`heading`), or after
+ * its term (`natural`) where the term ends past it, so the heading row reads on the list's grid. */
 export function outcomesColumns() {
   const mark = PLANE_W + 80,
     names = mark + 18 + NAME_GAP,
@@ -41,6 +65,9 @@ export function outcomesColumns() {
     natural = mark - 18 + measure(L("一次判断的结果", "A judgment")) + TERM_GAP;
   return { mark, names, quals, natural, heading: Math.max(quals, natural) };
 }
+/* The parts of the outcomes list, each with how far right it reaches from the stack's left edge: the heading's term,
+ * its qualifier, which stands in its column from its words (outcomesColumns), then each name, each condition and "it
+ * waits", a second line of unknown's condition. `c` gives when each arrives. */
 export function outcomesParts(c) {
   const col = outcomesColumns(),
     names = outcomeNames(),
@@ -57,10 +84,16 @@ export function outcomesParts(c) {
     [c.never, col.quals + measure(L("暂不动手", "it waits"), NOTE)],
   ];
 }
+/* How far right a row of parts, each [when it arrives, how far it reaches], reaches at t as they build: a part that
+ * reaches further than those before it widens the whole, gliding from just after its words (reachAt). */
 export function buildingReach(t, parts) {
   const [first, ...rest] = [...parts].sort((a, b) => a[0] - b[0]);
   return reachAt(t, first[1], rest);
 }
+/* Rule two's heading, in the rules' shared place: its glyph adds the two passages, which draw out from the origin as the
+ * rule is named, from the heading's first frame, so the glyph stands whole beside its number before the statement
+ * arrives and the two never stand apart. The scene draws it once over 05.3's two stages, which stand under it on the
+ * frame's centre while it stays in its place. */
 export function ruleTwoHeading(t, c, g) {
   ruleHeading(t, {
     number: L("第二条准则", "Rule two"),
@@ -78,6 +111,9 @@ export function ruleTwoHeading(t, c, g) {
     alpha: g,
   });
 }
+/* 05.3 Separate planes of evidence: on "a different next step" each plane gains its own step at a different reach, one
+ * mark of links, and the stack moves aside with its steps to where the two stand centred together; the local proof's
+ * step, the one that passed, is open. */
 export function separateStage(s, t, c, g) {
   const x = separateX(),
     nx = x + PLANE_W,
@@ -112,6 +148,17 @@ export function separateStage(s, t, c, g) {
     alpha: steps,
   });
 }
+/* 05.3 One passing never means another has: the sentence that says "done" stands under the stack, its link running up
+ * to the one plane verified; the local proof's check beats and the inference to another plane is refused. The stack
+ * comes from where its steps left it, keeping its name, and from the cut it and the sentence glide aside together as
+ * one group. The steps leave at the cut with their name, the two as one mark.
+ *
+ * The sentence stands under the planes, centred on them, rather than a link's run beside them: a 384 px sentence (489
+ * in English) right of the 700 px stack stretched the picture's box 500 px further than its ink reached, and the
+ * picture's mass stood 137 px left of the content centre in Chinese and 145 in English for the stage's whole length
+ * (14 December 2026). Under the planes the two stand on one column, and the link to the local proof's plane is short.
+ * Under the refused inference the sentence would end past the safe area's foot at y 920, so the stack rises
+ * VERIFIED_LIFT as it glides aside. */
 const VERIFIED_LIFT = 24;
 export function verifiedStage(s, t, c, g) {
   // The stage stands from its cut, so the stack sets off from where the separate stage left it on the cut's own frame,
@@ -164,6 +211,15 @@ export function verifiedStage(s, t, c, g) {
     alpha: verified,
   });
 }
+/* 05.5 Three outcomes: under the stack a judgment's three outcomes stand, each with its mark at the stack's right
+ * edge where a plane's state stands, its name at the stack's left and its condition in one column after the widest
+ * name; while unknown, the work waits. The list stands under the stack, not beside it: a 700 px stack carries 2726 lit
+ * cells whose ink sits 63 px left of its box, so a list beside it can balance neither the frame's mass nor its box
+ * (beside it the ink stood 173 px left of the centre, English, 15 December 2026), while a column centred on the stack
+ * does. The stack rises to the top of the frame and stays on the content centre. The checks with no result are linked
+ * to unknown down the margin the marks leave outside the stack's right edge, and whether there is a problem stands open
+ * under the list with unknown's mark. Each part stands in its place from its words, so nothing moves as the list builds
+ * (zh-R16-08). */
 const OUTCOMES_TOP = 300,
   ROW_PITCH = 46;
 export function outcomesStage(s, t, c, g) {
@@ -240,6 +296,12 @@ export function outcomesStage(s, t, c, g) {
   verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
   nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });
 }
+/* 05.7 A distinction that changes no action is never added: a sixth plane is offered under the five, refused and left
+ * dashed, one more thing to keep track of; the five that matter stand held by a bracket at their foot and named under
+ * it. The column stands on the content centre from the sixth plane's offer to the last word: a bracket and its name
+ * at the stack's right made the box's centre stand 147 px right of the ink's, which no translation could bring within
+ * both the mass and the box rule, since only the composition sets that gap (English, 15 December 2026); a bracket
+ * under the five and a name centred under it keep the column's ink on its own centre. */
 const REFUSED_TOP = 320,
   FIVE_FOOT = REFUSED_TOP + 4 * PLANE_STEP + PLANE_H,
   MATTER_BRACKET_Y = FIVE_FOOT + 22,

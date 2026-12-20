@@ -1,3 +1,11 @@
+/* 05 Rule two, distinguish only what changes action. The opening sentence returns and is taken apart into its planes
+ * of evidence (05.1-05.2); rule two's heading draws the mark's two passages, the planes stand as separate evidence each
+ * with its own next step, and a "done" names what was verified (05.3); local proof's trust boundary, which only an
+ * independent identity can cross (05.4); a judgment's three outcomes, of which only pass permits action (05.5); what
+ * every result other than pass says (05.6); and a distinction that changes no action is never added (05.7). The
+ * Illustrative chip stands on every stage that draws the opening sentence: while it is taken apart, and while it says
+ * "done" beside the planes. */
+
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cue, cueFrom } from "../../timing/cues.js";
@@ -16,6 +24,7 @@ import {
   separateStage,
   verifiedStage,
 } from "./rule-two.js";
+/* The spoken cues, in the order they are said. */
 function cuesOf(s) {
   const c = {
     first2: cue(s, "按 ETHOS 的规则", "By ETHOS's rules"),

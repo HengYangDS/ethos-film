@@ -1,3 +1,5 @@
+/* Symbols: people, Agents, documents, seals, locks and the other icons the scenes place. From ddwg-film v1.0.0 (c4e8aac), picture/film.js. */
+
 import { ctx } from "filmkit/canvas.js";
 import { box, dot, fill, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
 import { path, ring } from "./strokes.js";
@@ -19,6 +21,8 @@ export function diamond(
   if (solid) fill(build, { color, alpha });
   else stroke(build, { color, alpha, width });
 }
+/* Icons: people decide, Agents act inside boundaries, documents carry claims. */
+/* A work item moving through a process. */
 export function token(x, y, { color = P.ink, alpha = 1, r = 14, hollow = false } = {}) {
   dot(x, y, r, { color, alpha, hollow, width: 3 });
   if (!hollow) ring(x, y, r + 7, { color, alpha: alpha * 0.45, width: 2 });
@@ -47,6 +51,8 @@ export function clock(x, y, r, { hand = 0, color = P.ink, alpha = 1 } = {}) {
   line(x, y, x + r * 0.75 * Math.cos(a), y + r * 0.75 * Math.sin(a), { color, alpha, width: 3 });
   line(x, y, x, y - r * 0.5, { color, alpha: alpha * 0.6, width: 2 });
 }
+/* A seal stamps what a role may grant: a rim with an inner ring and a check inside. `stamp` is the opacity of the inner
+ * ring and the check, so a seal's rim can stand before the seal is stamped. */
 export function seal(
   x,
   y,
@@ -150,6 +156,7 @@ export function stopSign(x, y, r, { alpha = 1, color = P.unknown } = {}) {
   stroke(build, { color, alpha, width: 3 });
   line(x - r * 0.45, y, x + r * 0.45, y, { color, alpha, width: 4 });
 }
+/* A pill's word may follow the label tiers through `ink` while its frame keeps the place at `alpha`. */
 export function pill(
   label,
   x,
@@ -202,6 +209,7 @@ export function pill(
   });
   return { left, right: left + w, top: y - height / 2, bottom: y + height / 2, width: w };
 }
+/* A row of Agents drawn as one mark, their outlines one stroke and their cores one fill, so one name names the row. */
 export function agentRow(xs, y, { alpha = 1, size = 1 } = {}) {
   if (alpha < 0.01) return;
   const r = 22 * size,
@@ -226,6 +234,7 @@ export function agentRow(xs, y, { alpha = 1, size = 1 } = {}) {
     { color: P.ink, alpha },
   );
 }
+/* A die: a gamble. */
 export function die(x, y, s, { alpha = 1 } = {}) {
   box(x - s / 2, y - s / 2, s, s, { stroke: P.ink, alpha, radius: s * 0.2, width: 2.5 });
   fill(

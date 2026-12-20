@@ -1,3 +1,8 @@
+/* 08 one requirement's life: the scene's stages, each cut in on the first words of its idea. The chapter card names
+ * the requirement's life, and the journey's rail draws on with the request's first words and runs through 08.1-08.6
+ * on the content centre line; the corrections, their judgement, the revised model and the goal kept unchanged follow
+ * as stages of their own. The whole part shows the illustrative example. */
+
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cues } from "../../timing/cues.js";

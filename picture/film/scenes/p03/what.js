@@ -1,3 +1,7 @@
+/* 03 What ETHOS is: a path and a small kernel. The name, the path it offers and its promises; the kernel that supports
+ * the path, what it keeps and for how long; the tools and systems it relies on rather than replaces; and that all of
+ * this is a design aim. */
+
 import { stageKernel, stageLifetimes, stageScope } from "./kernel.js";
 import { stageAims, stageName, stagePath } from "./path.js";
 import { stageLayer, stageSystems, stageTools } from "./tools.js";

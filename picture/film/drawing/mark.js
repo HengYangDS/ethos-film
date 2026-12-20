@@ -1,7 +1,13 @@
+/* The ETHOS mark, drawn by parts from the brand kit's master (assets/brand/ethos-logo.svg in ETHOS, a 512 grid): an
+ * aperture boundary centred on the origin and open to the right, two passages that leave the origin for the opening,
+ * and the cinnabar datum at the origin with its ink hole. The film builds it rule by rule, so each part takes its own
+ * share in [0, 1]: a stroke draws on from its start, and the datum and its hole fade in. */
+
 import { ctx } from "filmkit/canvas.js";
 import { dot, stroke } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
 import { clamp } from "filmkit/timing/easing.js";
+/* The master's geometry, relative to the origin at (274, 256). */
 const ORIGIN = [274, 256];
 const BOUNDARY = { r: 164, from: [399.6, 150.6], to: [399.6, 361.4], width: 25 };
 const PASSAGES = [
@@ -27,6 +33,8 @@ const bezier = ([a, b, c, d], u) => {
     (k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k],
   );
 };
+/* The mark with its origin at (x, y), `size` the master's 512 units in pixels. `datum`, `hole`, `passages` and
+ * `boundary` are each part's share; `alpha` fades the whole mark. */
 export function ethosMark(
   x,
   y,
@@ -67,6 +75,8 @@ export function ethosMark(
   if (hole > 0 && datum > 0)
     dot(x, y, HOLE * k, { color: P.ground, alpha: alpha * clamp(datum) * clamp(hole) });
 }
+/* The on-screen lengths of the mark's strokes at `size`: the boundary's arc and the longer passage, so a part that
+ * draws on can take its share at the film's tip pace by its own length (drawnShare). */
 export function markLengths(size) {
   const k = size / 512,
     a0 = Math.atan2(BOUNDARY.from[1] - ORIGIN[1], BOUNDARY.from[0] - ORIGIN[0]),
@@ -83,6 +93,9 @@ export function markLengths(size) {
     );
   return { boundary: BOUNDARY.r * Math.abs(a1 - a0) * k, passage: passage * k };
 }
+/* The ink extent of the mark's parts at `size`, relative to its origin: `left` and `top` are negative. A part counts
+ * when its share is above zero, as drawn finished, so a heading laid out from it keeps its place while the part draws
+ * on. Each stroke counts half its width beyond its path. */
 export function markExtent(size, { datum = 1, passages = 1, boundary = 1 } = {}) {
   const k = size / 512,
     xs = [],
@@ -114,6 +127,8 @@ export function markExtent(size, { datum = 1, passages = 1, boundary = 1 } = {})
     bottom: Math.max(...ys) * k,
   };
 }
+/* Where a part of the mark at (x, y) and `size` stands, for placing its names: the upper and lower passage ends, the
+ * boundary's leftmost point and the datum. */
 export function markPoints(x, y, size) {
   const k = size / 512,
     at = ([px, py]) => [x + (px - ORIGIN[0]) * k, y + (py - ORIGIN[1]) * k];

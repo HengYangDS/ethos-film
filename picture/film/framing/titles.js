@@ -1,3 +1,5 @@
+/* The title signature and the credits. */
+
 import { line, text } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
 import { L, en, film } from "filmkit/timeline.js";

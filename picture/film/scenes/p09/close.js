@@ -1,3 +1,7 @@
+/* 09 one origin, two passages, one boundary: back to the opening sentence, now bound to its attestations, judged by
+ * the three conditions the rules give rather than by who said it; and the close, the whole ETHOS mark, each part
+ * named on its words and the cinnabar datum last. */
+
 import { FLOW_EVERY, flowAlong, flowClock, link } from "../../drawing/links.js";
 import { ethosMark, markLengths } from "../../drawing/mark.js";
 import { box, labelSize, line, measure } from "filmkit/drawing/strokes.js";
@@ -18,6 +22,19 @@ import { STAGE_CUT, stageIn, stageOut } from "filmkit/timing/stages.js";
 import { standStages } from "../../timing/stages.js";
 import { CLAIM_DATUM, CLAIM_H, claimPanel, claimWidth } from "../claim.js";
 import { scenes } from "filmkit/scenes/registry.js";
+/* 09.1-09.2. The opening sentence returns as it began in 01: its Agent, named, stands at the centre from the first
+ * word, and on the words that bring the sentence back it steps aside, below the sentence's place and to its left, as
+ * a link rises from it and turns to the panel, which arrives at the link's end, named where it began; its words fill
+ * the panel as they are said. The Agent and its sentence then stand centred on the frame. In ETHOS the sentence has
+ * to come with
+ * attestations behind it: on the words that name ETHOS's way the picture steps left and a link draws out from the
+ * sentence's datum while that clause is said, reaching the attestations' seal as they are named, so nothing stands
+ * waiting at its end. Then each thing they let one look up arrives on its words, in rows fanned from the seal, and what
+ * can all be looked up stands apart below them, the predicate of the three rows rather than a fourth: under a rule that
+ * closes the rows, half a row further down than a next row would, and starting at the markers' edge rather than the
+ * rows' text. The names under the chain, the seal's and the question put later under the sentence, stand on one
+ * baseline under the sentence's panel. Each state is centred on the frame: the sentence with its Agent, the chain to
+ * the seal, and the finished picture to the longest row, so the stage only ever moves one way. */
 const BOUND_X = 700,
   BOUND_RUN = 440,
   AGENT_DX = 70,
@@ -30,7 +47,11 @@ const BOUND_X = 700,
     L("核验了什么", "What the proof checked"),
     L("哪里还没有结果", "What still has no result"),
   ];
+/* How far the sentence's picture reaches left of the panel's centre: the Agent's outline or its name, below the
+ * panel's left end. */
 const boundLeft = () => -claimWidth() / 2 - AGENT_DX - Math.max(40, measure("Agent") / 2);
+/* Where the sentence stands once its attestations have come: the finished picture, from the Agent to the longest row,
+ * is centred on the frame. 09.3 takes the sentence up from here. */
 export const boundShift = () =>
   960 -
   (2 * BOUND_X +
@@ -186,6 +207,16 @@ function bound(s, t, a) {
     alpha: look,
   });
 }
+/* 09.3. The sentence rises to the top with the question of whether it can be trusted; what it does not depend on is
+ * refused on the left, who said it and how much process, and what it does depend on builds on the right, the three
+ * conditions the rules give, each a box that is ticked on its words. The two lists are centred on each other, the two
+ * refusals midway between the three conditions' rows, and stand low enough to clear the question where the sentence
+ * starts its rise. The table they make is centred on the frame, and the sentence heads it from above its gutter, the
+ * axis between the two lists, which a rule marks as the judgement takes the picture, so the two lists stand as the two
+ * sides of one judgement before the second arrives. While the refusals stand alone, the sentence and the refusals are
+ * centred on the frame together, and the table glides to its place on the words that bring the first condition. */
+/* The conditions are ticked, so each is set as the condition met, a short affirmative name, rather than as the
+ * question the narration asks. */
 const REFUSED = () => [L("谁说的", "Who said it"), L("经过多少流程", "How much process")],
   CONDITIONS = () => [
     L("原意有一处可查", "Meaning found in one place"),
@@ -263,11 +294,34 @@ function judged(s, t, a, cutAt) {
     });
   });
 }
+/* The mark of the close, centred and large: its bowl holds every part's name beside the part. */
 const MARK = [960, 470, 900];
+/* The width the notes of the passages and the boundary wrap to: within it the Chinese notes stand on one line and the
+ * English ones break by measure into two. */
 const PART_NOTE = 220;
+/* Where the passages' names stand in the mouth between the passages, from the mark's origin: their left edge where
+ * the two have parted far enough to hold a name and a two-line note with about 12 px to spare on either side (the
+ * mouth is 117 px tall there and widens to the right), centred on the mouth's middle line. */
 const MOUTH = [120, 1];
+/* Where the passages' names stand beyond the passages' ends, from the mark's origin: right of the upper passage's end
+ * and over the origin's names in the opening. */
 const OPENING = [265, 118];
+/* How far the close stands left once the origin's note has come. With the mark on the axis its box stood 69 px right
+ * in English and 77 px in Chinese with all its names; 72 px left, its weight stood 107 to 110 px left while the mark
+ * waits for the passages' names. 50 px keeps both within the reviewers' lines (picture gate, 14 December 2026). */
 const CLOSE_ASIDE = -50;
+/* 09.4. The whole mark draws on as the ETHOS mark is named beneath it: its boundary first, in the second level of
+ * ink, as the mark's outline. Then each part on its words, its name and what it stands for, each beside its part and
+ * none moving: the origin as a ring at the centre, named inside the bowl beside it at its left, as 06.3 names
+ * authority at the datum; the two passages drawing out from it, named in the mouth between them; the boundary taking
+ * full ink, named inside the bowl under its top, centred on its axis; and last the cinnabar datum filling the origin,
+ * named under it, so the one point carries both of its names. A point travels the boundary in voice time until the
+ * boundary is named. The origin's names end one gap left of the point and the passages' names start in the mouth, the
+ * two blocks centred on one line through the point; the cinnabar point's names centre under it, four gaps down, so
+ * they clear both blocks and the lower passage and keep inside the boundary;
+ * the boundary's term stands one gap under the ring's inner edge at the term's corners. Only the passages' names reach
+ * past the mark, out of its opening, so once the boundary has begun to fill out the close stands within about 40 px of
+ * the frame's axis in every state, and the mark, the film's emblem, stands on the axis throughout. */
 function close(s, t, a) {
   if (a <= 0) return;
   const [cutAt, markAt, originAt, beforeAt, twoAt, whereAt, boundaryAt, scopeAt, pointAt, boundAt] =

@@ -71,7 +71,7 @@ test("the pace limit the film declares is its glide pace, and the scene camera s
   const declared = await readFile(new URL("../../content/film.toml", import.meta.url), "utf8");
   const limit = /^\[picture\.motion\]\n(?:.*\n)*?pace_limit = (\d+)$/m.exec(declared)?.[1];
   assert.equal(Number(limit), GLIDE_PACE);
-  // A scene's camera pushes in by at most 2% (framing/camera.js).
+  // A scene's camera pushes in by at most 2% (filmkit/framing/camera.js).
   assert.ok(GLIDE_PEAK * 1.02 <= GLIDE_PACE);
 });
 

@@ -1,3 +1,8 @@
+/* 03.6-03.7 ETHOS keeps its own code to the kernel, turns to mature tools for the rest where they are shown to reduce
+ * maintenance, risk and the burden on adopters, and writes its own only for a demonstrated gap and a net benefit; it
+ * leaves the systems already in use as they are, works on the user's own machine and owns in one place what every
+ * repository shares. */
+
 import { ctx } from "filmkit/canvas.js";
 import { FLOW_EVERY, flowAlong, flowClock, link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
@@ -11,6 +16,15 @@ import { L, en } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { drawShare, drawStart, glideShare } from "../../timing/pauses.js";
+/* 03.6 ETHOS's own code does the kernel's one job: from the cut its code is a panel of lines round the kernel, named as
+ * ETHOS's code; on the words that give the kernel its one job the panel draws in to the kernel and its lines go, so
+ * the kernel alone is what ETHOS's code does, named under it. For everything else it turns to tools: on those words in
+ * Chinese, and on the word "tools" in English, two tools, larger outlines of one size below the kernel, mirrored about
+ * its axis, each holding its content (Git's branch in one, a tool's features in the other), are linked from the kernel
+ * and named as everything else between them; Git is named on its word and the pair as mature tools under them, and
+ * what they are shown to reduce, in the voice's words, joins under that name on its words. Then the conditions for
+ * ETHOS's own tools (gapTool). The panel's names ride its top and bottom edges as it draws in, so each stays one gap
+ * from what it names. */
 export function stageTools(t, a, c) {
   if (a <= 0) return;
   const KX = 960,
@@ -157,6 +171,19 @@ export function stageTools(t, a, c) {
   }
   gapTool(t, a, c);
 }
+/* 03.6, last: ETHOS writes tools of its own only for a demonstrated gap, and only for a net benefit. Over the kernel
+ * and the name of its code, in the band the panel's name left, the dashed outline of a tool, since the film keeps
+ * dashes for what is missing, and three lines of ETHOS's own code, drawn as the panel's were, written into it one after
+ * another on the words that say it writes its own. The outline arrives with its name, so the lines are always written
+ * into it: Chinese names the gap first and the outline arrives on those words; English names its own tools first and
+ * the outline arrives with them. The conditions join under that name as its qualifiers, each on its own words: the net
+ * benefit under the gap in Chinese, the gap and then the net benefit under the tools in English. Each stands as a name
+ * of its own, so each is judged by its own words and no caption cue is mostly repeated: as one name, "Its own tools
+ * only to fill a demonstrated gap" repeated 82% of its cue. The outline and its names stand one gap apart, centred
+ * together. The bounded responsibility the contract asks of such a tool is said between the gap and the net benefit and
+ * stands between them, on its own words. Chinese names no tool before its conditions and says the three with equal
+ * weight, so they stand as one list in one size and ink (zh-R20-03); English names the tool, and its three conditions
+ * stand under that name as its qualifiers. */
 const GAP_W = 150,
   GAP_H = 84,
   GAP_Y = 215;
@@ -228,6 +255,10 @@ function gapTool(t, a, c) {
       alpha: a * named(t, c.ownTools),
     });
 }
+/* 03.7 ETHOS does not take over the systems already in use: ETHOS at the centre with its name from the cut, and the
+ * systems' four places around it, one mark drawn with the heading that names them on its words; each system is named in
+ * its place as it is said, and left as it is. ETHOS stands on the user's own machine, depending on no vendor; on the words that connect
+ * them the systems are linked to ETHOS's sides, and becoming part of ETHOS's own record is refused. */
 export function stageSystems(t, a, c) {
   if (a <= 0) return;
   const KX = 960,
@@ -303,6 +334,12 @@ export function stageSystems(t, a, c) {
     mark: ramp(t, c.truth - 0.05, 0.35),
   });
 }
+/* 03.7 What every repository shares, ETHOS owns in one place: three repositories, cards of one size, standing on one
+ * shared layer from the cut, a point running along it, the layer named within the clause that gives it to ETHOS; what
+ * is each repository's own arrives inside it as a shape of its own, each at the same place in its card. The repositories
+ * stand at equal gaps, the row and the layer under it centred on the frame, so the middle card stands on the axis of
+ * the layer's name and of the heading over the row, which centres on it from its first word, its qualifier joining
+ * under it. */
 const REPO_W = 260,
   REPO_GAP = 140;
 export function stageLayer(t, a, c) {

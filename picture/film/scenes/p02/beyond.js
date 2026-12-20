@@ -1,3 +1,6 @@
+/* 02.4 Claims go beyond their evidence: three steps whose claims overrun what they proved, and the opening sentence's
+ * "all tests pass", which shows only that the tests someone wrote have passed. */
+
 import { CLAIM_DATUM, claimPanel, claimWidth } from "../claim.js";
 import { centring } from "../p03/kernel.js";
 import { ctx } from "filmkit/canvas.js";
@@ -14,6 +17,12 @@ import { L } from "filmkit/timeline.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideSteps } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
+/* 02.4 Each step's evidence is a short solid block, and the claim made from it an outline that grows out of the block
+ * on the claim's words and runs far past it: one machine and everything, a merge and a release, a deployment and actual
+ * benefit. The evidence is named at the left, the claim at the outline's end, each by its noun where the voice gives
+ * one: English names the first evidence as a run, with "passed on one machine" joining under it on its words, and
+ * Chinese names the second claim 发布, a release, on its word. On the words that say each step proves only its own
+ * part, each block lights and the outlines' overrun turns dashed. */
 export function stageClaims(t, a, c) {
   if (a <= 0) return;
   const X0 = 760,
@@ -98,6 +107,12 @@ export function stageClaims(t, a, c) {
     alpha: a * named(t, c.ownName),
   });
 }
+/* 02.4 Even "all tests pass" shows only that the tests someone wrote have passed: the opening sentence, linked down to
+ * the requirement's cells, which stand with it from the cut as one mark; on its words a block of them fills with the
+ * checks of the tests written, and the words that ask whether they are enough name the whole grid. The sentence and its
+ * grid stand centred on the frame from the cut; the tests' name hangs one gap left of the grid, on the axis of the
+ * block it names, so as it is said the whole stage glides as one to centre what then stands, from that name to the
+ * sentence's datum. */
 export function stageTests(t, a, c) {
   if (a <= 0) return;
   illustrative(a);

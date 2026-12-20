@@ -1,3 +1,6 @@
+/* 02.6 The usual answer is more process: another register, another ledger, another copy of the same rule. Each needs
+ * someone to maintain it; over time they go stale, contradict each other and become a burden of their own. */
+
 import { ctx } from "filmkit/canvas.js";
 import { box, line, stroke } from "filmkit/drawing/strokes.js";
 import { cross, documentIcon } from "../../drawing/symbols.js";
@@ -10,6 +13,7 @@ import { P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
+/* A record of the process: a document whose middle row is the rule it keeps; `stale` dims it to a dashed outline. */
 function record(x, y, w, h, { alpha = 1, stale = 0 } = {}) {
   if (alpha < 0.01) return;
   documentIcon(x - w / 2, y - h / 2, w, h, { alpha: alpha * (1 - stale), rows: 0 });
@@ -34,6 +38,9 @@ function record(x, y, w, h, { alpha = 1, stale = 0 } = {}) {
     width: 3,
   });
 }
+/* The shelf the process stands on, which cuts in named as more process on those words; the three records arrive on
+ * it on their words, each named over it. Kept up, each lights in turn; then the records go stale, cross each other
+ * where they meet and press the shelf down, and what they have become is named under the shelf. */
 export function stageLedgers(t, a, c) {
   if (a <= 0) return;
   const xs = [720, 960, 1200],

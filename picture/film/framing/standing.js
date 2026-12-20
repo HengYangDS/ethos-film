@@ -1,15 +1,39 @@
+/* Standing: the vertical offset that stands a stage's drawn content on the frame's centre, derived from its own
+ * drawing rather than set by hand.
+ *
+ * A candidate for the engine: it names nothing of a film. A caller gives a stage's draw, the times it stands through,
+ * the boxes of what stands with it but does not move with it, the frame's centre and the band its content keeps to;
+ * it gets back the offset. The picture gate judges a still state by the box of everything its scene paints at reading
+ * ink, clipped to the content band, and refuses one whose centre stands more than 50 px off the centre for 2 s; this
+ * module draws the stage into a measuring context at samples through its span, keeps the samples that stand still as
+ * long as the gate's states do, and solves the offset that leaves their worst centre nearest the frame's. Where it
+ * would join the engine: the preview exposing the gate's own box to a film, so the measure here would be the gate's
+ * rather than this estimate of it (text by its advance width and a fixed share of its size above and below its
+ * middle). The gate's own audit stays the acceptance. */
+
 import { ctx, layout, measuring, sceneFade, setDrawing } from "filmkit/canvas.js";
 import { wordFade } from "filmkit/canvas.js";
 import { measuringContext } from "filmkit/framing/measuring.js";
 import { mix } from "filmkit/timing/easing.js";
 import { glideShare, glideTime } from "../timing/pauses.js";
+/* The drawing context the frame is drawn into, kept from load: a measuring pass may already have swapped in a context of
+ * its own (the search for a scene's first legible label), and text is measured by the faces the frame is drawn in, so
+ * that a name wraps here as it wraps on screen. */
 const SCREEN = ctx;
+/* Samples every STEP seconds; a still state keeps every edge within STEADY px for STILL seconds or more, a little less
+ * than the gate's 2 s, so a state that only just reaches its limit is weighed, and a shorter one is not. */
 const STEP = 0.1,
   STEADY = 4,
   STILL = 1.8;
+/* A stage glides less than MOVE px at a time: a shown name travelling 100 px or more under speech is a move the
+ * film's review notes (round 21, zh-R21-01 and EN-R21-03), and a stage seated once from its cut is preferred. */
 const MOVE = 96;
+/* The gate also refuses a picture whose lit box stands more than 12% of the frame's height, 130 px, off the centre for
+ * 2 s of speech; what builds up before a still state stands more than RUN px off it for less than RUN_FOR seconds. */
 const RUN = 120,
   RUN_FOR = 1.5;
+/* What each draw paints, measured apart, in the coordinates it draws in: `strong`, the box of its paints at reading
+ * contrast, [left, top, right, bottom], and `seen`, of every paint above 0.15 opacity, each null where there is none. */
 function survey(draws) {
   const saved = { ctx, layout, sceneFade, wordFade, measuring },
     meter = measuringContext(),
@@ -52,7 +76,13 @@ function survey(draws) {
   }
   return boxes;
 }
+/* The box of what `draw` paints at reading contrast, or null. */
 export const inkBox = (draw) => survey([draw])[0].strong;
+/* The still states among `boxes` (one every STEP seconds from the first of `times`): runs of boxes whose every edge
+ * stays within STEADY px of the run's first, lasting STILL seconds or more, each with its samples' indexes. A single
+ * sample that departs while the next returns is a mark dipping under reading contrast for a moment (a flow's point, a
+ * beat), which the gate's box of lit paints does not see, and stays in the run. Where none does, every drawn sample
+ * makes one state. */
 function stillStates(boxes) {
   const states = [];
   let run = [];
@@ -71,6 +101,23 @@ function stillStates(boxes) {
   return states.filter((v) => v.length);
 }
 const schedules = new Map();
+/* Where the stage `key` stands, as a function of t that gives its vertical offset in whole px. `draw(t)` draws the
+ * stage as at t into the current context, `span` is [from, to], the times it may stand through (a sample where it
+ * draws nothing is skipped), `held` the boxes of what stands with it in the frame without moving with it (or a
+ * function that returns them, called only when the place is derived), `centre` the frame's centre line, `band` the
+ * rows the gate measures in, `within` the distance from the centre each still state keeps to where it can (the gate's
+ * 50 px less a margin for this estimate), `limits` the rows the moved content keeps to, where it stood inside them (a
+ * name stands above the captions' band at 920 px under the scene camera's push of up to 2% about y 500, which takes
+ * 910 px to 918, less the 6 px a name that rises into its place makes between two samples, a rise of 160 px/s), and
+ * `lead(at, way)` when a glide of `way` px that must have settled by `at` sets off (by default as late as it can), and
+ * `start` the offset the stage comes in from (the place of a stage it keeps across its cut, else 0).
+ * Each still state's centre is that of its box joined to the held boxes and clipped to the band. The stage is seated
+ * once, from its cut, at an offset that keeps every state within reach where one does. Where a state that arrives
+ * cannot be reached from where the stage stands, the stage glides by the least way that reaches it, under MOVE px, and
+ * settles before the state begins to arrive, so what arrives takes its place in a picture already standing still; the
+ * glide advances in voice time, so it rests in the quiet between thoughts. The motion after the last still state, a
+ * mark that drops or leaves, is weighed by the limits alone. A state out of reach of every offset takes the one that
+ * leaves it nearest the centre; the limits are kept before the centre. Derived once for each key. */
 export function standing(
   key,
   draw,
@@ -207,6 +254,7 @@ export function standing(
   schedules.set(key, place);
   return place;
 }
+/* Draws `draw` moved by (dx, dy). */
 export function shifted(dx, dy, draw) {
   if (!dx && !dy) return draw();
   ctx.save();

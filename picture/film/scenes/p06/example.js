@@ -1,3 +1,9 @@
+/* Part 06 opening (06.1-06.2), back in the made-up example. A second Agent remembers the branch at yesterday's commit
+ * and its dashboard is all green; between compiling a plan and writing, someone else may have changed things. At the
+ * write, ETHOS checks again: the branch has moved on, so nothing is written and the plan is compiled again from fresh
+ * facts. Checking and writing are one step and the result is read back; a version pushed to several platforms has each
+ * platform's outcome recorded as it is, never one joint state. */
+
 import { ctx } from "filmkit/canvas.js";
 import { pipelineMark } from "../../drawing/examples.js";
 import { commitRow } from "../../drawing/history.js";
@@ -19,6 +25,8 @@ import { clamp, ease, mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, drawStart, glideShare, glideYield, pacedWay } from "../../timing/pauses.js";
 import { agents, card, linkSet } from "../p04/marks.js";
 import { planeState } from "../p05/planes.js";
+/* The example's places: the Agent at the left, its plan, the write gate and the repository's branch to the right. The
+ * names under the row hang from one line under its tallest mark, the gate, which stands 75 px either side of the row. */
 const AX = 440,
   Y = 530,
   PLAN_X = 860,
@@ -29,9 +37,15 @@ const AX = 440,
   NEW = HEAD + STEP,
   ROW_NAMES = rowNameTop([Y + 60, Y + 75, Y + 22]),
   COMMIT = 10.5;
+/* Once the context settles at the top, the example stands this much lower, so its picture, from the context to the
+ * dashboard under the row, is balanced on the content centre. */
 const DROP = 60;
 const agentName = () => L("另一个 Agent", "A second Agent"),
   movedName = () => L("向前推进", "Moved on");
+/* The example stands centred on what it shows, as one group. Its left edge is the second Agent's name; its right edge
+ * is the branch while the Agent's view builds, then the branch's real head and what is said of it once someone else
+ * may have changed things, through the check at the write, which ends on the ring at that head and its name. The group
+ * glides to its second place from just after "may have changed things". */
 const exampleLeft = () => AX - 22 - NAME_GAP - measure(agentName()),
   buildingShift = () => 960 - (exampleLeft() + HEAD + COMMIT) / 2;
 function exampleShift(t, c) {
@@ -39,15 +53,27 @@ function exampleShift(t, c) {
     checked = 960 - (exampleLeft() + NEW + Math.max(18 + 1.25, measure(movedName()) / 2)) / 2;
   return mix(building, checked, glideShare(t, c.changed + 0.05, building - checked, 0.8));
 }
+/* The example's context, the pipeline of part 04: centred by itself while it is the whole picture, at `alone` in the
+ * example's frame; large at MEET_X once the second Agent is introduced, the two standing as one group, gliding there
+ * on the Agent's words; then small at the top as the Agent's view builds, named as part 04 names it. Its points run
+ * the way that first glide
+ * carries them, from the frame's centre to its place at the right, so their clock gives its pace up to that glide's
+ * and none is seen faster than a glide (632 px/s); the clock keeps what it gave up through the stages that follow, so
+ * the points never jump at a cut. */
 const contextName = () => L("行情数据管线", "Market-data pipeline"),
   PIPE_X = 920,
   MEET_X = L(1000, 980),
   AGENT_IN = L(0, 80);
+/* The pipeline at `settle` of its way to the top from `x`, drawn with `marks`, and where its name stands: above the
+ * large pipeline, sliding to its left as it settles at the top, over the pipeline as it shrinks away under it. */
 function contextAt(x, settle, marks = { alpha: 0 }) {
   const m = pipelineMark(mix(x, PIPE_X, settle), mix(Y, 222, settle), mix(700, 400, settle), marks),
     w = measure(contextName());
   return [mix(m.runX, m.feedX - 46 - w / 2, settle), mix(m.top - NAME_GAP - 15, 222, settle)];
 }
+/* The way that times the context's settling: its name travels furthest, and fastest early on, where it leaves the
+ * pipeline's top while the pipeline still shrinks under it, so the glide is timed by that stretch (pacedWay). Read
+ * every 1/60 s on the timelines derived before narration, its centre moves at up to 449 px/s in either edition. */
 const contextWay = () =>
   pacedWay((settle) => {
     const [x, y] = contextAt(MEET_X, settle);
@@ -64,6 +90,7 @@ function exampleContext(t, c, g, { settle = 1, alone = MEET_X } = {}) {
   );
   nameText(contextName(), x, y, { alpha: g * named(t, c.example) });
 }
+/* The Agent at x with its name at its left, arriving on its words. */
 function secondAgent(t, c, g, x = AX) {
   const a = g * ramp(t, c.agent - 0.3, 0.4);
   agents([[x, Y]], { alpha: a });
@@ -73,6 +100,8 @@ function secondAgent(t, c, g, x = AX) {
   });
   return a;
 }
+/* The branch as the repository holds it: four commits, and a fifth once someone else has written: `moved` draws the
+ * line to it and `landed` brings the commit in. Its name hangs from `nameTop`, the row's line by default. */
 function branch(t, g, { moved = 0, landed = moved, nameAlpha = g, nameTop = ROW_NAMES } = {}) {
   commitRow(BRANCH_X, STEP, Y, 4, { alpha: g, single: true });
   nameText(L("分支", "The branch"), BRANCH_X + 1.5 * STEP, nameTop, {
@@ -89,7 +118,12 @@ function branch(t, g, { moved = 0, landed = moved, nameAlpha = g, nameTop = ROW_
   );
   commitDot(NEW, Y, { alpha: g * landed });
 }
+/* The plan: a document at its place between the Agent and the gate. */
 const plan = (a) => documentIcon(PLAN_X - 48, Y - 60, 96, 120, { alpha: a, rows: 3 });
+/* 06.1 The second Agent's view: what it remembers, the branch at yesterday's commit, above it, and its dashboard, all
+ * green, below it. To its right its plan, the write gate and the branch as it is, which moves on by one commit when
+ * someone else may have changed things. The branch arrives before the plan and the gate, so its name hangs one gap
+ * under its commits until the plan's words bring the row's taller members, and then joins the row's line. */
 export function staleStage(s, t, c, g) {
   // The context settles at the top by the film's structural glide, timed by its name, which travels furthest.
   const shift = exampleShift(t, c),
@@ -168,6 +202,9 @@ export function staleStage(s, t, c, g) {
   });
   ctx.restore();
 }
+/* 06.1 The moment of writing: the write is carried to the gate, ETHOS checks the branch again and finds it moved on,
+ * so the gate stays shut and nothing is written; fresh facts run back over the gate to the plan, which is compiled
+ * again. What ETHOS does is named over the middle of its look, and "moved on" under the ring it names. */
 export function checkStage(s, t, c, g) {
   ctx.save();
   ctx.translate(exampleShift(t, c), DROP);
@@ -248,11 +285,19 @@ export function checkStage(s, t, c, g) {
   });
   ctx.restore();
 }
+/* The gate and the branch of 06.2, set further left so a written commit has room: checking and writing are one step,
+ * the written commit is read back to confirm what happened. */
 const GX = 700,
   CARD_W = 112,
   CARD_H = 260,
   BX = 860,
   BSTEP = 60;
+/* 06.2 One step, then read back: the check and the write stand in one outline, so the outline is the one step; the gate
+ * lifts, a commit is written at the branch's head and its result runs back to a check. The outline is named by what it
+ * holds, checking and writing, centred on it from its first word, and what the voice says of them, one step, joins
+ * under that name on its own words; the branch's name shares its line under the outline, the row's tallest mark. The
+ * step and the branch stand centred together, and glide left by half the written commit's reach as the gate lifts for
+ * it, so they stay centred. */
 export function oneStepStage(s, t, c, g) {
   const names = rowNameTop([Y + CARD_H / 2, Y + 22]),
     step = L(["核对和写入"], ["Checking and writing"]),
@@ -307,6 +352,11 @@ export function oneStepStage(s, t, c, g) {
   });
   ctx.restore();
 }
+/* 06.2 Several platforms, each recorded as it is: a version is pushed to four platforms, which succeed, fail, have an
+ * unknown result or are still pending, each named on its words; all four are recorded, and one joint outcome is
+ * refused under the platforms. The names at the two ends of the fan share one line under the deeper end, the record;
+ * until the record arrives, the version's name hangs one gap under its tag. The version and the platforms stand
+ * centred together, and glide left as the record joins them, from its first frame, so the fan stands centred whole. */
 export function platformsStage(s, t, c, g) {
   // The platforms centre on the middle of the fan, between the version and the record.
   const VX = 540,

@@ -1,3 +1,8 @@
+/* Part 04, rule one tested and bounded (04.5-04.6): positive and negative examples test how the Change has been
+ * understood, and the one-line summary fails the second; every constraint of the original words is accounted for;
+ * only what a person has confirmed and accepted is compiled into checks by fixed rules, which repeats exactly but cannot
+ * prove the understanding right; and conversations, memories and summaries are only leads. */
+
 import { ctx } from "filmkit/canvas.js";
 import { flowClock, link } from "../../drawing/links.js";
 import { labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
@@ -15,8 +20,15 @@ import { drawShare, glideShare } from "../../timing/pauses.js";
 import { QUOTE } from "./example.js";
 import { card, linkSet, recordRows, valueCell, verdictMark } from "./marks.js";
 import { ruleOneBottom, rowHalf } from "./rule-one.js";
+/* 04.5's examples stand this far under the stage's heading, and the summary SUMMARY_DROP under the cards' tops. The
+ * rule's heading over them is fixed, so the picture reaches from it to the cards while the examples are told, 4.6 s
+ * in English and 5.8 s in Chinese, and to the summary once it is quoted: at these drops the first stands about 77 px
+ * above the content's centre line, within the 8% the thought's late instant allows, which falls just before the
+ * summary's clause in both editions, and the second about 13 px below it, its card 84 px above the caption's ink
+ * (EN-R18-04, zh-R18-05). */
 const EXAMPLES_DROP = 170,
   SUMMARY_DROP = 252;
+/* An example card: two records; in the second example the second record carries a corrected value. */
 const EX_W = 260,
   EX_H = 104;
 function exampleCard(x, y, corrected, a) {
@@ -36,6 +48,11 @@ function exampleCard(x, y, corrected, a) {
     { color: P.ink, alpha: a, width: 4 },
   );
 }
+/* 04.5's heading: positive and negative examples test how the Change has been understood. It centres on the frame
+ * from its first word, its qualifier under it, 50 px under the rule's heading. Its sentence is said before the first
+ * example is named, so it arrives on its words over 04.4's picture, whose Change is what the sentence says is understood,
+ * and it stands on unmoved when the examples take that picture's place: the scene draws it over both stages, which stand
+ * under it on the frame's centre. Returns the heading's row. */
 const examplesTerm = () => L(["正例和反例"], ["Positive and negative examples"]),
   examplesQual = () => L(["检验对它的理解"], ["test how it has been understood"]),
   examplesTop = () => ruleOneBottom() + 50;
@@ -56,6 +73,22 @@ export function examplesHeading(t, c, g) {
 }
 const examplesBottom = () =>
   examplesTop() + termRowLayout(examplesTerm(), examplesQual(), Infinity, false).height;
+/* 04.5 The examples: an exact repeat goes and a correction to the same stock on the same day stays, each card named
+ * on its words with its verdict, a cross or a check before it; the summary is tried against both and fails the second
+ * at a stop on its way there, and the corrected value flashes as it is saved. The stage cuts in on the words that name
+ * its first mark, the exact repeat, under the heading that has stood since its own words (examplesHeading), and the
+ * cards' names stand EXAMPLES_DROP under the heading wherever its lines end. Each
+ * verdict stands one gap outside its card, the repeat's at its left and the correction's at its right, so the pair and
+ * its verdicts stay balanced about the axis once both stand. In English the pair stands at that centred seat from the
+ * first card's words, so no shown name moves (EN-R17-09): the rule's heading over it spans 830 px of the frame, so the
+ * first card and its verdict, at the left of the seat, stand at most 62 px off the centre, for 0.8 s. The Chinese
+ * heading spans 456 px, and at that seat the repeat and its verdict would stand 93 to 166 px left of the centre for
+ * 2.3 s. Standing alone on the frame's axis instead, they glided 234 px while the voice named the correction that
+ * joined them (zh-R19-04). So the Chinese pair stands from the first card's words where the pair is centred until the
+ * correction's verdict, about 50 px right of its last seat, the second card's place empty until its words: the repeat
+ * stands 68 px left of the centre for 1.3 s and, with its verdict, 141 px for 0.9 s, each for less than a state may
+ * stand off; the pair then stands centred for 2.4 s. On the correction's verdict it glides once, those 50 px, to
+ * settle centred on the axis, before the summary is tried against the two. */
 export function examplesStage(s, t, c, g) {
   const em = labelSize(LABEL),
     // The cards' names stand one gap above them and EXAMPLES_DROP under the heading.
@@ -152,6 +185,9 @@ export function examplesStage(s, t, c, g) {
     alpha: fails,
   });
 }
+/* 04.6 Every relevant constraint of the original words is accounted for: each row of the original is linked to one of
+ * three dispositions, built as a list on their words. The original stands centred alone, with its name and the
+ * constraint's, and glides as one unit with them to centre the whole list when the first disposition is named. */
 export function constraintsStage(s, t, c, g) {
   const names = L(
       ["留下", "经授权明确排除", "标明还没解决"],
@@ -198,6 +234,13 @@ export function constraintsStage(s, t, c, g) {
     });
   });
 }
+/* 04.6 What is compiled: the interpretation stays open to challenge; only what a person has confirmed and accepted
+ * passes, sealed, into the kernel, which compiles it by fixed rules into checks. The same input gives the same checks
+ * again, but a dashed relation from the checks back to the interpretation is refused: they cannot prove it right. The
+ * four stand at one pitch with their names centred under them on one line, the two names above the row share one
+ * line over its tallest marks, and the refused relation crosses at the middle of the row, under the same input. The
+ * row builds from its left and stays centred on what it shows: it stands half a pitch to the right for each member
+ * still to come, and glides that half pitch as one unit on the words of each further member. */
 const COMPILE_PITCH = 354;
 export function compileStage(s, t, c, g) {
   const Y = 580,
@@ -306,6 +349,9 @@ export function compileStage(s, t, c, g) {
     alpha: refused,
   });
 }
+/* 04.6 Only leads: a conversation, a memory and a summary build as a list, then step back as leads. Each stands in its
+ * place in the finished row from its words, so nothing slides as the row builds; the rule's heading, centred over the
+ * row, keeps the picture balanced while the row fills from its left. */
 const LEADS_PITCH = 260;
 export function leadsStage(s, t, c, g) {
   const names = L(["对话", "记忆", "总结"], ["Conversations", "Memories", "Summaries"]),

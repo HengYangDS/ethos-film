@@ -125,3 +125,25 @@ check`; set `VERSION` 2.1.2 and write the changelog's `[Unreleased]` text; rebui
 under host tickets and compare them with 2.1.1; prepare and record round 25; deliver; record
 release 2.1.2; prove, land, tag `v2.1.2`, publish and put the clean-clone report on the page. To
 roll back before the tag, the lane is abandoned and 2.1.1 stays the current release.
+
+## Independent code review
+
+A fresh reviewer session read `git diff ca1b871 8f9c87b` (no files changed, no build run) before the
+archive. Its findings and their answers:
+
+1. **Dead copies of library code.** `picture/film/drawing/strokes.js` kept `STRUCTURE`,
+   `picture/film/timing/pauses.js` kept `RECEDE`, `SETTLE` and `easings`, and
+   `picture/film/timing/stages.js` kept `declareCut`, each with its now-unused imports: task 2.1's
+   condition that no module declares a name the library holds as its own copy. Removed. The
+   composed picture changes with them, so the build is recomposed and rebuilt, and the review
+   record, delivery and release are recorded again over the rebuilt build.
+2. **Block comments dropped by the migration.** The 0.49 migration restated the film modules and
+   lost their `/* … */` blocks (409 across 58 kept modules), which held the film's own calibration
+   and provenance that the generic library does not carry. Restored from `ca1b871` at their code
+   anchors; comments that went to the library with their code stay there only. The composed script
+   is byte-identical, as the composer strips them.
+3. **Stale path in a test comment.** `tests/picture/pace.test.mjs` named `framing/camera.js`; it
+   now names `filmkit/framing/camera.js`.
+4. **Changelog names the clean-clone report before it is uploaded.** The 2.1.2 section follows the
+   2.1.1 entry's wording; the tag, publication and upload are the next steps, and the text holds
+   once they are done.

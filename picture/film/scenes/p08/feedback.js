@@ -1,3 +1,7 @@
+/* 08.6-08.7 the requirement's life after release: two corrections in one day overwrite each other in a pipeline
+ * that knows only one, and the report of it is judged in three parts kept apart: what was observed, the inference
+ * about why, and the remedy proposed. */
+
 import { ctx } from "filmkit/canvas.js";
 import { along } from "filmkit/drawing/links.js";
 import { flowClock, link } from "../../drawing/links.js";
@@ -17,11 +21,14 @@ import { mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { glideShare, glideTime } from "../../timing/pauses.js";
 import { docMark } from "./rail.js";
+/* The pipeline of the example, drawn here as the vendor's feed, the run and a store of two slots. */
 const Y = 530,
   FEED = 470,
   RUN = 800,
   STORE = [1220, Y, 400, 148],
   SLOTS = [Y - 37, Y + 37];
+/* The feed and the run stand with the vendor; the store stands with its first slot and each slot with its name, since
+ * two slots of one size are read as a list whose members each wait for a name. */
 function pipelineParts(alpha, store, slots) {
   if (alpha < 0.01) return;
   const [sx, sy, sw, sh] = STORE;
@@ -56,6 +63,7 @@ function pipelineParts(alpha, store, slots) {
     }),
   );
 }
+/* A correction's way: from the feed into the run, and from the run into the store's slot of a single correction. */
 const INTO_RUN = [
     [FEED + 44, Y],
     [RUN, Y],
@@ -65,6 +73,9 @@ const INTO_RUN = [
     [STORE[0] + 150, Y],
     [STORE[0] + 165, SLOTS[1]],
   ];
+/* One way from the feed through the run into the slot, and how far along it a correction stands once it has gone
+ * `toRun` of the way into the run and then `toSlot` of the rest of the way from there to the slot, so it never leaves
+ * one leg before it has reached its end. */
 const WAY = [...INTO_RUN, ...INTO_SLOT.slice(1)],
   wayTo = (points) =>
     points
@@ -74,6 +85,13 @@ const WAY = [...INTO_RUN, ...INTO_SLOT.slice(1)],
   SLOT_WAY = wayTo(INTO_SLOT);
 const travel = (toRun, toSlot) =>
   along(WAY, mix(toRun * RUN_WAY, RUN_WAY + SLOT_WAY, toSlot) / (RUN_WAY + SLOT_WAY)).point;
+/* 08.6. A few days later, on a clock whose hand turns while the voice speaks: the vendor sends two corrections for the
+ * same stock on the same day, the second drawn larger than the first; the pipeline keeps only an original value and
+ * a single correction, each a slot of its store named on its words, and the second correction, arriving in the same
+ * slot, takes the first one's place there, named under the store. The clock stands on the vendor's axis, and the
+ * names over the row end on one line clear of the run. Until the store is named, the feed and the run stand centred on
+ * the frame; they step left as it arrives, and the finished picture, from the vendor's names to the store, is
+ * centred. */
 export function corrections(s, t, a) {
   if (a <= 0) return;
   const [laterAt, vendorAt, twoAt, pipeAt, origAt, singleAt, secondAt, overAt] = cues(s, [
@@ -150,6 +168,8 @@ export function corrections(s, t, a) {
   });
   ctx.restore();
 }
+/* The three things judged apart: each a panel with its term and what it says, and the verdict it is given. */
+/* Each term is the concept as the contract renders it; what it says is a qualifier in the narration's words. */
 const JUDGED = () => [
   [L("观察到的", "Observation"), L("第一次更正不见了", "the first correction has disappeared")],
   [
@@ -166,6 +186,11 @@ const JUDGED = () => [
     ),
   ],
 ];
+/* The panels hang from one top line, each a card: with its stroke under 60,000 px², at which size a frame becomes a
+ * container that its contents must fill. The English remedy's note takes three lines, so the English panels are 4 px
+ * taller and their words stand 12 and 14 px higher, the term about 10 px under the panel's top edge and the note's last
+ * line about 13 px over its bottom. Their words start 40 px in, so the remedy's column stands well apart from "If
+ * rejected" centred under it, which would otherwise start 17 px left of it, a near miss of one edge. */
 const PANEL_W = 400,
   PANEL_TOP = 490,
   panel = () => L({ h: 140, term: 38, note: 62, pad: 24 }, { h: 144, term: 26, note: 48, pad: 40 }),
@@ -176,6 +201,13 @@ function verdictMark(i, x, y, alpha) {
   else if (i === 1) askIcon(x, y, 18, { alpha, color: P.ink });
   else stopSign(x, y, 17, { alpha, color: P.ink });
 }
+/* 08.7. The people watching the pipeline report back along a link to their report, and ETHOS's rule that three
+ * things be judged separately is named between them. The three panels then build below on their words, the row moving
+ * toward the centre as each joins so it stays balanced; each panel states its part. Last, why they are kept apart,
+ * a rule standing between each two panels on the words that say so: the inference may be wrong, the observation still stands, the remedy is refused, and the observation's check beats
+ * again as the problem is said to remain. The report's row stands on the panels' three columns, the people over the
+ * first, the rule over the middle one and the report over the last, its three names on one baseline, so the row is
+ * centred on the frame both alone and over the finished panels. */
 export function judgement(s, t, a) {
   if (a <= 0) return;
   const [peopleAt, backAt, threeAt, obsAt, obsSays, infAt, infSays, remAt, remSays] = cues(s, [

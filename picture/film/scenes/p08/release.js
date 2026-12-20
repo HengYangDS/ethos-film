@@ -1,3 +1,8 @@
+/* 08.4 and 08.6 the requirement's life from proof to real use: the finished work is proved on its commit and leaves an
+ * attestation, is reviewed and authorized into the protected development branch and published to each platform on
+ * its own; once live, its actual benefit shows only in real use and needs four things; then the journey is seen
+ * whole, with the stretches not yet accepted drawn dashed. */
+
 import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
 import { ctx } from "filmkit/canvas.js";
 import { box, line, stroke } from "filmkit/drawing/strokes.js";
@@ -17,8 +22,14 @@ import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { DRAW_LEAD, glideSteps } from "../../timing/pauses.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
+/* The platforms' card, and the rail's ends: the journey runs from just inside the frame's left margin to just inside
+ * its right, mirrored about the frame's axis so the picture's box holds the centre at every moment. */
 const PLATFORM = [140, 80],
   RAIL = [158, L(1704, 1756)];
+/* The proof chain's places, set by its names in either edition: the commit a little left of the axis, its attestation
+ * beyond the proof's name by a word's space (the picture gate's 1.5 em), the maintainer's name beyond the attestation's
+ * in a 300-wide column, the Agent clear of the commit's name; the names over the upper row end on one line clear of the
+ * tallest of their marks, and those under the rail hang from one line clear of the commit's ring. */
 const PROOF = L("本地的完整核验", "A full local proof"),
   STORED = L("存证", "Attestation"),
   MAINT = L("维护者审阅、授权", "A maintainer reviews and authorizes"),
@@ -30,6 +41,8 @@ const PROOF = L("本地的完整核验", "A full local proof"),
   UP = 410,
   above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP,
   below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]);
+/* The maintainer of the work, reviewing and authorizing it on the rail: English names the person and sets what it does
+ * as the name's qualifier, under it. */
 function maintainer(t, at, a) {
   const m = a * named(t, at);
   person(MX, UP + 4, { size: 1.15, alpha: m });
@@ -46,10 +59,19 @@ function maintainer(t, at, a) {
     });
   } else nameText(MAINT, MX, above, { valign: "bottom", width: 300, alpha: m });
 }
+/* The proof: a check in its ring, the executed check of one commit. */
 function proofMark(x, y, alpha) {
   ring(x, y, 26, { color: P.ink, alpha, width: 2.5 });
   check(x, y + 1, 26, { alpha, width: 3.5 });
 }
+/* 08.4a, the proof. The commit stands a little left of the frame's axis, its proof over it and its attestation beside;
+ * the Agent that finished the work stands right of the commit under its own name, and the maintainer reviews and
+ * authorizes it beyond the attestation. The work's point becomes the commit on the words that name it and travels on to
+ * the review. The proofs stand about the axis and the rail's ends are mirrored about it, so the picture holds the centre
+ * while they build; the names over the upper row end on one line clear of the tallest of their marks, those under the
+ * rail hang from one line clear of the commit's ring, and neighbouring names keep at least a word's space between them.
+ * Publication is a stage of its own (below): the chain of proofs leaves the picture as the work joins the branch, so
+ * each picture holds the centre with what it alone carries. */
 export function release(s, t, a) {
   if (a <= 0) return;
   const [doneAt, commitAt, proofAt, attestAt, reviewAt] = cues(s, [
@@ -86,6 +108,11 @@ export function release(s, t, a) {
   // The work travels on from its commit to the review by the film's structural glide, so it keeps one pace on the rail.
   work(glideSteps(t, CX + 36, [[reviewAt, MX + 30]], 0.9), RAIL_Y, a);
 }
+/* 08.4b, publication. The work joins the protected development branch under its lock on the words that name the branch;
+ * on the words that name each platform the two platforms arrive as one group with their name, a link drawing out to
+ * each, and each platform's result is ticked on its own, one after the other. The branch stands a little left of the
+ * axis under its name and the platforms one run beyond it, and the rail runs on past them to its far end, so the
+ * journey goes on past publication and the picture holds the centre while the work arrives and goes out. */
 export function publish(s, t, a) {
   if (a <= 0) return;
   const [reviewAt, branchAt, publishAt, eachAt, ownAt] = cues(s, [
@@ -162,6 +189,7 @@ export function publish(s, t, a) {
     a * (1 - ramp(t, Math.max(publishAt + 0.6, eachAt), 0.4)),
   );
 }
+/* The four things a claim of actual benefit needs, each a mark and its words. */
 function needMark(i, x, y, alpha) {
   if (i === 0) tagIcon(x - 26, y, 56, 30, { alpha, color: P.ink });
   else if (i === 1) {
@@ -178,12 +206,23 @@ const NEEDS = () => [
   L("原来的做法", "How things were done before"),
   L("约定的一段时间", "A set period"),
 ];
+/* The rail's ends, mirrored about the frame's axis, and its three stations at one spacing about it: the version going
+ * live, real use and the question. The needs stand in one row of equal cells about the axis, under their rule, at a
+ * pitch that holds the longest need — the English "How things were done before" — on one line, so no need is a wrap
+ * that leaves a short line above. */
 const LIVE_RAIL = [240, 1680],
   STATIONS = [600, 960, 1320],
   CELL_X = [315, 745, 1175, 1605],
   CELL_W = 400,
   BUS_Y = 630,
   MARK_Y = 690;
+/* 08.6, first: the version goes live on the full rail; whether it works stands as a question over its actual benefit,
+ * and real use is where it shows. A claim of actual benefit then needs four things: a rule drops from the benefit's
+ * name to one across a row of equal cells under the rail, and each need arrives in its cell on its words, its mark over
+ * its name. The rail runs whole between ends mirrored about the frame's axis, its stations stand at one spacing about
+ * the axis and the row is centred on it, so the picture holds the centre from the version's first words to the last
+ * need. The stations' names under the rail share one line, and the question's bubble stands high enough on the rail
+ * that its tail keeps clear of its name. */
 export function liveUse(s, t, a) {
   if (a <= 0) return;
   const [liveAt, worksAt, benefitAt, useAt, versionAt, envAt, baseAt, periodAt] = cues(s, [
@@ -243,6 +282,13 @@ export function liveUse(s, t, a) {
     });
   });
 }
+/* The journey seen whole: its rail's ends mirrored about the frame's axis, and the path ETHOS is designed for running
+ * from the work's point beside the axis to the rail's end. The walked stretches share the rail's left half, placed by
+ * the names under them: the path's name begins just past the work's point, the dropped push's and the handover's names
+ * stand leftward from it one gap apart, each stretch centred under its name, and the stretches between fill the rail.
+ * A long name wraps at NAME_WRAP into two lines. The documents stand at DOCS_X, where the stage's weight holds within
+ * the picture gate both while they stand alone with the path and while the walked stretches are named before what the
+ * documents say has joined them. */
 const RAIL_ENDS = [240, 1680],
   PATH_START = 880,
   NAMES_APART = 56,
@@ -252,6 +298,7 @@ const RAIL_ENDS = [240, 1680],
 const HANDOVER = L("换 Agent 接手那一段", "Handover to another Agent"),
   DROPPED = L("断线再推送那一段", "The dropped push"),
   PATH = L("设计要走通的一段路", "The path ETHOS is designed for");
+/* The five stretches and the centres of the three named ones, from the names' widths. */
 function stretches() {
   const here = PATH_START + 40,
     pathLeft = here + 20,
@@ -268,6 +315,13 @@ function stretches() {
     parts: [[RAIL_ENDS[0], B[0] - 40], B, [B[1] + 40, E[0] - 40], E, [PATH_START, RAIL_ENDS[1]]],
   };
 }
+/* 08.6, second: the whole journey on one rail, the work at the start of its last stretch, named "from here on" over
+ * it; from here on the path is the one ETHOS is designed for, drawn dashed and named under its start, beside the work,
+ * so the work and the path's name stand about the frame's axis while they are all the picture holds. The handover
+ * between Agents and the dropped push each turn dashed on their words. Its own documents, on their words, stand right
+ * of the axis under the path, and one rule from them rises to the name of each stretch, so the names on the left and
+ * the documents on the right stand balanced once all have arrived; what the documents say, that none has yet completed
+ * acceptance, hangs under them on its words. */
 export function overview(s, t, a) {
   if (a <= 0) return;
   const [hereAt, pathAt, docsAt, handoverAt, droppedAt, acceptAt] = cues(s, [

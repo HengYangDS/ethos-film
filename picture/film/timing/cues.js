@@ -1,8 +1,13 @@
+/* Spoken cues: the times of the words that name each mark, from the aligned words of each edition. From ddwg-film v1.0.0 (c4e8aac), picture/film.js. */
+
 import { L } from "filmkit/timeline.js";
 export const units = (v) => v.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+/* For a cue's first word, when the clause that names it has been said (at most 4.5 s on), and when its own words end. */
 export const phraseEnd = new Map(),
   wordEnd = new Map();
 const cueCache = new Map();
+/* Clause boundaries of a segment's text, as counts of letters and digits before each boundary. The words are aligned
+ * to the written text, so its letters are counted, not those of the spoken forms. */
 const clauseCache = new Map();
 function clauseEnds(s) {
   if (!clauseCache.has(s.id)) {
@@ -16,6 +21,7 @@ function clauseEnds(s) {
   }
   return clauseCache.get(s.id);
 }
+/* Spoken cues: the first (or last) word that begins the named phrase in this edition. */
 export function cue(s, zh, english, { last = false, end = false } = {}) {
   const key = `${s.id}:${zh}:${english}:${last}:${end}`;
   if (cueCache.has(key)) return cueCache.get(key);
@@ -50,6 +56,7 @@ export function cue(s, zh, english, { last = false, end = false } = {}) {
   return value;
 }
 export const cues = (s, pairs) => pairs.map((pair) => cue(s, ...pair));
+/* The first word of the named phrase spoken at or after `from`, for phrases the segment repeats. */
 export function cueFrom(s, zh, english, from) {
   const target = units(L(zh, english));
   let spoken = "";

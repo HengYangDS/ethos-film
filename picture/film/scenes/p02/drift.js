@@ -1,3 +1,7 @@
+/* 02.2-02.3 Meaning drifts: one person once carried the work from start to finish; now a request passes many hands,
+ * each handoff replaces the words with a summary, constraints and benefits drop out, and a well-formed specification
+ * can still aim at the wrong goal. Each stage stands under the index at the top of the frame. */
+
 import { ctx } from "filmkit/canvas.js";
 import { flowAlong, flowClock, link } from "../../drawing/links.js";
 import { box, dashed, dot, line, stroke } from "filmkit/drawing/strokes.js";
@@ -13,6 +17,9 @@ import { L, en } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideSteps } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
+/* Documents drawn as one mark: their outlines and folds one stroke and their rows another, so a set of copies reads as
+ * one thing and a sheet's rows as its own lines rather than a list of marks to name. Sheets are outlines without a
+ * fill, as every panel of the film is. Each document is [x, y, w, h, rows], its top-left corner first. */
 export function papers(list, alpha = 1) {
   if (alpha < 0.01 || !list.length) return;
   const sheet = ([x, y, w, h]) => {
@@ -50,6 +57,9 @@ export function papers(list, alpha = 1) {
 }
 export const paper = (x, y, w, h, { alpha = 1, rows = 3 } = {}) =>
   papers([[x, y, w, h, rows]], alpha);
+/* The rail of a request's handoffs with its end ticks, one stroke. Six pixels, as the index's spine: the smallest
+ * stroke that lights a second row of the picture gate's cells, so the rail carries the weight across the frame that
+ * the gate reads as the picture's mass. */
 function railLine(alpha) {
   const { y, x0, x1 } = RAIL;
   stroke(
@@ -64,6 +74,11 @@ function railLine(alpha) {
     { color: P.line, alpha, width: 6 },
   );
 }
+/* The rail of a request's handoffs, shared by its two stages: the request at its start, three handlers standing over
+ * it (a person, an Agent and a person, `heads` their tops; at this size a figure's head and shoulders read as one) and
+ * its end, the five stations at one pitch. The pitch leaves the English "What must not be done", which no line break
+ * can split, room on one line between its neighbours' names, a gap of 1.7 times the names' size or more on each side:
+ * at a pitch of 280 px it stood 36 px from "Any constraint", 1.24 times. */
 const RAIL = { y: 690, x0: 370, x1: 1550, xs: [665, 960, 1255], heads: [604, 624, 604] };
 function handlers(seen) {
   const { xs } = RAIL;
@@ -71,6 +86,13 @@ function handlers(seen) {
   agent(xs[1], 646, { alpha: seen[1] });
   person(xs[2], 640, { size: 1.1, alpha: seen[2] });
 }
+/* The request: a document whose foot stands on the rail's start; the delivery: a sheet standing on the rail's end,
+ * the thing the chain hands over. The two ends carry a document each so that the rail's mass stands on the centre at
+ * every instant of the journey between them: with the request alone at the left and a target point at the right, the
+ * picture gate read the rail's frame 167 px left of x 960 on 14 December.
+ * The delivery stands 14 px wider, the one measure by which it differs: the seat check reads two sheets of one kind
+ * and size that do not touch as a list, each owing a name while it stands, and English says "delivery" last. The two
+ * names share one baseline because the two sheets share their height, and the width shows at 1100 px apart. */
 const DOC_W = 72,
   DOC_H = 96,
   DEL_W = 86,
@@ -82,6 +104,12 @@ function railEnd(alpha) {
   ring(RAIL.x1, RAIL.y, 14, { color: P.ink, alpha, width: 2.5 });
   dot(RAIL.x1, RAIL.y, 5, { color: P.ink, alpha });
 }
+/* 02.2 One person carried a piece of work from start to finish: the person and its work stand on the middle of the
+ * track, and on the words that say so the track's ink reaches out to both ends, the span opening around the one who
+ * covers it; the whole story stands over the person's head, in that one head. The person stands still: walking the
+ * track carried the person, its sheet, its two names and the story over its head to one side of the frame while the
+ * track's other half ran on, which the picture gate read as the frame's mass standing 122 px left of centre on 14
+ * December; a span drawn out from the centre leaves the frame balanced at every instant of the walk. */
 const SPAN = 440;
 export function stagePerson(t, a, c) {
   if (a <= 0) return;
@@ -139,6 +167,9 @@ export function stagePerson(t, a, c) {
     alpha: a * named(t, c.story),
   });
 }
+/* 02.2 Now a request passes through interpretation, retelling and handoffs on its way to delivery: the request at the
+ * rail's start, each station's handler arriving on its words and the request's point moving on to it, the rail's end
+ * named on its words; the people and the Agent among the handlers light as they are named. */
 export function stageRail(t, a, c) {
   if (a <= 0) return;
   const { y, x0, x1, xs } = RAIL,
@@ -187,6 +218,12 @@ export function stageRail(t, a, c) {
     );
   token(px, y, { r: 9, alpha: a });
 }
+/* 02.3 At every handoff a summary takes the place of the words before it: on each handler a shorter copy than the
+ * last, the original at the start. What drops out stands under the rail as it is named, in the order it is said: a
+ * constraint never written down, which turns to an outline as its session ends, a constraint on what must not be done,
+ * the benefit. English names the first by its noun, the constraint, with "never written down" joining under it on its
+ * words. The names over the rail, the original's and the summaries', hang on one baseline one gap over the row's
+ * tallest mark, the first summary. */
 export function stageSummaries(t, a, c) {
   if (a <= 0) return;
   const { y, x0, x1, xs, heads } = RAIL;
@@ -263,6 +300,9 @@ export function stageSummaries(t, a, c) {
     }),
   );
 }
+/* 02.3 A specification can be complete and well formed and still aim at the wrong goal: a full document with its check,
+ * its aim drawn to the goal it names, and that goal marked wrong. Each end is named by its noun on its words; Chinese
+ * says the goal before what is wrong with it, which joins under it as its qualifier. */
 export function stageWrongGoal(t, a, c) {
   if (a <= 0) return;
   // The aim and its two ends stand 30 px below the band's middle-and-a-half: with the docked index in the box from

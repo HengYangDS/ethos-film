@@ -1,3 +1,13 @@
+/* Part 06, rule three (06.3-06.5): keep authority separate from views. Rule three's heading stands in the rules' shared
+ * place, its text alone, with what authority means under the statement as a note; the mark is the rule's stage. In 06.3
+ * the mark stands under the heading, centred on the frame, and its boundary closes on the rule's words: inside it, what
+ * a judgment may rest on builds as a list of six. From 06.4, once the heading has gone, the mark stands large at the
+ * left with the views that are derived from it for people to read beyond its opening, the opening sentence among them;
+ * the cut on the views' first word moves it there, as the gate and the branch move at the cut into 06.2. A view
+ * computed earlier does not show that the branch inside has moved on; it helps people see but never counts as
+ * authority, acting on it can overwrite someone else's work, and when authority is ambiguous or stale the judgment
+ * cannot pass. */
+
 import { ctx } from "filmkit/canvas.js";
 import { commitRow } from "../../drawing/history.js";
 import { FLOW_EVERY, flowClock, link, linkPoints } from "../../drawing/links.js";
@@ -19,11 +29,16 @@ import { STAGE_CUT } from "filmkit/timing/stages.js";
 import { card } from "../p04/marks.js";
 import { claimPanel } from "../claim.js";
 const FULL = { datum: 1, passages: 1, boundary: 1 };
+/* Rule three's heading: its number, its statement and, under the statement in the note style, what authority means. */
 const RULE = () => ({
   number: L("第三条准则", "Rule three"),
   statement: L("把权威依据和视图分开", "Keep authority separate from views"),
   note: L("一次判断可以凭借的东西", "What a judgment may rest on"),
 });
+/* The heading drawn in the rules' shared place, without a glyph; the note joins it on its own words. It stands from the
+ * thought's first words, its number arriving over the example it names, and stays while the mark is the rule's
+ * stage. The statement leads its words by a fifth of a second, within their clause, so it names the mark that comes in
+ * on the rule's name within 0.6 s. */
 export function ruleThreeHeading(t, c, g) {
   const { number, statement, note } = RULE(),
     h = ruleHeading(t, {
@@ -41,6 +56,11 @@ export function ruleThreeHeading(t, c, g) {
     alpha: g * named(t, c.restOn),
   });
 }
+/* The mark's two places, each its origin (x, y) and its size. In 06.3 it stands under the heading, centred on the frame
+ * by its ink, its boundary one line height clear of the heading's note and its lower arc about 90 px above the
+ * caption's ink at y 956 (at 840 it ended 52 px above it, zh-R19-05, so it is 0.93 of that). From 06.4 the heading has
+ * gone and the views derived from the mark for people to read stand under it, so the mark keeps one place there,
+ * smaller and lifted, its lower arc clear of the row and the panel. */
 const AUTHORITY_SIZE = 782,
   VIEWS_SIZE = 760,
   VIEWS_Y = 352;
@@ -55,6 +75,18 @@ function authorityPlace() {
     size: AUTHORITY_SIZE,
   };
 }
+/* The views beyond the opening: a summary, a dashboard, status output and an Agent's report, one row of icons under
+ * the mark with their names beneath, each in a cell of equal pitch about the frame's axis, so the mark, the row and the
+ * panel stand on the centre the mass rule asks for. The row is reached by one fork out of the opening: right from the
+ * mouth, since the arc curves in below it and a vertical there would run along the ink, then down past the boundary's
+ * lower ink, then along one bus under the mark with a stub down into each icon. The heading stands above the row's left
+ * end, on its names' edge. Under the row the opening sentence stands as the claim panel, centred: a link from the
+ * report's bubble would have to cross the row, and the panel's datum ties it to the film's claims wherever it returns.
+ * The four cells hold the mark's width, so no word of the views widens the picture, and the mark keeps its place from
+ * 06.4 into 06.5. */
+/* The cells' centres: in Chinese an equal pitch of 290 px; in English the dashboard's name and qualifier together are
+ * about 410 px wide, so the cells stand where the four names, measured, leave 56 px between each pair, 25 px right of
+ * the axis, so that the row centres on it while the views arrive along the whole bus and once all four stand. */
 const VIEW_CELLS = L([525, 815, 1105, 1395], [494, 829, 1178, 1436]),
   VIEW_ICON_Y = 712,
   VIEW_ICON_HALF = [28, 24, 26, 22],
@@ -64,6 +96,9 @@ const VIEW_CELLS = L([525, 815, 1105, 1395], [494, 829, 1178, 1436]),
   VIEW_PANEL_Y = 858,
   VIEW_DROP = 48,
   AXIS = 960;
+/* A view kept on alone in 06.5 stands higher than the row, so that under its name and role the judgment and its
+ * conditions, each its own line, end inside the safe area at y 920: the judgment's top at 852 puts the conditions'
+ * bottom near 916, and the view's role ends 36 px above the judgment, the stage's lines in two groups. */
 const ALONE_ICON_Y = 688,
   ALONE_NAME_Y = ALONE_ICON_Y + (VIEW_NAME_Y - VIEW_ICON_Y),
   JUDGMENT_Y = 852;
@@ -74,19 +109,28 @@ const VIEWS = () =>
   );
 const GREEN = () => L(["那片绿灯"], ["that green dashboard"]),
   VIEWS_NAME = () => L("给人看的视图", "Views");
+/* What 06.5's refusal says of the view kept on alone, under the name it takes there, and the judgment with its
+ * conditions. Both editions name it in the voice's word, 视图 and "A view", the subject of the rule it states, with the
+ * dashboard's icon as its example (EN-R17-05). */
 const KEPT = () => L("视图", "A view"),
   ROLE = () => L(["帮人看清楚"], ["helps people see"]),
   JUDGMENT = () => L(["判断就不能通过"], ["The judgment cannot pass"]),
   CONDITIONS = () => L(["不明确", "，或者预想的状态已经过时"], ["ambiguous", " or stale"]);
+/* The mark's place from 06.4: centred on the frame by its ink and lifted, so the row and the panel stand under it. */
 function viewsPlace() {
   const e = markExtent(VIEWS_SIZE, FULL);
   return { x: 960 - (e.left + e.right) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
 }
+/* Where the views hang from the mark at `place`: the mouth's centre, the fork's vertical and the row's cells. */
 function viewsOf({ x, y, size }) {
   const k = size / 512,
     mouth = [x + 125.6 * k, y];
   return { mouth, drop: mouth[0] + VIEW_DROP, cells: VIEW_CELLS };
 }
+/* The six sources of authority, three above the passages and three below, centred in the bowl on the mark's ink
+ * centre, which in 06.3 is the frame's axis and the heading's: a centred list, so its rows have no points before them.
+ * Each is named in the narration's words, as a noun, so the list names the inputs rather than re-setting the sentence
+ * that reads them. */
 const SOURCES = () =>
   L(
     [
@@ -106,6 +150,7 @@ const SOURCES = () =>
       "Valid attestations",
     ],
   );
+/* The rows' offsets from the origin for the mark at AUTHORITY_SIZE: each clear of the boundary and the passages. */
 const SOURCE_ROWS = [-160, -127, -94, 94, 127, 160];
 function sources(t, c, g, { x, y, size }) {
   const e = markExtent(size, FULL),
@@ -119,6 +164,11 @@ function sources(t, c, g, { x, y, size }) {
     }),
   );
 }
+/* The mark at `place`, its boundary closing round the parts the earlier rules drew, with authority named inside at the
+ * datum's left. The mark arrives in the cut on the rule's name. The boundary rule three adds fades in whole from that
+ * cut rather than drawing on: at the film's tip pace a ring this size takes about 2.4 s to close, so the mark would
+ * stand a second unnamed while it closed. Authority is named on the statement's mention of it, so the mark stands
+ * closed round its name within half a second of the cut. */
 function boundaryMark(t, c, g, { x, y, size }) {
   const k = size / 512;
   ethosMark(x, y, size, { datum: g, hole: 1, passages: 1, boundary: 0, alpha: g });
@@ -134,6 +184,9 @@ function boundaryMark(t, c, g, { x, y, size }) {
     alpha: g * ramp(t, c.authorityNamed - 0.35, 0.4),
   });
 }
+/* 06.3 Authority inside the boundary: from the rule's name the mark stands in its place under the heading, and its
+ * boundary closes on the rule's statement, so the mark arrives with the words that name it; authority is named at the
+ * datum and its six sources build as a list on their words. */
 export function authorityStage(s, t, c, g) {
   const at = authorityPlace();
   boundaryMark(t, c, g, at);
@@ -157,6 +210,12 @@ function viewIcon(i, x, y, a) {
   } else if (i === 2) terminalIcon(x - 32, y - 26, 64, 52, { alpha: a });
   else bubble(x, y, 22, { alpha: a, color: P.ink });
 }
+/* The four views' icons and names: each stands in its cell on its own words, every name hanging from one top line; the
+ * dashboard's qualifier follows its name on that line in the row of four. A view kept on alone stands on the frame's
+ * axis, where every line about it centres, with its qualifier under its name;
+ * a view kept on alone sets `at`, the time its words bring it back, instead of its place in the list, and a `role`
+ * ({name, text, at}) is what 06.5 says of it: the name it takes there, its role as the name's gloss under it, and the
+ * name is its set, so each stage's dashboard is a set of its own rather than the green one or the stale one before it. */
 function views(
   t,
   c,
@@ -200,6 +259,10 @@ function views(
       });
   });
 }
+/* 06.4 Views outside: each view arrives on its words under the mark, reached by one fork out of the opening whose stubs
+ * light as the views do, the derivation's flow running down the trunk; the views are named under a heading above the
+ * row's left end, the dashboard is that green one, and the opening sentence joins them as a report, its panel under the
+ * row. The mark and the row stand on the frame's axis and stay there, so nothing glides as the views' words go on. */
 export function viewsStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
@@ -231,6 +294,13 @@ export function viewsStage(s, t, c, g) {
   claimPanel(t, 960, VIEW_PANEL_Y, { alpha: report, ats: [c.said, c.allPass] });
   beats(t, v.cells[3], VIEW_ICON_Y, 34, [c.suchReport], { alpha: g });
 }
+/* The branch inside the boundary, what the repository actually contains: four commits and, once things change, a
+ * fifth, someone else's work, in the bowl above the passages; what is said of it centres over it. The fifth commit is
+ * its rim alone, joined to the row by the line that reaches it, so the branch stays one mark under one name; nothing
+ * lies under it for a disc to cover. `a` is the branch's ink, and its name's when `says` names it. */
+/* Its offsets and its step were set on the mark at BRANCH_SIZE and scale with the mark it stands in, so the branch and
+ * what is said over it keep their clearance of the bowl at any size. The branch stands left of the datum, clear of the
+ * upper passage; what is said over it centres on the datum, the bowl's centre, where the bowl is widest at its height. */
 const BRANCH_SIZE = 980;
 function branchOf({ x, y, size }) {
   const k = size / BRANCH_SIZE,
@@ -255,6 +325,10 @@ function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4
       alpha: a,
     });
 }
+/* 06.5 A stale view: 06.4's views leave whole at the cut, and the dashboard returns alone under the mark, computed
+ * again from inside: its link draws out of the opening from the cut and the view arrives at its end on the words that
+ * compute it, under the name and with what it does not show said under it; inside, the branch arrives with what is said
+ * of it, then moves on as the change is said, and the view still shows what it showed, without showing the change. */
 export function staleViewStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
@@ -294,6 +368,12 @@ export function staleViewStage(s, t, c, g) {
   );
   beats(t, cx, ALONE_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
 }
+/* 06.5 Not authority: the view helps people see, but taken as authority its relation back into the boundary is
+ * struck where it leaves the view, with what is refused under the cross; acting on it would overwrite the new commit,
+ * someone else's work; and when authority is ambiguous or stale, the judgment cannot pass. The view stands under the
+ * mark and every line about it centres on the frame's axis; the refusal runs up the boundary's right side, clear of its
+ * ink, and enters through the opening. Every name of the stage sets what is said of it as its gloss under it, as the
+ * film does elsewhere (M5-24): the view's role under the dashboard, and the conditions under the judgment. */
 export function notAuthorityStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),

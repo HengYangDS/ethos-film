@@ -1,3 +1,6 @@
+/* 02.5 Changes are made before the facts are checked: an Agent writes from an outdated memory over another's work, a
+ * version lands on one platform and not the other, and neither a retry nor an error message settles what happened. */
+
 import { centring } from "../p03/kernel.js";
 import { ctx } from "filmkit/canvas.js";
 import { flowClock, link, linkPoints } from "../../drawing/links.js";
@@ -14,6 +17,7 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
 import { ease, mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare, glideSteps } from "../../timing/pauses.js";
+/* Two Agents drawn as one mark: their outlines one stroke and their cores one fill, so one name names the pair. */
 function agentPair(xs, y, { alpha = 1, size = 1 } = {}) {
   const r = 22 * size,
     c = 4.5 * size;
@@ -37,12 +41,19 @@ function agentPair(xs, y, { alpha = 1, size = 1 } = {}) {
     { color: P.ink, alpha },
   );
 }
+/* An unknown: the film's unknown outcome, a question mark in a ring, drawn at the size of the stop sign it stands
+ * beside, so the markers of one list are of one family. */
 const UNKNOWN_R = 20;
 function unknownMark(x, y, alpha) {
   if (alpha < 0.01) return;
   ring(x, y, UNKNOWN_R, { color: P.ink, alpha, width: 3 });
   text("?", x, y + 1, UNKNOWN_R * 1.25, { role: "mark", align: "center", alpha });
 }
+/* Where a stage built part by part stands: centred on what stands, travelling one way only. Each part is [the word that
+ * brings it, its left, its right]; the first stands from the cut, and each later part that widens what stands glides
+ * the stage as one, from just after its words, toward the place that centres the new extent, but never past the
+ * stage's finished place and never back: where parts arrive on alternate sides, the stage stops at its finished place
+ * and the later parts fill it, so no glide reverses the one before it. Returns the stage's shift. */
 function standing(t, parts) {
   const [[, x0, x1], ...rest] = parts;
   let left = x0,
@@ -66,8 +77,15 @@ function standing(t, parts) {
   }
   return glideSteps(t, first, steps);
 }
+/* Where a stage built part by part stands once finished: centred on all its parts. A stage seated there from its cut
+ * lets each part arrive in its own place, so nothing travels while the next part is named. Each part is [the word that
+ * brings it, its left, its right]. */
 const finished = (parts) =>
   centring(Math.min(...parts.map((v) => v[1])), Math.max(...parts.map((v) => v[2])));
+/* 02.5 Two Agents work on the same branch. One keeps a memory of the branch as it was, three commits; it writes from
+ * that memory, its link drawn to the place after them, and its commit lands there; the other's commit, the newest on
+ * the branch, named as the other one's work on its words, drops off it, struck through, as "overwritten" joins under
+ * that name. */
 export function stageBranch(t, a, c) {
   if (a <= 0) return;
   const xs = [760, 920, 1080, 1240],
@@ -138,6 +156,13 @@ export function stageBranch(t, a, c) {
   });
   dot(BX, Y, 9 * ease((wrote - 0.8) / 0.2), { color: P.ink, alpha: a });
 }
+/* 02.5 The same version pushed to two platforms: one succeeds, the other reports an error, and between them the state
+ * nobody can name. The row grows to the right as it is told, so it stands centred on what stands: the version alone
+ * from the cut, then the version with its platforms, its results and the state between them, gliding as one on the
+ * words of each part that widens it. Each platform arrives with its link and its name on the words that name it. While
+ * the version stands alone, which English holds for most of three seconds before it names a platform, and with the
+ * first platform, the stage stands 40 px lower, so it stays balanced under the docked index; on the second platform's
+ * name it rises as one to its place. */
 export function stagePlatforms(t, a, c) {
   if (a <= 0) return;
   const VX = 470,
@@ -199,7 +224,13 @@ export function stagePlatforms(t, a, c) {
   });
   ctx.restore();
 }
+/* The row of the error and of the second push: below the docked index, so that picture and index stand balanced while
+ * only that row stands. */
 const FORK_Y = 720;
+/* 02.5 The error may mean either: from the error a link runs to a question, and the question forks to the two things
+ * the error may mean, the push failed, and the push went through with only its reply lost, each named on its words, the
+ * lost reply joining after its name. The error and its question stand from the cut where the finished fork places them,
+ * so each part arrives in its place and nothing travels; the docked index above keeps the picture balanced meanwhile. */
 export function stageFork(t, a, c) {
   if (a <= 0) return;
   const EX = 640,
@@ -261,6 +292,10 @@ export function stageFork(t, a, c) {
   });
   ctx.restore();
 }
+/* 02.5 Trying again cannot tell which; only checking that platform can. A second push, dashed, runs from the version to
+ * a question and stops there; then the platform stands beside it with a lens over it, named on the words that send the
+ * viewer there. The two names over their marks share one line, and the stage stands where it is finished from its cut,
+ * so each part arrives in its place. */
 export function stageCheck(t, a, c) {
   if (a <= 0) return;
   const TX = 470,

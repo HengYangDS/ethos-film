@@ -1,11 +1,14 @@
-import { along, lengthOf, line, stroke } from "filmkit/drawing/strokes.js";
-import { ctx, layout, sceneFade } from "filmkit/canvas.js";
-import { resolution } from "../canvas.js";
-import { wordFade } from "filmkit/canvas.js";
-import { LABEL, P, TYPE } from "../palette.js";
+/* Drawing primitives: text, strokes, fills and the basic shapes every mark is drawn from. From ddwg-film v1.0.0 (c4e8aac), picture/film.js. */
+
+import { along, lengthOf, stroke } from "filmkit/drawing/strokes.js";
+import { ctx, layout } from "filmkit/canvas.js";
+import { P } from "../palette.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { drawShare, drawStart, drawTime } from "../timing/pauses.js";
-const STRUCTURE = new Set([P.line, P.muted]);
+/* The share drawn of a stroke that `draw` ({t, at, least, lead}) draws on from `at` over `extent` (the share of its
+ * full `length` it reaches) at the film's tip pace (drawShare): a long stroke takes longer than a short one, so no tip
+ * races; it rests with the voice in a quiet, and one whose words come late in their thought sets off a little sooner,
+ * by at most `lead`, so it is whole by the thought's quiet (drawStart). */
 export const drawnShare = (draw, length, extent = 1) => {
   const least = draw.least ?? 0.4,
     way = length * extent,
@@ -20,6 +23,8 @@ export const drawnShare = (draw, length, extent = 1) => {
   });
   return extent * share;
 };
+/* A polyline drawn on from its start: `upto` is the share of its length drawn, so it grows continuously rather than a
+ * segment at a time; with `draw` it draws on over that share, paced by its own length (drawnShare). */
 export function path(points, { upto = 1, draw = null, ...o } = {}) {
   if (points.length < 2) return;
   if (draw) upto = drawnShare(draw, lengthOf(points), clamp(upto));

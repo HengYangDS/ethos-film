@@ -1,6 +1,9 @@
+/* The model: concepts and structures drawn as one grid of cells. */
+
 import { ctx } from "filmkit/canvas.js";
 import { box, stroke } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
+/* A model drawn as a small grid of concepts, as one mark. `cell` lights one cell, and `grow` widens it. */
 export function modelGrid(
   x,
   y,
