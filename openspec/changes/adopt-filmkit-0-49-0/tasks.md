@@ -67,7 +67,7 @@ palette value.
       minor finding stands.
 - [x] 5.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder
       reads back with every digest matching.
-- [ ] 5.3 Record the release with `filmkit release`, set `VERSION` to 2.1.2 with the changelog
+- [x] 5.3 Record the release with `filmkit release`, set `VERSION` to 2.1.2 with the changelog
       section filled from the records, and run `filmkit verify --release`. Done when
       `content/release.json` states version 2.1.2 and the release verification passes.
 
