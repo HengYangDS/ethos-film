@@ -4,6 +4,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-21
+
 ### Changed
 
 - Both editions are rebuilt with `filmkit` 0.49.1 instead of 0.47.2. The engine composes the
@@ -13,14 +15,14 @@ All notable changes to the ETHOS introduction films and their build are recorded
   withdrawn picture keys leave. 0.49.1 is the 0.49 line's patch: the stage check resolves the
   composed script by the place rule, so `filmkit build check-picture` accepts a composed picture.
   filmkit 0.49.1 changes no delivered picture, word or narration
-  take. The films take the version {{version}} in their metadata; their words, narration,
+  take. The films take the version 2.1.2 in their metadata; their words, narration,
   captions, creation date and every stream stay 2.1.1's. Review round 25 reviewed the rebuilt
-  films: the Chinese review scored {{zh score}} with {{zh notes}}, the English review {{en score}}
-  with {{en notes}}, and the lowest dimension score is {{lowest dimension}}; the review records
+  films: the Chinese review scored 100.0 with 0 Chinese notes, the English review 99.7
+  with 4 English notes, and the lowest dimension score is 99; the review records
   `ethos-zh-production-review.md` and `ethos-en-production-review.md` on the page record it.
-- Release {{version}} changes only how the films are built: it publishes no film of its own and
+- Release 2.1.2 changes only how the films are built: it publishes no film of its own and
   names 2.1.1 as the release whose films it rebuilds. The 2.1.1 page keeps its record and its
-  1080p captioned films; the {{version}} page carries the release's record and the report of its
+  1080p captioned films; the 2.1.2 page carries the release's record and the report of its
   clean-clone rebuild, `report.json`.
 
 ## [2.1.1] - 2026-12-18
@@ -314,7 +316,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 [2.1.1]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
-[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.2...HEAD
+[2.1.2]: https://github.com/HengYangDS/ethos-film/compare/v2.1.1...v2.1.2
 [2.0.1]: https://github.com/HengYangDS/ethos-film/releases/tag/v2.0.1
 [2.0.0]: https://github.com/HengYangDS/ethos-film/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/HengYangDS/ethos-film/compare/v1.0.0...v1.0.1

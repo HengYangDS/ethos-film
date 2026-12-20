@@ -1,10 +1,10 @@
 {
-  "version": "2.1.1",
+  "version": "2.1.2",
   "editions": {
     "zh": {
       "soundtrack_sha256": "332fe8a31c5451be337c9c4053d5da6869a1449d81ed8d4736dce54418e6f128",
-      "stage_sha256": "9ae03e3bdda0b757c1d7f2db09413fc2a1f367ac084022a9e80430a92ad4d763",
-      "uncaptioned_stage_sha256": "79916d0813a4334b6aff33d087fed5bd3e77b02427604605606310619e080151",
+      "stage_sha256": "7a693c49244d40a4cc8e487e9fc72f6994a1683069c627bb728390071842d88b",
+      "uncaptioned_stage_sha256": "fdb21e4485bb7a70c7da62d0bb0716bee56dfb0fabfedfbab152b745eff74c21",
       "picture_floor_db": {
         "ethos-zh-uhd.mp4": 45.0,
         "ethos-zh-1080p-captioned.mp4": 45.0,
@@ -24,8 +24,8 @@
     },
     "en": {
       "soundtrack_sha256": "36bed4884966fc1cd04b87069362012ad8f427807605a4d7a7eb6f415aa473f3",
-      "stage_sha256": "f08b0b34b1513dd4bd34673d2994148b2dd17fd2828e9cfd550633c6ac7ffbae",
-      "uncaptioned_stage_sha256": "582a45f0802220c00209f0c2a5281fe00054f600d1afeb8f41a288532e0b114f",
+      "stage_sha256": "2cbc645f35be5f633c7ba4152aad16ea33be08153e6086ec00c99782005dcc95",
+      "uncaptioned_stage_sha256": "82346a32d2acaadd634c889c7ff39832a61e1c3cd4c34192712dbdb95589bca0",
       "picture_floor_db": {
         "ethos-en-uhd.mp4": 45.0,
         "ethos-en-1080p-captioned.mp4": 45.0,
@@ -53,38 +53,95 @@
     "assets/fonts/ibm-plex-sans-regular.ttf": "975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5",
     "assets/fonts/noto-sans-cjk-sc-subset-bold.otf": "43f84ee82557c0d6141806b3a5fec2ea59e65726c97d60396fdee46e043ce450",
     "assets/fonts/noto-sans-cjk-sc-subset-regular.otf": "cea7bc6f8224dd0c31f9f431d7b37bc3cf52d0434aee68ac2c800c1deb213310",
-    "content/en/film-script.json": "d4543d3dff85e9705e914f1d11ae568b290fcc0a463e82aff97509303af1d19d",
+    "content/en/film-script.json": "43e02356af11cf779ef843e1573d6ddb2b984d72bdc35dbe18fd6a4137749a1b",
     "content/en/pronunciation.json": "b1c9bc80ee824afd69f9132d6e5b4c2f8b55255614bdd2ad3aa474058fc58fe6",
     "content/en/voice-reference.json": "deaf8a9e8c5cdb64ab6cc41f83753abecb2e04a52a3b081d70e49a79f1c1a745",
     "content/index.html": "44d1e974ada6fc1e5b26bb2234cd41452a213e07f6db4148b2e31e15166e5bb5",
     "content/source-manifest.json": "6720fd4d3096a87ac9f8e7ff3961e8c0441c748384c267c9c9e951de6ce83366",
-    "content/zh/film-script.json": "8a2c01cebd78f85179a852fe4aea84bbe5ff7a1a265247714fa2c0abdd2a9e1f",
+    "content/zh/film-script.json": "51471326d238073220de54dbcc57eb238611f32ed1e2915e14211b9f5039fc9c",
     "content/zh/pronunciation.json": "de97fb15cb66c1d891de4c781d2a764da7b6830908914312bbb36955242131d4",
     "content/zh/voice-reference.json": "cd4d126623249d611a74eb3f816ac2059bb0eb149ae297068d2e75cb345bbd6e",
     "picture/film.css": "69b0566258ef384a65ab8d4cf6f80344690a75942cb53a5c2cec7db6d5f25f64",
-    "picture/film.js": "a2f94dcb486aa49902027f15991a9060ff7d84dec78f81d6cbed6bb44aaaa11f",
+    "picture/film/canvas.js": "33733595b0031eae7fbfdccef0ff10196e22e9f824316d9a2eadc2bd5324a3f9",
+    "picture/film/drawing/examples.js": "8e42401a6e3c27d7877a534cda07e18dc8222c1ef66f5f9edfaf7882ec2e8401",
+    "picture/film/drawing/history.js": "12c0a4a72bfd37b817027c0df6e5b4cde85d5c6469d783963901169ab2bbc37d",
+    "picture/film/drawing/lanes.js": "0817dd19fb881aeb32f6429b88cd3e80faae13e15da75dab5199f70f5f2c411b",
+    "picture/film/drawing/links.js": "95998a8176603e0ebc0300648ff23e564ee45f5672dc01856ecf0eeef639cd3a",
+    "picture/film/drawing/mark.js": "c78ee372ef7cd32ed14058b3d1c41784214f08397423cb75975ec151230651bf",
+    "picture/film/drawing/models.js": "4dcc25020c0787c5e7348ace5cf689e0d4a480eb5b0019163a7aa397c1c2e885",
+    "picture/film/drawing/strokes.js": "48f8b9ffb1647178ae98421f2929bf55ce04e56ac8302426aea4e3c29f8e05d1",
+    "picture/film/drawing/symbols.js": "e78f3281f8b470b41f914336cb8cba5051cb33fa640ccd6ad0efd78213298edf",
+    "picture/film/drawing/workspace.js": "99b265ba71fa30851288f3f1c9d6656da243a3224ea7b29a1045c2e119b5554b",
+    "picture/film/framing/captions.js": "0e78bf5cff906e214e572b5aa53d47140c6cb84ec7602e55f4e4a1dc129f31c1",
+    "picture/film/framing/chapters.js": "0e36270ebafdfd207aafcae7637ca2a419ba99a3bd2fa69de7fe9da120ba5d69",
+    "picture/film/framing/rules.js": "d6a7349e0783902bb9fc68df899f0768ae0dabcd605801595b2809a506acbd1b",
+    "picture/film/framing/standing.js": "874ff2255aab71088fe7a990b046e23250e7629cbff2a1ac13a1a72d7807557e",
+    "picture/film/framing/titles.js": "da98f974fe1ddc668f69d420c888c0f977f1059bad2708bab4d1768ab8d3c87c",
+    "picture/film/naming/lists.js": "65b0ceba9a890f3eb122eb541a55c90fb924e1f5b449d2d2e191185f3c882c95",
+    "picture/film/naming/names.js": "107898956482aea72ba4a4e77d8a6d9236f9c3332ad2bd05f45f2a9030968d68",
+    "picture/film/naming/placement.js": "5fe516da41bd927c0fa75b4418fd474cd81a5ec65eb6aae0c467b646e0ebc8f7",
+    "picture/film/palette.js": "8dcb2d5ff128556912866a8df66f7e1c6a8a7826f774c811cc113def6afaaddc",
+    "picture/film/playback.js": "fcca9053ca882e77869f616b7ac7ef76f0bb03bbdef165cf85c1a8741e0bcc60",
+    "picture/film/scenes/claim.js": "4d81ce32577e705c754c8ff9ca812debef4e8f2af5632e15709d7c6a852172ce",
+    "picture/film/scenes/p01/done.js": "1c182928d590354f1857d25512e28c793c524a5913f90ac49c5b5c5009ffbbae",
+    "picture/film/scenes/p02/beyond.js": "c29583b054f9da156e6b8782eaa5b15fb54b8c2a4f2b3d6f5e0d4c31a9ba92e8",
+    "picture/film/scenes/p02/drift.js": "74887d75666dfcc8250c8aa0973783b22c0227b95a73ce277d9950db211f37ae",
+    "picture/film/scenes/p02/facts.js": "14cf7b91aa6fc905b0c564fd66f7b9bd4a39c67d437f97346e507f5abb97add6",
+    "picture/film/scenes/p02/hard.js": "aab5e6ffc0ac97d427279d109a38d3571832e3315cb8c512f94afa0d9cdd4bec",
+    "picture/film/scenes/p02/process.js": "205bac175a0f0024b4d797d157c0a1e2322e45e8aed69b9b93e8106c021001af",
+    "picture/film/scenes/p03/kernel.js": "351de9c699451c0d2f99d3bd6d26943fca27f73c7c6fa73129d470d0f0f60fd5",
+    "picture/film/scenes/p03/path.js": "83d41c56998c5a966a6a35e249c037559c7536091cf758774c667ba4cbe6d163",
+    "picture/film/scenes/p03/tools.js": "2c9ba1a0fabd1eecdb1217e58f030891f87e6532bed6677441e3038f0ca14f47",
+    "picture/film/scenes/p03/what.js": "02bd092b5e007876f6ab4063e872305183fb0b48c5f033988544a60121f81584",
+    "picture/film/scenes/p04/accounting.js": "87bea0fffda5892e0403dc8072bca5351879d8e9d32f2909ee4f317af47d4da3",
+    "picture/film/scenes/p04/example.js": "4ef617b74dbecd088fb58da7e4f26241f7d251956ea9ae04ea988fc238980982",
+    "picture/film/scenes/p04/marks.js": "f5a96582786c0032cbda8a4a69b2442d38fe9d296c79baaac3143c755b167766",
+    "picture/film/scenes/p04/rule-one.js": "12fcbdb00b0b49ad0d9fe5a9e239e909bbf195bf405e950d89c1ab3a78a42cdc",
+    "picture/film/scenes/p04/scene.js": "afbd6c62b778f7bdfda47c702a7e2df5eb6686b7e008872fd383f270529965c1",
+    "picture/film/scenes/p05/boundary.js": "020e4b4dba35fccb1ce94e4646918eaa4bd5e6337985db6b0456755286afc0eb",
+    "picture/film/scenes/p05/non-pass.js": "48263afb7dab3005e90813c67b5a3f0af87a89cfde0a4e8aef147871fabd355d",
+    "picture/film/scenes/p05/planes.js": "7904bb74e87b7f2629a372d9b1e7f262087022c8e99e519288af833df2c12cf5",
+    "picture/film/scenes/p05/rule-two.js": "7c147a07fdcffe1c0203034acc797c8331b0bb9b5d5f73b9b30fc8eb5a3b357d",
+    "picture/film/scenes/p05/scene.js": "9a3a7f07f87202fdcc12b4f0a7dcf101d2666ec86a1f5e25ad108453ad35263d",
+    "picture/film/scenes/p06/authority.js": "27421f0210c4889c192f467553bf776bb7f38c0702c0cfbebbe0df9323811f0f",
+    "picture/film/scenes/p06/example.js": "052c21c96f7107b05b8982c7684e764d2fc37e014318b8474ae23edf9248a18c",
+    "picture/film/scenes/p06/scene.js": "65cad81e42e796f095cd3340bb2bf26dd40f77f19c2972f1c42dbfb4e1f4eb2b",
+    "picture/film/scenes/p07/example.js": "389f2d132c8f46e797a101c0a3b3f5977284725dde066e7e8cd4d4247d54a886",
+    "picture/film/scenes/p07/owners.js": "dfc10bfc32048d99eee90bd293a60b8feb134bd81547b375d7f96428b3efec6b",
+    "picture/film/scenes/p07/retire.js": "3015ab87981a390646f1bcc000974245e42fcd65b2d1693ba0aa9a6fde04c084",
+    "picture/film/scenes/p08/dropped-push.js": "1bce15d858ff63f851e0bc9e349072998c1f28a7cec44995db5df3a40af771bf",
+    "picture/film/scenes/p08/feedback.js": "829a1240ed0cdc4054a1610007314a20e2088236cc925066a87c7e9cbf694047",
+    "picture/film/scenes/p08/lane.js": "166ed14cdc8efc840b21d44d6810e6acf7ac1b100a8e06f38d83f0208fc62de9",
+    "picture/film/scenes/p08/life.js": "9ff10fe91ece6fdd70d0ea1de021f5d33a6547d1c4ec7eb5b8bc96f3b6411a60",
+    "picture/film/scenes/p08/model.js": "b1d64255f276bc7cf9ca33542195bbd248970f0c1258b03be7c1486cd5d544bf",
+    "picture/film/scenes/p08/rail.js": "53c11ec815199731407632907474f5e218edc3068783bc0f187d96b80768ea4f",
+    "picture/film/scenes/p08/release.js": "ae1dc8180fed4688d1104cad4ad85555cc39a78b3a18645adf1513e5f6ea320a",
+    "picture/film/scenes/p09/close.js": "fb13456e936c0619ededb06b8a9fc0ac8aab32bb1b917e2189f9c196357fed06",
+    "picture/film/timing/cues.js": "be62301c3197b91b6166452b43cfb5125f37197901620ccf120250cef077c631",
+    "picture/film/timing/pauses.js": "eb0020688a154f35ca607289051791b291348ed22206a1a7de32d12c6cc8e380",
+    "picture/film/timing/stages.js": "c60d3744fadedc8bd0bc5ae747db8c4e07ef29a81e2def606aa6ae9fecae921a",
     "picture/index.html": "d0cb0d06d8e59b3dd70e182759ad9beeed0a0752bae62b83bcecc45b2738f251"
   },
   "assets": [
     {
       "name": "ethos-zh-uhd.mp4",
       "bytes": 161957069,
-      "sha256": "d8d4fd7fceee3812863d7c77ee21539313164fd826218a127050fd664e989d3e"
+      "sha256": "d8a8422f18d873f1147bb1e5e737536cafc6f87983e15fb66fa49feb3ca570a4"
     },
     {
       "name": "ethos-zh-1080p-captioned.mp4",
       "bytes": 98845504,
-      "sha256": "074c18732b14aed4ef7c4bf3df34786a265c3422dd184d8329bfcd2ea99084de"
+      "sha256": "8e3e292e64c9ce908f51a464eadf9ae464e52dc19deb47f49cd3dd4d785f857e"
     },
     {
       "name": "ethos-zh-uhd-uncaptioned.mp4",
       "bytes": 148945270,
-      "sha256": "2edb23f18f465e895e4b627de6d1233ad04c3bb7546bdce9f21224dd8c9c0f13"
+      "sha256": "7eff5df31848eeca338c6f09beb9c533806ff747b294251ace274369d1660ab2"
     },
     {
       "name": "ethos-zh-1080p-uncaptioned.mp4",
       "bytes": 92154319,
-      "sha256": "1648be1f16b2284f23aaa6180ee6c157a9ca86e976679d6a98c343dd65f45f90"
+      "sha256": "8ea24e16cc52fc0e109fba4552d364b60029aa535d8b21d7909160512f62aa79"
     },
     {
       "name": "ethos-zh.srt",
@@ -108,33 +165,33 @@
     },
     {
       "name": "ethos-zh-production-review.json",
-      "bytes": 9420,
-      "sha256": "46ba1da59e26e99247be67b96f78fce54595a84605504de5b3a37584908d558c"
+      "bytes": 9245,
+      "sha256": "f86e687e4fa954e75813509185f8ce76769bbdc889b4d664f904e3d1717fd2e7"
     },
     {
       "name": "ethos-zh-production-review.md",
-      "bytes": 32405,
-      "sha256": "2c61640c8d6746cc39c7d033662aca65f7ae3ff9b5ec3a82c104ccf657339e16"
+      "bytes": 35102,
+      "sha256": "739e8ffd094b367e69005756ffe5df04c679ed575b1c03a492fd495cbb78083f"
     },
     {
       "name": "ethos-en-uhd.mp4",
       "bytes": 173504908,
-      "sha256": "1baab534a14d7d6887b5ed1c6d2d9ea7d1350725be55bbb955d5bf3fbcf42db7"
+      "sha256": "a35e99de928d3ec69525d39da788557e7fe4f7c0e9b0b6788fcbbc9e75893c12"
     },
     {
       "name": "ethos-en-1080p-captioned.mp4",
       "bytes": 106607333,
-      "sha256": "7456ac5632ee3bc72e183c4c10d6673018ca9264475800d8267c435942005a12"
+      "sha256": "52120aa08c924037f4bf428fd935dc2dfc083631eeae468e8567b7ecc9bf2b69"
     },
     {
       "name": "ethos-en-uhd-uncaptioned.mp4",
       "bytes": 161394372,
-      "sha256": "07c8d09c9531476f56f4e0d83f6bc8f55b86d92f0e6384dc2cef9e49d1eeeb33"
+      "sha256": "12e99a04b529772422ce9087cc41e71c456337ee1c6e946cabf545d9b8558242"
     },
     {
       "name": "ethos-en-1080p-uncaptioned.mp4",
       "bytes": 100318100,
-      "sha256": "5cbd6cdf9393fac41b580f478544420c3bd0e39ef72cc1a945d011437cd3ec14"
+      "sha256": "ff6e2feda23c6aa64c1eafa34994ed56f3c8060d988e2d68b0a77cb9fafa53fe"
     },
     {
       "name": "ethos-en.srt",
@@ -158,18 +215,18 @@
     },
     {
       "name": "ethos-en-production-review.json",
-      "bytes": 14615,
-      "sha256": "65c18f30e5971b12e00f4d2508182a83611cee29e7ae5f0d84241aac7aa12678"
+      "bytes": 15704,
+      "sha256": "fed242646b790f413f19d64ef58d23e6aac68c653e4756fa883554affa892d38"
     },
     {
       "name": "ethos-en-production-review.md",
-      "bytes": 33256,
-      "sha256": "55df8139f8f428b2708256a6327fbfc5dbb62f3900fae4143aa1355f929affd0"
+      "bytes": 41208,
+      "sha256": "afeb23767dde1f29d26e180354047ccf28f0534c7848ee3a41cd6ffea097f7cd"
     },
     {
       "name": "SHA256SUMS",
       "bytes": 1792,
-      "sha256": "3b6d996d25f7b3d0647158b3fffd4ca976519103570f1a9fb3dbcdc8703662de"
+      "sha256": "f6c91bdf8114c4077096fbeebcee7794e0ee28cfe1b5c65665b0aac403bba88d"
     }
   ]
 }
