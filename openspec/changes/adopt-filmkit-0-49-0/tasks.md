@@ -65,7 +65,7 @@ palette value.
       independent reviewer, and record both reviews with `filmkit review record`. Done when every
       dimension and overall score is at the thresholds, 信, 达 and 雅 pass, and no material or
       minor finding stands.
-- [ ] 5.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder
+- [x] 5.2 Deliver the reviewed editions with `filmkit deliver`. Done when the delivery folder
       reads back with every digest matching.
 - [ ] 5.3 Record the release with `filmkit release`, set `VERSION` to 2.1.2 with the changelog
       section filled from the records, and run `filmkit verify --release`. Done when
