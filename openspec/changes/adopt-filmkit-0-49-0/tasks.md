@@ -61,7 +61,7 @@ palette value.
 
 ## 5. Review, deliver and record the release
 
-- [ ] 5.1 Prepare review round 25 over the rebuilt build, have each edition reviewed by an
+- [x] 5.1 Prepare review round 25 over the rebuilt build, have each edition reviewed by an
       independent reviewer, and record both reviews with `filmkit review record`. Done when every
       dimension and overall score is at the thresholds, 信, 达 and 雅 pass, and no material or
       minor finding stands.
