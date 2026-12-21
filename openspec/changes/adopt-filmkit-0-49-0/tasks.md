@@ -25,7 +25,7 @@ palette value.
 - [x] 2.1 Add the library's values to `picture/film/palette.js` (`FRAME_WIDTH`, `FACES`, `CAMERA`,
       `HEAD_INK`, `MEASURING_FONT`) and rewrite each `picture/film/` module to import what the
       library holds from `filmkit/<path>` and what the film alone holds in place, wrapping
-      `listIn`, `speaking`, `illustrative` and `hangOf` where the library takes the film's law as
+      `listIn`, `speaking`, `illustrative` and `hangOf` where the library takes the film's law as <!-- codespell:ignore listin -->
       an argument. Done when no module declares a name the library holds as its own copy, and
       `filmkit build compose-picture` composes without a missing import.
 - [x] 2.2 Delete `picture/film.js`, `picture/bundle.mjs` and the `compose` script, and remove

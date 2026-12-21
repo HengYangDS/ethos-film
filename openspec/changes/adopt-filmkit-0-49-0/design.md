@@ -76,7 +76,7 @@ functions whose law agrees, the film keeps its own laws as arguments or wrappers
    `EthosLatinBold`), `CAMERA` (the film's push, reveal and drift lists), `HEAD_INK` 0.72 and
    `MEASURING_FONT` `"30px Ethos"`. Each module imports from the library what the library holds
    and keeps what only the film holds; the three library functions that take the film's law as a
-   last argument (`listIn`, `speaking`, `illustrative`) and `hangOf`, which takes an em where the
+   last argument (`listIn`, `speaking`, `illustrative`) and `hangOf`, which takes an em where the <!-- codespell:ignore listin -->
    library takes a size, are wrapped in the film's module so call sites stay as authored.
 3. **The withdrawn picture keys are removed from `content/film.toml`.** The film already renders
    its uncaptioned pictures from their own stages on native canvas; only the keys go.
