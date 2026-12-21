@@ -4,6 +4,12 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Fixed
+
+- The `[2.1.2]` entry below now names the page that keeps the films: the two 1080p captioned films
+  stay on the 2.1.0 page; tag `v2.1.2` keeps the entry as released, and the 2.1.2 release page
+  states the correction.
+
 ## [2.1.2] - 2026-12-21
 
 ### Changed
@@ -21,7 +27,7 @@ All notable changes to the ETHOS introduction films and their build are recorded
   with 4 English notes, and the lowest dimension score is 99; the review records
   `ethos-zh-production-review.md` and `ethos-en-production-review.md` on the page record it.
 - Release 2.1.2 changes only how the films are built: it publishes no film of its own and
-  names 2.1.1 as the release whose films it rebuilds. The 2.1.1 page keeps its record and its
+  names 2.1.1 as the release whose films it rebuilds. The 2.1.0 page keeps its record and its
   1080p captioned films; the 2.1.2 page carries the release's record and the report of its
   clean-clone rebuild, `report.json`.
 
