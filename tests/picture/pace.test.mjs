@@ -24,8 +24,7 @@ globalThis.window = {
 const hooks = registerHooks({
   resolve(specifier, context, nextResolve) {
     const library = /^filmkit\/(.+)$/.exec(specifier);
-    if (library)
-      return { url: new URL(library[1], LIBRARY).href, shortCircuit: true };
+    if (library) return { url: new URL(library[1], LIBRARY).href, shortCircuit: true };
     const film = /^film\/(.+)$/.exec(specifier);
     if (film)
       return {

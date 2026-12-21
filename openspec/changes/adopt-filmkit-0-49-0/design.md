@@ -13,7 +13,7 @@ sources and one changes a record's law:
   script's digest. The film removes `picture/film.js`, `picture/bundle.mjs` and its `compose`
   script, and `[release] sources` names the tracked modules.
 - `draw-both-pictures` withdraws `uncaptioned_picture` and the `[picture] capture` and
-  `native_uncaptioned` keys. ethos-film renders its uncaptioned picture from its own stage, so its
+  `native_uncaptioned` keys. The film renders its uncaptioned picture from its own stage, so its
   uncaptioned film bytes change none; the keys must be removed.
 - `qualify-a-reference-voice` makes the `reference` edit bind only a qualified recording; a cast
   bound before this release keeps passing, with its line as not judged. This Change binds no new
@@ -72,8 +72,8 @@ functions whose law agrees, the film keeps its own laws as arguments or wrappers
    `CONTRIBUTING.md` state, so `NOTICE`'s stale filmkit 0.46.0 line becomes 0.49.1. `uv lock` and
    `mise run bootstrap` follow as the film's steps.
 2. **The picture migrates to the engine's library with the film's own laws kept as wrappers.**
-   `picture/film/palette.js` gains `FRAME_WIDTH` 1920, `FACES` (Ethos, EthosBold, EthosLatin,
-   EthosLatinBold), `CAMERA` (the film's push, reveal and drift lists), `HEAD_INK` 0.72 and
+   `picture/film/palette.js` gains `FRAME_WIDTH` 1920, `FACES` (`Ethos`, `EthosBold`, `EthosLatin`,
+   `EthosLatinBold`), `CAMERA` (the film's push, reveal and drift lists), `HEAD_INK` 0.72 and
    `MEASURING_FONT` `"30px Ethos"`. Each module imports from the library what the library holds
    and keeps what only the film holds; the three library functions that take the film's law as a
    last argument (`listIn`, `speaking`, `illustrative`) and `hangOf`, which takes an em where the

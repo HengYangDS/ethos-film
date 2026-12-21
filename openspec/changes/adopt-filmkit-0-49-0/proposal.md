@@ -1,6 +1,6 @@
 ## Why
 
-filmkit 0.49.0 was published on 20 December 2026. It carries breaking changes that ethos-film
+filmkit 0.49.0 was published on 20 December 2026. It carries breaking changes that the film
 adopts: the engine composes each film's picture from its `picture/film/` modules with its own
 drawing library, an edition's uncaptioned picture is always drawn from its own stage, and the
 `reference` edit binds only a qualified recording. It also adds `filmkit adopt`, which writes a
