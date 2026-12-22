@@ -4,6 +4,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-12-22
+
 ### Changed
 
 - Both editions are rebuilt with `filmkit` 0.50.0 instead of 0.49.1. filmkit 0.50.0 conforms every
@@ -14,8 +16,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
   computes and records is unchanged, and the release record's npm and Python versions equal
   0.49.1's. The films take the version 2.1.3 in their metadata; their words, narration, captions,
   picture, creation date and every stream stay 2.1.2's. Review round 26 reviewed the rebuilt films:
-  the Chinese review scored {{zh score}} with {{zh notes}}, the English review {{en score}} with
-  {{en notes}}, and the lowest dimension score is {{lowest dimension}}; the review records
+  the Chinese review scored 100.0 with 0 Chinese notes, the English review 99.7 with
+  4 English notes, and the lowest dimension score is 99; the review records
   `ethos-zh-production-review.md` and `ethos-en-production-review.md` on the page record it.
 - Release 2.1.3 changes only how the films are built: it publishes no film of its own and names
   2.1.2 as the release whose films it rebuilds. The 2.1.0 page keeps its record and its 1080p
@@ -340,7 +342,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 [2.1.1]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
-[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.3...HEAD
+[2.1.3]: https://github.com/HengYangDS/ethos-film/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/HengYangDS/ethos-film/compare/v2.1.1...v2.1.2
 [2.0.1]: https://github.com/HengYangDS/ethos-film/releases/tag/v2.0.1
 [2.0.0]: https://github.com/HengYangDS/ethos-film/compare/v1.0.1...v2.0.0
