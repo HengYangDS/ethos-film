@@ -4,6 +4,24 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- Both editions are rebuilt with `filmkit` 0.50.0 instead of 0.49.1. filmkit 0.50.0 conforms every
+  command to the Screen Surface contract: each engine tool writes one JSON document on standard
+  output and its progress and diagnostics as structured log records on standard error, the `filmkit`
+  command renders each verb's result as a human frame, or the document with `--json`, a refusal is
+  one problem, and the exit status tells success from failure in both renderings. What each command
+  computes and records is unchanged, and the release record's npm and Python versions equal
+  0.49.1's. The films take the version 2.1.3 in their metadata; their words, narration, captions,
+  picture, creation date and every stream stay 2.1.2's. Review round 26 reviewed the rebuilt films:
+  the Chinese review scored {{zh score}} with {{zh notes}}, the English review {{en score}} with
+  {{en notes}}, and the lowest dimension score is {{lowest dimension}}; the review records
+  `ethos-zh-production-review.md` and `ethos-en-production-review.md` on the page record it.
+- Release 2.1.3 changes only how the films are built: it publishes no film of its own and names
+  2.1.2 as the release whose films it rebuilds. The 2.1.0 page keeps its record and its 1080p
+  captioned films; the 2.1.3 page carries the release's record and the report of its clean-clone
+  rebuild, `report.json`.
+
 ### Fixed
 
 - The `[2.1.2]` entry below now names the page that keeps the films: the two 1080p captioned films
