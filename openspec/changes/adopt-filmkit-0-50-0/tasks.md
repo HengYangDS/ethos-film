@@ -40,11 +40,11 @@ verify --technical-only` under a host ticket. Done when verify passes both editi
 --round-dir` on `build/evidence/reviews/round-26`. Done when in the round every dimension and
       each overall score is 95 or more, each of 信, 达 and 雅 passes and no material or minor finding
       stands. Met: round 26 prepared under ticket `01797950358013955000-67874-1fd131ee178c0fa7.json` (25 members; round 25's directory rebuilt from the v2.1.2 page record because it was lost with the retired lane); two Opus 5.6 reviewers wrote the reviews; `filmkit review record` exit 0 under ticket `01797953421264511000-37311-8a5f07e0b68f0c67.json`: zh 100.0 (minimum 100, no findings), en 99.7 (minimum 99; four notes EN-R26-01 to EN-R26-04, no material or minor finding); 信, 达 and 雅 pass in both.
-- [ ] 3.2 Deliver the reviewed editions with `filmkit deliver` under a host ticket. Done when the
-      delivery folder reads back with every digest matching.
-- [ ] 3.3 Record the release with `filmkit release` and run `filmkit verify --release` under host
+- [x] 3.2 Deliver the reviewed editions with `filmkit deliver` under a host ticket. Done when the
+      delivery folder reads back with every digest matching. Met: exit 0 under ticket `01797953520070483000-43090-8d9f5bdd3749e8b5.json` (admitted 23:32:00, released 23:34:35): 25 members to `/Users/yheng/Movies/ethos-introduction-film`, all match yes, pages pass, predecessors `build/artifacts/delivery/predecessors/20261222T153401850070Z`.
+- [x] 3.3 Record the release with `filmkit release` and run `filmkit verify --release` under host
       tickets. Done when `content/release.json` states version 2.1.3 and the release verification
-      passes.
+      passes. Met: `filmkit release` exit 0 under ticket `01797953715088351000-55444-f57f44e55a4f3159.json` (released 23:35:21): version 2.1.3, all eight films floor 45.0 dB, `build/artifacts/release` holds the record's 21 assets, `content/release.json` and the `[2.1.3]` section written (commit `5cc47c2`); `filmkit verify --release` exit 0 under ticket `01797953805749879000-62798-1dc44313e06b4786.json` (released 23:36:51): pass, 659 files hashed, every node fresh and passed, release 2.1.3.
 
 ## 4. Check
 
