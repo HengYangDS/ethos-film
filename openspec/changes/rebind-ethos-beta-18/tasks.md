@@ -49,8 +49,13 @@ test, gate or declared command. The tasks start once the release is published an
       ETHOS 0.2.0-beta.18 instead of 0.2.0-beta.15. Done when the Markdown format check passes.
       Met: `CHANGELOG.md` `Unreleased`/`Changed` holds the beta.18 entry; the repository's
       `npm run format:markdown:check` passes; committed in b2664ef.
-- [ ] 3.3 Run the repository's check on the lane head as the child of one host ticket. Done when
+- [x] 3.3 Run the repository's check on the lane head as the child of one host ticket. Done when
       `mise run check` passes and its counts are recorded here.
+      Met: at `01034f8`, as the child of one host ticket (queued 02:22:10 CST, admitted 02:24:11,
+      released 02:24:35), `mise run check` passes: dependencies checked, 27 Node tests pass 0 fail,
+      Prettier clean, 11 pytest passed (23.96 s). The two earlier attempts failed on a missing
+      `.venv` (fixed by `mise run bootstrap`) and on `tasks.md` formatting (fixed by
+      `npm run format:markdown`).
 
 ## Workflow follow-up
 
