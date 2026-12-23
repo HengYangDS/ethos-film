@@ -6,13 +6,15 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
-- The repository runs ETHOS 0.2.0-beta.18 instead of 0.2.0-beta.15. The release adds the Screen
-  Surface standard to the product design contract and two reporting obligations of the repository
-  paradigm, `screen-output` and `structured-logging`, that change no verdict; the paradigm report
-  names no screen write in this repository, so `.ethos/profile.toml` declares no `[screen]`
-  modules. The generated CI upload step now runs only when verification ran and its result file
-  exists. No film source, script, cast, manifest, picture, test, gate or declared command changes,
-  and no release is cut.
+- The repository runs ETHOS 0.2.0 instead of 0.2.0-beta.15, through 0.2.0-beta.18. 0.2.0 adds
+  the CLI Surface section to the product design contract (`--help`, usage errors and
+  `--version`) and admits stable version tags in ETHOS's own release pipeline. 0.2.0-beta.18 adds
+  the Screen Surface standard and two reporting obligations of the repository paradigm,
+  `screen-output` and `structured-logging`, that change no verdict; the paradigm report names no
+  screen write in this repository, so `.ethos/profile.toml` declares no `[screen]` modules. The
+  generated CI upload step now runs only when verification ran and its result file exists. No
+  film source, script, cast, manifest, picture, test, gate or declared command changes, and no
+  release is cut.
 
 ## [2.1.3] - 2026-12-22
 
