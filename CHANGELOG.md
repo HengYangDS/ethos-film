@@ -8,8 +8,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 - The repository runs `filmkit` 0.51.0 instead of 0.50.0. The release adds a check that holds a film's
   sound gate to recordings of faults that reviewers named; these films keep none, so
-  `filmkit check` names that question as not judged. The published films stay edition 2.1.3, built by
-  0.50.0, and the tag `v2.1.3` stays the way to reproduce them.
+  `filmkit check` names that question as not judged. Both editions were rebuilt under 0.51.0 and all
+  eight films are byte-identical to release 2.1.3, so no edition is cut: the published films stay
+  2.1.3, and the tag `v2.1.3` stays the way to reproduce them.
 - The repository runs ETHOS 0.2.0 instead of 0.2.0-beta.15, through 0.2.0-beta.18. 0.2.0 adds
   the CLI Surface section to the product design contract (`--help`, usage errors and
   `--version`) and admits stable version tags in ETHOS's own release pipeline. 0.2.0-beta.18 adds
