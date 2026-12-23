@@ -47,8 +47,11 @@ test, gate or declared command. The tasks start once the release is published an
       `Unreleased`/`Changed` entry names 0.2.0 as the release the repository runs (replacing the
       0.2.0-beta.18 entry, which no release included); the repository's Prettier settings report
       `CHANGELOG.md` formatted; committed in 8965b01.
-- [ ] 3.3 Run the repository's check on the lane head as the child of one host ticket. Done when
+- [x] 3.3 Run the repository's check on the lane head as the child of one host ticket. Done when
       `mise run check` passes and its counts are recorded here.
+      Met: at `5cd9e6b`, as the child of one host ticket (queued 15:42:46 CST, admitted 16:04:17,
+      released 16:04:38), `mise run check` passes under 0.2.0: dependencies checked, 27 Node tests
+      pass 0 fail, Prettier clean, 11 pytest passed (20.36 s).
 
 ## Workflow follow-up
 
