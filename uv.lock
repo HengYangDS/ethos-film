@@ -198,7 +198,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "filmkit", git = "https://github.com/HengYangDS/filmkit?tag=v0.52.0" }]
+requires-dist = [{ name = "filmkit", git = "https://github.com/HengYangDS/filmkit?tag=v0.52.1" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -220,8 +220,8 @@ wheels = [
 
 [[package]]
 name = "filmkit"
-version = "0.52.0"
-source = { git = "https://github.com/HengYangDS/filmkit?tag=v0.52.0#5496ba72fd0593a3966fe3dfb142c4fcaa8b82c9" }
+version = "0.52.1"
+source = { git = "https://github.com/HengYangDS/filmkit?tag=v0.52.1#e0bad29621a39dcddf3fb4814dd2cf4a352a38ca" }
 dependencies = [
     { name = "fonttools" },
     { name = "mlx-audio" },
