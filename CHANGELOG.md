@@ -6,6 +6,14 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The repository runs `filmkit` 0.53.0 instead of 0.51.0. 0.52.0 judges pictures by the digests of
+  their drawn frames, without decoding them: render receipts state the digests of the rows inside
+  and outside the caption band, and the encoders hold every frame to 45 dB luma PSNR. 0.53.0 reads
+  each declared face's vertical metrics from its font, so the caption band covers the ink the
+  captions draw, and adds the declared scene form placed by the constraint solver `@lume/kiwi`.
+  Both editions were rebuilt under 0.53.0 and all eight films are byte-identical to release 2.1.3,
+  so no edition is cut: the published films stay 2.1.3, and the tag `v2.1.3` stays the way to
+  reproduce them. `package.json` and its lock add `@lume/kiwi` 0.4.4.
 - The repository runs ETHOS 0.3.0-beta.1 instead of 0.2.0. 0.3.0-beta.1 adds the shared design
   rule on derived measures and protected outcomes to `openspec/config.yaml`. The pinned tools
   move to node 26.15.1, Python 3.14.11 and uv 0.14.0. Vale stays at 3.31.0 and `uv.lock` stays
