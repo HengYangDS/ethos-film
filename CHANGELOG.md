@@ -6,6 +6,13 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The repository runs ETHOS 0.3.0-beta.1 instead of 0.2.0. 0.3.0-beta.1 adds the shared design
+  rule on derived measures and protected outcomes to `openspec/config.yaml`. The pinned tools
+  move to node 26.15.1, Python 3.14.11 and uv 0.14.0. Vale stays at 3.31.0 and `uv.lock` stays
+  on filmkit 0.51.0's released packages: the engine's register check runs Vale 3.31.0, and
+  `filmkit check` refuses a `uv.lock` that holds the engine's runtime at other versions. No film
+  source, script, cast, manifest, picture, test, gate or declared command changes, and no release
+  is cut.
 - The repository runs `filmkit` 0.51.0 instead of 0.50.0. The release adds a check that holds a film's
   sound gate to recordings of faults that reviewers named; these films keep none, so
   `filmkit check` names that question as not judged. Both editions were rebuilt under 0.51.0 and all
