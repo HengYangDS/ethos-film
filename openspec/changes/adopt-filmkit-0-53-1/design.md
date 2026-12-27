@@ -43,6 +43,7 @@ itself.
 - [The render receipts of 2.1.3 were written by 0.50.0 and are fresh only under that engine] → the
   rebuild under 0.53.1 writes its own receipts for the comparison; the published record is not
   rewritten.
-- [0.53.1 moves the declared tool supply, including Vale to 3.33.1] → the lane moves the Vale pin
-  if `filmkit check` requires it and runs `mise run check` on the moved toolchain; a refusal stops
-  the Change.
+- [0.53.1 moves the declared tool supply, including Vale to 3.33.1 and the engine's Python runtime] →
+  the lane moves the Vale pin, holds the 16 runtime packages in `[tool.uv]`
+  constraint-dependencies as `filmkit check` asks, and runs `mise run check` on the moved
+  toolchain; a refusal stops the Change.

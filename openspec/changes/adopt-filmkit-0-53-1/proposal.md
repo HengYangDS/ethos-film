@@ -18,7 +18,9 @@ pin alone is published if the films are equal.
 
 - Move the `filmkit` pin from v0.53.0 to v0.53.1 in `pyproject.toml` and lock it; let
   `filmkit adopt` move `puppeteer-core`, `@puppeteer/browsers` and `NOTICE` to the versions it
-  declares, and move the Vale pin to 3.33.1 where `filmkit check` requires it.
+  declares, move the Vale pin to 3.33.1, and hold the engine's runtime (16 packages, mlx and
+  mlx-metal among them) at the versions 0.53.1 was released on in `[tool.uv]
+constraint-dependencies`, as `filmkit check` requires.
 - Render both editions again under 0.53.1 and compare them with release 2.1.3.
 - Record the move under `Changed` in the Changelog's `Unreleased` section.
 
