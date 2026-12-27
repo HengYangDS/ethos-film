@@ -52,7 +52,7 @@ plan calls them heavy.
       exit 0 under ticket 01798400193846299000-30031-6ca5ab358daa0763.json (released
       03:36:41 CST; commit 3a83d0c); `filmkit deliver` exit 0 under ticket
       01798399950507594000-95763-8f9bb5ed445e43a6.json (released 03:34:35 CST): 25 members to
-      /Users/yheng/Movies/ethos-introduction-film, all match, three player pages pass;
+      the macOS Videos delivery folder, all match, three player pages pass;
       `filmkit verify --release build/artifacts/release` exit 0 under ticket
       01798400338523713000-46801-753c107ce56eaf34.json (released 03:39:05 CST): pass, 840 files
       hashed, every node fresh and passed, release 2.1.4.
