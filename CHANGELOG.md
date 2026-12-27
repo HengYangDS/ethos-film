@@ -6,6 +6,11 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The English edition paints the two legend notes of 09.4 in the full spoken words, the cues that time them
+  unchanged: the notes now read "distinctions made only where they decide action" and "evidence and
+  claims each keeping to their scope", which the voice already says, and no longer the shortened
+  forms. No script text, narration, caption, timing or Chinese picture changes, and the film takes the
+  version 2.1.4.
 - Lock ETHOS `0.3.0-beta.2` instead of `0.3.0-beta.1` and rebind the hook runtime to it. No
   specification requirement changes (`skip_specs`).
 - The repository runs `filmkit` 0.53.1 instead of 0.53.0. 0.53.1 repairs two defects: `filmkit
