@@ -44,9 +44,22 @@ plan calls them heavy.
       zh 100.0 (minimum 100, 0 findings), en 99.7 (minimum 99, 0 material, 5 notes EN-R27-01 to
       EN-R27-05), 信、达、雅 pass in both; records written to
       `build/artifacts/review/round-27/`.
-- [ ] 2.3 Cut edition 2.1.4: `VERSION` 2.1.4, Changelog section, `filmkit deliver`,
-      `filmkit release`, tag `v2.1.4`, publish, clean-clone report on the release page.
-- [ ] 2.4 Full proof, land, closeout, publish, hosted CI.
+- [x] 2.3 Cut edition 2.1.4: `VERSION` 2.1.4, Changelog section, `filmkit deliver`,
+      `filmkit release`, `filmkit verify --release`. Done when `content/release.json` states
+      2.1.4, the delivery reads back with every digest matching, and `filmkit verify --release`
+      passes. Met (2026-12-28): VERSION reads 2.1.4 (commit caf27d8); the `[2.1.4]` Changelog
+      section and `content/release.json` (21 assets, version 2.1.4) were written by `filmkit release`
+      exit 0 under ticket 01798400193846299000-30031-6ca5ab358daa0763.json (released
+      03:36:41 CST; commit 3a83d0c); `filmkit deliver` exit 0 under ticket
+      01798399950507594000-95763-8f9bb5ed445e43a6.json (released 03:34:35 CST): 25 members to
+      /Users/yheng/Movies/ethos-introduction-film, all match, three player pages pass;
+      `filmkit verify --release build/artifacts/release` exit 0 under ticket
+      01798400338523713000-46801-753c107ce56eaf34.json (released 03:39:05 CST): pass, 840 files
+      hashed, every node fresh and passed, release 2.1.4.
+
+After the tasks the ETHOS lifecycle runs the full proof, the archive of this Change, land,
+closeout, the release tag `v2.1.4`, publishing, the clean-clone rebuild report on the release
+page and hosted CI.
 
 Note: EN-R26-01 (re-narrate 08.1) is dropped; the 2.1.3 take 107632 stays. Five clearer
 qualified takes each moved the English timeline at scene 04 past the 1.5 s mass gate (see
