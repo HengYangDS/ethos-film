@@ -6,6 +6,15 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The repository runs `filmkit` 0.53.1 instead of 0.53.0. 0.53.1 repairs two defects: `filmkit
+release --json` writes its result document again, and the headless audits rebuild a stored
+  text-metrics table that another engine wrote (the table now records the writing engine's
+  version), so the stale 0.52.1 table that made `compare-pictures:zh` refuse under 0.53.0 is no
+  longer reused. Its declared supply moves: Vale to 3.33.1, `puppeteer-core` to 26.3.0 and
+  `@puppeteer/browsers` to 3.3.3, and `[tool.uv]` holds the engine's 16 runtime packages at the
+  versions 0.53.1 was released on. Both editions were rebuilt under 0.53.1 and all eight films
+  are byte-identical to release 2.1.3, so no edition is cut: the published films stay 2.1.3, and
+  the tag `v2.1.3` stays the way to reproduce them.
 - The repository runs `filmkit` 0.53.0 instead of 0.51.0. 0.52.0 judges pictures by the digests of
   their drawn frames, without decoding them: render receipts state the digests of the rows inside
   and outside the caption band, and the encoders hold every frame to 45 dB luma PSNR. 0.53.0 reads
