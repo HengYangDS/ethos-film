@@ -435,7 +435,7 @@ function close(s, t, a) {
   // moment; Chinese begins that clause on the note's own words. The name and its note stand as one block centred on
   // the mouth's middle line.
   const passagesName = L("两条路径", "Two passages"),
-    passagesSaid = L("只在决定行动的地方分开", "only where they decide action");
+    passagesSaid = L("只在决定行动的地方分开", "distinctions made only where they decide action");
   pair(
     passagesName,
     twoAt,
@@ -454,7 +454,7 @@ function close(s, t, a) {
   pair(
     boundary,
     boundaryAt,
-    L("各自守在自己的范围里", "each keeping to their scope"),
+    L("各自守在自己的范围里", "evidence and claims each keeping to their scope"),
     scopeAt,
     X,
     Y - corner + NAME_GAP + labelSize(LABEL),
