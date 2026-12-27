@@ -296,11 +296,12 @@ function judged(s, t, a, cutAt) {
 }
 /* The mark of the close, centred and large: its bowl holds every part's name beside the part. */
 const MARK = [960, 470, 900];
-/* The width the notes of the passages and the boundary wrap to: within it the Chinese notes stand on one line and the
- * English ones break by measure into two. */
+/* The width of the notes of the passages and the boundary: within it the Chinese notes stand on one line; the English
+ * ones are authored as three lines, since the words the narration says break by measure into three or four whose lines
+ * fall under the wrapping rule's shares or end on a lead word. */
 const PART_NOTE = 220;
 /* Where the passages' names stand in the mouth between the passages, from the mark's origin: their left edge where
- * the two have parted far enough to hold a name and a two-line note with about 12 px to spare on either side (the
+ * the two have parted far enough to hold a name and a three-line note with about 12 px to spare on either side (the
  * mouth is 117 px tall there and widens to the right), centred on the mouth's middle line. */
 const MOUTH = [120, 1];
 /* Where the passages' names stand beyond the passages' ends, from the mark's origin: right of the upper passage's end
@@ -435,7 +436,11 @@ function close(s, t, a) {
   // moment; Chinese begins that clause on the note's own words. The name and its note stand as one block centred on
   // the mouth's middle line.
   const passagesName = L("两条路径", "Two passages"),
-    passagesSaid = L("只在决定行动的地方分开", "distinctions made only where they decide action");
+    passagesSaid = L("只在决定行动的地方分开", [
+      "distinctions made",
+      "only where they",
+      "decide action",
+    ]);
   pair(
     passagesName,
     twoAt,
@@ -454,7 +459,7 @@ function close(s, t, a) {
   pair(
     boundary,
     boundaryAt,
-    L("各自守在自己的范围里", "evidence and claims each keeping to their scope"),
+    L("各自守在自己的范围里", ["evidence and claims", "each keeping", "to their scope"]),
     scopeAt,
     X,
     Y - corner + NAME_GAP + labelSize(LABEL),

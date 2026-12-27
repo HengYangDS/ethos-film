@@ -319,6 +319,11 @@ edition = "en"
 lines = ["a question bounded", "before it becomes a change"]
 reason = "09.4's note under the origin, the narration's own words written back in full: one line does not fit the origin's room, and the sheet's row (group two, English 09.4) breaks it after \"bounded\", the only two-line break that keeps the clause \"before it becomes a change\" whole; its first line spans 72 % of the second, under the rule's 80 %; the owner granted this break with the sheet on 1 December 2026."
 
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["evidence and claims", "each keeping", "to their scope"]
+reason = "09.4's note under the boundary, the narration's own words written back in full: the review's note EN-R26-04 asked the English legend notes to carry the spoken subject, and the owner adopted it on 27 December 2026 (「做可选改进」); the eight words can end a line only after \"claims\" or \"keeping\" without a lead word, and no break keeps every line at 80 % of the widest: this one keeps the passage's last two lines as they stood (\"each keeping\" / \"to their scope\"), its second line spanning 65 % of the first, under the rule's 80 %."
+
 # Each Chinese font is a subset of the whole font of Noto Sans CJK SC 2.004 in its weight, at the
 # release tag, which `filmkit supply` places by its address, size and SHA-256 and from which
 # `filmkit subset` cuts the subset to the characters the film draws.
