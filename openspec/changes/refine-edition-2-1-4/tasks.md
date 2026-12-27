@@ -11,7 +11,9 @@ plan calls them heavy.
 
 - [ ] 2.1 Re-narrate thought 08.1 of the English edition from a clearer auditioned take. Done
       when a qualified take with a 16-grid clarity above 17.56 dB is bound as the retake in
-      `content/en/voice-reference.json` and `filmkit narrate --edition en` accepts it.
+      `content/en/voice-reference.json`, `filmkit narrate --edition en` accepts it, and the bound
+      take keeps the English timeline's scene 04 mass run under the 1.5 s gate (take 305607
+      failed it).
 
 ## 3. Edition
 
