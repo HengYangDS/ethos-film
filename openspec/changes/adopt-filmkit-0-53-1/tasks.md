@@ -21,8 +21,10 @@ tickets. The tasks start now that filmkit v0.53.1 is published.
       Evidence: `filmkit check --read-only` pass under `mise exec --locked --` (17 documents, 41
       section names, 23 quotations); not judged: references zh/en (no qualification), calibration
       (no recording).
-- [ ] 2.2 Run `mise run check` on the adopted pin. Done when it passes and its counts are recorded
+- [x] 2.2 Run `mise run check` on the adopted pin. Done when it passes and its counts are recorded
       here.
+      Evidence: `mise run check` exit 0 under a ticket (check-ticket.log): dependencies, 27 Node
+      tests, Prettier, 11 pytest.
 - [x] 2.3 Render again and rebuild both editions under 0.53.1 and compare them with release 2.1.3.
       Done when `filmkit verify --release` passes and its report states each film's comparison.
       Evidence: rebuild parts 1–7 under 0.53.1; `compare-pictures:zh` pass at band rows 1912–1974,
