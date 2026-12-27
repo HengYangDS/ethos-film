@@ -6,6 +6,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- Lock ETHOS `0.3.0-beta.2` instead of `0.3.0-beta.1` and rebind the hook runtime to it. No
+  specification requirement changes (`skip_specs`).
 - The repository runs `filmkit` 0.53.1 instead of 0.53.0. 0.53.1 repairs two defects: `filmkit
 release --json` writes its result document again, and the headless audits rebuild a stored
   text-metrics table that another engine wrote (the table now records the writing engine's
