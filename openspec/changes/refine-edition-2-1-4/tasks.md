@@ -7,13 +7,13 @@ plan calls them heavy.
       `picture/film/scenes/p09/close.js`, cues unchanged. Done when the composed picture draws
       both notes in full and `mise run check` and the geometry check pass. Met (2026-12-27):
       commit `83518e8` authors the passages note as `distinctions made / only where they /
-      decide action` and the boundary note as `evidence and claims / each keeping / to their
-      scope`, cues unchanged, with the third `[[picture.wrapping.exceptions]]` in
+    decide action` and the boundary note as `evidence and claims / each keeping / to their
+    scope`, cues unchanged, with the third `[[picture.wrapping.exceptions]]` in
       `content/film.toml` for the boundary lines; `geometry-check:zh` 25,980 and `:en` 26,490
       frames, 0 findings (ticket `01798391800559681000-34786-1cc130fb301eb2d8.json`, release
       01:16:40 CST); `check-picture:en` pass, 26,491 frames (ticket
       `01798391846337141000-39361-7f2809129eb3cd5a.json`, release 01:17:26 CST); `mise run
-      check` exit 0 on the final head `3a83d0c` (24.6 s, Prettier matched, 11 pytest passed;
+    check` exit 0 on the final head `3a83d0c` (24.6 s, Prettier matched, 11 pytest passed;
       `build/evidence/refine-edition-2-1-4/mise-check-final.out`).
 
 ## 2. Edition
