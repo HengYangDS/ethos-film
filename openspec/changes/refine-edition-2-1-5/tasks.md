@@ -58,8 +58,17 @@ plan calls them heavy.
       record on round 28 exit 0 (dry run first): zh 100.0
       (minimum 100, 0 findings), en 99.8 (minimum 99, 0 material, 4 notes EN-R28-01 to
       EN-R28-04), 信、达、雅 pass in both; records written to `build/artifacts/review/round-28/`.
-- [ ] 2.4 Cut edition 2.1.5: `VERSION` 2.1.5, Changelog section, `filmkit deliver`,
-      `filmkit release`, `filmkit verify --release`.
+- [x] 2.4 Cut edition 2.1.5: `VERSION` 2.1.5, Changelog section, `filmkit deliver`,
+      `filmkit release`, `filmkit verify --release`. Met (2026-12-28): VERSION reads 2.1.5 and
+      the `[Unreleased]` entry was written before the rebuild (commit 1f67a28); the release
+      exit 0 under ticket 01798443713822462000-80238-175e941bc3be7cce.json (released
+      15:45:19 CST) wrote the `[2.1.5] - 2026-12-28` section and `content/release.json`
+      (version 2.1.5, 21 assets; commit d0776c0); the delivery exit 0 under ticket
+      01798443261941848000-51942-4ea60798f15bae68.json (released 15:41:33 CST): 25 members to
+      /Users/yheng/Movies/ethos-introduction-film, all match, three player pages pass; the
+      release verification exit 0 under ticket 01798443978458790000-3799-7284ffb119d01abf.json
+      (released 15:58:17 CST): pass, 665 files hashed, every node fresh and passed, release
+      2.1.5 (`build/evidence/refine-edition-2-1-5/report.json`).
 
 After the tasks the ETHOS lifecycle runs the full proof, the archive of this Change, land,
 closeout, the release tag `v2.1.5`, publishing, the clean-clone rebuild report on the release
