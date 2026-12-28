@@ -22,7 +22,7 @@ The rebuild, the review record and the proof run as children of host tickets.
       (round 29 or a new round, as the films stand) passes, `filmkit release --replace` records
       release 2.1.6 and `filmkit verify --release` passes. Met (2026-12-29): the round-29 review
       record still binds (composition SHA-256 9c753d16…, script and media unchanged); `filmkit
-    release --replace` exit 0 under ticket 01798499050837865000-69041-eda7392a82e4b9c1.json
+  release --replace` exit 0 under ticket 01798499050837865000-69041-eda7392a82e4b9c1.json
       (released 07:04:16) rewrote only the nine modules' source hashes in `content/release.json`
       (commit b176159); `verify --release` exit 0 under ticket
       01798499092761717000-78902-8aa4359f79739437.json (released 07:04:56): pass, 670 files
