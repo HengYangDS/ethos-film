@@ -4,6 +4,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+## [2.1.5] - 2026-12-28
+
 ### Changed
 
 - The English edition's thought 08.1 takes the clearer take 305607 instead of 107632 (18.02 dB
@@ -402,7 +404,8 @@ release --json` writes its result document again, and the headless audits rebuil
 
 [2.1.1]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
-[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.4...HEAD
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.5...HEAD
+[2.1.5]: https://github.com/HengYangDS/ethos-film/compare/v2.1.4...v2.1.5
 [2.1.4]: https://github.com/HengYangDS/ethos-film/compare/v2.1.3...v2.1.4
 [2.1.3]: https://github.com/HengYangDS/ethos-film/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/HengYangDS/ethos-film/compare/v2.1.1...v2.1.2
