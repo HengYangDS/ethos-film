@@ -20,7 +20,7 @@ prerelease = "disallow"
 exclude-newer = "24 hours"
 # The lock solves for every platform but win32, which the owner removed on 25 November 2026.
 environments = ["sys_platform != 'win32'"]
-# The engine's runtime, at the versions filmkit 0.53.1 was released on; `filmkit check` holds the
+# The engine's runtime, at the versions filmkit 0.55.1 was released on; `filmkit check` holds the
 # lock to them.
 constraint-dependencies = [
   "filelock==4.7.0",

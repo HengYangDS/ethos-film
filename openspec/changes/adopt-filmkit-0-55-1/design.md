@@ -1,7 +1,7 @@
 ## Context
 
 See [proposal.md](proposal.md). `dev` pins filmkit 0.53.1; its picture modules import `L(zh, en)`
-and `en` from `filmkit/timeline.js` (478 `L` calls and 42 uses of `en` across 37 modules).
+and `en` from `filmkit/timeline.js`.
 filmkit 0.55.1 removes both from the library and hands each edition its own picture words from
 `content/<code>/picture.json` through `film.picture`; the library's `word(id)` returns the
 edition's text for an id and refuses an id the edition omits.
@@ -10,8 +10,9 @@ edition's text for an id and refuses an id the edition omits.
 
 **Goals:**
 
-- Every drawn text of the picture is a word of each edition's `content/<code>/picture.json`, and
-  the picture modules read it by id.
+- Every text the picture modules drew through the library's `L` is a word of each edition's
+  `content/<code>/picture.json`, and the modules read it by `word(id)`; the literal texts the
+  modules draw directly stay literals.
 - The film's picture code keeps the picture it drew under 0.53.1: the rebuild under 0.55.1 draws
   the same frames and records the same soundtrack and scripts as release 2.1.5.
 - Every check and proof of this repository runs on filmkit 0.55.1.
@@ -22,26 +23,25 @@ edition's text for an id and refuses an id the edition omits.
 
 ## Decisions
 
-1. **Every drawn text is a picture word, by id.** The inline pairs `L("…", "…")` of the scene,
-   framing and timing modules move into `content/zh/picture.json` and `content/en/picture.json`
-   under one id each; a phrase drawn in several lines holds one word per line. An id is the
-   English text's slug (lowercase letters and digits joined by hyphens); a text of several lines
-   takes the first line's slug with the line's ordinal, and two different texts of one slug take a
-   numbered suffix. A call whose two editions draw different line shapes (one line against two,
+1. **Every text drawn through `L` is a picture word, by id.** The inline pairs `L("…", "…")` of
+   the scene, framing and timing modules move into `content/zh/picture.json` and
+   `content/en/picture.json` under one id each; a phrase drawn in several lines holds one word per
+   line. An id is the English text's slug (lowercase letters and digits joined by hyphens); each
+   line takes its own slug, and two different texts of one slug take a numbered suffix. A call whose two editions draw different line shapes (one line against two,
    a line present in one edition only) picks its word ids by the edition in its own module, as it
    picked its array before.
 2. **What is not drawn stays the film's own.** The cue phrases `cue(s, zh, english)` matches
-   against the aligned words of the narration, the per-edition sizes, times, offsets and offsets
-   of layout, and the edition flag are not picture words. They stand in one film module,
-   `picture/film/edition.js`, which exports `en` (`film.edition === "en"`) and `L(zh, english)`;
-   the scene, framing and timing modules import them from there. This mirrors the library's old
-   exports for the film's own values only; the engine's library keeps no branch.
+   against the aligned words of the narration, the per-edition sizes, times and offsets of layout,
+   and the edition flag are not picture words. The picture modules read them through one film
+   module, `picture/film/edition.js`, which exports `en` (`film.edition === "en"`) and
+   `L(zh, english)`; the scene, framing and timing modules import them from there. This mirrors
+   the library's old exports for the film's own values only; the engine's library keeps no branch.
 3. **The caption size comes from the edition.** `framing/captions.js` reads
    `film.picture.caption_size` instead of the literal 26; both editions declare 26.
 4. **The release's sources name the new files.** `content/<code>/picture.json` is read by the
    build of the films, so `[release] sources` in `content/film.toml` lists both, as it lists each
-   picture module, and `filmkit release` records their digests when a release is cut. The
-   published `content/release.json` of 2.1.5 is not rewritten.
+   picture module, and `filmkit release` records their digests when a release is cut; the 2.1.5
+   record stays in git history.
 5. **Rebuild and compare, then cut edition 2.1.6.** The lane rendered again and rebuilt under
    0.55.1. The rebuild's scripts, soundtrack bytes, drawn-frame digests, captions, transcript and
    cover equal 2.1.5's, but the breaking change rewrote the picture modules, which are

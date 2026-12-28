@@ -35,7 +35,8 @@ adopt` move `NOTICE` and hold the engine's runtime at the versions 0.55.1 was re
 - Render both editions again under 0.55.1, rebuild them at version 2.1.6, review them in round
   29, deliver them, and record release 2.1.6 with `filmkit release`; `filmkit verify --release`
   passes against it.
-- Record the move under `Changed` in the Changelog's `Unreleased` section.
+- Record the move under `Changed` in the Changelog; `filmkit release` dates the entry
+  `[2.1.6] - 2026-12-29`.
 
 ## Capabilities
 

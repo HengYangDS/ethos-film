@@ -11,8 +11,9 @@ tickets. The tasks start now that filmkit v0.55.1 is published.
       0.55.1 (`bootstrap-0551.log`).
 - [x] 1.2 Record the move in the Changelog's `Unreleased` section. Done when the entry says how the
       films stand and the Markdown format check passes. Met (2026-12-29): `[Unreleased]` carries
-      the `Changed` entry for filmkit 0.55.1 and edition 2.1.6 (commits f684a38 and b533db1); the
-      Markdown format check passes.
+      the `Changed` entry for filmkit 0.55.1 and edition 2.1.6 was written under `Unreleased`
+      (commits f684a38 and b533db1), and `filmkit release` dated it `[2.1.6] - 2026-12-29`
+      (commit debe584); the Markdown format check passes.
 
 ## 2. Picture words
 
@@ -24,9 +25,9 @@ tickets. The tasks start now that filmkit v0.55.1 is published.
 - [x] 2.2 Rewrite the picture modules. Done when no module imports `L` or `en` from
       `filmkit/timeline.js`, every drawn word is read by `word(id)`, the caption size comes from
       `film.picture.caption_size`, and the film's own per-edition cue phrases and layout values
-      come from `picture/film/edition.js`. Met (2026-12-29): commit 8766f81; 409 `L` calls became
+      come from `picture/film/edition.js`. Met (2026-12-29): commit 8766f81; the `L` calls became
       `word(id)`, `framing/captions.js` reads `film.picture.caption_size`, the cue phrases and
-      layout values stand in `picture/film/edition.js`; no module imports `L` or `en` from
+      layout values are read from `picture/film/edition.js`; no module imports `L` or `en` from
       `filmkit/timeline.js`.
 - [x] 2.3 Run the picture suite on 0.55.1. Done when `npm test` passes and every module test
       renders both editions. Met (2026-12-29): `mise run check` exit 0 under ticket
@@ -61,9 +62,10 @@ tickets. The tasks start now that filmkit v0.55.1 is published.
 ## 4. Edition 2.1.6
 
 - [x] 4.1 Set `VERSION` to 2.1.6 and write the `Unreleased` Changelog entry. Done when the
-      Markdown format check passes. Met (2026-12-29): `VERSION` reads 2.1.6, the `Unreleased`
-      entry states the engine move, the picture words and the edition (commit f684a38; review
-      sentence b533db1); the format check passes.
+      Markdown format check passes. Met (2026-12-29): `VERSION` reads 2.1.6, the entry for the
+      engine move, the picture words and the edition was written under `Unreleased` (commit
+      f684a38; review sentence b533db1) and dated `[2.1.6] - 2026-12-29` by `filmkit release`
+      (commit debe584); the format check passes.
 - [x] 4.2 Rebuild both editions at version 2.1.6: `filmkit narrate --edition all`, the heavy nodes
       and `filmkit verify --technical-only`. Done when verify passes both editions with every node
       fresh and passed. Met (2026-12-29): `filmkit plan all` named `entry`, `package-film` and
