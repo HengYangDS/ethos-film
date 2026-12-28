@@ -82,7 +82,15 @@ tickets. The tasks start now that filmkit v0.55.1 is published.
       01798496225825466000-65673-dcbde77c4d9b8317.json (dry run then record): zh 99.7 (minimum
       96, 1 note ZH-R29-01), en 99.8 (minimum 99, 4 notes EN-R29-01 to EN-R29-04), 0 material and
       0 minor in both; 信, 达 and 雅 pass in both.
-- [ ] 4.4 Cut edition 2.1.6: `filmkit deliver`, `filmkit release`, `filmkit verify --release`.
-      Done when release 2.1.6 is recorded and the release verification passes.
+- [x] 4.4 Cut edition 2.1.6: `filmkit deliver`, `filmkit release`, `filmkit verify --release`.
+      Done when release 2.1.6 is recorded and the release verification passes. Met (2026-12-29):
+      deliver exit 0 under ticket 01798496513487943000-11040-71f3839019d3d562.json (released 06:24:46):
+      25 members to the macOS Videos delivery folder, all match, three pages pass; `filmkit release
+--replace` exit 0 under ticket 01798496735533349000-8470-ce04b1aae7be44dc.json (released
+      06:26:30) after the first release refused on the 2.1.5 assets in `build/artifacts/release`:
+      version 2.1.6, 21 assets, 79 sources, `content/release.json` and the `[2.1.6] - 2026-12-29`
+      section written (commit debe584); `verify --release` exit 0 under ticket
+      01798496826078195000-54793-c7de0ca8bbe1eadc.json (released 06:27:09): pass, 670 files
+      hashed, every node fresh and passed, release 2.1.6 (`report-216.json`).
 - [ ] 4.5 Run `mise run check` and `openspec validate adopt-filmkit-0-55-1 --strict`. Done when
       both pass.
