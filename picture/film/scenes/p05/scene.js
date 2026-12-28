@@ -6,11 +6,11 @@
  * Illustrative chip stands on every stage that draws the opening sentence: while it is taken apart, and while it says
  * "done" beside the planes. */
 
+import { L } from "../../edition.js";
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cue, cueFrom } from "../../timing/cues.js";
 import { inkBox } from "../../framing/standing.js";
-import { L } from "filmkit/timeline.js";
 import { STAGE_CUT, stageIn, stageOut } from "filmkit/timing/stages.js";
 import { standStages } from "../../timing/stages.js";
 import { ramp } from "filmkit/timing/easing.js";

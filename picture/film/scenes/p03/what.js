@@ -5,9 +5,9 @@
 import { stageKernel, stageLifetimes, stageScope } from "./kernel.js";
 import { stageAims, stageName, stagePath } from "./path.js";
 import { stageLayer, stageSystems, stageTools } from "./tools.js";
+import { L } from "../../edition.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cueFrom, cues } from "../../timing/cues.js";
-import { L } from "filmkit/timeline.js";
 import { standStages } from "../../timing/stages.js";
 scenes["03"] = function (s, t) {
   const c = { first: s.words[0].start };

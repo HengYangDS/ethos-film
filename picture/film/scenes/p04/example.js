@@ -11,21 +11,29 @@ import { blend } from "filmkit/drawing/colour.js";
 import { dot, labelSize, lengthOf, measure, stroke } from "filmkit/drawing/strokes.js";
 import { drawnShare } from "../../drawing/strokes.js";
 import { check, documentIcon, person } from "../../drawing/symbols.js";
+import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn, reachAt } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { ease, mix, ramp, soon } from "filmkit/timing/easing.js";
-import { crossYield, drawShare, drawStart, drawTime, glideShare, glideTime, yieldingShare } from "../../timing/pauses.js";
+import {
+  crossYield,
+  drawShare,
+  drawStart,
+  drawTime,
+  glideShare,
+  glideTime,
+  yieldingShare,
+} from "../../timing/pauses.js";
 import { agents, card, recordRows, valueCell } from "./marks.js";
 /* The request in the researcher's words and the line two handoffs leave of it. The Chinese first line keeps the
  * wording the film's later statements of the goal use, 不能多出重复记录; the second is the spoken clause without 但,
  * its comma and the vendor, as the English Corrections stay leaves the vendor. */
-export const REQUEST = () =>
-  L(["不能多出重复记录", "更正过的数据一定要留下"], ["No duplicate records", "Corrections stay"]);
-export const QUOTE = () => L("按股票代码和日期去重", "Deduplicate by stock code and date");
+export const REQUEST = () => [word("no-duplicate-records"), word("corrections-stay")];
+export const QUOTE = () => word("deduplicate-by-stock-code-and-date");
 /* 04.1 The contract: a wide document whose four rows are its rules, named ETHOS's Product Design Contract; the rows
  * brighten as its four rules of judgment are named. */
 export function contractStage(s, t, c, g) {
@@ -47,11 +55,11 @@ export function contractStage(s, t, c, g) {
     { color: P.ink, alpha: a * mix(0.45, 1, lit), width: 3 },
   );
   nameText("ETHOS", 960, y - NAME_GAP, { valign: "bottom", alpha: a * named(t, c.ethos) });
-  nameText(L("产品设计契约", "Product Design Contract"), 960, y + H + NAME_GAP, {
+  nameText(word("product-design-contract"), 960, y + H + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, c.contract),
   });
-  nameText(L("四条判断的准则", "Four rules of judgment"), 960, y + H + NAME_GAP + 44, {
+  nameText(word("four-rules-of-judgment"), 960, y + H + NAME_GAP + 44, {
     valign: "top",
     alpha: a * named(t, c.rules),
   });
@@ -62,12 +70,12 @@ export function contractStage(s, t, c, g) {
  * glides as one unit to centre on the pipeline's axis. */
 export function exampleStage(s, t, c, g) {
   const m = pipelineMark(960, 470, 900, { alpha: g, flow: flowClock(t) });
-  nameText(L("一个例子", "One example"), 960, m.top - NAME_GAP, {
+  nameText(word("one-example"), 960, m.top - NAME_GAP, {
     valign: "bottom",
     alpha: g * named(t, c.example),
   });
-  const idea = L("只为说明道理", "To show the idea"),
-    refused = L("实测", "A measured case");
+  const idea = word("to-show-the-idea"),
+    refused = word("a-measured-case");
   const w1 = measure(idea),
     row = w1 + 80 + measure(refused) + 42,
     x1 = mix(960 - w1 / 2, 960 - row / 2, glideShare(t, c.measured + 0.05, (row - w1) / 2, 0.6)),
@@ -92,8 +100,8 @@ export function requestStage(s, t, c, g) {
     flow: flowClock(t),
     backDraw: { t, at: c.runAgain + 0.05 },
   });
-  const term = [L("行情数据管线", "Market-data pipeline")],
-    qual = [L("可以再次运行", "can be run again")],
+  const term = [word("market-data-pipeline")],
+    qual = [word("can-be-run-again")],
     { height } = termRowLayout(term, qual, Infinity, false);
   termRow(t, term, [c.pipe], qual, [c.runAgain], 960, m.top - NAME_GAP - height, {
     alpha: g,
@@ -101,7 +109,7 @@ export function requestStage(s, t, c, g) {
   });
   const lines = REQUEST(),
     ats = [c.dup, c.corrected],
-    who = L("研究员", "A researcher"),
+    who = word("a-researcher"),
     // The figure's half width, its shoulders' arc, and its name's: the lines keep 36 px from the one and 30 px from
     // the other.
     figure = 1.55 * 15 * 1.2,
@@ -154,7 +162,7 @@ function quoteCard(x, y, { alpha = 1, words = alpha } = {}) {
 export function handoffStage(s, t, c, g) {
   const cw = requestWidth(),
     qw = quoteWidth(),
-    SUMMARY = L("一个 Agent 写的总结", "An Agent's summary"),
+    SUMMARY = word("an-agent-s-summary"),
     // The chain's reach from its card's left edge while it shows the card and the two Agents (to the second Agent's
     // outline), with the summary's name, and when it is whole (to the summary's outline).
     first = cw + 323.25,
@@ -195,7 +203,7 @@ export function handoffStage(s, t, c, g) {
     ],
     { alpha: h },
   );
-  nameText(L("两次交接", "Two handoffs"), a1, Y1 + 22 + NAME_GAP, { valign: "top", alpha: h });
+  nameText(word("two-handoffs"), a1, Y1 + 22 + NAME_GAP, { valign: "top", alpha: h });
   nameText(SUMMARY, a2 + 22 + NAME_GAP, Y2, {
     align: "left",
     alpha: g * named(t, c.summaryName),
@@ -232,7 +240,7 @@ export function handoffStage(s, t, c, g) {
   link(a2, Y2 + 22, qx, Y3, { route: "vh", alpha: q, draw: { t, at: c.single + 0.05 } });
   quoteCard(qx, Y3, { alpha: q, words: g * named(t, c.quote) });
   // The line is named by its noun on its word, 一句 / "a single line".
-  nameText(L("一句", "A single line"), qx + qw / 2, Y3 + 32 + NAME_GAP, {
+  nameText(word("a-single-line"), qx + qw / 2, Y3 + 32 + NAME_GAP, {
     valign: "top",
     alpha: g * named(t, c.oneLine),
   });
@@ -244,7 +252,7 @@ export function handoffStage(s, t, c, g) {
 export function deleteStage(s, t, c, g) {
   const TW = 560,
     TH = 226,
-    keepName = L("要留下的更正", "Corrections that had to stay"),
+    keepName = word("corrections-that-had-to-stay"),
     // The table stands centred and makes room on its right as the corrections are named there, gliding with the
     // words under it and the strikes on it as one unit.
     room = glideShare(t, c.corrections - 0.1, (40 + measure(keepName)) / 2, 0.8),
@@ -254,7 +262,7 @@ export function deleteStage(s, t, c, g) {
     qy = 300;
   quoteCard(tx + TW / 2 - qw / 2, qy, { alpha: g });
   link(tx + TW / 2, qy + 32, tx + TW / 2, ty, { alpha: g, draw: { t, at: c.follow + 0.05 } });
-  nameText(L("照这句话执行", "To the letter"), tx + TW / 2 + NAME_GAP, (qy + 32 + ty) / 2, {
+  nameText(word("to-the-letter"), tx + TW / 2 + NAME_GAP, (qy + 32 + ty) / 2, {
     align: "left",
     alpha: g * named(t, c.follow),
   });
@@ -298,7 +306,7 @@ export function deleteStage(s, t, c, g) {
     t,
     [keepName],
     [L(c.corrections, c.deleted)],
-    [L("被删除", "deleted")],
+    [word("deleted")],
     [L(c.deletedName, c.deleted)],
     tx + TW + 40,
     ry + 3 * step - labelSize(LABEL) / 2,
@@ -314,9 +322,9 @@ export function deleteStage(s, t, c, g) {
 export function replaceStage(s, t, c, g) {
   const cw = requestWidth(),
     qw = quoteWidth(),
-    gone = L("没人再回头看", "No one goes back"),
-    summary = [L("总结", "The summary")],
-    takes = [L("顶替了原话", "takes their place")],
+    gone = word("no-one-goes-back"),
+    summary = [word("the-summary")],
+    takes = [word("takes-their-place")],
     nameW = Math.max(measure(summary[0]), measure(takes[0], NOTE)),
     col = Math.max(cw, qw),
     left = 960 - (col + 40 + Math.max(measure(gone), nameW)) / 2,
@@ -347,7 +355,7 @@ export function replaceStage(s, t, c, g) {
     flow: flowClock(t),
   });
   requestCard(ox, oy, { alpha: g * (1 - fade), ink: mix(1, 0.58, step), frame: g, dash: fade });
-  nameText(L("原话", "Original words"), ox + cw / 2, oy + 54 + NAME_GAP, {
+  nameText(word("original-words"), ox + cw / 2, oy + 54 + NAME_GAP, {
     valign: "top",
     alpha: g * named(t, c.original),
   });
@@ -360,7 +368,7 @@ export function replaceStage(s, t, c, g) {
   // Faster to read: a check below the summary, which travels with it; the check and its words centre on the card
   // together. The check's ink runs from 12.75 px left of its point to 13.85 px right, and the words start 26 px right.
   const fast = g * named(t, c.fast),
-    quick = L("读得快", "Reading faster"),
+    quick = word("reading-faster"),
     fx = qx + qw / 2 - (26 - 12.75 + measure(quick)) / 2,
     fy = qy + 32 + NAME_GAP + 16;
   check(fx, fy, 22, { color: P.ink, alpha: fast });

@@ -13,13 +13,14 @@ import { dot, lengthOf, measure, stroke } from "filmkit/drawing/strokes.js";
 import { drawnShare, ring } from "../../drawing/strokes.js";
 import { documentIcon, stopSign } from "../../drawing/symbols.js";
 import { commitDot, ledger, tagIcon } from "../../drawing/workspace.js";
+import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listIn } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, rejectedName, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cueFrom } from "../../timing/cues.js";
 import { clamp, ease, mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, drawStart, glideShare, glideYield, pacedWay } from "../../timing/pauses.js";
@@ -40,8 +41,8 @@ const AX = 440,
 /* Once the context settles at the top, the example stands this much lower, so its picture, from the context to the
  * dashboard under the row, is balanced on the content centre. */
 const DROP = 60;
-const agentName = () => L("另一个 Agent", "A second Agent"),
-  movedName = () => L("向前推进", "Moved on");
+const agentName = () => word("a-second-agent"),
+  movedName = () => word("moved-on");
 /* The example stands centred on what it shows, as one group. Its left edge is the second Agent's name; its right edge
  * is the branch while the Agent's view builds, then the branch's real head and what is said of it once someone else
  * may have changed things, through the check at the write, which ends on the ring at that head and its name. The group
@@ -60,7 +61,7 @@ function exampleShift(t, c) {
  * carries them, from the frame's centre to its place at the right, so their clock gives its pace up to that glide's
  * and none is seen faster than a glide (632 px/s); the clock keeps what it gave up through the stages that follow, so
  * the points never jump at a cut. */
-const contextName = () => L("行情数据管线", "Market-data pipeline"),
+const contextName = () => word("market-data-pipeline"),
   PIPE_X = 920,
   MEET_X = L(1000, 980),
   AGENT_IN = L(0, 80);
@@ -104,7 +105,7 @@ function secondAgent(t, c, g, x = AX) {
  * line to it and `landed` brings the commit in. Its name hangs from `nameTop`, the row's line by default. */
 function branch(t, g, { moved = 0, landed = moved, nameAlpha = g, nameTop = ROW_NAMES } = {}) {
   commitRow(BRANCH_X, STEP, Y, 4, { alpha: g, single: true });
-  nameText(L("分支", "The branch"), BRANCH_X + 1.5 * STEP, nameTop, {
+  nameText(word("the-branch"), BRANCH_X + 1.5 * STEP, nameTop, {
     valign: "top",
     alpha: nameAlpha,
   });
@@ -140,7 +141,7 @@ export function staleStage(s, t, c, g) {
   card(560, MY - 32, 210, 64, { alpha: mem });
   commitRow(596, 70, MY, 3, { alpha: mem, single: true });
   ring(736, MY, 17, { color: P.ink, alpha: mem, width: 2.5 });
-  nameText(L("昨天那次提交", "Yesterday's commit"), 665, MY - 32 - NAME_GAP + 6, {
+  nameText(word("yesterday-s-commit"), 665, MY - 32 - NAME_GAP + 6, {
     valign: "bottom",
     alpha: mem,
   });
@@ -165,9 +166,9 @@ export function staleStage(s, t, c, g) {
   link(ax, Y + 22, 560, DY, { route: "vh", alpha: g * named(t, c.green) });
   termRow(
     t,
-    L(["看板"], ["Its dashboard"]),
+    [word("its-dashboard")],
     [c.dashboard],
-    L(["一片绿灯"], ["all green"]),
+    [word("all-green")],
     [c.green],
     665,
     DY + 36 + NAME_GAP,
@@ -179,9 +180,9 @@ export function staleStage(s, t, c, g) {
     real = g * named(t, c.branch),
     changed = g * named(t, c.changed);
   plan(planned);
-  nameText(L("编译计划", "A plan"), PLAN_X, ROW_NAMES, { valign: "top", alpha: planned });
+  nameText(word("a-plan-3"), PLAN_X, ROW_NAMES, { valign: "top", alpha: planned });
   writeGate(GATE_X, Y, 150, { alpha: write, color: P.ink, single: true });
-  nameText(L("写入", "Writing"), GATE_X, ROW_NAMES, { valign: "top", alpha: write });
+  nameText(word("writing"), GATE_X, ROW_NAMES, { valign: "top", alpha: write });
   link(PLAN_X + 48, Y, GATE_X - 30, Y, { alpha: write });
   link(GATE_X + 30, Y, BRANCH_X - 9, Y, { alpha: real });
   branch(t, real, {
@@ -195,7 +196,7 @@ export function staleStage(s, t, c, g) {
       glideShare(t, c.plan + 0.05, ROW_NAMES - Y - COMMIT - NAME_GAP, 0.6),
     ),
   });
-  nameText(L("别人可能已经改过了", "May have changed"), NEW + 20, Y - 22 - NAME_GAP, {
+  nameText(word("may-have-changed"), NEW + 20, Y - 22 - NAME_GAP, {
     align: "right",
     valign: "bottom",
     alpha: changed,
@@ -215,16 +216,16 @@ export function checkStage(s, t, c, g) {
   // The plan's name gives way to "compiled again" on those words, the one leaving before the other arrives. It leaves
   // over 0.4 s, as a name arrives: over 0.25 s its ink fell from 61 levels to under 25, where a mark is no longer seen,
   // within one frame of the Chinese picture at 30 frames a second, a pop (filmkit 0.22).
-  nameText(L("编译计划", "A plan"), PLAN_X, ROW_NAMES, {
+  nameText(word("a-plan-3"), PLAN_X, ROW_NAMES, {
     valign: "top",
     alpha: g * (1 - ramp(t, c.again - 0.55, 0.4)),
   });
-  nameText(L("重新编译", "Compiled again"), PLAN_X, ROW_NAMES, {
+  nameText(word("compiled-again"), PLAN_X, ROW_NAMES, {
     valign: "top",
     alpha: g * named(t, c.again),
   });
   writeGate(GATE_X, Y, 150, { alpha: g, color: P.ink, single: true });
-  nameText(L("写入", "Writing"), GATE_X, ROW_NAMES, { valign: "top", alpha: g });
+  nameText(word("writing"), GATE_X, ROW_NAMES, { valign: "top", alpha: g });
   link(AX + 22, Y, PLAN_X - 48, Y, { alpha: g });
   link(PLAN_X + 48, Y, GATE_X - 30, Y, { alpha: g });
   link(GATE_X + 30, Y, BRANCH_X - 9, Y, { alpha: g });
@@ -246,7 +247,7 @@ export function checkStage(s, t, c, g) {
     alpha: look,
     upto: drawShare(t, c.checks + 0.05, Math.abs(HEAD - GATE_X) + 53, 0.6),
   });
-  nameText(L("ETHOS 又核对了一遍", "ETHOS checks again"), (GATE_X + HEAD) / 2, Y - 75 - NAME_GAP, {
+  nameText(word("ethos-checks-again"), (GATE_X + HEAD) / 2, Y - 75 - NAME_GAP, {
     valign: "bottom",
     alpha: look,
   });
@@ -261,7 +262,7 @@ export function checkStage(s, t, c, g) {
   // Nothing is written: a stop at the gate.
   const stop = g * named(t, c.nothing);
   stopSign(GATE_X, Y - 6, 22, { color: P.ink, alpha: stop });
-  nameText(L("什么都不写", "Nothing is written"), GATE_X, ROW_NAMES + 46, {
+  nameText(word("nothing-is-written"), GATE_X, ROW_NAMES + 46, {
     valign: "top",
     alpha: stop,
   });
@@ -279,7 +280,7 @@ export function checkStage(s, t, c, g) {
     upto: drawShare(t, freshFrom, freshWay),
     flow: flowClock(t),
   });
-  nameText(L("刚观察到的事实", "Fresh facts"), (PLAN_X + NEW) / 2, 340 - NAME_GAP + 6, {
+  nameText(word("fresh-facts"), (PLAN_X + NEW) / 2, 340 - NAME_GAP + 6, {
     valign: "bottom",
     alpha: fresh,
   });
@@ -300,7 +301,7 @@ const GX = 700,
  * it, so they stay centred. */
 export function oneStepStage(s, t, c, g) {
   const names = rowNameTop([Y + CARD_H / 2, Y + 22]),
-    step = L(["核对和写入"], ["Checking and writing"]),
+    step = [word("checking-and-writing")],
     end = BX + 5 * BSTEP,
     left = Math.min(GX - CARD_W / 2 - 1.25, GX - measure(step[0]) / 2),
     // The written commit is ringed: its ring reaches 18 px and half its stroke from its point.
@@ -318,13 +319,13 @@ export function oneStepStage(s, t, c, g) {
     single: true,
     open: glideShare(t, c.afterwards + 0.05, 110, 0.6),
   });
-  termRow(t, step, [c.first2], L(["一步完成"], ["as one step"]), [c.oneStep], GX, names, {
+  termRow(t, step, [c.first2], [word("as-one-step")], [c.oneStep], GX, names, {
     alpha: g,
     align: "center",
   });
   commitRow(BX, BSTEP, Y, 5, { alpha: g, single: true });
   link(GX + 70, Y, BX - 9, Y, { alpha: g });
-  nameText(L("分支", "The branch"), BX + 2 * BSTEP, names, { valign: "top", alpha: g });
+  nameText(word("the-branch"), BX + 2 * BSTEP, names, { valign: "top", alpha: g });
   // The write lands as a new commit; its result is read back to a check above the step.
   const wrote = drawnShare({ t, at: c.afterwards + 0.3, least: 0.6 }, BSTEP - 18);
   stroke(
@@ -346,7 +347,7 @@ export function oneStepStage(s, t, c, g) {
     flow: flowClock(t),
   });
   planeState("pass", GX, 330, back * ramp(t, c.confirm - 0.15, 0.4));
-  nameText(L("读回来确认", "Read back to confirm"), (GX + end) / 2, 330 - NAME_GAP, {
+  nameText(word("read-back-to-confirm"), (GX + end) / 2, 330 - NAME_GAP, {
     valign: "bottom",
     alpha: back,
   });
@@ -366,14 +367,11 @@ export function platformsStage(s, t, c, g) {
     // The four platforms fan out evenly about the example's axis.
     ys = [Y - 165, Y - 55, Y + 55, Y + 165],
     states = ["pass", "block", "unknown", "none"],
-    names = L(
-      ["成功", "失败", "结果未知", "还没推送"],
-      ["Succeeded", "Failed", "Result is unknown", "Still pending"],
-    ),
+    names = [word("succeeded"), word("failed"), word("result-is-unknown"), word("still-pending")],
     ats = [c.succeeded, c.failed, c.unknown, c.pending],
     ends = rowNameTop([Y + 26, Y + 65]),
-    versionName = L("一个版本", "A version"),
-    recordName = L("照实记下", "All recorded"),
+    versionName = word("a-version"),
+    recordName = word("all-recorded"),
     left = Math.min(VX - 60 - 1.25, VX - measure(versionName) / 2),
     // The tag stands alone from the cut, so it stands on the frame's centre; as the platforms arrive the fan takes
     // over, and the tag glides into its place in it while the picture's weight passes to the fan.
@@ -393,7 +391,7 @@ export function platformsStage(s, t, c, g) {
   // The platforms arrive together, one mark of cards and links named "several platforms"; each one's outcome then
   // stands in its card on its own words.
   const several = g * named(t, c.several);
-  nameText(L("几个平台", "Several platforms"), PX + PW / 2, ys[0] - 30 - NAME_GAP, {
+  nameText(word("several-platforms"), PX + PW / 2, ys[0] - 30 - NAME_GAP, {
     valign: "bottom",
     alpha: several,
   });
@@ -424,14 +422,9 @@ export function platformsStage(s, t, c, g) {
   );
   ledger(LX, Y, 100, 130, { alpha: kept });
   nameText(recordName, LX, ends, { valign: "top", alpha: kept });
-  rejectedName(
-    L("要么都成功，要么都失败", "All succeed or fail together"),
-    PX + PW / 2,
-    ys[3] + 30 + 70,
-    {
-      alpha: g * named(t, c.together),
-      mark: ramp(t, c.together + 0.35, 0.35),
-    },
-  );
+  rejectedName(word("all-succeed-or-fail-together"), PX + PW / 2, ys[3] + 30 + 70, {
+    alpha: g * named(t, c.together),
+    mark: ramp(t, c.together + 0.35, 0.35),
+  });
   ctx.restore();
 }

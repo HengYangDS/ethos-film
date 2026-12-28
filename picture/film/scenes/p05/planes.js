@@ -8,11 +8,12 @@
 import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
 import { labelSize } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
+import { L } from "../../edition.js";
 import { listLevel } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideYield } from "../../timing/pauses.js";
 import { agents, card, verdictMark } from "../p04/marks.js";
@@ -29,19 +30,14 @@ export const PLANE_STATES = ["pass", "unknown", "none", "none", "none"];
  * step above the one before, so the evidence reads upward from what was verified here to the benefit observed. */
 export const planeTop = (top, i) => top + (4 - i) * PLANE_STEP;
 /* Each plane is named in the voice's words: the fourth in Chinese is 在用, as 还没有人在用 says it (zh-R17-04). */
-export const planeNames = () =>
-  L(
-    [["在本地做的完整核验"], ["GitLab 和 GitHub 上的自动检查"], ["发布"], ["在用"], ["实际效益"]],
-    [
-      ["The local proof"],
-      ["Automated checks on GitLab and GitHub"],
-      ["Release"],
-      ["In use"],
-      ["Actual benefit"],
-    ],
-  );
-export const planeQualifier = () =>
-  L(["可以在本地继续推进"], ["the work may move forward locally"]);
+export const planeNames = () => [
+  [word("the-local-proof")],
+  [word("automated-checks-on-gitlab-and-github")],
+  [word("release")],
+  [word("in-use-2")],
+  [word("actual-benefit")],
+];
+export const planeQualifier = () => [word("the-work-may-move-forward-locally")];
 /* A state at the right of a plane: pass a check, unknown a question mark, and nothing yet an empty dashed ring. */
 export function planeState(kind, x, y, alpha) {
   if (kind === "none") ring(x, y, 15, { color: P.line, alpha, width: 2, dash: [5, 6] });
@@ -132,7 +128,7 @@ function claimAt(t, c) {
 export function apartStage(s, t, c, g) {
   const { ax, ay, px, py, rise, given } = claimAt(t, c),
     under = py + CLAIM_H / 2 + NAME_GAP,
-    rule = L("按 ETHOS 的规则", "By ETHOS's rules");
+    rule = word("by-ethos-s-rules");
   claimRow(t, ax, ay, px, py, {
     alpha: g,
     ats: [c.said, c.allPass],
@@ -150,7 +146,7 @@ export function apartStage(s, t, c, g) {
   const ats = [c.local + 0.35, c.ci, c.release, c.use, c.benefit],
     stateAts = [c.passed, c.noResult, c.release, c.use, c.noObs],
     x = 960 - PLANE_W / 2;
-  termRow(t, [rule], [c.first2], L(["拆开分析"], ["taken apart"]), [c.apart], px, under, {
+  termRow(t, [rule], [c.first2], [word("taken-apart")], [c.apart], px, under, {
     alpha: g,
     align: "center",
   });

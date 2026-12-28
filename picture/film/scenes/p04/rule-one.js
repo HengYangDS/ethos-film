@@ -9,6 +9,7 @@ import { flowAlong, flowClock, link } from "../../drawing/links.js";
 import { modelGrid } from "../../drawing/models.js";
 import { box, dot, measure, stroke } from "filmkit/drawing/strokes.js";
 import { agent, documentIcon, person } from "../../drawing/symbols.js";
+import { en, L } from "../../edition.js";
 import { ruleHeading, ruleHeadingLayout } from "../../framing/rules.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listIn } from "../../naming/lists.js";
@@ -16,7 +17,7 @@ import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideTime, glideYield } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
@@ -28,11 +29,8 @@ import { STAGE_CUT } from "filmkit/timing/stages.js";
  * frame's centre while it stays in its place. Returns the heading's bottom. */
 const RULE_ONE_WRAP = 780;
 const ruleOne = () => ({
-  number: L("第一条准则", "Rule one"),
-  statement: L(
-    "用恰好足够的模型，留住原意",
-    "Preserve meaning with the smallest model that is enough",
-  ),
+  number: word("rule-one"),
+  statement: word("preserve-meaning-with-the-smallest-model-that-is-enough"),
   wrap: L(undefined, RULE_ONE_WRAP),
   size: 560,
   glyph: { datum: 1, passages: 0, boundary: 0 },
@@ -128,9 +126,9 @@ export function modelStage(s, t, c, g) {
   );
   termRow(
     t,
-    L(["恰好足够"], ["Just enough"]),
+    [word("just-enough")],
     [c.enough],
-    L(["概念和结构"], ["concepts and structure"]),
+    [word("concepts-and-structure")],
     [c.concepts],
     xs[1],
     under,
@@ -140,9 +138,9 @@ export function modelStage(s, t, c, g) {
   modelGrid(xs[2] - 130, Y - 75, 260, 150, { alpha: big, color: P.ink });
   termRow(
     t,
-    L(["模型大了"], ["Bigger than it needs to be"]),
+    [word("bigger-than-it-needs-to-be")],
     [bigAt],
-    L(["用不上的概念"], ["concepts they do not need"]),
+    [word("concepts-they-do-not-need")],
     [c.unneeded],
     xs[2],
     under,
@@ -155,9 +153,9 @@ export function modelStage(s, t, c, g) {
   dot(xs[0] + 44, mix(Y - 30, Y + 40, lost), 6, { color: P.ink, alpha: small * (1 - lost) });
   termRow(
     t,
-    L(["小到装不下原意"], ["Too small"]),
+    [word("too-small")],
     [c.small],
-    L(["半路丢失"], ["the meaning is lost"]),
+    [word("the-meaning-is-lost")],
     [c.lost],
     xs[0],
     under,
@@ -171,11 +169,7 @@ export const rowHalf = (term, qual = []) =>
 /* The Change: a document that holds the intent at its head and, on their words, its three fields. */
 export const CHANGE_W = 150,
   CHANGE_H = 240;
-const fieldNames = () =>
-  L(
-    ["要解决什么", "为什么要解决", "做到什么样才算解决"],
-    ["What is to be solved", "Why", "What counts as solved"],
-  );
+const fieldNames = () => [word("what-is-to-be-solved"), word("why"), word("what-counts-as-solved")];
 const fieldY = (y, i) => y + CHANGE_H * (0.42 + i * 0.19);
 export function changeDocument(x, y, { alpha = 1, fields = [1, 1, 1], intent = 1 } = {}) {
   documentIcon(x, y, CHANGE_W, CHANGE_H, { alpha, rows: 0 });
@@ -192,10 +186,7 @@ export function changeDocument(x, y, { alpha = 1, fields = [1, 1, 1], intent = 1
   });
 }
 /* The Change's name in 04.4, its term and qualifier. */
-const changeName = () => [
-  L(["正式变更"], ["One official Change"]),
-  L(["只写在那里"], ["only there"]),
-];
+const changeName = () => [[word("one-official-change-2")], [word("only-there")]];
 /* Where the Change's left edge stands in 04.4 at t, the place 04.5 carries it from. The group spans the Change's name
  * where it is wider than the document, at either side, and the field names: it reaches `over` left of the Change and
  * right to the end of its name or of the widest field name. The Change stands centred alone, then glides once to where
@@ -236,7 +227,7 @@ export function changeStage(s, t, c, g) {
   documentIcon(ix, iy, 46, 58, { alpha: meant, rows: 2, fold: false });
   // Its name goes with it toward the Change, one gap under it, and fades over the first third of its way, well before
   // it would meet the Change's outline; the Change's own name takes over from there.
-  nameText(L("意图", "The intent"), ix + 23, iy + 58 + NAME_GAP, {
+  nameText(word("the-intent"), ix + 23, iy + 58 + NAME_GAP, {
     valign: "top",
     alpha: meant * (1 - ramp(t, c.change - 0.05, 0.3)),
   });
@@ -261,11 +252,11 @@ export function changeStage(s, t, c, g) {
 export function readersStage(s, t, c, g) {
   // The English readers' name is their noun, and its relative clause joins under it as a smaller gloss on its own
   // words, so no line ends on "who".
-  const readers = L(["后续接手的人和 Agent"], ["Everyone"]),
-    readersQual = L([], ["who picks up the work"]),
-    same = L("同一份", "The same thing"),
-    term = L(["正式变更"], ["The Change"]),
-    qual = L(["只写在一处"], ["one copy"]),
+  const readers = [word("everyone")],
+    readersQual = en ? [word("who-picks-up-the-work")] : [],
+    same = word("the-same-thing"),
+    term = [word("the-change")],
+    qual = [word("one-copy")],
     // The group's reach from the Change's left edge: the readers' name to the left, the Change or its name to the
     // right, and what they read beyond it.
     left = 250 + rowHalf(readers, readersQual),

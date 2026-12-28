@@ -1,21 +1,38 @@
 /* 03.3-03.5 The trust kernel: what it takes in and gives out, how long each of these lasts, and the attestation, the
  * one thing it keeps, with the scope outside which it does not count. */
 
+import { en, L } from "../../edition.js";
 import { paper, papers } from "../p02/drift.js";
 import { ctx } from "filmkit/canvas.js";
 import { writeGate } from "../../drawing/lanes.js";
 import { flowAlong, flowClock, link, linkPoints } from "../../drawing/links.js";
-import { box, dot, fill, labelSize, lengthOf, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import {
+  box,
+  dot,
+  fill,
+  labelSize,
+  lengthOf,
+  line,
+  measure,
+  stroke,
+} from "filmkit/drawing/strokes.js";
 import { drawnShare, path, ring } from "../../drawing/strokes.js";
 import { check, cross, person, seal } from "../../drawing/symbols.js";
 import { folderIcon, kernelIcon } from "../../drawing/workspace.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn, listLevel, saidShare, speaking } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
-import { LEADING, growName, growTexts, nameText, termRow, termRowLayout } from "../../naming/names.js";
+import {
+  LEADING,
+  growName,
+  growTexts,
+  nameText,
+  termRow,
+  termRowLayout,
+} from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { clamp, ease, mix, ramp, soon } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { drawShare, drawStart, drawTime, glideShare, glideSteps } from "../../timing/pauses.js";
@@ -50,16 +67,13 @@ export function stageKernel(t, a, c) {
     ys = [456, 576, 696],
     LOOP = 796,
     q = flowClock(t);
-  const inputNames = L(
-      ["已经采纳的意图", "刚观察到的事实", "存证"],
-      ["Intent", "Fresh facts", "Attestations"],
-    ),
+  const inputNames = [word("intent"), word("fresh-facts"), word("attestations")],
     intentQual = ["that has been accepted"],
     // The attestation is first shown here, before 03.5 explains it. Each edition names it in the voice's words, its
     // term qualified by the record it is: the Chinese 存证 by 以前的记录, the English Attestations by already on record.
     // Chinese says the record before the term it is called by, so the qualifier stands from its words under the term's
     // place and the term joins over it on its own.
-    attQual = L(["以前的记录"], ["already on record"]),
+    attQual = [word("already-on-record")],
     inputsWide = Math.max(
       ...inputNames.map((v) => measure(v)),
       en ? measure(intentQual.join(""), NOTE) : 0,
@@ -68,16 +82,13 @@ export function stageKernel(t, a, c) {
   // What the kernel records: each clause on its own line, a part carrying the space before it. The Chinese clauses stand
   // as a list, one to a line, so the line breaks part them and no enumeration mark stands at a line's end: the words of
   // every line centre on one axis.
-  const parts = L(
-      ["看到了什么", "判断了什么", "做了什么"],
-      ["What it observed,", " what it decided", " and what it did"],
-    ),
+  const parts = [word("what-it-observed"), word("what-it-decided"), word("and-what-it-did")],
     recordWidth = Math.max(...parts.map((v) => measure(v.trim()))) + 1,
     recordWide = Math.max(
       ...growTexts(parts, recordWidth).map((r) => measure(r.map(([, v]) => v).join(""))),
     );
-  const gateName = L(["写入"], ["The moment", " it writes"]),
-    newName = L("新的存证", "New attestations"),
+  const gateName = en ? [word("the-moment"), word("it-writes")] : [word("the-moment-it-writes")],
+    newName = word("new-attestations"),
     loopX = KERNEL.SX + Math.max(120, measure(newName) / 2 + 24),
     left = KERNEL.IX - 34 - NAME_GAP - inputsWide,
     right = Math.max(loopX + 1.25, KERNEL.SX + recordWide / 2),
@@ -113,7 +124,7 @@ export function stageKernel(t, a, c) {
     turn: 0.1 * voiceTime(t),
   });
   link(KX, KY - KR, KX, PY + 3, { alpha: a, end: false });
-  nameText(L("很小的信任内核", "A small trust kernel"), KX, namesTop, {
+  nameText(word("a-small-trust-kernel"), KX, namesTop, {
     valign: "top",
     alpha: a * named(t, L(c.kernel - 0.55, c.kCut)),
   });
@@ -179,12 +190,12 @@ export function stageKernel(t, a, c) {
     rec = a * ramp(t, c.rec1 - 0.15, 0.4),
     stamped = a * ramp(t, c.newAtt - 0.15, 0.4);
   link(KX + KR * 0.87, KY, PX, KY, { alpha: rules, draw: { t, at: c.rules + 0.05 }, flow: q });
-  nameText(L("按固定的规则", "By fixed rules"), (KX + KR * 0.87 + PX) / 2, KY - NAME_GAP, {
+  nameText(word("by-fixed-rules"), (KX + KR * 0.87 + PX) / 2, KY - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.rules),
   });
   paper(PX, KY - 45, 70, 90, { alpha: plan, rows: 4 });
-  nameText(L("一份计划", "A plan"), PX + 35, namesTop, {
+  nameText(word("a-plan"), PX + 35, namesTop, {
     valign: "top",
     alpha: a * named(t, c.plan),
   });
@@ -195,7 +206,7 @@ export function stageKernel(t, a, c) {
     single: true,
     open: glideShare(t, c.check + 0.3, 60, 0.6),
   });
-  termRow(t, gateName, [c.gateName], [L("再核对一遍", "checks again")], [c.check], GX, namesTop, {
+  termRow(t, gateName, [c.gateName], [word("checks-again")], [c.check], GX, namesTop, {
     width: 200,
     alpha: a,
     align: "center",
@@ -285,23 +296,23 @@ export function stageLifetimes(t, a, c) {
   );
   // Each row's term over the left of its line, its qualifier joining it on its words.
   const rows = [
-      [[L("意图", "Intent")], [c.intent], [L("正式变更", "one official Change")], [c.change]],
+      [[word("intent-2")], [c.intent], [word("one-official-change")], [c.change]],
       [
-        [L("刚观察到的事实", "Fresh facts")],
+        [word("fresh-facts")],
         [c.facts],
         // A part that waits for the next one holds no trailing mark: the mark comes with the words after it.
-        L(["每次都重新观察", "，从不存下来"], ["observed again every time", ", never stored"]),
+        [word("observed-again-every-time"), word("never-stored")],
         [c.again, c.never],
       ],
       [
-        [L("计划", "A plan")],
+        [word("a-plan-2")],
         [c.planRow],
-        L(["要么执行", "，要么作废"], ["carried out", " or discarded"]),
+        [word("carried-out"), word("or-discarded")],
         [c.carried, c.discarded],
       ],
     ],
     termTops = rows.map(([term, , qual], i) => ys[i] - 14 - termRowLayout(term, qual, 640).height);
-  nameText(L("寿命不一样", "A different lifetime"), X0, termTops[0] - labelSize(LABEL) * LEADING, {
+  nameText(word("a-different-lifetime"), X0, termTops[0] - labelSize(LABEL) * LEADING, {
     align: "left",
     valign: "bottom",
     alpha: a * named(t, L(c.lifetimes - 0.25, c.lifetimes)),
@@ -419,11 +430,11 @@ export function stageScope(t, a, c) {
   const GAP = L(480, 340),
     LEAN = L(-40, 0),
     K0 = 480,
-    kernelName = L("内核", "The kernel"),
-    outsideName = L("范围之外", "Outside that scope"),
-    voidName = L("就不算数", "does not count"),
-    fieldNames = L(["谁出具的", "范围"], ["Who verified it", "Where it holds"]),
-    head = L(["长期留下的", "存证"], ["For the long term", "The attestation"]),
+    kernelName = word("the-kernel"),
+    outsideName = word("outside-that-scope"),
+    voidName = word("does-not-count"),
+    fieldNames = [word("who-verified-it"), word("where-it-holds")],
+    head = [word("for-the-long-term"), word("the-attestation")],
     W = 24 + 72 + 24 + Math.max(...fieldNames.map((v) => measure(v))) + 24,
     scopeEnd = K0 + GAP + W / 2 + 40,
     copyAt = scopeEnd + 100,
@@ -511,11 +522,11 @@ export function stageScope(t, a, c) {
     flow: q,
     end: false,
   });
-  nameText(L("后来的人", "Someone"), RX, RY - 6, {
+  nameText(word("someone"), RX, RY - 6, {
     align: "left",
     alpha: a * named(t, c.reader),
   });
-  nameText(L("据此核查", "Check it later"), RX, (RY - 34 + bottom) / 2, {
+  nameText(word("check-it-later"), RX, (RY - 34 + bottom) / 2, {
     align: "left",
     alpha: a * named(t, c.later),
   });

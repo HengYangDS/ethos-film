@@ -6,13 +6,14 @@ import { flowClock, link } from "../../drawing/links.js";
 import { stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
+import { L } from "../../edition.js";
 import { illustrative } from "../../framing/chapters.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -77,25 +78,25 @@ function upkeep(s, t, a) {
     width: 3,
     dash: [9, 7],
   });
-  nameText(L("每个机制", "Every mechanism"), GX, top, {
+  nameText(word("every-mechanism"), GX, top, {
     valign: "top",
     alpha: a * named(t, mechAt),
   });
-  nameText(L("过时", "Stale"), GX, GY - R - NAME_GAP, {
+  nameText(word("stale"), GX, GY - R - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, staleAt),
   });
   person(640, PY, { size: 1.3, alpha: m });
   link(678, GY, GX - R - 12, GY, { alpha: m, draw: { t, at: maintainAt + 0.05 }, flow });
   // Each person is named as who they are, someone to maintain it and someone to explain it.
-  nameText(L("有人维护", "Someone to maintain it"), 640, top, { valign: "top", alpha: m });
+  nameText(word("someone-to-maintain-it"), 640, top, { valign: "top", alpha: m });
   person(1280, PY, { size: 1.3, alpha: e });
   link(1242, GY, GX + R + 12, GY, {
     alpha: e,
     draw: { t, at: joinAt + 0.05 },
     flow: flowClock(t, 0.5),
   });
-  nameText(L("有人解释", "Someone to explain it"), 1280, top, { valign: "top", alpha: e });
+  nameText(word("someone-to-explain-it"), 1280, top, { valign: "top", alpha: e });
 }
 /* The stale mechanisms of the pile, touching one another so the pile reads as one mark: their centres, sizes and
  * turns, in the order they are kept. Each stays under the size of a frame, so the pile is not read as an empty panel. */
@@ -123,7 +124,7 @@ function burden(s, t, a) {
     ["治理本身", "governance itself"],
     ["治理本身就成了负担", "becomes the burden"],
   ]);
-  const PILE_NAME = L("没有义务的机制", "Mechanisms without an obligation"),
+  const PILE_NAME = word("mechanisms-without-an-obligation"),
     [mx, my, mr] = PILE[4],
     NX = mx - mr - 30,
     // The shelf is centred on the pile, its ends 140 px beyond the outer mechanisms' axes.
@@ -164,7 +165,7 @@ function burden(s, t, a) {
     alpha: g,
   });
   // The shelf the pile bends is governance itself, named under it on its words.
-  nameText(L("治理本身", "Governance itself"), MIDX, 602 + sag + NAME_GAP + 8, {
+  nameText(word("governance-itself"), MIDX, 602 + sag + NAME_GAP + 8, {
     valign: "top",
     alpha: b,
   });

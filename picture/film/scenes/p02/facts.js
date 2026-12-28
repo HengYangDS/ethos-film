@@ -1,10 +1,21 @@
 /* 02.5 Changes are made before the facts are checked: an Agent writes from an outdated memory over another's work, a
  * version lands on one platform and not the other, and neither a retry nor an error message settles what happened. */
 
+import { L } from "../../edition.js";
 import { centring } from "../p03/kernel.js";
 import { ctx } from "filmkit/canvas.js";
 import { flowClock, link, linkPoints } from "../../drawing/links.js";
-import { box, dot, fill, labelSize, lengthOf, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
+import {
+  box,
+  dot,
+  fill,
+  labelSize,
+  lengthOf,
+  line,
+  measure,
+  stroke,
+  text,
+} from "filmkit/drawing/strokes.js";
 import { drawnShare, ring } from "../../drawing/strokes.js";
 import { check, cross, stopSign } from "../../drawing/symbols.js";
 import { commitRow } from "../../drawing/history.js";
@@ -14,7 +25,7 @@ import { listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { TERM_GAP, nameText, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { ease, mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare, glideSteps } from "../../timing/pauses.js";
 /* Two Agents drawn as one mark: their outlines one stroke and their cores one fill, so one name names the pair. */
@@ -95,7 +106,7 @@ export function stageBranch(t, a, c) {
     AY = 460,
     R = 31;
   agentPair([AX, BX], AY, { alpha: a, size: 1.4 });
-  nameText(L("两个 Agent", "Two Agents"), (AX + BX) / 2, AY + R + NAME_GAP, {
+  nameText(word("two-agents"), (AX + BX) / 2, AY + R + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, c.bCut),
   });
@@ -104,7 +115,7 @@ export function stageBranch(t, a, c) {
     branch = a * ramp(t, c.branch - 0.15, 0.4);
   line(xs[2], Y, xs[3], Y, { color: P.ink, alpha: branch, width: 2.5 });
   commitRow(xs[0], xs[1] - xs[0], Y, 3, { alpha: branch, single: true });
-  nameText(L("一条分支", "The same branch"), xs[0] - 9 - NAME_GAP, Y, {
+  nameText(word("the-same-branch"), xs[0] - 9 - NAME_GAP, Y, {
     align: "right",
     alpha: a * named(t, c.branch),
   });
@@ -114,9 +125,9 @@ export function stageBranch(t, a, c) {
   // The name hangs one gap under the struck commit and drops with it, so it stays on its mark from its first word.
   termRow(
     t,
-    [L("另一个的工作", "The other one's work")],
+    [word("the-other-one-s-work")],
     [c.otherWork],
-    [L("被覆盖了", "overwritten")],
+    [word("overwritten")],
     [c.overwritten],
     BX,
     dropY + 15 + NAME_GAP,
@@ -136,7 +147,7 @@ export function stageBranch(t, a, c) {
     { color: P.ink, alpha: mem },
   );
   line(AX, MY + 30, AX, AY - R, { color: P.ink, alpha: mem, width: 2.5 });
-  nameText(L("过时的记忆", "An outdated memory"), AX - 80 - NAME_GAP, MY, {
+  nameText(word("an-outdated-memory"), AX - 80 - NAME_GAP, MY, {
     align: "right",
     alpha: a * named(t, c.memory),
   });
@@ -172,9 +183,9 @@ export function stagePlatforms(t, a, c) {
     W = 220,
     H = 84,
     q = flowClock(t);
-  const versionName = L("同一个版本", "The same version"),
-    resultNames = L(["一边成功", "一边报错"], ["Succeeds on one", "Reports an error on the other"]),
-    unclearName = L("谁也说不清现在是什么状态", "Nobody can say what state things are in");
+  const versionName = word("the-same-version"),
+    resultNames = [word("succeeds-on-one"), word("reports-an-error-on-the-other")],
+    unclearName = word("nobody-can-say-what-state-things-are-in");
   const come = [c.gitlab, c.github],
     results = [c.ok, c.fail];
   const from = Math.min(VX, VX + 70 - measure(versionName) / 2),
@@ -239,9 +250,9 @@ export function stageFork(t, a, c) {
     Y = FORK_Y,
     ys = [Y - 100, Y + 100],
     q = flowClock(t);
-  const errorName = L("报错的那一边", "The error"),
-    outcomeNames = L(["失败了", "已经成功"], ["The push failed", "Went through"]),
-    outcomeQuals = L([[], ["回复没有传回来"]], [[], ["only the reply was lost"]]),
+  const errorName = word("the-error"),
+    outcomeNames = [word("the-push-failed"), word("went-through")],
+    outcomeQuals = [[], [word("only-the-reply-was-lost")]],
     ats = [c.failed, c.through],
     after = OX + 36,
     left = EX - 20 - NAME_GAP - measure(errorName),
@@ -305,9 +316,9 @@ export function stageCheck(t, a, c) {
     W = 220,
     H = 84,
     NY = Y - H / 2 - NAME_GAP;
-  const retryName = L("再试一遍", "Trying again"),
-    whichName = L("分不清是哪一种", "Cannot tell which"),
-    lookName = L("去那个平台查看", "Looking at that platform"),
+  const retryName = word("trying-again"),
+    whichName = word("cannot-tell-which"),
+    lookName = word("looking-at-that-platform"),
     left = Math.min(TX, TX + 70 - measure(retryName) / 2),
     whichRight = QX + UNKNOWN_R + 16 + measure(whichName);
   ctx.save();

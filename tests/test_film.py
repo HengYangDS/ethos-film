@@ -52,6 +52,7 @@ def test_each_edition_folder_holds_its_declared_sources():
         folder = api.ROOT / api.Edition(code).places.folder
         assert sorted(path.name for path in folder.iterdir()) == [
             "film-script.json",
+            "picture.json",
             "pronunciation.json",
             "readings.json",
             "voice-reference.json",

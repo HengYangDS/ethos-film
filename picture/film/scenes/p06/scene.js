@@ -5,10 +5,10 @@
  * draws the example: the second Agent's case, and the views from 06.4 on, which hold the example's dashboard and its
  * opening sentence. */
 
+import { L } from "../../edition.js";
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cue, cueFrom, cues } from "../../timing/cues.js";
-import { L } from "filmkit/timeline.js";
 import { stageIn, stageOut } from "filmkit/timing/stages.js";
 import { standStages } from "../../timing/stages.js";
 import {

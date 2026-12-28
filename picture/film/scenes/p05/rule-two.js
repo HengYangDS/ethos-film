@@ -12,13 +12,14 @@ import { cross } from "../../drawing/symbols.js";
 import { markLengths } from "../../drawing/mark.js";
 import { dot, labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { drawnShare } from "../../drawing/strokes.js";
+import { L } from "../../edition.js";
 import { ruleHeading } from "../../framing/rules.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listLevel, reachAt } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, TERM_GAP, nameText, rejectedName, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
@@ -36,7 +37,7 @@ const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
  * line. */
 const STEPS = [14, 32, 50, 68, 86],
   STEP_R = 12;
-const stepsName = () => L("下一步都不同", "A different next step");
+const stepsName = () => word("a-different-next-step");
 /* How far right of the stack's right edge the staircase reaches. The steps stay within the margin the frame's box
  * gate leaves a 700 px stack on the content centre (50 px each side): fanned to 280 px they reached 300 px past the
  * stack, and centring the stack with them slid it 201 px left, where its ink stood 134 px left of the centre for the
@@ -45,16 +46,12 @@ const stepsName = () => L("下一步都不同", "A different next step");
  * light ink cannot balance a slide sideways. */
 const separateX = () => 960 - PLANE_W / 2;
 /* A judgment's three outcomes and their conditions, in each edition. */
-export const outcomeNames = () => L(["通过", "拦下", "未知"], ["Pass", "Block", "Unknown"]);
-export const outcomeQuals = () =>
-  L(
-    [["允许动手"], ["有冲突、明确失败或警告"], ["缺了，或者无法核实"]],
-    [
-      ["lets work go ahead"],
-      ["a conflict, explicit failure or warning"],
-      ["missing or unverifiable"],
-    ],
-  );
+export const outcomeNames = () => [word("pass"), word("block"), word("unknown")];
+export const outcomeQuals = () => [
+  [word("lets-work-go-ahead")],
+  [word("a-conflict-explicit-failure-or-warning")],
+  [word("missing-or-unverifiable")],
+];
 /* The outcomes list's columns, from the stack's left edge: the list's mark at `mark`, the names after it, and the
  * conditions in one column after the widest name. The heading's qualifier stands in that column (`heading`), or after
  * its term (`natural`) where the term ends past it, so the heading row reads on the list's grid. */
@@ -62,7 +59,7 @@ export function outcomesColumns() {
   const mark = PLANE_W + 80,
     names = mark + 18 + NAME_GAP,
     quals = names + Math.max(...outcomeNames().map((v) => measure(v, LABEL))) + TERM_GAP,
-    natural = mark - 18 + measure(L("一次判断的结果", "A judgment")) + TERM_GAP;
+    natural = mark - 18 + measure(word("a-judgment")) + TERM_GAP;
   return { mark, names, quals, natural, heading: Math.max(quals, natural) };
 }
 /* The parts of the outcomes list, each with how far right it reaches from the stack's left edge: the heading's term,
@@ -72,16 +69,16 @@ export function outcomesParts(c) {
   const col = outcomesColumns(),
     names = outcomeNames(),
     quals = outcomeQuals(),
-    qualifier = measure(L("只分三种", "only three outcomes"), NOTE);
+    qualifier = measure(word("only-three-outcomes"), NOTE);
   return [
-    [c.first4, col.mark - 18 + measure(L("一次判断的结果", "A judgment"))],
+    [c.first4, col.mark - 18 + measure(word("a-judgment"))],
     [c.three, col.heading + qualifier],
     ...[c.pass, c.block, c.unknown].map((at, i) => [at, col.names + measure(names[i])]),
     ...[c.ahead, c.conflict, c.missing].map((at, i) => [
       at,
       col.quals + measure(quals[i].join(""), NOTE),
     ]),
-    [c.never, col.quals + measure(L("暂不动手", "it waits"), NOTE)],
+    [c.never, col.quals + measure(word("it-waits"), NOTE)],
   ];
 }
 /* How far right a row of parts, each [when it arrives, how far it reaches], reaches at t as they build: a part that
@@ -96,9 +93,9 @@ export function buildingReach(t, parts) {
  * frame's centre while it stays in its place. */
 export function ruleTwoHeading(t, c, g) {
   ruleHeading(t, {
-    number: L("第二条准则", "Rule two"),
+    number: word("rule-two"),
     numberAt: c.first3,
-    statement: L("只在会改变行动的地方做区分", "Distinguish only what changes action"),
+    statement: word("distinguish-only-what-changes-action"),
     statementAt: c.statement,
     size: 560,
     glyph: { datum: 1, passages: 1, boundary: 0 },
@@ -121,7 +118,7 @@ export function separateStage(s, t, c, g) {
     steps = g * named(t, c.nextStep),
     q = flowClock(t);
   planeStack(t, x, TOP, { alpha: g });
-  nameText(L("各自独立的证据", "Separate planes of evidence"), x, TOP - NAME_GAP, {
+  nameText(word("separate-planes-of-evidence"), x, TOP - NAME_GAP, {
     align: "left",
     valign: "bottom",
     alpha: g * named(t, c.separate),
@@ -169,7 +166,7 @@ export function verifiedStage(s, t, c, g) {
     top = TOP - VERIFIED_LIFT * aside,
     one = rowOf(top, 0);
   planeStack(t, x, top, { alpha: g });
-  nameText(L("各自独立的证据", "Separate planes of evidence"), x, top - NAME_GAP, {
+  nameText(word("separate-planes-of-evidence"), x, top - NAME_GAP, {
     align: "left",
     valign: "bottom",
     alpha: g,
@@ -177,15 +174,10 @@ export function verifiedStage(s, t, c, g) {
   // The check beats on the cut, where its stage stands: on the word it beat 0.18 s before the stage was drawn, so its
   // ring rose to 98 ink in the stage's first frame (16 December).
   beats(t, x + PLANE_W - 36, one, 24, [cut], { alpha: g });
-  rejectedName(
-    L("另一样也通过", "Another has passed"),
-    x + PLANE_W / 2,
-    top + 5 * PLANE_STEP + 18,
-    {
-      alpha: g * named(t, c.another),
-      mark: ramp(t, c.another + 0.35, 0.35),
-    },
-  );
+  rejectedName(word("another-has-passed"), x + PLANE_W / 2, top + 5 * PLANE_STEP + 18, {
+    alpha: g * named(t, c.another),
+    mark: ramp(t, c.another + 0.35, 0.35),
+  });
   // The sentence stands under the stack, centred on it, and its link runs up to the local proof's plane.
   const refusedAt = top + 5 * PLANE_STEP + 18,
     PX = x + PLANE_W / 2,
@@ -206,7 +198,7 @@ export function verifiedStage(s, t, c, g) {
     draw: { t, at: c.tell + 0.05 },
     flow: flowClock(t),
   });
-  nameText(L("这一次确认过的", "Verified this time"), edge.right + CLAIM_DATUM + NAME_GAP, PY, {
+  nameText(word("verified-this-time"), edge.right + CLAIM_DATUM + NAME_GAP, PY, {
     align: "left",
     alpha: verified,
   });
@@ -240,7 +232,7 @@ export function outcomesStage(s, t, c, g) {
     ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH),
     // The conditions stand in one column after the widest outcome's name. The heading's qualifier follows its name;
     // where that place falls within an em of the column, the column moves to it, so the two read as one edge.
-    heading = L(["一次判断的结果"], ["A judgment"]),
+    heading = [word("a-judgment")],
     column = nameLeft + Math.max(...names.map((v) => measure(v))) + TERM_GAP,
     natural = nameLeft + measure(heading[0]) + TERM_GAP,
     shared = Math.abs(natural - column) <= em,
@@ -252,7 +244,7 @@ export function outcomesStage(s, t, c, g) {
     t,
     heading,
     [c.first4],
-    L(["只分三种"], ["only three outcomes"]),
+    [word("only-three-outcomes")],
     [c.three],
     nameLeft,
     headY - em / 2,
@@ -273,7 +265,7 @@ export function outcomesStage(s, t, c, g) {
       qualLeft,
     });
   });
-  nameText(L("暂不动手", "it waits"), qualLeft, waitsY, {
+  nameText(word("it-waits"), qualLeft, waitsY, {
     align: "left",
     size: NOTE,
     color: P.muted,
@@ -286,7 +278,7 @@ export function outcomesStage(s, t, c, g) {
   // Without a result nobody can say whether there is a problem: the question stands open under the list in the
   // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack, the mark 14 px
   // clear of the waiting under unknown.
-  const open = L("是否有问题", "Whether there is a problem"),
+  const open = word("whether-there-is-a-problem"),
     openY = waitsY + labelSize(NOTE) / 2 + 14 + 18,
     centred = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
     // A name whose left edge would fall within an em of the conditions' column stands on it instead.
@@ -308,7 +300,7 @@ const REFUSED_TOP = 320,
   MATTER_NAME_Y = MATTER_BRACKET_Y + 32,
   SIXTH_TOP = MATTER_NAME_Y + 48;
 export function refusedStage(s, t, c, g) {
-  const matterName = L("真正要紧的那几个", "The ones that matter"),
+  const matterName = word("the-ones-that-matter"),
     x = 960 - PLANE_W / 2,
     offered = g * named(t, c.distinction),
     refused = soon(t, c.never2 + 0.05, 0.5),
@@ -317,9 +309,9 @@ export function refusedStage(s, t, c, g) {
   card(x, SIXTH_TOP, PLANE_W, PLANE_H, { alpha: offered * mix(1, 0.7, refused), dash: [8, 9] });
   termRow(
     t,
-    L(["一个区分"], ["A distinction"]),
+    [word("a-distinction")],
     [c.distinction],
-    L(["改变不了任何行动"], ["that would not change any action"]),
+    [word("that-would-not-change-any-action")],
     [c.sixth],
     x + 24,
     SIXTH_TOP + PLANE_H / 2 - 15,
@@ -331,15 +323,10 @@ export function refusedStage(s, t, c, g) {
     width: 3.5,
   });
   beats(t, x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
-  nameText(
-    L("多一样要记住的东西", "One more thing to keep track of"),
-    960,
-    SIXTH_TOP + PLANE_H + NAME_GAP,
-    {
-      valign: "top",
-      alpha: g * named(t, c.oneMore),
-    },
-  );
+  nameText(word("one-more-thing-to-keep-track-of"), 960, SIXTH_TOP + PLANE_H + NAME_GAP, {
+    valign: "top",
+    alpha: g * named(t, c.oneMore),
+  });
   // The five that matter: a bracket under their width at their foot, named on its words centred under it.
   stroke(
     () => {

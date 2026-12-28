@@ -18,13 +18,14 @@ import { flowClock, link } from "../../drawing/links.js";
 import { dot, measure } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { cross, stopSign } from "../../drawing/symbols.js";
+import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { growTexts, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { nameWidth } from "../p07/example.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare } from "../../timing/pauses.js";
@@ -48,9 +49,9 @@ const X0 = 240,
   NOTE_X = (X0 + STOP) / 2,
   NEXT_STEP = 370,
   STEP_R = 17;
-const CUT_NAME = L("推送到一半，断线", "The connection drops"),
-  FIRST = L("上一次", "The first push"),
-  LANDED = L("也许已经成功", "may already have succeeded");
+const CUT_NAME = word("the-connection-drops"),
+  FIRST = word("the-first-push"),
+  LANDED = word("may-already-have-succeeded");
 const widest = (parts, size) =>
   Math.max(
     ...growTexts(parts, FIRST_WRAP, size).map((line) =>
@@ -129,12 +130,12 @@ export function droppedPush(s, t, a) {
     end: false,
   });
   stopSign(STOP, ASK_Y, ASK_R, { alpha: a * named(t, unsafeAt), color: P.ink });
-  nameText(L("直接再推送", "Pushing again"), STOP, ASK_Y - ASK_R - NAME_GAP, {
+  nameText(word("pushing-again"), STOP, ASK_Y - ASK_R - NAME_GAP, {
     valign: "bottom",
     alpha: again,
   });
   // The rail is a long write.
-  nameText(L("耗时的写入", "A long write"), NOTE_X, RAIL_Y - NAME_GAP, {
+  nameText(word("a-long-write"), NOTE_X, RAIL_Y - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, writeAt),
   });
@@ -147,9 +148,9 @@ export function droppedPush(s, t, a) {
   docMark(NOTE_X - DOC[0] / 2, ROW_Y - DOC[1] / 2, DOC[0], DOC[1], { alpha: note, rows: 3 });
   termRow(
     t,
-    [L("先记下", "First notes")],
+    [word("first-notes")],
     [noteAt],
-    [L("要做什么", "what it is about to do")],
+    [word("what-it-is-about-to-do")],
     [whatAt],
     NOTE_X,
     rowTop,
@@ -158,10 +159,7 @@ export function droppedPush(s, t, a) {
   // After it, a report on the uncertain stretch: the two things it reports stand under it as a list, one to a line,
   // each joining on its own words.
   const report = a * named(t, afterAt),
-    reports = [
-      L("是否仍在运行", "whether it is still running"),
-      L("是否已经写入", "whether anything was written"),
-    ];
+    reports = [word("whether-it-is-still-running"), word("whether-anything-was-written")];
   link(REPORT_X, ROW_Y - DOC[1] / 2 - 10, REPORT_X, RAIL_Y + 6, {
     alpha: report,
     draw: { t, at: afterAt + 0.05 },
@@ -169,7 +167,7 @@ export function droppedPush(s, t, a) {
   docMark(REPORT_X - DOC[0] / 2, ROW_Y - DOC[1] / 2, DOC[0], DOC[1], { alpha: report, rows: 3 });
   termRow(
     t,
-    [L("之后说清楚", "Afterwards reports")],
+    [word("afterwards-reports")],
     [afterAt],
     reports,
     [stillAt, writtenAt],
@@ -192,7 +190,7 @@ export function droppedPush(s, t, a) {
   });
   ring(NEXT_X, ROW_Y, STEP_R, { color: P.ink, alpha: next, width: 2.5 });
   dot(NEXT_X, ROW_Y, 7, { color: P.ink, alpha: next });
-  nameText(L("下一步做什么才安全", "The one safe next action"), NEXT_X, rowTop, {
+  nameText(word("the-one-safe-next-action"), NEXT_X, rowTop, {
     valign: "top",
     alpha: next,
   });

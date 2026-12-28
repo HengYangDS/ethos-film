@@ -16,13 +16,14 @@ import { labelSize, lengthOf, measure, stroke } from "filmkit/drawing/strokes.js
 import { drawnShare, ring } from "../../drawing/strokes.js";
 import { cross, documentIcon, stopSign } from "../../drawing/symbols.js";
 import { bubble, terminalIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { ruleHeading, ruleHeadingLayout } from "../../framing/rules.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listIn, listLevel } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, TERM_STACK } from "filmkit/naming/names.js";
 import { LEADING, nameText, termRow, termRowLayout } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cueFrom } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
@@ -31,9 +32,9 @@ import { claimPanel } from "../claim.js";
 const FULL = { datum: 1, passages: 1, boundary: 1 };
 /* Rule three's heading: its number, its statement and, under the statement in the note style, what authority means. */
 const RULE = () => ({
-  number: L("第三条准则", "Rule three"),
-  statement: L("把权威依据和视图分开", "Keep authority separate from views"),
-  note: L("一次判断可以凭借的东西", "What a judgment may rest on"),
+  number: word("rule-three"),
+  statement: word("keep-authority-separate-from-views"),
+  note: word("what-a-judgment-may-rest-on"),
 });
 /* The heading drawn in the rules' shared place, without a glyph; the note joins it on its own words. It stands from the
  * thought's first words, its number arriving over the example it names, and stays while the mark is the rule's
@@ -102,20 +103,21 @@ const VIEW_CELLS = L([525, 815, 1105, 1395], [494, 829, 1178, 1436]),
 const ALONE_ICON_Y = 688,
   ALONE_NAME_Y = ALONE_ICON_Y + (VIEW_NAME_Y - VIEW_ICON_Y),
   JUDGMENT_Y = 852;
-const VIEWS = () =>
-  L(
-    ["摘要", "看板", "状态输出", "Agent 的汇报"],
-    ["Summaries", "Dashboards", "Status output", "An Agent's report"],
-  );
-const GREEN = () => L(["那片绿灯"], ["that green dashboard"]),
-  VIEWS_NAME = () => L("给人看的视图", "Views");
+const VIEWS = () => [
+  word("summaries-2"),
+  word("dashboards"),
+  word("status-output"),
+  word("an-agent-s-report"),
+];
+const GREEN = () => [word("that-green-dashboard")],
+  VIEWS_NAME = () => word("views");
 /* What 06.5's refusal says of the view kept on alone, under the name it takes there, and the judgment with its
  * conditions. Both editions name it in the voice's word, 视图 and "A view", the subject of the rule it states, with the
  * dashboard's icon as its example (EN-R17-05). */
-const KEPT = () => L("视图", "A view"),
-  ROLE = () => L(["帮人看清楚"], ["helps people see"]),
-  JUDGMENT = () => L(["判断就不能通过"], ["The judgment cannot pass"]),
-  CONDITIONS = () => L(["不明确", "，或者预想的状态已经过时"], ["ambiguous", " or stale"]);
+const KEPT = () => word("a-view"),
+  ROLE = () => [word("helps-people-see")],
+  JUDGMENT = () => [word("the-judgment-cannot-pass")],
+  CONDITIONS = () => [word("ambiguous"), word("or-stale")];
 /* The mark's place from 06.4: centred on the frame by its ink and lifted, so the row and the panel stand under it. */
 function viewsPlace() {
   const e = markExtent(VIEWS_SIZE, FULL);
@@ -131,25 +133,14 @@ function viewsOf({ x, y, size }) {
  * centre, which in 06.3 is the frame's axis and the heading's: a centred list, so its rows have no points before them.
  * Each is named in the narration's words, as a noun, so the list names the inputs rather than re-setting the sentence
  * that reads them. */
-const SOURCES = () =>
-  L(
-    [
-      "用户当下的指令",
-      "仓库里的真实内容",
-      "已经采纳的正式变更",
-      "刚观察到的事实",
-      "适用的规定",
-      "仍然有效的存证",
-    ],
-    [
-      "Current instruction",
-      "Repository contents",
-      "Accepted Change",
-      "Fresh facts",
-      "Applicable policy",
-      "Valid attestations",
-    ],
-  );
+const SOURCES = () => [
+  word("current-instruction"),
+  word("repository-contents"),
+  word("accepted-change"),
+  word("fresh-facts"),
+  word("applicable-policy"),
+  word("valid-attestations"),
+];
 /* The rows' offsets from the origin for the mark at AUTHORITY_SIZE: each clear of the boundary and the passages. */
 const SOURCE_ROWS = [-160, -127, -94, 94, 127, 160];
 function sources(t, c, g, { x, y, size }) {
@@ -179,7 +170,7 @@ function boundaryMark(t, c, g, { x, y, size }) {
     alpha: g * ramp(t, c.markCut + STAGE_CUT - 0.05, 0.45),
   });
   beats(t, x, y, 21 * k, [c.inEthos], { alpha: g });
-  nameText(L("权威依据", "Authority"), x - 14 * k - NAME_GAP, y, {
+  nameText(word("authority"), x - 14 * k - NAME_GAP, y, {
     align: "right",
     alpha: g * ramp(t, c.authorityNamed - 0.35, 0.4),
   });
@@ -347,8 +338,8 @@ export function staleViewStage(s, t, c, g) {
     // much so the stage's ink stays on the content centre while one line is missing (16 December: 59 px above).
     lower: 30,
     role: {
-      name: L("视图算出来以后", "Computed"),
-      text: L(["看不出来"], ["Not shown"]),
+      name: word("computed"),
+      text: [word("not-shown")],
       at: L(c.notShown, back.at),
     },
   });
@@ -363,7 +354,7 @@ export function staleViewStage(s, t, c, g) {
     g * named(t, c.changes),
     place,
     drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, branchOf(place).step - 18),
-    L("情况可能又变了", "The facts can change"),
+    word("the-facts-can-change"),
     ramp(t, c.changes + 0.35, 0.45),
   );
   beats(t, cx, ALONE_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
@@ -406,7 +397,7 @@ export function notAuthorityStage(s, t, c, g) {
       drawnShare({ t, at: c.never + 0.05 }, way, 0.45) +
       drawnShare({ t, at: c.act + 0.05 }, way, 0.55),
     // What is refused is named in the narration's words: one line in Chinese, and in English two, broken by measure.
-    counts = L("不是权威依据", "Never counts as authority");
+    counts = word("never-counts-as-authority");
   link(cx, top, b.end, b.by + 22, {
     route: "hvh",
     mid: v.drop,
@@ -426,8 +417,8 @@ export function notAuthorityStage(s, t, c, g) {
   const over = g * named(t, c.overwrite);
   cross(b.end, b.by, 14, { color: P.ink, alpha: over, width: 3 });
   // The English sets what is overwritten as the name's qualifier: on one line the name would reach the boundary.
-  const overwrite = L(["覆盖别人的工作"], ["Overwrite"]),
-    whose = L([], ["someone else's work"]);
+  const overwrite = [word("overwrite")],
+    whose = en ? [word("someone-else-s-work")] : [];
   termRow(
     t,
     overwrite,

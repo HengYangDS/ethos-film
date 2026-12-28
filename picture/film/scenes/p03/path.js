@@ -3,6 +3,7 @@
  * prove. */
 
 import { datumMark } from "../claim.js";
+import { en, L } from "../../edition.js";
 import { paper } from "../p02/drift.js";
 import { ctx } from "filmkit/canvas.js";
 import { flowAlong, flowClock, link } from "../../drawing/links.js";
@@ -16,7 +17,7 @@ import { NAME_GAP } from "filmkit/naming/names.js";
 import { growName, nameText, rejectedName } from "../../naming/names.js";
 import { railNames, railStations, rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { ease, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { drawShare, drawTime, glideShare, glideTime } from "../../timing/pauses.js";
@@ -63,8 +64,7 @@ function pathLine(x0, x1, y, gaps, { alpha = 1, split = Infinity } = {}) {
     );
 }
 /* The path's three stations: a problem, a repository, real use, each a ring with its glyph. */
-const STATION_NAMES = () =>
-  L(["一个问题", "一个仓库", "使用中的效果"], ["A problem", "A repository", "In use"]);
+const STATION_NAMES = () => [word("a-problem"), word("a-repository"), word("in-use")];
 /* The height of 03.1's path: it stands low enough that its name keeps clear of the last initial's word. */
 const NAME_PATH_Y = () => 600;
 /* `glyph` is the glyph's own ink where it arrives later than its ring. */
@@ -144,16 +144,19 @@ export function stageName(s, t, a, c) {
     6,
     { upto: drawn, color: P.ink, alpha: on },
   );
-  nameText(L("另一条路", "A different path"), X1 + 7 + NAME_GAP, Y, {
+  nameText(word("a-different-path"), X1 + 7 + NAME_GAP, Y, {
     align: "left",
     alpha: a * named(t, c.otherPath),
   });
   const spoken = [...lights].sort((p, q) => p - q);
   railNames(
-    L(
-      ["证据", "信任", "人和 Agent", "工作", "打理"],
-      ["Evidence-grounded", "Trust", "Human-Agent", "Operational", "Stewardship"],
-    ),
+    [
+      word("evidence-grounded"),
+      word("trust"),
+      word("human-agent"),
+      word("operational"),
+      word("stewardship"),
+    ],
     xs,
     LY + LR,
     {
@@ -201,10 +204,12 @@ export function stagePath(t, a, c) {
     whole = from + drawTime(PATH_LEN, L(1.8, 2.0)),
     drawn = drawShare(t, from, PATH_LEN, L(1.8, 2.0)),
     on = a * ramp(t, from - 0.4, 0.4),
-    endName = L("可靠的路", "One reliable path"),
+    endName = word("one-reliable-path"),
     // The travellers' heading: Chinese builds it as the voice names them, the people and then the Agents with them;
     // English names them in one phrase as the stage opens.
-    party = L(["人", "和可以互相替换的 Agent"], ["People and interchangeable Agents"]),
+    party = en
+      ? [word("people-and-interchangeable-agents")]
+      : [word("people"), word("and-interchangeable-agents")],
     travellers = party.join(""),
     // While the Chinese heading names only the people, the person ends what stands, 70 px right of the path's start;
     // the Agent arrives with its name, and the picture glides to the whole heading as they join it.
@@ -320,16 +325,15 @@ export function stagePath(t, a, c) {
   });
   ps.forEach((at, i) =>
     nameText(
-      L(
-        ["原意不丢", "不确定的地方说清楚", "能恢复"],
-        ["Meaning is kept", "Uncertainty is stated", "The result can be recovered"],
-      )[i],
+      [word("meaning-is-kept"), word("uncertainty-is-stated"), word("the-result-can-be-recovered")][
+        i
+      ],
       IX + 22 + NAME_GAP,
       rowY(i),
       { align: "left", alpha: a * listIn(t, ps, i), set: "promises" },
     ),
   );
-  rejectedName(L("多加一层治理", "More governance"), edge, rowY(2) + 1.5 * PROMISE_PITCH, {
+  rejectedName(word("more-governance"), edge, rowY(2) + 1.5 * PROMISE_PITCH, {
     align: "left",
     alpha: a * named(t, c.gov),
     mark: ramp(t, c.notPromise + 0.1, 0.4),
@@ -348,14 +352,16 @@ export function stagePath(t, a, c) {
 export function stageAims(t, a, c) {
   if (a <= 0) return;
   const names = STATION_NAMES(),
-    kernelName = L("仅有这个内核", "The kernel alone"),
+    kernelName = word("the-kernel-alone"),
     // The refused claim breaks before its predicate in English, so no line ends on an auxiliary.
-    claim = L(["整条路已经走通"], ["The whole path", "has been delivered"]),
+    claim = en
+      ? [word("the-whole-path"), word("has-been-delivered")]
+      : [word("the-whole-path-delivered")],
     claimWide = Math.max(...claim.map((v) => measure(v))),
     base = railStations(names, 850, 1390),
     // The rejected name's cross stands 16 px after its words and is 26 px wide.
-    docsName = L("它自己的文档", "Its own documents"),
-    pathName = L("整条路", "The whole path"),
+    docsName = word("its-own-documents"),
+    pathName = word("the-whole-path-2"),
     left = Math.min(600, 700 - measure(kernelName) / 2),
     open = Math.max(
       1440 + 7 + NAME_GAP + measure(pathName),
@@ -375,7 +381,7 @@ export function stageAims(t, a, c) {
   xs.forEach((x, i) => station(x, PY, i, a));
   railNames(names, xs, PY + 28, { gap: NAME_GAP, alpha: () => a, set: "aims stations" });
   nameText(pathName, X1 + 7 + NAME_GAP, PY, { align: "left", alpha: a * named(t, c.aimsCut) });
-  nameText(L("设计目标", "Design aim"), xs[1], PY - 28 - NAME_GAP, {
+  nameText(word("design-aim"), xs[1], PY - 28 - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.aims),
   });

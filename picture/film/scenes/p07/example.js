@@ -8,12 +8,20 @@ import { box, dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { agent, check, clock, documentIcon, person } from "../../drawing/symbols.js";
 import { askIcon, ledger, repoIcon, terminalIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
-import { growName, nameText, rejectedName, termRow, termRowLayout, wrapName } from "../../naming/names.js";
+import {
+  growName,
+  nameText,
+  rejectedName,
+  termRow,
+  termRowLayout,
+  wrapName,
+} from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -84,7 +92,7 @@ function declaredCheck(x, y, alpha) {
   repoIcon(x, y, OWNER[0], OWNER[1], { alpha });
   check(x + 24, y + 10, 46, { alpha, width: 4 });
 }
-const CHECK_NAME = () => L("仓库自己声明的检查", "The repository's own declared check");
+const CHECK_NAME = () => word("the-repository-s-own-declared-check");
 /* The width within which the script's and the task list's names stand on one line in both editions. */
 const NAME_WRAP = 420;
 /* The example's context, its market-data pipeline, small at the top of the frame as 06.1 shows it once the second
@@ -96,7 +104,7 @@ const NAME_WRAP = 420;
 const CONTEXT_W = 400,
   CONTEXT_Y = 250;
 function exampleContext(alpha, flow) {
-  const name = L("例子", "The example"),
+  const name = word("the-example"),
     // The pipeline spans its width about its centre.
     x = 960 + (NAME_GAP + measure(name)) / 2;
   pipelineMark(x, CONTEXT_Y, CONTEXT_W, { alpha, flow });
@@ -150,11 +158,11 @@ export function makings(s, t, a) {
     settleFrom = glideStart(caseAt + 0.05, settleWay, 0.6);
   const gone = a * mix(1, 0.58, ramp(t, retireAt + 0.05, 0.4)) * (1 - ramp(t, settleFrom, 0.4));
   // How far each column's marks and names reach either side of its axis.
-  const agentHalf = Math.max(53, measure(L("最早那个 Agent", "The first Agent")) / 2),
+  const agentHalf = Math.max(53, measure(word("the-first-agent")) / 2),
     makingHalf = Math.max(
       SCRIPT[0] / 2,
-      nameWidth(L("临时的去重脚本", "Temporary deduplication script"), NAME_WRAP) / 2,
-      measure(L("进度表", "Progress sheet")) / 2,
+      nameWidth(word("temporary-deduplication-script"), NAME_WRAP) / 2,
+      measure(word("progress-sheet")) / 2,
     ),
     first = 960 - (640 - agentHalf + 1040 + makingHalf) / 2,
     owned = owners,
@@ -176,7 +184,7 @@ export function makings(s, t, a) {
   // is named within its first second.
   agent(AX, AY, { size: 1.5, alpha: gone });
   ring(AX, AY, 52, { color: P.line, alpha: gone, width: 2 });
-  nameText(L("最早那个 Agent", "The first Agent"), AX, AY + 52 + NAME_GAP, {
+  nameText(word("the-first-agent"), AX, AY + 52 + NAME_GAP, {
     valign: "top",
     alpha: gone * ramp(t, agentAt - 0.35, 0.4),
     set: "07.1:makings",
@@ -207,14 +215,14 @@ export function makings(s, t, a) {
   const top1 = rowNameTop([R1 + SCRIPT[1] / 2, R1 + OWNER[1] / 2]),
     top2 = rowNameTop([R2 + SHEET[1] / 2, R2 + LIST[1] / 2]);
   terminalIcon(MX - SCRIPT[0] / 2, R1 - SCRIPT[1] / 2, SCRIPT[0], SCRIPT[1], { alpha: sIn });
-  nameText(L("临时的去重脚本", "Temporary deduplication script"), MX, top1, {
+  nameText(word("temporary-deduplication-script"), MX, top1, {
     valign: "top",
     width: NAME_WRAP,
     alpha: sIn,
     set: "07.1:makings",
   });
   ledger(MX, R2, SHEET[0], SHEET[1], { alpha: hIn });
-  nameText(L("进度表", "Progress sheet"), MX, top2, {
+  nameText(word("progress-sheet"), MX, top2, {
     valign: "top",
     alpha: hIn,
     set: "07.1:makings",
@@ -237,7 +245,7 @@ export function makings(s, t, a) {
     done: ticks,
     last: ticks < 4 || held < 4.4 ? Math.min(1, (held - 1.2 * (ticks - 1)) / 0.4) : 1,
   });
-  nameText(L("正式变更里的任务清单", "The official Change's task list"), OX, top2, {
+  nameText(word("the-official-change-s-task-list"), OX, top2, {
     valign: "top",
     width: NAME_WRAP,
     alpha: lIn,
@@ -251,10 +259,10 @@ export function makings(s, t, a) {
       MX + SCRIPT[0] / 2,
       OX - OWNER[0] / 2,
       dedupAt,
-      L(["去重这项义务"], ["Obligation"]),
-      L([], ["to deduplicate"]),
+      [word("obligation")],
+      en ? [word("to-deduplicate")] : [],
     ],
-    [R2, MX + SHEET[0] / 2, OX - LIST[0] / 2, progressAt, L(["进度"], ["Progress"]), []],
+    [R2, MX + SHEET[0] / 2, OX - LIST[0] / 2, progressAt, [word("progress")], []],
   ];
   const lead = Math.min(...rows.map(([, , to]) => to)) - 150,
     spans = rows.map(([, from, to]) => [mix(from + 12, lead, settle), to - 12]);
@@ -295,7 +303,7 @@ export function makings(s, t, a) {
   });
   // Kept just in case: refused where the makings stood. The English refusal, the wider, stands 60 px nearer the owners,
   // so the finished picture's box stays within the reviewers' 50 px with the example stepped left.
-  rejectedName(L("以防万一", "Just in case"), L(700, 760), AY, {
+  rejectedName(word("just-in-case"), L(700, 760), AY, {
     alpha: a * named(t, caseAt),
     mark: ramp(t, caseAt + 0.3, 0.4),
   });
@@ -303,11 +311,11 @@ export function makings(s, t, a) {
 /* How far the Agent with its owners stands shifted so that, from the Agent's name to the owners' widest name, it is
  * centred on the frame. */
 function ownersShift() {
-  const agentHalf = Math.max(53, measure(L("最早那个 Agent", "The first Agent")) / 2),
+  const agentHalf = Math.max(53, measure(word("the-first-agent")) / 2),
     ownerHalf = Math.max(
       OWNER[0] / 2,
       nameWidth(CHECK_NAME(), 300) / 2,
-      nameWidth(L("正式变更里的任务清单", "The official Change's task list"), NAME_WRAP) / 2,
+      nameWidth(word("the-official-change-s-task-list"), NAME_WRAP) / 2,
     );
   return 960 - (400 - agentHalf + 1330 + ownerHalf) / 2;
 }
@@ -353,7 +361,9 @@ export function ghost(s, t, a) {
     ["该信哪一个", "which to trust"],
   ]);
   // English names the finder in two parts, each joining on its own words, as 08.8's remedy does.
-  const FOUND = L("可能又被人找出来用", ["Someone may find it", " and use it"]),
+  const FOUND = en
+      ? [word("someone-may-find-it"), word("and-use-it")]
+      : word("someone-may-find-it-and-use-it"),
     left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2),
     right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2),
     DX = 960 - (left + right) / 2,
@@ -379,11 +389,11 @@ export function ghost(s, t, a) {
     hand: ((voiceTime(t) - voiceTime(monthsAt)) * 0.45) % 1,
     alpha: m,
   });
-  nameText(L("这个脚本", "The script"), GX, Y + SCRIPT[1] / 2 + NAME_GAP, {
+  nameText(word("the-script"), GX, Y + SCRIPT[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: g,
   });
-  nameText(L("过几个月", "Months later"), GX + SCRIPT[0] / 2 + 38, Y - SCRIPT[1] / 2, {
+  nameText(word("months-later"), GX + SCRIPT[0] / 2 + 38, Y - SCRIPT[1] / 2, {
     align: "left",
     alpha: m,
   });
@@ -409,15 +419,15 @@ export function ghost(s, t, a) {
     r2 = a * named(t, differAt),
     q = a * named(t, trustAt);
   resultCard(GX, RY, 3, { alpha: r1 });
-  nameText(L("脚本算出的结果", "Its results"), GX, RY + 60 + NAME_GAP, {
+  nameText(word("its-results"), GX, RY + 60 + NAME_GAP, {
     valign: "top",
     alpha: r1,
   });
   resultCard(CX, RY, 4, { alpha: r2 });
-  nameText(L("不一样", "The check's results"), CX, RY + 60 + NAME_GAP, {
+  nameText(word("the-check-s-results"), CX, RY + 60 + NAME_GAP, {
     valign: "top",
     alpha: r2,
   });
   askIcon(QX, RY - 6, 30, { alpha: q, color: P.ink });
-  nameText(L("该信哪一个", "Which to trust"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
+  nameText(word("which-to-trust"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
 }

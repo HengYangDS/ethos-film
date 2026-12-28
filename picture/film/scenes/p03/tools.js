@@ -8,11 +8,19 @@ import { FLOW_EVERY, flowAlong, flowClock, link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { kernelIcon, terminalIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP, NOTE, TERM_STACK } from "filmkit/naming/names.js";
-import { LEADING, growName, nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
+import {
+  LEADING,
+  growName,
+  nameText,
+  rejectedName,
+  termRow,
+  termRowLayout,
+} from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { drawShare, drawStart, glideShare } from "../../timing/pauses.js";
@@ -68,12 +76,12 @@ export function stageTools(t, a, c) {
     { color: P.muted, alpha: code * 0.8, width: 2.5 },
   );
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
-  nameText(L("ETHOS 自己的代码", "Its own code"), KX, KY - Math.max(PH / 2, KR) - NAME_GAP, {
+  nameText(word("its-own-code"), KX, KY - Math.max(PH / 2, KR) - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.tCut + 0.15),
   });
   const under = KY + Math.max(PH / 2, KR) + NAME_GAP;
-  nameText(L("内核这一件事", "The kernel's one job"), KX, under, {
+  nameText(word("the-kernel-s-one-job"), KX, under, {
     valign: "top",
     alpha: a * named(t, c.oneJob),
   });
@@ -89,7 +97,7 @@ export function stageTools(t, a, c) {
       flowEvery: FLOW_EVERY,
     });
   });
-  nameText(L("别的功能", "Everything else"), KX, tools[0][1], { alpha: turnTo });
+  nameText(word("everything-else"), KX, tools[0][1], { alpha: turnTo });
   // Git's branch in the first tool, a tool's features in the second.
   const [gx, gy] = tools[0];
   stroke(
@@ -113,7 +121,7 @@ export function stageTools(t, a, c) {
       }),
     { color: P.muted, alpha: tooled * 0.8, width: 2.5 },
   );
-  nameText(L("不丢该有的功能", "required behavior"), fx, fy + 46, {
+  nameText(word("required-behavior"), fx, fy + 46, {
     size: NOTE,
     alpha: a * named(t, c.kept),
   });
@@ -125,9 +133,9 @@ export function stageTools(t, a, c) {
   // relative clause, which on one line would run under Git's corner, joins under it as its smaller gloss on its words.
   const toolsName = termRow(
     t,
-    [L("现成、成熟的工具", "Mature tools")],
+    [word("mature-tools")],
     [c.mature],
-    L([], ["that already exist"]),
+    en ? [word("that-already-exist")] : [],
     [c.exist],
     KX,
     tools[0][1] + tools[0][3] / 2 + 31,
@@ -188,19 +196,18 @@ const GAP_W = 150,
   GAP_H = 84,
   GAP_Y = 215;
 function gapTool(t, a, c) {
-  const [[term, termAt], ...quals] = L(
-      [
-        ["证实有缺口", c.gap],
-        ["职责有明确边界", c.bounded],
-        ["确实划算", c.benefit],
-      ],
-      [
-        ["It writes its own tools", c.ownTools],
-        ["only to fill a demonstrated gap", c.gap],
-        ["within a bounded responsibility", c.bounded],
-        ["only when that brings a net benefit", c.benefit],
-      ],
-    ),
+  const [[term, termAt], ...quals] = en
+      ? [
+          [word("it-writes-its-own-tools"), c.ownTools],
+          [word("only-to-fill-a-demonstrated-gap"), c.gap],
+          [word("within-a-bounded-responsibility"), c.bounded],
+          [word("only-when-that-brings-a-net-benefit"), c.benefit],
+        ]
+      : [
+          [word("prove-a-gap"), c.gap],
+          [word("bounded-responsibility"), c.bounded],
+          [word("worthwhile"), c.benefit],
+        ],
     size = en ? NOTE : LABEL,
     wide = Math.max(measure(term), ...quals.map(([v]) => measure(v, size))),
     left = 960 - (GAP_W + NAME_GAP + wide) / 2,
@@ -279,7 +286,7 @@ export function stageSystems(t, a, c) {
     joined = a * ramp(t, c.connect - 0.15, 0.4);
   // The places and their heading arrive a third of a second ahead of the heading's words, within its clause.
   const places = a * ramp(t, c.systems - 0.45, 0.4);
-  nameText(L("原有的系统", "The systems adopters already have"), KX, 290, { alpha: places });
+  nameText(word("the-systems-adopters-already-have"), KX, 290, { alpha: places });
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
   nameText("ETHOS", KX, KY - KR - NAME_GAP, { valign: "bottom", alpha: a * named(t, c.sCut) });
   stroke(() => spots.forEach(([x, y]) => ctx.roundRect(x - W / 2, y - H / 2, W, H, 14)), {
@@ -289,15 +296,12 @@ export function stageSystems(t, a, c) {
   });
   spots.forEach(([x, y], i) => {
     nameText(
-      L(
-        ["描述业务用的模型", "持续集成", "运行那些 Agent 的应用", "问题跟踪系统"],
-        [
-          "Model of their business",
-          "Automated checks",
-          "Apps their Agents run in",
-          "Issue tracker",
-        ],
-      )[i],
+      [
+        word("model-of-their-business"),
+        word("automated-checks"),
+        word("apps-their-agents-run-in"),
+        word("issue-tracker"),
+      ][i],
       x,
       y,
       { alpha: a * named(t, ats[i]), set: "systems" },
@@ -319,9 +323,9 @@ export function stageSystems(t, a, c) {
   terminalIcon(KX - 90, 560, 180, 76, { alpha: machine });
   termRow(
     t,
-    [L("自己的机器", "Adopters' own machines")],
+    [word("adopters-own-machines")],
     [c.machine],
-    [L("不依赖哪一家平台", "without depending on any one vendor")],
+    [word("without-depending-on-any-one-vendor")],
     [c.vendor],
     KX,
     560 + 76 + NAME_GAP - 6,
@@ -329,7 +333,7 @@ export function stageSystems(t, a, c) {
   );
   // The negation comes before the words it refuses in both editions ("不会因此纳入" / "does not make"), so the
   // cross arrives with the name: in Chinese the stage cuts soon after the words, too soon for a cross that followed them.
-  rejectedName(L("纳入 ETHOS 自己的记录", "Part of ETHOS's own record"), KX, 800, {
+  rejectedName(word("part-of-ethos-s-own-record"), KX, 800, {
     alpha: a * named(t, c.truth),
     mark: ramp(t, c.truth - 0.05, 0.35),
   });
@@ -386,7 +390,7 @@ export function stageLayer(t, a, c) {
   );
   // The layer is named on its own words: Chinese says them as the stage opens, and the English stage cuts in on them
   // (what.js), so the repositories never stand unnamed.
-  nameText(L("共有的部分，归 ETHOS", "ETHOS owns in one place"), (x0 + x1) / 2, LY - 6, {
+  nameText(word("ethos-owns-in-one-place"), (x0 + x1) / 2, LY - 6, {
     alpha: a * named(t, c.owns),
   });
   // What is each repository's own: a shape of its own inside it, each centred on the same point of its card, right of
@@ -405,8 +409,8 @@ export function stageLayer(t, a, c) {
     { color: P.ink, alpha: own, width: 3 },
   );
   box(cx - 24, SY - 24, 48, 48, { stroke: P.ink, alpha: own, radius: 6, width: 3 });
-  const term = [L("每个仓库", "Each repository")],
-    qual = [L("自己特有的事", "only what is its own")],
+  const term = [word("each-repository")],
+    qual = [word("only-what-is-its-own")],
     { height } = termRowLayout(term, qual, 520, false);
   termRow(t, term, [c.each], qual, [c.own], (x0 + x1) / 2, RY - RH / 2 - NAME_GAP - height, {
     width: 520,

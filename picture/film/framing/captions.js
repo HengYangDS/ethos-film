@@ -10,11 +10,12 @@ const CAPTION_JOIN = 0.3;
 /* A Chinese line that ends in a full-width closing mark sets that mark in the left half of its em, so its ink ends half
  * an em short of its advance, and one that opens with a full-width opening mark sets it in the right half, so its ink
  * starts half an em late. Such a line is centred with that half hung past its edge, so its ink stands on the frame's
- * centre: the size is 26 px, and half of a 13 px hang moves the line 6.5 px, each way. */
+ * centre: the hang is a quarter of the caption size (6.5 px at 26), moving the line that far each way. */
 const HANGING =
   /[\u4e00-\u9fff].*[\u3001\uff0c\u3002\uff1b\uff1a\uff01\uff1f\uff09\u300d\u300f\u201d\u300b\u3011]$/u;
 const OPENING = /^[\uff08\u300c\u300e\u201c\u300a\u3010].*[\u4e00-\u9fff]/u;
-const HUNG_SHIFT = 6.5;
+const CAPTION = film.picture.caption_size,
+  HUNG_SHIFT = CAPTION / 4;
 export function caption(t) {
   const caps = film.captions;
   const joined = (a, b) => a && b && b.start - a.end <= CAPTION_JOIN;
@@ -28,7 +29,7 @@ export function caption(t) {
     (joined(c, caps[i + 1]) ? 1 : 1 - ramp(t, c.end - 0.1, 0.1));
   const line = (c.display_text ?? c.text).trim();
   const x = 960 + (HANGING.test(line) ? HUNG_SHIFT : 0) - (OPENING.test(line) ? HUNG_SHIFT : 0);
-  text(line, x, 970, 26, {
+  text(line, x, 970, CAPTION, {
     align: "center",
     color: P.ink,
     alpha: 0.94 * Math.max(a, 0.001),

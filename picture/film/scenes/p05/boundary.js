@@ -12,13 +12,14 @@ import { labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { terminalIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, rejectedName, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare, glideYield } from "../../timing/pauses.js";
 import { card } from "../p04/marks.js";
@@ -35,16 +36,17 @@ const FRAME_TOP = 340,
   FRAME_W = PLANE_W + 2 * PAD,
   RUN = 160;
 const names = () => ({
-  produces: L("产生证据的程序", ["What produces", "the evidence"]),
-  checks: L("核对证据的程序", "What checks it"),
+  produces: en ? [word("what-produces"), word("the-evidence")] : word("what-produces-the-evidence"),
+  checks: word("what-checks-it"),
   // The English breaks between two-word phrases, never leaving one word alone on a line (M5-23).
-  identity: L("独立控制的账户", ["An independently", "controlled identity"]),
-  whether: L("是否需要", "Whether one is needed"),
+  identity: en
+    ? [word("an-independently"), word("controlled-identity")]
+    : word("an-independently-controlled-identity"),
+  whether: word("whether-one-is-needed"),
   // The English qualifier takes two lines, broken at its phrase, so its ink keeps clear of the boundary's edge.
-  decides: L(
-    ["由风险、规定和结论的范围决定"],
-    ["depends on risk, policy", "and the scope of the claim"],
-  ),
+  decides: en
+    ? [word("depends-on-risk-policy"), word("and-the-scope-of-the-claim")]
+    : [word("depends-on-risk-policy-and-the-scope-of-the-claim")],
 });
 /* How far the column under the identity reaches either side of its axis. */
 function columnHalf() {
@@ -106,7 +108,7 @@ export function boundaryStage(s, t, c, g) {
   card(px - PAD, FRAME_TOP, FRAME_W, frameBottom - FRAME_TOP, {
     alpha: g * named(t, Math.max(c.edgeWord, c.account - 0.75)),
   });
-  nameText(L("还有一条边界", "One more boundary"), px - PAD, FRAME_TOP - NAME_GAP, {
+  nameText(word("one-more-boundary"), px - PAD, FRAME_TOP - NAME_GAP, {
     align: "left",
     valign: "bottom",
     alpha: g * named(t, c.edge),
@@ -117,7 +119,7 @@ export function boundaryStage(s, t, c, g) {
     checks = g * named(t, c.checks),
     rise = PROGRAM[1] / 2 + 8;
   identity(CX, ROW_Y, account);
-  nameText(L("同一个账户", "The same identity"), CX, nameTop, { valign: "top", alpha: account });
+  nameText(word("the-same-identity"), CX, nameTop, { valign: "top", alpha: account });
   [
     [LX, produces, c.produces, n.produces, -1],
     [RX, checks, c.checks, n.checks, 1],
@@ -137,7 +139,7 @@ export function boundaryStage(s, t, c, g) {
     });
   });
   // So local proof alone cannot rule out forgery: refused under the boundary, on its centre.
-  rejectedName(L("能排除伪造", "Rule out forgery"), CX, frameBottom + NAME_GAP, {
+  rejectedName(word("rule-out-forgery"), CX, frameBottom + NAME_GAP, {
     valign: "top",
     alpha: g * named(t, c.forgery),
     mark: ramp(t, c.forgery + 0.35, 0.35),
@@ -160,7 +162,7 @@ export function boundaryStage(s, t, c, g) {
     dash: [8, 9],
     flow,
   });
-  nameText(L("重新运行", "A re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
+  nameText(word("a-re-run"), frameRight + RUN / 2, PLANE_CY - NAME_GAP, {
     valign: "bottom",
     alpha: rerun,
   });

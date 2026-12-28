@@ -8,6 +8,7 @@ import { ethosMark, markExtent } from "../../drawing/mark.js";
 import { fill, labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { kernelIcon, ledger, repoIcon, terminalIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { GLYPH_GAP, KICK_Y, RULE_Y, ruleHeadingLayout } from "../../framing/rules.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
@@ -15,7 +16,7 @@ import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -156,9 +157,11 @@ export function ruleFour(s, t, a) {
   // settles on the restatement's first words, so the restatement arriving at the foot is never read as a line of the
   // column above it, and it is settled before the table's first words.
   ruleHeading(t, {
-    kick: L("第四条准则", "Rule four"),
+    kick: word("rule-four"),
     kickAt,
-    rule: L("义务消失，就让机制退场", ["Retire a mechanism when its obligation disappears"]),
+    rule: en
+      ? [word("retire-a-mechanism-when-its-obligation-disappears")]
+      : word("retire-a-mechanism-when-its-obligation-disappears"),
     ruleAt,
     settleAt: everyAt,
     alpha: a,
@@ -187,8 +190,8 @@ export function ruleFour(s, t, a) {
   // the rule, at the name size and both at full ink. It stands at the foot from its first words, centred on the frame
   // as the table's key, so it is never read as a line of the heading's statement and never carried away from it, and
   // it holds the picture on the centre while the columns above it build.
-  const every = L("义务", "Obligation"),
-    one = L("只有一个归属", "Exactly one owner"),
+  const every = word("obligation-2"),
+    one = word("exactly-one-owner"),
     KEY_GAP = 12,
     KEY_RUN = 96,
     keyWidth = measure(every) + 2 * KEY_GAP + KEY_RUN + measure(one),
@@ -210,7 +213,7 @@ export function ruleFour(s, t, a) {
   });
   // The obligation the same for every repository, owned by ETHOS, on one line. English names the second duty as a
   // noun, the repository's own checks.
-  const d1 = nameText(L("对所有仓库都一样的义务", "The same for every repository"), C1, DUTY, {
+  const d1 = nameText(word("the-same-for-every-repository"), C1, DUTY, {
     width: 400,
     alpha: a * listIn(t, duties, 0),
     set: "07.3:duties",
@@ -227,7 +230,7 @@ export function ruleFour(s, t, a) {
     set: "07.3:owners",
   });
   // Each repository's own checks, owned by the repositories.
-  const d2 = nameText(L("自己特有的检查", "Its own checks"), C2, DUTY, {
+  const d2 = nameText(word("its-own-checks"), C2, DUTY, {
     width: 330,
     alpha: a * listIn(t, duties, 1),
     set: "07.3:duties",
@@ -238,7 +241,7 @@ export function ruleFour(s, t, a) {
     flow: flowClock(t, 0.5),
   });
   repoGroup(G, OWN, REPO[0], REPO[1], { alpha: r, checks: o });
-  nameText(L("每个仓库", "Each repository"), C2, ownerTop, {
+  nameText(word("each-repository"), C2, ownerTop, {
     valign: "top",
     alpha: a * listIn(t, owners, 1),
     set: "07.3:owners",
@@ -294,17 +297,17 @@ export function ownRepository(s, t, a) {
   // The repository stands with the kernel from the cut, so the kernel never stands alone at the left; its name and
   // the link that judges it come on their words.
   ownRepo(OWNX, 330, a, named(t, sameAt + 0.4));
-  nameText(L("自己的仓库", "Its own repository"), OWNX, 385 + NAME_GAP, {
+  nameText(word("its-own-repository"), OWNX, 385 + NAME_GAP, {
     valign: "top",
     alpha: o,
   });
   repoGroup(G, 690, 100, 76, { alpha: g, checks: named(t, sameAt + 0.4) });
-  nameText(L("所有仓库", "Every other repository"), G[1], 728 + NAME_GAP, {
+  nameText(word("every-other-repository"), G[1], 728 + NAME_GAP, {
     valign: "top",
     alpha: g,
   });
   ledger(LX, 500, 100, 130, { alpha: l });
-  nameText(L("同一套义务", "The same obligations"), LX, top, {
+  nameText(word("the-same-obligations"), LX, top, {
     valign: "top",
     width: 300,
     alpha: l,
@@ -361,8 +364,8 @@ export function replacement(s, t, a) {
     ["声明的检查都要查出来", "the declared check"],
     ["都要查出来", "must catch every duplicate"],
   ]);
-  const term = [L("新做法", "A replacement")],
-    qual = [L("不能比旧的弱", "may never be weaker")],
+  const term = [word("a-replacement")],
+    qual = [word("may-never-be-weaker")],
     em = labelSize(LABEL),
     ruleHeight = termRowLayout(term, qual, Infinity, false).height,
     // The figure stands still from the cut, so its first lasting state, the rule over the check, and its last, which
@@ -384,17 +387,17 @@ export function replacement(s, t, a) {
     dIn = a * named(t, dupAt);
   termRow(t, term, [cutAt], qual, [weakAt], 960, top, { alpha: a, align: "center" });
   replacementCheck(960, CY, n);
-  nameText(L("声明的检查", "The declared check"), 960, CY + CHECK[1] / 2 + NAME_GAP, {
+  nameText(word("the-declared-check"), 960, CY + CHECK[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, checkAt),
   });
   terminalIcon(SX - SCRIPT[0] / 2, RY - SCRIPT[1] / 2, SCRIPT[0], SCRIPT[1], { alpha: sIn });
-  nameText(L("脚本", "The script"), SX, rowTop, { valign: "top", alpha: sIn });
+  nameText(word("the-script-2"), SX, rowTop, { valign: "top", alpha: sIn });
   // The duplicates: a card of two records that are one and the same, as 04.5's exact repeat.
   const [w, h] = DUPLICATES;
   card(DX - w / 2, RY - h / 2, w, h, { alpha: dIn });
   recordRows(DX - w / 2 + 30, RY - 18, w - 60, [0, 1], { alpha: dIn });
-  nameText(L("查出的重复", "Every duplicate"), DX, rowTop, { valign: "top", alpha: dIn });
+  nameText(word("every-duplicate"), DX, rowTop, { valign: "top", alpha: dIn });
   // What the script caught runs from it to the duplicates, on the later of their words; the duplicates run straight up
   // into the declared check, 30 px inside its right edge, on the words that say it must catch them, once they stand.
   link(SX + SCRIPT[0] / 2 + 10, RY, DX - w / 2 - 10, RY, {
@@ -431,8 +434,8 @@ export function closing(s, t, a) {
     ["冒充做完了", "passing for done"],
   ]);
   // The delivered rows and the record are named by what they hold, not by the sentence that states the rule.
-  const DELIVERED = L("交付了什么", "What it delivered"),
-    RECORD = L("没做完的", "Unfinished work"),
+  const DELIVERED = word("what-it-delivered"),
+    RECORD = word("unfinished-work"),
     DY = 440,
     W = 400,
     H = 340,
@@ -441,7 +444,7 @@ export function closing(s, t, a) {
     ROWS = { first: 0.24, span: 0.62, reach: 0.4 },
     rowsY = listRows(DY, H, 4, ROWS.first, ROWS.span),
     BX = W / 2 + 18,
-    left = Math.min(700 - W / 2, 700 - nameWidth(L("一项正式变更", "An official Change")) / 2),
+    left = Math.min(700 - W / 2, 700 - nameWidth(word("an-official-change")) / 2),
     DELIVERED_WIDTH = L(330, 300),
     delivered = 700 + BX + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH),
     // The record's ledger, 110 px wide, stands RECORD_DX right of the Change: 540 px, or as far as keeps two gaps of
@@ -469,7 +472,7 @@ export function closing(s, t, a) {
     r = a * named(t, recordAt),
     p = a * named(t, passAt);
   taskList(LX, DY, W, H, { alpha: c, done: 2, tick: d, ...ROWS });
-  nameText(L("一项正式变更", "An official Change"), LX, top, {
+  nameText(word("an-official-change"), LX, top, {
     valign: "top",
     alpha: c,
   });
@@ -500,7 +503,7 @@ export function closing(s, t, a) {
     width: 300,
     alpha: r,
   });
-  rejectedName(L("冒充做完了", "Passing for done"), 960, top + 100, {
+  rejectedName(word("passing-for-done"), 960, top + 100, {
     alpha: p,
     mark: ramp(t, passAt + 0.3, 0.4),
   });

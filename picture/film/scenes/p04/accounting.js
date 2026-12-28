@@ -9,12 +9,13 @@ import { labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { drawnShare } from "../../drawing/strokes.js";
 import { check, cross, documentIcon, person, seal, stopSign } from "../../drawing/symbols.js";
 import { bubble, kernelIcon, layersIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { TERM_GAP, nameText, termRow, termRowLayout } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { drawShare, glideShare } from "../../timing/pauses.js";
 import { QUOTE } from "./example.js";
@@ -53,8 +54,8 @@ function exampleCard(x, y, corrected, a) {
  * example is named, so it arrives on its words over 04.4's picture, whose Change is what the sentence says is understood,
  * and it stands on unmoved when the examples take that picture's place: the scene draws it over both stages, which stand
  * under it on the frame's centre. Returns the heading's row. */
-const examplesTerm = () => L(["正例和反例"], ["Positive and negative examples"]),
-  examplesQual = () => L(["检验对它的理解"], ["test how it has been understood"]),
+const examplesTerm = () => [word("positive-and-negative-examples")],
+  examplesQual = () => [word("test-how-it-has-been-understood")],
   examplesTop = () => ruleOneBottom() + 50;
 export function examplesHeading(t, c, g) {
   return termRow(
@@ -93,10 +94,10 @@ export function examplesStage(s, t, c, g) {
   const em = labelSize(LABEL),
     // The cards' names stand one gap above them and EXAMPLES_DROP under the heading.
     Y = examplesBottom() + EXAMPLES_DROP + em + NAME_GAP,
-    goesName = L("要去除", "Dropped"),
+    goesName = word("dropped"),
     // The Chinese names the correction in the order it is said, as one name; the English keeps its qualifier.
-    corrTerm = L(["同一天、同一只股票的更正"], ["A correction"]),
-    corrQual = L([], ["same stock, same day"]),
+    corrTerm = [word("a-correction")],
+    corrQual = en ? [word("same-stock-same-day")] : [],
     // Until the correction's verdict the Chinese pair reaches from the repeat's cross at its left to the end of the
     // second card or of its name at its right, and stands right of the axis by half their difference to centre them,
     // from the first card's words.
@@ -129,7 +130,7 @@ export function examplesStage(s, t, c, g) {
     },
     { color: P.ink, alpha: g * ramp(t, c.goes - 0.15, 0.3), width: 3 },
   );
-  nameText(L("一模一样的重复", "Exact repeat"), X1, Y - NAME_GAP, { valign: "bottom", alpha: one });
+  nameText(word("exact-repeat"), X1, Y - NAME_GAP, { valign: "bottom", alpha: one });
   // The two verdicts stand alike, each a mark and its word after it, one gap outside the card: the repeat's ends one
   // gap left of its card, the correction's begins one gap right of its card.
   const gx = X1 - EX_W / 2 - NAME_GAP;
@@ -146,7 +147,7 @@ export function examplesStage(s, t, c, g) {
     inline: true,
   });
   check(X2 + EX_W / 2 + NAME_GAP + 12, vy, 22, { color: P.ink, alpha: stays });
-  nameText(L("要留下", "Stays"), X2 + EX_W / 2 + NAME_GAP + 36, vy, {
+  nameText(word("stays"), X2 + EX_W / 2 + NAME_GAP + 36, vy, {
     align: "left",
     alpha: stays,
   });
@@ -180,7 +181,7 @@ export function examplesStage(s, t, c, g) {
     sx = 960 + qw / 2 - 40,
     fy = (turn + qy - 32) / 2;
   stopSign(sx, fy, 18, { color: P.ink, alpha: fails });
-  nameText(L("过不了这个反例", "Fails that second example"), sx + 18 + NAME_GAP, fy, {
+  nameText(word("fails-that-second-example"), sx + 18 + NAME_GAP, fy, {
     align: "left",
     alpha: fails,
   });
@@ -189,14 +190,15 @@ export function examplesStage(s, t, c, g) {
  * three dispositions, built as a list on their words. The original stands centred alone, with its name and the
  * constraint's, and glides as one unit with them to centre the whole list when the first disposition is named. */
 export function constraintsStage(s, t, c, g) {
-  const names = L(
-      ["留下", "经授权明确排除", "标明还没解决"],
-      ["Kept", "Excluded by an authorized decision", "Marked unresolved"],
-    ),
+  const names = [
+      word("kept"),
+      word("excluded-by-an-authorized-decision"),
+      word("marked-unresolved"),
+    ],
     kinds = ["pass", "cross", "unknown"],
     ats = [c.kept, c.excluded, c.unresolved],
-    term = L(["相关的每一条约束"], ["Every relevant constraint"]),
-    qual = L(["都要有所交代"], ["accounted for"]),
+    term = [word("every-relevant-constraint")],
+    qual = [word("accounted-for")],
     CW = 280,
     CH = 190,
     nw = Math.max(...names.map((v) => measure(v))),
@@ -213,7 +215,7 @@ export function constraintsStage(s, t, c, g) {
   card(CX, CY, CW, CH, { alpha: g });
   recordRows(CX + 36, rows[0], CW - 72, [0, 1, 2], { step: 45, alpha: g, color: P.ink });
   // The original words are named on their words; until then the constraint's name under the card names it.
-  nameText(L("原话", "The original words"), CX + CW / 2, CY - NAME_GAP, {
+  nameText(word("the-original-words"), CX + CW / 2, CY - NAME_GAP, {
     valign: "bottom",
     alpha: g * named(t, c.originalAgain),
   });
@@ -260,9 +262,9 @@ export function compileStage(s, t, c, g) {
   const names = [
     termRow(
       t,
-      L(["理解"], ["The interpretation"]),
+      [word("the-interpretation")],
       [c.interpretation],
-      L(["可以被质疑"], ["open to challenge"]),
+      [word("open-to-challenge")],
       [c.challenge],
       xs[0],
       under,
@@ -278,9 +280,9 @@ export function compileStage(s, t, c, g) {
   names.push(
     termRow(
       t,
-      [L("人", "A person")],
+      [word("a-person")],
       [c.confirmed],
-      [L("确认、采纳", "has confirmed and accepted")],
+      [word("has-confirmed-and-accepted")],
       [c.confirmedQual],
       xs[1],
       under,
@@ -299,9 +301,9 @@ export function compileStage(s, t, c, g) {
   names.push(
     termRow(
       t,
-      L(["按固定的规则编译"], ["Compiled"]),
+      [word("compiled")],
       [c.compiled],
-      L([], ["by fixed rules"]),
+      en ? [word("by-fixed-rules-2")] : [],
       [c.fixed],
       xs[2],
       under,
@@ -324,12 +326,12 @@ export function compileStage(s, t, c, g) {
     { color: P.ink, alpha: made, width: 3.5 },
   );
   beats(t, xs[3], Y, 64, [c.sameChecks], { alpha: g });
-  names.push(nameText(L("检查", "Checks"), xs[3], under, { valign: "top", alpha: made }));
-  nameText(L("同样的输入", "The same input"), mid, over, {
+  names.push(nameText(word("checks"), xs[3], under, { valign: "top", alpha: made }));
+  nameText(word("the-same-input"), mid, over, {
     valign: "bottom",
     alpha: g * named(t, c.sameInput),
   });
-  nameText(L("同样的检查", "The same checks"), xs[3], over, {
+  nameText(word("the-same-checks"), xs[3], over, {
     valign: "bottom",
     alpha: g * named(t, c.sameChecks),
   });
@@ -344,7 +346,7 @@ export function compileStage(s, t, c, g) {
     route: "straight",
   });
   cross(mid, ry, 20, { color: P.ink, alpha: refused, width: 3 });
-  nameText(L("证明不了", "Cannot prove"), mid, ry + NAME_GAP + 6, {
+  nameText(word("cannot-prove"), mid, ry + NAME_GAP + 6, {
     valign: "top",
     alpha: refused,
   });
@@ -354,7 +356,7 @@ export function compileStage(s, t, c, g) {
  * row, keeps the picture balanced while the row fills from its left. */
 const LEADS_PITCH = 260;
 export function leadsStage(s, t, c, g) {
-  const names = L(["对话", "记忆", "总结"], ["Conversations", "Memories", "Summaries"]),
+  const names = [word("conversations"), word("memories"), word("summaries")],
     ats = [c.talk, c.memory, c.summaries],
     xs = [-1, 0, 1].map((k) => 960 + LEADS_PITCH * k),
     Y = 620,
@@ -370,7 +372,7 @@ export function leadsStage(s, t, c, g) {
       set: "leads",
     });
   });
-  nameText(L("只是线索", "Only leads"), 960, Y - 52 - NAME_GAP - 20, {
+  nameText(word("only-leads"), 960, Y - 52 - NAME_GAP - 20, {
     valign: "bottom",
     alpha: g * named(t, c.leads),
   });

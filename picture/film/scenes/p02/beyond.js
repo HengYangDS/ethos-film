@@ -2,6 +2,7 @@
  * "all tests pass", which shows only that the tests someone wrote have passed. */
 
 import { CLAIM_DATUM, claimPanel, claimWidth } from "../claim.js";
+import { en, L } from "../../edition.js";
 import { centring } from "../p03/kernel.js";
 import { ctx } from "filmkit/canvas.js";
 import { flowClock, link } from "../../drawing/links.js";
@@ -13,7 +14,7 @@ import { building, listIn, listLevel } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideSteps } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
@@ -38,15 +39,9 @@ export function stageClaims(t, a, c) {
     said = [c.eCut + STAGE_CUT + 0.15, ...evidence.slice(1)],
     claims = [c.everything, c.release, c.benefit2],
     own = ramp(t, c.ownPart - 0.15, 0.4);
-  const evidenceNames = L(
-      ["本地运行通过", "代码合并", "部署成功"],
-      ["A run", "A merge", "A deployment"],
-    ),
-    evidenceQuals = L([[], [], []], [["passed on one machine"], [], []]),
-    claimNames = L(
-      ["全部通过", "发布", "实际效益"],
-      ["Everything passes", "A release", "Actual benefit"],
-    ),
+  const evidenceNames = [word("a-run"), word("a-merge"), word("a-deployment")],
+    evidenceQuals = en ? [[word("passed-on-one-machine")], [], []] : [[], [], []],
+    claimNames = [word("everything-passes"), word("a-release"), word("actual-benefit")],
     claimAts = [c.everything, L(c.releaseName, c.release), c.benefit2],
     em = labelSize(LABEL);
   ys.forEach((y, i) => {
@@ -102,7 +97,7 @@ export function stageClaims(t, a, c) {
     });
   });
   // The part each step proves is its solid block, so its name stands under the blocks' column, not under the claim.
-  nameText(L("它自己那一段", "Its own part"), X0 + EW / 2, ys[2] + H / 2 + 40, {
+  nameText(word("its-own-part"), X0 + EW / 2, ys[2] + H / 2 + 40, {
     valign: "top",
     alpha: a * named(t, c.ownName),
   });
@@ -119,8 +114,8 @@ export function stageTests(t, a, c) {
   const S = 46,
     cols = 8,
     rows = 4,
-    writtenName = L("已经写好的那些测试", "The tests someone wrote"),
-    enoughName = L("这些测试是否足够", "Whether those tests are enough"),
+    writtenName = word("the-tests-someone-wrote"),
+    enoughName = word("whether-those-tests-are-enough"),
     reachLeft = (cols * S) / 2 + NAME_GAP + measure(writtenName),
     reachRight = Math.max((cols * S) / 2, claimWidth() / 2 + CLAIM_DATUM, measure(enoughName) / 2),
     dx = glideSteps(t, 0, [[c.written, centring(960 - reachLeft, 960 + reachRight)]]),

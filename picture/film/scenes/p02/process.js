@@ -4,13 +4,14 @@
 import { ctx } from "filmkit/canvas.js";
 import { box, line, stroke } from "filmkit/drawing/strokes.js";
 import { cross, documentIcon } from "../../drawing/symbols.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText } from "../../naming/names.js";
 import { railNames } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
 /* A record of the process: a document whose middle row is the rule it keeps; `stale` dims it to a dashed outline. */
@@ -52,7 +53,7 @@ export function stageLedgers(t, a, c) {
     sink = 28 * glideShare(t, c.burden + 0.05, 28, 0.6),
     SY = 700 + sink;
   line(xs[0] - W / 2 - 40, SY, xs[2] + W / 2 + 40, SY, { color: P.ink, alpha: a, width: 3 });
-  nameText(L("加流程", "More process"), 960, SY + NAME_GAP, {
+  nameText(word("more-process"), 960, SY + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, c.process),
   });
@@ -72,7 +73,9 @@ export function stageLedgers(t, a, c) {
   // The third English name stands on one line, which its share of the rail holds: no break leaves both lines balanced
   // without ending one on "of" or "the".
   railNames(
-    L(["登记表", "台账", "重复的规定"], ["Register", "Ledger", ["Copy of the same rule"]]),
+    en
+      ? [word("register"), word("ledger"), [word("copy-of-the-same-rule")]]
+      : [word("register"), word("ledger"), word("copy-of-the-same-rule")],
     xs,
     SY - 4 - H,
     { side: -1, gap: NAME_GAP, alpha: (i) => a * listIn(t, ats, i), set: "process" },
@@ -87,7 +90,7 @@ export function stageLedgers(t, a, c) {
   );
   // Only the result is named, centred under the shelf's name: the records turned dashed and the crosses between them
   // already show that they went stale and contradict each other, and the caption says so.
-  nameText(L("新的负担", "A burden of their own"), 960, 806, {
+  nameText(word("a-burden-of-their-own"), 960, 806, {
     valign: "top",
     alpha: a * named(t, c.burden),
   });

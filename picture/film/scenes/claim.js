@@ -11,15 +11,16 @@
 
 import { ethosMark } from "../drawing/mark.js";
 import { box, measure } from "filmkit/drawing/strokes.js";
+import { L } from "../edition.js";
 import { growName } from "../naming/names.js";
 import { P } from "../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 export const CLAIM_H = 84,
   CLAIM_PAD = 60,
   CLAIM_DATUM = 12;
 /* The sentence in its two parts, which may arrive on their own words; the comma that joins the Chinese parts comes with
  * the second, so the first waits for it without a trailing mark. */
-export const claimParts = () => L(["“做完了", "，测试全过”"], ["“Done. ", "All tests pass.”"]);
+export const claimParts = () => [word("done"), word("all-tests-pass")];
 export const claimWidth = () => measure(claimParts().join("")) + 2 * CLAIM_PAD;
 /* The datum alone, at radius `r`: the mark's first part, which the film's later parts complete. */
 export const datumMark = (x, y, r = CLAIM_DATUM, alpha = 1) =>

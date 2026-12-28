@@ -9,13 +9,14 @@ import { box, dot, measure, stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { check, clock, person, stopSign } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, building, listIn, listLevel } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { growName, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -104,10 +105,10 @@ export function corrections(s, t, a) {
     ["第二次更正", "the second correction"],
     ["覆盖了", "overwrites the first"],
   ]);
-  const LATER = L("几天后", "A few days later"),
-    VENDOR = L("厂商", "The vendor"),
-    TWO = L("两次更正", "Two corrections"),
-    OVER = L("覆盖了", "Overwritten"),
+  const LATER = word("a-few-days-later"),
+    VENDOR = word("the-vendor"),
+    TWO = word("two-corrections"),
+    OVER = word("overwritten-2"),
     left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2),
     before = Math.max(RUN + 110, FEED + 40 + measure(LATER)),
     after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER) / 2),
@@ -127,15 +128,15 @@ export function corrections(s, t, a) {
   });
   pipelineParts(v, a * named(t, origAt), [a * named(t, origAt), a * named(t, singleAt)]);
   nameText(VENDOR, FEED, Y + 38 + NAME_GAP, { valign: "top", alpha: v });
-  nameText(L("管线", "The pipeline"), RUN, ABOVE, {
+  nameText(word("the-pipeline"), RUN, ABOVE, {
     valign: "bottom",
     alpha: a * named(t, pipeAt),
   });
-  nameText(L("原值", "Original value"), STORE[0] - 170, SLOTS[0], {
+  nameText(word("original-value"), STORE[0] - 170, SLOTS[0], {
     align: "left",
     alpha: a * named(t, origAt),
   });
-  nameText(L("一次更正", "Single correction"), STORE[0] - 170, SLOTS[1], {
+  nameText(word("single-correction"), STORE[0] - 170, SLOTS[1], {
     align: "left",
     alpha: a * named(t, singleAt),
   });
@@ -171,19 +172,15 @@ export function corrections(s, t, a) {
 /* The three things judged apart: each a panel with its term and what it says, and the verdict it is given. */
 /* Each term is the concept as the contract renders it; what it says is a qualifier in the narration's words. */
 const JUDGED = () => [
-  [L("观察到的", "Observation"), L("第一次更正不见了", "the first correction has disappeared")],
+  [word("observation"), word("the-first-correction-has-disappeared")],
+  [word("inference"), word("the-vendor-can-correct-a-value-more-than-once")],
   [
-    L("推断的原因", "Inference"),
-    L("厂商会多次更正", "the vendor can correct a value more than once"),
-  ],
-  [
-    L("提出的补救办法", "Proposed remedy"),
+    word("proposed-remedy"),
     // Authored as its parts: one line in Chinese, whose break would split 修订编号, and in English the narration's
     // words in three, each joining on its own words, so no line ends on "by".
-    L(
-      ["按厂商给的修订编号来区分记录"],
-      ["to tell records apart", " by the revision number", " the vendor supplies"],
-    ),
+    en
+      ? [word("to-tell-records-apart"), word("by-the-revision-number"), word("the-vendor-supplies")]
+      : [word("tell-records-apart-by-vendor-revision")],
   ],
 ];
 /* The panels hang from one top line, each a card: with its stroke under 60,000 px², at which size a frame becomes a
@@ -257,9 +254,9 @@ export function judgement(s, t, a) {
   // The English names the people and sets what they do as the name's qualifier, under it.
   termRow(
     t,
-    L(["负责观察的人"], ["The people"]),
+    [word("the-people")],
     [peopleAt],
-    L([], ["watching the pipeline"]),
+    en ? [word("watching-the-pipeline")] : [],
     [peopleAt],
     PX,
     names,
@@ -276,8 +273,8 @@ export function judgement(s, t, a) {
   // back draws on the words that say so. It shows its ruled rows, as the scene's other documents do, so its end of
   // the row carries weight against the people's.
   docMark(DX - DOC[0] / 2, TOP - DOC[1] / 2, DOC[0], DOC[1], { alpha: a, rows: 4 });
-  nameText(L("报告", "The report"), DX, names, { valign: "top", alpha: a });
-  nameText(L("分开判断", "Judged separately"), PANEL_X[1], names, {
+  nameText(word("the-report"), DX, names, { valign: "top", alpha: a });
+  nameText(word("judged-separately"), PANEL_X[1], names, {
     valign: "top",
     alpha: a * named(t, threeAt),
   });
@@ -345,9 +342,9 @@ export function judgement(s, t, a) {
   // English, each part on its words, so it reads in the same mood as the other two rather than as what happened to
   // this remedy; its comma comes with the words after it.
   const verdictNames = [
-    [L("照样成立", "Still stands")],
-    [L("可能错", "Can be wrong")],
-    L(["被否决"], ["If rejected", ", the problem stays"]),
+    [word("still-stands")],
+    [word("can-be-wrong")],
+    en ? [word("if-rejected"), word("the-problem-stays")] : [word("if-rejected")],
   ];
   verdictNames.forEach((parts, i) =>
     growName(

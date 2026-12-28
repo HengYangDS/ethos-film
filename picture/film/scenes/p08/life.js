@@ -3,10 +3,10 @@
  * on the content centre line; the corrections, their judgement, the revised model and the goal kept unchanged follow
  * as stages of their own. The whole part shows the illustrative example. */
 
+import { L } from "../../edition.js";
 import { illustrative } from "../../framing/chapters.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cues } from "../../timing/cues.js";
-import { L } from "filmkit/timeline.js";
 import { glideTime } from "../../timing/pauses.js";
 import { standStages } from "../../timing/stages.js";
 import { droppedPush } from "./dropped-push.js";

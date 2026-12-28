@@ -9,12 +9,13 @@ import { dot, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.j
 import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { askIcon } from "../../drawing/workspace.js";
+import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { docMark } from "../p08/rail.js";
 import { verdictMark } from "../p04/marks.js";
@@ -34,18 +35,14 @@ const KINDS = ["pass", "block", "unknown"],
   THING_PITCH = 76,
   COLUMN_GAP = 64,
   ROW_LEAN = L(0, 5);
-const notPassName = () => L("只要不是通过", "Any result other than pass");
-const thingNames = () =>
-  L(
-    ["发生了什么", "为什么停下", "证据，或者缺什么事实", "下一步做什么才安全", "是否需要人决定"],
-    [
-      "What happened",
-      "Why that step stopped",
-      "Its evidence, or the missing fact",
-      "The one safe next action",
-      "Whether a person has to decide",
-    ],
-  );
+const notPassName = () => word("any-result-other-than-pass");
+const thingNames = () => [
+  word("what-happened"),
+  word("why-that-step-stopped"),
+  word("its-evidence-or-the-missing-fact"),
+  word("the-one-safe-next-action"),
+  word("whether-a-person-has-to-decide"),
+];
 /* The outcomes' row: one column a mark and its name or its condition wide, every column the widest's, so the marks
  * stand at one pitch and the bracket beneath block and unknown spans their two columns; `ink` is how far the row's
  * ink reaches from its left edge, to the end of the last column's longer line, so the row centres on what it shows. */
@@ -91,7 +88,7 @@ export function nonPassStage(s, t, c, g) {
     ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person],
     other = g * named(t, c.notPass),
     aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
-  nameText(L("按 ETHOS 的设计", "By ETHOS's design"), 960, LABEL_Y, {
+  nameText(word("by-ethos-s-design"), 960, LABEL_Y, {
     align: "center",
     size: NOTE,
     color: P.muted,

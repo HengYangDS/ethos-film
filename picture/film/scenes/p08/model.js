@@ -10,6 +10,7 @@ import { lock, person, seal } from "../../drawing/symbols.js";
 import { writeGate } from "../../drawing/lanes.js";
 import { modelGrid } from "../../drawing/models.js";
 import { folderIcon, terminalIcon } from "../../drawing/workspace.js";
+import { L } from "../../edition.js";
 import { nameWidth, resultCard } from "../p07/example.js";
 import { recordRows, valueCell } from "../p04/marks.js";
 import { docMark, ordinal } from "./rail.js";
@@ -19,7 +20,7 @@ import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, rejectedName } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { drawShare, drawTime, glideShare, glideTime, glideYield } from "../../timing/pauses.js";
@@ -51,18 +52,18 @@ export function faultApart(s, t, a) {
     d = a * named(t, apartAt),
     f = ramp(t, faultAt - 0.15, 0.6);
   terminalIcon(CX + alone - W / 2, Y0, W, H, { alpha: a * mix(1, 0.55, f) });
-  nameText(L("代码出错", "A failed implementation"), CX + alone, Y0 + H + NAME_GAP, {
+  nameText(word("a-failed-implementation"), CX + alone, Y0 + H + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, codeAt),
   });
   modelGrid(MX - W / 2, Y0, W, H, { alpha: m, cell: [3, 1], lit: f });
-  nameText(L("模型", "The model"), MX, Y0 + H + NAME_GAP, {
+  nameText(word("the-model"), MX, Y0 + H + NAME_GAP, {
     valign: "top",
     alpha: m,
   });
   line(960, Y0, 960, Y0 + H, { color: P.line, alpha: d });
-  nameText(L("要先分清", "Told apart first"), 960, Y0 - 20, { valign: "bottom", alpha: d });
-  nameText(L("问题所在", "The fault"), MX, Y0 - 20, {
+  nameText(word("told-apart-first"), 960, Y0 - 20, { valign: "bottom", alpha: d });
+  nameText(word("the-fault"), MX, Y0 - 20, {
     valign: "bottom",
     width: 280,
     alpha: a * named(t, faultAt),
@@ -122,17 +123,17 @@ export function modelRevision(s, t, a) {
     CELL0 = 3.5 * (GW / 4),
     CELL = CELL0 + 0.45 * (GW / 4),
     MID = GY + GH / 2,
-    RECORD = L("同一条记录", "The same record"),
-    DIM = L("少了一个维度", "Missing a dimension"),
-    BOUND = L("受影响的最小范围", "The smallest boundary the problem touches"),
-    CHANGE = L("新的正式变更", "A new official Change"),
+    RECORD = word("the-same-record"),
+    DIM = word("missing-a-dimension"),
+    BOUND = word("the-smallest-boundary-the-problem-touches"),
+    CHANGE = word("a-new-official-change"),
     // The boundary's English name takes two lines, "The smallest boundary / the problem touches": on one line, 576 px,
     // it would run into the Change's name on the line they share.
     BOUND_W = 365,
     // The link is named by the contract's rendering of what it does; the checks by what they are.
-    REVISES = L("修订模型", "Revising the model"),
-    DEP = L("依赖它的计划和视图", "Plans and views"),
-    COMPILE = L("重新编译", "Compiled again");
+    REVISES = word("revising-the-model"),
+    DEP = word("plans-and-views"),
+    COMPILE = word("compiled-again");
   const left = -22 - nameWidth(DIM, 280),
     right1 = Math.max(GW + 0.9 * (GW / 4) + 6, CELL + nameWidth(RECORD) / 2),
     right2 = Math.max(
@@ -256,11 +257,7 @@ export function noWayAround(s, t, a) {
     ["旁路", "side path"],
     ["第二套定义", "second definition"],
   ]);
-  const refused = [
-    L("例外", "Exception"),
-    L("旁路", "Side path"),
-    L("第二套定义", "Second definition"),
-  ];
+  const refused = [word("exception"), word("side-path"), word("second-definition")];
   // Each refusal is linked straight across from the model's edge to its name.
   const NX = 1130,
     MX = 540,
@@ -339,10 +336,10 @@ export function meanwhile(s, t, a) {
     ["照常进行", "goes on as usual"],
   ]);
   // The lanes are named by what they carry, the outcomes by what happens to them.
-  const DEPEND = L("依赖这个概念的改动", "Changes that depend on that idea"),
-    WAIT = L("先停下", "Wait"),
-    OTHER = L("和它无关的工作", "Unrelated work"),
-    ON = L("照常进行", "Goes on as usual"),
+  const DEPEND = word("changes-that-depend-on-that-idea"),
+    WAIT = word("wait"),
+    OTHER = word("unrelated-work"),
+    ON = word("goes-on-as-usual"),
     Y1 = 520,
     Y2 = 670,
     GATE = 1200,
@@ -438,13 +435,13 @@ export function goalKept(s, t, a) {
     flow = flowClock(t);
   line(x0, LY, x1, LY, { color: P.ink, alpha: a, width: 5 });
   lock(LOCK, LY, { alpha: a, color: P.ink });
-  nameText(L("不能多出重复记录", "No duplicate records"), AXIS, LY - NAME_GAP, {
+  nameText(word("no-duplicate-records"), AXIS, LY - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, goalAt),
   });
   // The level's own name stands over its left end, on the same line as its words, so the picture's ink runs from
   // the bar's start to the authority that may move it.
-  nameText(L("目标", "The goal"), x0, LY - NAME_GAP, {
+  nameText(word("the-goal"), x0, LY - NAME_GAP, {
     align: "left",
     valign: "bottom",
     alpha: a * named(t, keptAt),
@@ -452,7 +449,7 @@ export function goalKept(s, t, a) {
   // The records the goal keeps free of duplicates, under the level.
   link(AXIS, 482, AXIS, LY + 12, { alpha: a, flow });
   resultCard(AXIS, 545, 4, { alpha: a, w: 170, h: 120 });
-  nameText(L("没有放宽", "Not relaxed"), (AXIS + LOCK) / 2, LY + 28, {
+  nameText(word("not-relaxed"), (AXIS + LOCK) / 2, LY + 28, {
     valign: "top",
     width: 300,
     alpha: a * named(t, notAt),
@@ -462,7 +459,7 @@ export function goalKept(s, t, a) {
   seal(LOCK, 620, 22, { alpha: ex, color: P.ink });
   link(LOCK, 594, LOCK, LY + 22, { alpha: ex, draw: { t, at: explicitAt + 0.05 }, flow });
   nameText(
-    L("经授权重新对齐意图", "Authorized intent alignment"),
+    word("authorized-intent-alignment"),
     (PX - 28 + LOCK + 22) / 2,
     rowNameTop([PY + 22.7 * 1.2, 620 + 22]),
     {
@@ -474,7 +471,7 @@ export function goalKept(s, t, a) {
   // A quiet lowering of the level's start, refused.
   const low = LY + mix(50, 110, sink);
   line(x0 + 20, low, 800, low, { color: P.line, alpha: q, width: 4, dash: [10, 9] });
-  rejectedName(L("悄悄放宽", "Silently loosened"), (x0 + 20 + 800) / 2, low + 36, {
+  rejectedName(word("silently-loosened"), (x0 + 20 + 800) / 2, low + 36, {
     alpha: q,
     mark: ramp(t, quietAt + 0.5, 0.4),
   });

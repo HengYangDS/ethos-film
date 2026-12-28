@@ -7,12 +7,13 @@ import { stageLedgers } from "./process.js";
 import { ctx } from "filmkit/canvas.js";
 import { measure, stroke, text } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
+import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { P } from "../../palette.js";
 import { scenes } from "filmkit/scenes/registry.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideTime } from "../../timing/pauses.js";
@@ -398,16 +399,13 @@ scenes["02"] = function (s, t) {
   const yielded = (t) => (t < c.second ? ramp(t, c.n1 - 0.15, 0.4) : 0);
   const index = (t) =>
     hardIndex(t, {
-      heading: L("难处", "Three parts"),
+      heading: word("three-parts"),
       headAt: c.head,
-      names: L(
-        ["原意会走样", "结论超出了证据", "事实还没看清，就先动了手"],
-        [
-          "Meaning drifts",
-          "Claims go beyond their evidence",
-          "Changes before the facts are checked",
-        ],
-      ),
+      names: [
+        word("meaning-drifts"),
+        word("claims-go-beyond-their-evidence"),
+        word("changes-before-the-facts-are-checked"),
+      ],
       ats: [c.n1, c.n2 - 0.15, c.n3name - 0.1],
       levels: levels(t),
       ups,

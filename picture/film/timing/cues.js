@@ -1,6 +1,6 @@
 /* Spoken cues: the times of the words that name each mark, from the aligned words of each edition. From ddwg-film v1.0.0 (c4e8aac), picture/film.js. */
 
-import { L } from "filmkit/timeline.js";
+import { L } from "../edition.js";
 export const units = (v) => v.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
 /* For a cue's first word, when the clause that names it has been said (at most 4.5 s on), and when its own words end. */
 export const phraseEnd = new Map(),

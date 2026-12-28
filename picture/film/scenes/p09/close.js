@@ -8,13 +8,14 @@ import { box, labelSize, line, measure } from "filmkit/drawing/strokes.js";
 import { drawnShare, ring } from "../../drawing/strokes.js";
 import { agent, check, seal } from "../../drawing/symbols.js";
 import { askIcon, commitDot } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { illustrative } from "../../framing/chapters.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, rejectedName, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideTime, glideYield } from "../../timing/pauses.js";
@@ -41,11 +42,11 @@ const BOUND_X = 700,
   AGENT_DY = 220,
   FAN = () => L(210, 190),
   BOUND_ROWS = [385, 470, 555],
-  SEAL_NAME = () => L("存证", "Attestations"),
+  SEAL_NAME = () => word("attestations"),
   ATTESTED = () => [
-    L("哪一次提交", "Which commit it means"),
-    L("核验了什么", "What the proof checked"),
-    L("哪里还没有结果", "What still has no result"),
+    word("which-commit-it-means"),
+    word("what-the-proof-checked"),
+    word("what-still-has-no-result"),
   ];
 /* How far the sentence's picture reaches left of the panel's centre: the Agent's outline or its name, below the
  * panel's left end. */
@@ -83,8 +84,7 @@ function bound(s, t, a) {
   // safe area's right edge where the chain stands, appears with the stage a third of its way there.
   const W = claimWidth(),
     alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2,
-    wayRight =
-      (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(L("在 ETHOS 里", "In ETHOS"), NOTE) / 2,
+    wayRight = (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(word("in-ethos"), NOTE) / 2,
     sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2),
     chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4,
     glides = [
@@ -139,7 +139,7 @@ function bound(s, t, a) {
     words: clear * named(t, doneAt),
     ats: [doneAt, passAt],
   });
-  nameText(L("开头的那句话", "Opening sentence"), PX, Y - CLAIM_H / 2 - 44, {
+  nameText(word("opening-sentence"), PX, Y - CLAIM_H / 2 - 44, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -147,7 +147,7 @@ function bound(s, t, a) {
   });
   // The question whether the sentence can be trusted is put while it still stands with its attestations, and rises
   // with it when the judgement takes the picture.
-  nameText(L("是否可信", "Whether it can be trusted"), PX, under, {
+  nameText(word("whether-it-can-be-trusted"), PX, under, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -160,7 +160,7 @@ function bound(s, t, a) {
     end - dx - 16,
   );
   link(dx + 16, dy, end, dy, { alpha: way, upto: drawn, flow });
-  nameText(L("在 ETHOS 里", "In ETHOS"), (dx + end) / 2, dy - 22, {
+  nameText(word("in-ethos"), (dx + end) / 2, dy - 22, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -202,7 +202,7 @@ function bound(s, t, a) {
   line(x - 16, ruleY, x + 30 + Math.max(...ATTESTED().map((v) => measure(v))), ruleY, {
     alpha: look,
   });
-  nameText(L("都找得到", "All on record"), x - 16, rows[2] + 1.5 * pitch, {
+  nameText(word("all-on-record"), x - 16, rows[2] + 1.5 * pitch, {
     align: "left",
     alpha: look,
   });
@@ -217,11 +217,11 @@ function bound(s, t, a) {
  * centred on the frame together, and the table glides to its place on the words that bring the first condition. */
 /* The conditions are ticked, so each is set as the condition met, a short affirmative name, rather than as the
  * question the narration asks. */
-const REFUSED = () => [L("谁说的", "Who said it"), L("经过多少流程", "How much process")],
+const REFUSED = () => [word("who-said-it"), word("how-much-process")],
   CONDITIONS = () => [
-    L("原意有一处可查", "Meaning found in one place"),
-    L("结论不超出证据", "Claim within its evidence"),
-    L("出错能恢复", "A way back after a mistake"),
+    word("meaning-found-in-one-place"),
+    word("claim-within-its-evidence"),
+    word("a-way-back-after-a-mistake"),
   ];
 function judged(s, t, a, cutAt) {
   if (a <= 0) return;
@@ -264,7 +264,7 @@ function judged(s, t, a, cutAt) {
   // The gutter's rule comes with the judgement: it overhangs the boxes of the first and last conditions, the ink at
   // either end of the two lists, by the same 12 px.
   line(axis + shift, rows[0] - 30, axis + shift, rows[2] + 30, { alpha: a });
-  nameText(L("是否可信", "Whether it can be trusted"), PX, PY + CLAIM_H / 2 + 18, {
+  nameText(word("whether-it-can-be-trusted"), PX, PY + CLAIM_H / 2 + 18, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -375,7 +375,7 @@ function close(s, t, a) {
     { single: true, color: P.line, alpha: a * (1 - lit) },
   );
   // English names the mark as its clause begins, so the cut already shows the name with the drawing outline.
-  nameText(L("ETHOS 的标志", "The ETHOS mark"), X, Y + r + 16 * k + NAME_GAP, {
+  nameText(word("the-ethos-mark"), X, Y + r + 16 * k + NAME_GAP, {
     valign: "top",
     alpha: a * ramp(t, markAt - (en ? 0.75 : 0.15), 0.4),
   });
@@ -417,13 +417,12 @@ function close(s, t, a) {
     // passages have parted far enough to hold a name and its note, out through the opening, where the frame is open,
     // centred on the mouth's middle line through the point; the passages' names stand over them, beyond the passages'
     // ends in the opening.
-    originSaid = L("问题在变成改动之前先划清边界", [
-      "a question bounded",
-      "before it becomes a change",
-    ]),
+    originSaid = en
+      ? [word("a-question-bounded"), word("before-it-becomes-a-change")]
+      : word("a-question-bounded-before-a-change"),
     originWidth = 380;
   pair(
-    L("一个起点", "One origin"),
+    word("one-origin"),
     originAt,
     originSaid,
     beforeAt,
@@ -435,12 +434,10 @@ function close(s, t, a) {
   // English shows what the passages stand for as its clause begins, so the passages' names stand whole within a
   // moment; Chinese begins that clause on the note's own words. The name and its note stand as one block centred on
   // the mouth's middle line.
-  const passagesName = L("两条路径", "Two passages"),
-    passagesSaid = L("只在决定行动的地方分开", [
-      "distinctions made",
-      "only where they",
-      "decide action",
-    ]);
+  const passagesName = word("two-passages"),
+    passagesSaid = en
+      ? [word("distinctions-made"), word("only-where-they"), word("decide-action")]
+      : word("distinctions-only-where-they-decide-action");
   pair(
     passagesName,
     twoAt,
@@ -453,13 +450,15 @@ function close(s, t, a) {
   );
   // The boundary's name under the ring's top, inside it: the term's top one gap under the ring's inner edge at the
   // term's corners, and its note under it, both centred on the mark's axis.
-  const boundary = L("一道边界", "One boundary"),
+  const boundary = word("one-boundary"),
     inner = r - 12.5 * k,
     corner = Math.sqrt(inner ** 2 - (measure(boundary) / 2) ** 2);
   pair(
     boundary,
     boundaryAt,
-    L("各自守在自己的范围里", ["evidence and claims", "each keeping", "to their scope"]),
+    en
+      ? [word("evidence-and-claims"), word("each-keeping"), word("to-their-scope")]
+      : word("evidence-and-claims-each-keeping-to-their-scope"),
     scopeAt,
     X,
     Y - corner + NAME_GAP + labelSize(LABEL),
@@ -468,9 +467,11 @@ function close(s, t, a) {
   );
   // English authors the point's note as three lines: wrapped by measure into two, its first line would end on "be".
   pair(
-    L("那一点朱红", "Cinnabar-red point"),
+    word("cinnabar-red-point"),
     pointAt,
-    L("结论必须落到证据上的地方", ["where a claim", "must be bound", "to its evidence"]),
+    en
+      ? [word("where-a-claim"), word("must-be-bound"), word("to-its-evidence")]
+      : word("where-a-claim-must-be-bound-to-its-evidence"),
     boundAt,
     X,
     under,

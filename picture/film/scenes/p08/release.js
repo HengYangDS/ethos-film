@@ -10,6 +10,7 @@ import { ring } from "../../drawing/strokes.js";
 import { agent, check, clock, lock, person, seal } from "../../drawing/symbols.js";
 import { askIcon, commitDot, tagIcon } from "../../drawing/workspace.js";
 import { commitRow } from "../../drawing/history.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
@@ -17,7 +18,7 @@ import { nameText, termRow, termRowLayout } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { nameWidth } from "../p07/example.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { DRAW_LEAD, glideSteps } from "../../timing/pauses.js";
@@ -30,9 +31,9 @@ const PLATFORM = [140, 80],
  * beyond the proof's name by a word's space (the picture gate's 1.5 em), the maintainer's name beyond the attestation's
  * in a 300-wide column, the Agent clear of the commit's name; the names over the upper row end on one line clear of the
  * tallest of their marks, and those under the rail hang from one line clear of the commit's ring. */
-const PROOF = L("本地的完整核验", "A full local proof"),
-  STORED = L("存证", "Attestation"),
-  MAINT = L("维护者审阅、授权", "A maintainer reviews and authorizes"),
+const PROOF = word("a-full-local-proof"),
+  STORED = word("attestation"),
+  MAINT = word("a-maintainer-reviews-and-authorizes"),
   BETWEEN = 44,
   CX = 800,
   AX = CX + Math.max(220, nameWidth(PROOF) / 2 + nameWidth(STORED) / 2 + BETWEEN),
@@ -81,8 +82,8 @@ export function release(s, t, a) {
     ["留下存证", "leaves an attestation"],
     ["维护者审阅", "A maintainer reviews"],
   ]);
-  const DONE = L("改完以后", "When the work is committed"),
-    COMMIT = L("这次提交", "That exact commit"),
+  const DONE = word("when-the-work-is-committed"),
+    COMMIT = word("that-exact-commit"),
     c = a * named(t, commitAt),
     p = a * named(t, proofAt),
     at = a * named(t, attestAt);
@@ -122,9 +123,9 @@ export function publish(s, t, a) {
     ["每一个平台", "each platform"],
     ["单独确认", "confirmed on its own"],
   ]);
-  const BRANCH = L("受保护的开发分支", "The protected development branch"),
-    EACH = L("每一个平台", "Each platform"),
-    OWN = L("单独确认", "Confirmed on its own"),
+  const BRANCH = word("the-protected-development-branch"),
+    EACH = word("each-platform"),
+    OWN = word("confirmed-on-its-own"),
     // The branch stands a little left of the axis; the links leave it, run on the rail and turn a gap past its name,
     // and the platforms stand one run further on, each link reaching its platform's near edge. The platforms' cards
     // end clear of the maintainer's name, which stands on from the review until they arrive.
@@ -201,10 +202,10 @@ function needMark(i, x, y, alpha) {
   } else clock(x, y, 20, { hand: 0.3, alpha });
 }
 const NEEDS = () => [
-  L("上线的那个版本", "That version"),
-  L("真实运行的环境", "The environment"),
-  L("原来的做法", "How things were done before"),
-  L("约定的一段时间", "A set period"),
+  word("that-version"),
+  word("the-environment"),
+  word("how-things-were-done-before"),
+  word("a-set-period"),
 ];
 /* The rail's ends, mirrored about the frame's axis, and its three stations at one spacing about it: the version going
  * live, real use and the question. The needs stand in one row of equal cells about the axis, under their rule, at a
@@ -249,16 +250,16 @@ export function liveUse(s, t, a) {
   journeyRail(QX + 40, X1, { alpha: a });
   railFlow(t, X0, QX - 40, { alpha: a });
   tagIcon(TX - 30, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
-  nameText(L("版本上线", "The version is live"), TX, NAMES, { alpha: v });
+  nameText(word("the-version-is-live"), TX, NAMES, { alpha: v });
   person(UX, RAIL_Y - 66, { size: 1.15, alpha: u });
   link(UX, RAIL_Y - 30, UX, RAIL_Y - 10, { alpha: u, draw: { t, at: useAt + 0.05 } });
-  nameText(L("实际使用", "Real use"), UX, NAMES, { alpha: u });
+  nameText(word("real-use"), UX, NAMES, { alpha: u });
   askIcon(QX, QY, 30, { alpha: q, color: P.ink });
-  nameText(L("是否有效", "Whether it works"), QX, QY - 30 - NAME_GAP, {
+  nameText(word("whether-it-works"), QX, QY - 30 - NAME_GAP, {
     valign: "bottom",
     alpha: q,
   });
-  const benefit = nameText(L("实际效益", "Actual benefit"), QX, NAMES, {
+  const benefit = nameText(word("actual-benefit"), QX, NAMES, {
     alpha: a * named(t, benefitAt),
   });
   // What a claim of actual benefit needs hangs from its name: the rule drops and spans the row as the first need is
@@ -295,9 +296,9 @@ const RAIL_ENDS = [240, 1680],
   NAME_WRAP = 280,
   HANDOVER_WRAP = 360,
   DOCS_X = 1400;
-const HANDOVER = L("换 Agent 接手那一段", "Handover to another Agent"),
-  DROPPED = L("断线再推送那一段", "The dropped push"),
-  PATH = L("设计要走通的一段路", "The path ETHOS is designed for");
+const HANDOVER = word("handover-to-another-agent"),
+  DROPPED = word("the-dropped-push"),
+  PATH = word("the-path-ethos-is-designed-for");
 /* The five stretches and the centres of the three named ones, from the names' widths. */
 function stretches() {
   const here = PATH_START + 40,
@@ -360,7 +361,7 @@ export function overview(s, t, a) {
   railFlow(t, D[0], D[1], { alpha: a });
   // "From here on" names the work's point, where the dashed stretch begins, so it stands over that point.
   work(HERE, RAIL_Y, a);
-  nameText(L("从这里往后", "From here on"), HERE, RAIL_Y - 30, {
+  nameText(word("from-here-on"), HERE, RAIL_Y - 30, {
     valign: "bottom",
     alpha: a * named(t, hereAt),
   });
@@ -394,7 +395,7 @@ export function overview(s, t, a) {
   ].forEach(([x, name, alpha, at]) =>
     link(from, NY, x, name.bottom + 12, { route: "hv", alpha, draw: { t, at } }),
   );
-  nameText(L("还没有完成验收", "Acceptance not yet complete"), DOCS_X, NY + DOC[1] / 2 + NAME_GAP, {
+  nameText(word("acceptance-not-yet-complete"), DOCS_X, NY + DOC[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: acc,
   });

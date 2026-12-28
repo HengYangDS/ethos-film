@@ -10,13 +10,14 @@ import { ring } from "../../drawing/strokes.js";
 import { agent, clock, seal } from "../../drawing/symbols.js";
 import { bubble, folderIcon } from "../../drawing/workspace.js";
 import { writeGate } from "../../drawing/lanes.js";
+import { en, L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { railNames } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { glideShare, glideSteps } from "../../timing/pauses.js";
@@ -82,11 +83,11 @@ const PITCH = (1556 - REQ_X) / 4;
 const XS = () => [0, 1, 2, 3, 4].map((k) => REQ_X + k * PITCH),
   STATION_WRAP = () => L(240, 340);
 const STATIONS = () => [
-  L("研究员的要求", "Researcher's request"),
-  L("正式变更", "Official Change"),
-  L("工作通道", "Work Lane"),
-  L("再查一次", "One more check"),
-  L("受版本管理的文件", ["File under version control"]),
+  word("researcher-s-request"),
+  word("official-change"),
+  word("work-lane"),
+  word("one-more-check"),
+  en ? [word("file-under-version-control")] : word("file-under-version-control"),
 ];
 /* How far the stations' picture stands right of its drawn place: from the request's name to the rail's end or the
  * file's name, whichever reaches further, it is centred on the frame. A name wraps as railNames wraps it. */
@@ -176,13 +177,13 @@ export function lane(s, t, a) {
     draw: { t, at: untilAt + 0.05 },
     end: false,
   });
-  nameText(L("由谁持有", "Who holds that lane"), hx, LEASE_Y - 34, {
+  nameText(word("who-holds-that-lane"), hx, LEASE_Y - 34, {
     valign: "bottom",
     width: leaseWrap,
     alpha: a * listIn(t, lease, 0),
     set: "08.2:lease",
   });
-  nameText(L("持有到什么时候", "Until when"), ux, LEASE_Y - 34, {
+  nameText(word("until-when"), ux, LEASE_Y - 34, {
     valign: "bottom",
     width: leaseWrap,
     alpha: a * listIn(t, lease, 1),
@@ -206,15 +207,9 @@ export function lane(s, t, a) {
 }
 /* The sources the Agent taking over reads, in ETHOS's order: each a term with what it tells, and its mark. */
 const SOURCES = () => [
-  [L("刚观察到的事实", "Fresh facts"), L("仓库现在是什么样子", "the repository as it is now")],
-  [
-    L("正式变更", "The Change"),
-    L("要做什么、做到什么样才算完", "what is to be done and what counts as done"),
-  ],
-  [
-    L("已有的存证", "Attestations"),
-    L("做过了什么、哪些核验已经通过", "what has been done and which proofs have passed"),
-  ],
+  [word("fresh-facts"), word("the-repository-as-it-is-now")],
+  [word("the-change"), word("what-is-to-be-done-and-what-counts-as-done")],
+  [word("attestations-2"), word("what-has-been-done-and-which-proofs-have-passed")],
 ];
 /* The cells stand wide enough for the longest of what the sources tell — the English "what has been done and which
  * proofs have passed", 560 px at its size — on one line, so no telling is a wrap that leaves a short line or ends on a
@@ -285,22 +280,22 @@ export function handoff(s, t, a) {
   railFlow(t, AX - 320, railEnd, { alpha: a, longest: BX + 340 - (AX - 320) });
   // The work halfway, under the Agent working on it; the link passes to the next Agent with the work.
   work(WX, RAIL_Y, a);
-  nameText(L("做到一半", "Halfway through"), WX, RAIL_Y + 30, {
+  nameText(word("halfway-through"), WX, RAIL_Y + 30, {
     valign: "top",
     alpha: a * named(t, halfAt),
   });
   agent(AX, AY, { size: 1.1, alpha: a * (1 - 0.5 * ended) });
   ring(AX, AY, 34, { color: P.line, alpha: a * ended, width: 2, dash: [6, 6] });
   link(AX, AY + 28, AX, RAIL_Y - 20, { alpha: a * (1 - passed) });
-  nameText(L("会话结束了", "Session ends"), AX, AY - 40, {
+  nameText(word("session-ends"), AX, AY - 40, {
     valign: "bottom",
     alpha: a * named(t, endsAt),
   });
   agent(BX, AY, { size: 1.1, alpha: b });
   link(BX, AY + 28, BX, RAIL_Y - 20, { alpha: b * passed, upto: passed });
   // The English sets what the Agent does as its name's qualifier: on one line the name would crowd the session's.
-  const taker = L(["接手的 Agent"], ["The Agent"]),
-    takes = L([], ["that takes over"]);
+  const taker = [word("the-agent")],
+    takes = en ? [word("that-takes-over")] : [];
   termRow(
     t,
     taker,
@@ -313,7 +308,7 @@ export function handoff(s, t, a) {
   );
   // The last one's memory, held between them under the rail and refused.
   bubble((AX + BX) / 2, RAIL_Y + 80, 18, { alpha: m, color: P.muted });
-  rejectedName(L("前一个的记忆", "The last one's memory"), (AX + BX) / 2, RAIL_Y + 130, {
+  rejectedName(word("the-last-one-s-memory"), (AX + BX) / 2, RAIL_Y + 130, {
     alpha: m,
     mark: ramp(t, memoryAt + 0.3, 0.4),
   });

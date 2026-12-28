@@ -7,10 +7,20 @@ import { CLAIM_H, claimPanel, claimWidth } from "../claim.js";
 import { ctx } from "filmkit/canvas.js";
 import { rounded } from "filmkit/drawing/links.js";
 import { FLOW_EVERY, flowAlong, flowClock, link, sharedRun } from "../../drawing/links.js";
-import { box, dot, fill, labelSize, lengthOf, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import {
+  box,
+  dot,
+  fill,
+  labelSize,
+  lengthOf,
+  line,
+  measure,
+  stroke,
+} from "filmkit/drawing/strokes.js";
 import { drawnShare, path, ring } from "../../drawing/strokes.js";
 import { agent, agentRow, check, die, documentIcon, person } from "../../drawing/symbols.js";
 import { commitDot, recoverIcon, repoIcon } from "../../drawing/workspace.js";
+import { en, L } from "../../edition.js";
 import { illustrative } from "../../framing/chapters.js";
 import { shifted, standing } from "../../framing/standing.js";
 import { titleSignature } from "../../framing/titles.js";
@@ -21,7 +31,7 @@ import { growName, nameText, wrapName } from "../../naming/names.js";
 import { railStations, rowNameTop } from "../../naming/placement.js";
 import { LABEL, P } from "../../palette.js";
 import { scenes } from "filmkit/scenes/registry.js";
-import { L, en } from "filmkit/timeline.js";
+import { word } from "filmkit/timeline.js";
 import { cue, cues } from "../../timing/cues.js";
 import { clamp, ease, mix, ramp, soon } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -189,22 +199,19 @@ scenes["01"] = function (s, t) {
       datum: soon(t, landed + 0.05, 0.35),
     });
     const [DX, DY] = placed.datum;
-    nameText(L("说明了多少？", "How much?"), PX, PY - CLAIM_H / 2 - NAME_GAP, {
+    nameText(word("how-much"), PX, PY - CLAIM_H / 2 - NAME_GAP, {
       valign: "bottom",
       alpha: stageA * named(t, much),
     });
     beats(t, DX, DY, 30, [much], { alpha: stageA });
     // The four questions, each a station on the rail with its mark in a ring; the rail keeps its spoken order and each
     // question stands in its place in the finished row from its words, the finished row centred on its ink.
-    const names = L(
-      ["哪一次提交？", "哪些测试，在哪里？", "是否就是提需求的人真正要的？", "能否恢复原样？"],
-      [
-        "Which commit?",
-        "Which tests, and where?",
-        "Really asked for?",
-        "Can the result be recovered?",
-      ],
-    );
+    const names = [
+      word("which-commit"),
+      word("which-tests-and-where"),
+      word("really-asked-for"),
+      word("can-the-result-be-recovered"),
+    ];
     // Every question stands on one line within its share of the rail, as a row of questions reads. The stations keep
     // each pair of neighbours half of each name's width plus a gap apart (railStations), each name measured whole as it
     // is set, so the widest question, 是否就是提需求的人真正要的？, stands whole between its neighbours: measured as
@@ -395,7 +402,7 @@ scenes["01"] = function (s, t) {
     // The session's name stands over its frame: as the session ends, its first part is centred on the dashed frame,
     // without the comma, which comes with the words after it; as another Agent picks up the work, the whole name glides
     // with the frame and stands centred over it at the next Agent, the middle of the row.
-    const parts = L(["会话结束了", "，换一个"], ["Session ends", ", another picks up"]),
+    const parts = [word("session-ends"), word("another-picks-up")],
       ending = parts[0].trimEnd(),
       hung = /[、，。；：！？]$/u.test(ending) ? 0.3 * labelSize(LABEL) : 0,
       alone = xs[0] - measure(ending) / 2 + hung,
@@ -418,8 +425,8 @@ scenes["01"] = function (s, t) {
     const X0 = 340,
       X1 = 1300,
       Y0 = 610,
-      writingName = L("写代码", "Writing code"),
-      relyName = L("代码是否可信", "Whether the code can be relied on"),
+      writingName = word("writing-code"),
+      relyName = word("whether-the-code-can-be-relied-on"),
       relyWide = Math.max(...wrapName(relyName, 300).map((v) => measure(v))),
       ends = X1 + 7 + NAME_GAP,
       centre = (w) => 960 - (X0 + ends + w) / 2,
@@ -495,7 +502,7 @@ scenes["01"] = function (s, t) {
       // own name arrives on its words.
       link(HX, PY + CLAIM_H / 2, HX, HY - 44, { alpha: heard1 });
       person(HX, HY, { size: 1.3, alpha: heard1 });
-      nameText(L("人", "People"), HX + 34 + NAME_GAP, HY - 12, {
+      nameText(word("people-2"), HX + 34 + NAME_GAP, HY - 12, {
         align: "left",
         alpha: stageD * named(t, people),
       });
@@ -534,23 +541,18 @@ scenes["01"] = function (s, t) {
         // words, 3.8 s before the clause that says the cost (filmkit 0.21.0). The costs are a set of their own, as
         // qualifiers in the lower case are, beside the ways' names.
         const wayName = nameText(
-          L(["照单全收", "从头再查一遍"], ["Take it on trust", "Check everything again"])[i],
+          [word("take-it-on-trust"), word("check-everything-again")][i],
           x,
           NY,
           { valign: "top", alpha: stageD * listLevel(t, ways, i) * named(t, ways[i]), set: "ways" },
         );
-        nameText(
-          L(["运气", "查不过来"], ["a gamble", "stops working"])[i],
-          x,
-          wayName.bottom + TERM_STACK,
-          {
-            valign: "top",
-            size: NOTE,
-            color: P.muted,
-            alpha: stageD * listLevel(t, ways, i) * named(t, costs[i]),
-            set: "costs",
-          },
-        );
+        nameText([word("a-gamble"), word("stops-working")][i], x, wayName.bottom + TERM_STACK, {
+          valign: "top",
+          size: NOTE,
+          color: P.muted,
+          alpha: stageD * listLevel(t, ways, i) * named(t, costs[i]),
+          set: "costs",
+        });
         const on = stageD * ramp(t, marks[i] - 0.15, 0.4);
         // Each way's short link ends with its point clear above its cost's mark, so the checks' link does not land on
         // the middle Agent of the row.
