@@ -35,8 +35,19 @@ plan calls them heavy.
       narration exit 0 under ticket 01798430261174647000-23948-8ac6bbce1fa4ad38.json (admitted
       11:57:41, released 12:02:32), free_seconds 0.21041666666666667 (`narrate.out`,
       `narrate-zh.out`).
-- [ ] 2.2 Rebuild both editions under filmkit 0.53.1: `filmkit check`, `build`,
+- [x] 2.2 Rebuild both editions under filmkit 0.53.1: `filmkit check`, `build`,
       `geometry-check`, `check-picture`, `package-film`, `scan-film`, `verify --technical-only`.
+      Met (2026-12-28): light nodes pass outside tickets: check-sound, stage-picture,
+      stage-picture-uncaptioned, prove-captions and entry (`light-nodes.out`),
+      player-check-cover (`light-nodes-cover.out`), validate-picture (`light-nodes-validate.out`),
+      validate-picture-uncaptioned (`light-nodes-validate-uncaptioned.out`); heavy nodes each
+      under one ticket, all exit 0: geometry-check (66028, 0 findings), check-picture (36130,
+      zh 25,981 and en 26,491 frames), render-picture (91352, lowest PSNR 49.53 and 49.94 dB),
+      render-picture-uncaptioned (54032, 49.58 and 50.06 dB), qualify-renderer:zh (59170, pass,
+      findings none), compare-pictures (24991, both pass, 0 findings), package-film (52870),
+      scan-film (75040, over_limit 0), validate-picture x4 and verify --technical-only (99959,
+      pass, 665 files hashed, both editions pass). Outputs in `part-*.out`; full ticket ids in
+      the ticket logs of `build/evidence/refine-edition-2-1-5/`.
 - [ ] 2.3 Review round 28: `filmkit review prepare`, an independent review of both editions,
       `filmkit review record`.
 - [ ] 2.4 Cut edition 2.1.5: `VERSION` 2.1.5, Changelog section, `filmkit deliver`,
