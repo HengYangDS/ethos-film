@@ -11,7 +11,6 @@
 
 import { ethosMark } from "../drawing/mark.js";
 import { box, measure } from "filmkit/drawing/strokes.js";
-import { L } from "../edition.js";
 import { growName } from "../naming/names.js";
 import { P } from "../palette.js";
 import { word } from "filmkit/timeline.js";

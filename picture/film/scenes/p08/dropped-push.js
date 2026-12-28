@@ -18,7 +18,6 @@ import { flowClock, link } from "../../drawing/links.js";
 import { dot, measure } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { cross, stopSign } from "../../drawing/symbols.js";
-import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { growTexts, nameText, termRow } from "../../naming/names.js";

@@ -12,7 +12,6 @@ import { cross } from "../../drawing/symbols.js";
 import { markLengths } from "../../drawing/mark.js";
 import { dot, labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { drawnShare } from "../../drawing/strokes.js";
-import { L } from "../../edition.js";
 import { ruleHeading } from "../../framing/rules.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listLevel, reachAt } from "../../naming/lists.js";

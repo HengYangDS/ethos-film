@@ -9,7 +9,7 @@ import { labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { drawnShare } from "../../drawing/strokes.js";
 import { check, cross, documentIcon, person, seal, stopSign } from "../../drawing/symbols.js";
 import { bubble, kernelIcon, layersIcon } from "../../drawing/workspace.js";
-import { en, L } from "../../edition.js";
+import { en } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats, listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";

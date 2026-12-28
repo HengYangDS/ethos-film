@@ -12,7 +12,7 @@ import { labelSize, measure, stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
 import { person } from "../../drawing/symbols.js";
 import { terminalIcon } from "../../drawing/workspace.js";
-import { en, L } from "../../edition.js";
+import { en } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { beats } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";

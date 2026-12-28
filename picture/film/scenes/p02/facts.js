@@ -1,7 +1,6 @@
 /* 02.5 Changes are made before the facts are checked: an Agent writes from an outdated memory over another's work, a
  * version lands on one platform and not the other, and neither a retry nor an error message settles what happened. */
 
-import { L } from "../../edition.js";
 import { centring } from "../p03/kernel.js";
 import { ctx } from "filmkit/canvas.js";
 import { flowClock, link, linkPoints } from "../../drawing/links.js";

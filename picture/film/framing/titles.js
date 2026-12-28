@@ -1,7 +1,7 @@
 /* The title signature and the credits. */
 
 import { line, text } from "filmkit/drawing/strokes.js";
-import { en, L } from "../edition.js";
+import { en } from "../edition.js";
 import { P } from "../palette.js";
 import { film, word } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";

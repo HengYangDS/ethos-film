@@ -8,7 +8,6 @@
 import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
 import { labelSize } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
-import { L } from "../../edition.js";
 import { listLevel } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";

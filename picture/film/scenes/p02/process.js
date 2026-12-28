@@ -4,7 +4,7 @@
 import { ctx } from "filmkit/canvas.js";
 import { box, line, stroke } from "filmkit/drawing/strokes.js";
 import { cross, documentIcon } from "../../drawing/symbols.js";
-import { en, L } from "../../edition.js";
+import { en } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
