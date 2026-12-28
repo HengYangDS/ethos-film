@@ -149,7 +149,10 @@ scenes["04"] = function (s, t) {
     example: stage(exampleStage, "first1b", "first2", { dx: L(-24, -40) }),
     request: stage(requestStage, "first2", "first3", { keeps: "example", dx: L(0, -40) }),
     handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 15) }),
-    delete: stage(deleteStage, "follow", "first3c"),
+    // The English table makes room on its right for "Corrections that had to stay", which is wider than
+    // the Chinese name, and the unit then stands 129.5 px left of centre (the mass gate reads 316.50-318.00
+    // s); the stage steps that far toward the centre as the corrections are named.
+    delete: stage(deleteStage, "follow", "first3c", { dx: L(0, [[0, 0], [c.corrections - 0.1, 45]]) }),
     replace: stage(replaceStage, "first3c", "first4"),
     model: stage(modelStage, "first4", "first4b", { held: headed }),
     change: stage(changeStage, "first4b", "first5", { held: headed }),
