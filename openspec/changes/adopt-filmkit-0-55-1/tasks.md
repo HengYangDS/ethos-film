@@ -92,5 +92,8 @@ tickets. The tasks start now that filmkit v0.55.1 is published.
       section written (commit debe584); `verify --release` exit 0 under ticket
       01798496826078195000-54793-c7de0ca8bbe1eadc.json (released 06:27:09): pass, 670 files
       hashed, every node fresh and passed, release 2.1.6 (`report-216.json`).
-- [ ] 4.5 Run `mise run check` and `openspec validate adopt-filmkit-0-55-1 --strict`. Done when
-      both pass.
+- [x] 4.5 Run `mise run check` and `openspec validate adopt-filmkit-0-55-1 --strict`. Done when
+      both pass. Met (2026-12-29): `mise run check` exit 0 under ticket
+      01798496900577170000-18097-950f2f48a016f089.json (released 06:29:25): dependencies, 27 Node
+      tests, Prettier matched, 11 pytest passed (`check-216-final.out`); `openspec validate
+adopt-filmkit-0-55-1 --strict` valid, skip_specs with zero deltas accepted.
