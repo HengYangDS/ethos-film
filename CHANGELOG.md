@@ -4,6 +4,16 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- The English edition's thought 08.1 takes the clearer take 305607 instead of 107632 (18.02 dB
+  against 17.46 dB by the 16-grid median on the take WAV); its fit rounding fraction is 0.4757 s
+  against 2.1.3's 0.3903 s, which moves the English timeline about 0.043 s later at scene 04. To
+  hold the mass gate there, the English edition's delete stage of 04.3 steps 45 px toward the
+  centre as the corrections are named; the Chinese edition's picture and narration are unchanged.
+  No script text, pronunciation, caption, cast, manifest or cover changes, and the film takes
+  the version 2.1.5.
+
 ## [2.1.4] - 2026-12-28
 
 ### Changed
