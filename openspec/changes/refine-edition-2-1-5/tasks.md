@@ -54,8 +54,8 @@ plan calls them heavy.
       25 members, player-check pass, the media and player pages reading Version 2.1.5; the
       first prepare, ticket 01798438152572902000-20918-baa20299a7c33793.json at 14:13:59, was
       redone after `VERSION` moved to 2.1.5); two independent Opus 5.6 reviewers wrote
-      review-en.json and review-zh.json in `build/evidence/reviews/round-28/`; `filmkit review
-      record --round-dir build/evidence/reviews/round-28` exit 0 (dry run first): zh 100.0
+      review-en.json and review-zh.json in `build/evidence/reviews/round-28/`; the review
+      record on round 28 exit 0 (dry run first): zh 100.0
       (minimum 100, 0 findings), en 99.8 (minimum 99, 0 material, 4 notes EN-R28-01 to
       EN-R28-04), 信、达、雅 pass in both; records written to `build/artifacts/review/round-28/`.
 - [ ] 2.4 Cut edition 2.1.5: `VERSION` 2.1.5, Changelog section, `filmkit deliver`,
