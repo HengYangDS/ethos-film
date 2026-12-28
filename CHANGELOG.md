@@ -16,7 +16,10 @@ All notable changes to the ETHOS introduction films and their build are recorded
   binds `content/<code>/picture.json` in the caption proof and the picture gate record. Both
   editions were rebuilt under 0.55.1; their scripts, soundtrack, drawn frames, captions,
   transcript and cover stay 2.1.5's, and the release records the rewritten picture modules and
-  the two picture files among its film-bound sources.
+  the two picture files among its film-bound sources. Review round 29 reviewed the rebuilt
+  films: the Chinese review scored 99.7 with 1 Chinese note, the English review 99.8 with 4
+  English notes, and the lowest dimension score is 96; the review records
+  `ethos-zh-production-review.md` and `ethos-en-production-review.md` on the page record it.
 
 ## [2.1.5] - 2026-12-28
 
