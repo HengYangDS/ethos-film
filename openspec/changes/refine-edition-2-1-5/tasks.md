@@ -65,7 +65,7 @@ plan calls them heavy.
       15:45:19 CST) wrote the `[2.1.5] - 2026-12-28` section and `content/release.json`
       (version 2.1.5, 21 assets; commit d0776c0); the delivery exit 0 under ticket
       01798443261941848000-51942-4ea60798f15bae68.json (released 15:41:33 CST): 25 members to
-      /Users/yheng/Movies/ethos-introduction-film, all match, three player pages pass; the
+      the macOS Videos delivery folder, all match, three player pages pass; the
       release verification exit 0 under ticket 01798443978458790000-3799-7284ffb119d01abf.json
       (released 15:58:17 CST): pass, 665 files hashed, every node fresh and passed, release
       2.1.5 (`build/evidence/refine-edition-2-1-5/report.json`).
