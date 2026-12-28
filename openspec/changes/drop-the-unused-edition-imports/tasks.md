@@ -30,5 +30,9 @@ release --replace` exit 0 under ticket 01798499050837865000-69041-eda7392a82e4b9
 
 ## 2. Check
 
-- [ ] 2.1 Run `mise run check` and `openspec validate drop-the-unused-edition-imports --strict`.
-      Done when both pass.
+- [x] 2.1 Run `mise run check` and `openspec validate drop-the-unused-edition-imports --strict`.
+      Done when both pass. Met (2026-12-29): `mise run check` exit 0 under ticket
+      01798499256212827000-28716-e54676ef4f37e3a8.json (admitted 07:08:16, released 07:08:36):
+      dependencies, 27 Node tests, Prettier matched, 11 pytest passed (`check-fix.out`); `openspec
+validate drop-the-unused-edition-imports --strict` valid, skip_specs with zero deltas
+      accepted.
