@@ -15,6 +15,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
   centre as the corrections are named; the Chinese edition's picture and narration are unchanged.
   No script text, pronunciation, caption, cast, manifest or cover changes, and the film takes
   the version 2.1.5.
+- Lock ETHOS `0.3.0-beta.3` instead of `0.3.0-beta.2` and rebind the hook runtime to it. No
+  specification requirement changes (`skip_specs`).
 
 ## [2.1.4] - 2026-12-28
 
