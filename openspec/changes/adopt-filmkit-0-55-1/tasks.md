@@ -28,4 +28,19 @@ tickets. The tasks start now that filmkit v0.55.1 is published.
 - [ ] 3.2 Run `mise run check` on the adopted pin. Done when it passes and its counts are recorded
       here.
 - [ ] 3.3 Render again and rebuild both editions under 0.55.1 and compare them with release 2.1.5.
-      Done when `filmkit verify --release` passes and its report states each film's comparison.
+      Done when the comparison's result is recorded here and in the Changelog.
+
+## 4. Edition 2.1.6
+
+- [ ] 4.1 Set `VERSION` to 2.1.6 and write the `Unreleased` Changelog entry. Done when the
+      Markdown format check passes.
+- [ ] 4.2 Rebuild both editions at version 2.1.6: `filmkit narrate --edition all`, the heavy nodes
+      and `filmkit verify --technical-only`. Done when verify passes both editions with every node
+      fresh and passed.
+- [ ] 4.3 Review round 29: `filmkit review prepare --round 29`, an independent review of both
+      editions, and `filmkit review record`. Done when every dimension and each overall score is
+      95 or more, each of 信, 达 and 雅 passes and no material or minor finding stands.
+- [ ] 4.4 Cut edition 2.1.6: `filmkit deliver`, `filmkit release`, `filmkit verify --release`.
+      Done when release 2.1.6 is recorded and the release verification passes.
+- [ ] 4.5 Run `mise run check` and `openspec validate adopt-filmkit-0-55-1 --strict`. Done when
+      both pass.

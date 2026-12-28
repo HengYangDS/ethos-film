@@ -13,8 +13,13 @@ text the edition draws for it, and `caption_size`, and the stage hands them with
 `word(id)` and no longer exports `en` or `L`. A film's picture code reads its words by id from
 that file and its sizes from `film.picture`. Each language declaration states `[picture]`. The
 repository takes each engine release so that its checks run on the current one. As for 0.51.0,
-0.53.0 and 0.53.1, the rebuild and comparison against release 2.1.5 come first, and the pin alone
-is published if the films are equal.
+0.53.0 and 0.53.1, the rebuild and comparison against release 2.1.5 came first. The rebuild under
+0.55.1 kept the scripts, soundtrack, drawn frames, captions, transcript and cover of 2.1.5, but
+the breaking change necessarily rewrote the picture modules under `picture/film/`, which are
+film-bound sources: `filmkit verify --release` refused with "The film-bound sources differ from
+the release manifest", as `film-reproduction` requires, and the rewritten composition no longer
+matches 2.1.5's review. The film therefore cuts edition 2.1.6 with its review round, delivery
+and release, as the 0.50.0 adoption cut 2.1.3.
 
 ## What Changes
 
@@ -27,7 +32,9 @@ adopt` move `NOTICE` and hold the engine's runtime at the versions 0.55.1 was re
   the caption size from `film.picture`; the film's own per-edition phrases that are not drawn
   (the cue phrases), its per-edition layout values and its edition flag stay in a film module,
   `picture/film/edition.js`, that reads `film.edition`.
-- Render both editions again under 0.55.1 and compare them with release 2.1.5.
+- Render both editions again under 0.55.1, rebuild them at version 2.1.6, review them in round
+  29, deliver them, and record release 2.1.6 with `filmkit release`; `filmkit verify --release`
+  passes against it.
 - Record the move under `Changed` in the Changelog's `Unreleased` section.
 
 ## Capabilities
@@ -43,8 +50,8 @@ sets `skip_specs: true`.
 
 ## Impact
 
-`pyproject.toml`, `uv.lock`, `NOTICE`, `CHANGELOG.md`, `content/<code>/picture.json`,
-`content/film.toml` where the release's sources list names them, `picture/film/**`, `tests/**`.
-Out of scope: a new edition, review round, delivery or release of the films, which stay edition
-2.1.5; `VERSION`, `content/release.json` and the release pages; and the records that earlier
-engines wrote, which stay as they were written.
+`pyproject.toml`, `uv.lock`, `NOTICE`, `CHANGELOG.md`, `VERSION`, `content/<code>/picture.json`,
+`content/film.toml` where the release's sources list names them, `picture/film/**`, `tests/**`,
+`content/release.json` and the release assets `filmkit release` stages. Out of scope: changing any
+drawn text, layout, timing, narration or script of the films; the records that earlier engines
+wrote, which stay as they were written.

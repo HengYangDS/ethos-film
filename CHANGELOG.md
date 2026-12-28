@@ -4,6 +4,20 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- The repository runs `filmkit` 0.55.1 instead of 0.53.1, and the films take the version 2.1.6.
+  0.55.0 moves each edition's picture words and caption size into the edition's own
+  `content/<code>/picture.json`: the stage hands them to the page as `film.picture` and
+  `filmkit/timeline.js` exports `film` and `word(id)` instead of `en` and `L`, so each picture
+  module reads its drawn words by id, the caption size comes from `film.picture`, and the film's
+  own cue phrases and per-edition layout values stand in `picture/film/edition.js`. 0.55.1 is
+  the 0.55 line's patch: it hands the edition's picture values to the headless picture tools and
+  binds `content/<code>/picture.json` in the caption proof and the picture gate record. Both
+  editions were rebuilt under 0.55.1; their scripts, soundtrack, drawn frames, captions,
+  transcript and cover stay 2.1.5's, and the release records the rewritten picture modules and
+  the two picture files among its film-bound sources.
+
 ## [2.1.5] - 2026-12-28
 
 ### Changed

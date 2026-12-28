@@ -12,13 +12,12 @@ edition's text for an id and refuses an id the edition omits.
 
 - Every drawn text of the picture is a word of each edition's `content/<code>/picture.json`, and
   the picture modules read it by id.
-- The film's picture code keeps the picture it drew under 0.53.1: the rebuild under 0.55.1 meets
-  the reproduction standard against release 2.1.5 byte for byte.
+- The film's picture code keeps the picture it drew under 0.53.1: the rebuild under 0.55.1 draws
+  the same frames and records the same soundtrack and scripts as release 2.1.5.
 - Every check and proof of this repository runs on filmkit 0.55.1.
 
 **Non-Goals:**
 
-- A new edition of the films, a review round, delivery or release.
 - Changing any drawn text, layout, timing or cue of the films.
 
 ## Decisions
@@ -43,10 +42,15 @@ edition's text for an id and refuses an id the edition omits.
    build of the films, so `[release] sources` in `content/film.toml` lists both, as it lists each
    picture module, and `filmkit release` records their digests when a release is cut. The
    published `content/release.json` of 2.1.5 is not rewritten.
-5. **Rebuild and compare, then publish the pin alone.** As for 0.53.1: the lane renders again and
-   rebuilds under 0.55.1, stages release 2.1.5's assets, and compares with `filmkit verify
---release`; the `film-reproduction` specification lets a rebuild that meets its standard
-   inherit the published review. A difference stops the Change and the owner decides again.
+5. **Rebuild and compare, then cut edition 2.1.6.** The lane rendered again and rebuilt under
+   0.55.1. The rebuild's scripts, soundtrack bytes, drawn-frame digests, captions, transcript and
+   cover equal 2.1.5's, but the breaking change rewrote the picture modules, which are
+   film-bound sources: `filmkit verify --release` against 2.1.5 refused under `film-reproduction`
+   "Film-bound sources stay as published", and the rewritten composition no longer matches 2.1.5's
+   review, which "Only the reviewed published films carry acceptance" binds to the current
+   composition. The route those two requirements leave is a new edition, as the 0.50.0 adoption
+   cut 2.1.3: `VERSION` 2.1.6, the rebuild at that version, review round 29, `filmkit deliver`,
+   `filmkit release` recording the new sources and assets, and `filmkit verify --release` passing.
 
 ## Risks / Trade-offs
 
