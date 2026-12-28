@@ -12,8 +12,14 @@ plan calls them heavy.
       table glides left about 129.5 px to make room for the English term row "Corrections
       that had to stay", which is wider than the Chinese name, leaving the lit mass about
       129.5 px left of centre while the lit box stays centred (+0.4 px).
-- [ ] 1.2 Change scene 04's picture so the English run stays under the 1.5 s gate while the
+- [x] 1.2 Change scene 04's picture so the English run stays under the 1.5 s gate while the
       Chinese edition keeps passing. Done when `check-picture:zh` and `check-picture:en` pass.
+      Met (2026-12-28): `picture/film/scenes/p04/scene.js` steps the English delete stage's
+      dx to 45 px by the cue `c.corrections - 0.1` (commit 81036ba; the Chinese edition's dx
+      stays 0, unchanged); the preview audits pass, English 315-319 over 121 frames
+      (`preview-en-315-319-b.json`) and Chinese 310-318 over 241 frames
+      (`preview-zh-310-318.json`); check-picture zh pass, 25,981 frames, and en pass, 26,491
+      frames (ticket 01798431770300446000-36130-5421a31cbc9f5696.json, released 12:28:01 CST).
 - [x] 1.3 Run `mise run check` and `openspec validate refine-edition-2-1-5 --strict`. Done when
       both pass. Met (2026-12-28): `mise run check` exit 0 in 28 s (Prettier matched, 11
       pytest passed; `build/evidence/refine-edition-2-1-5/mise-check.out`); the strict
