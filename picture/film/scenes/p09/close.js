@@ -318,8 +318,9 @@ const CLOSE_ASIDE = -50;
  * full ink, named inside the bowl under its top, centred on its axis; and last the cinnabar datum filling the origin,
  * named under it, so the one point carries both of its names. A point travels the boundary in voice time until the
  * boundary is named. The origin's names end one gap left of the point and the passages' names start in the mouth, the
- * two blocks centred on one line through the point; the cinnabar point's names centre under it, four gaps down, so
- * they clear both blocks and the lower passage and keep inside the boundary;
+ * two blocks centred on one line through the point; the cinnabar point's names centre under it, four gaps down and
+ * 4 px lower, so they clear both blocks and the lower passage (by the frame audit's mark floor) and keep inside the
+ * boundary;
  * the boundary's term stands one gap under the ring's inner edge at the term's corners. Only the passages' names reach
  * past the mark, out of its opening, so once the boundary has begun to fill out the close stands within about 40 px of
  * the frame's axis in every state, and the mark, the film's emblem, stands on the axis throughout. */
@@ -399,9 +400,9 @@ function close(s, t, a) {
   };
   // Where a term stands, as `pair` places it by its bottom, so that it and its note make one block centred on the
   // mouth's middle line, through the point. The point's names inside the bowl: the origin's one gap left of it, and
-  // the cinnabar datum's centred under it, four gaps down, so they clear both the origin's and the passages' blocks and
-  // the lower passage, which the English, the longest, would touch three gaps down, and stand on the mark's axis,
-  // inside the boundary.
+  // the cinnabar datum's centred under it, four gaps down and 4 px lower, so they clear both the origin's and the
+  // passages' blocks and the lower passage, which the English, the longest, would touch three gaps down, and stand on
+  // the mark's axis, inside the boundary.
   const centred = (said, width) =>
       Y +
       MOUTH[1] -
@@ -410,7 +411,7 @@ function close(s, t, a) {
         labelSize(NOTE) * (1 + LEADING * (wrapName(said, width, NOTE).length - 1))) /
         2 +
       labelSize(LABEL),
-    under = Y + point + 4 * NAME_GAP + labelSize(LABEL),
+    under = Y + point + 4 * NAME_GAP + labelSize(LABEL) + 4,
     // The origin's note stands on the narration's words in full, the English as the two lines granted with the
     // picture-names sheet and the Chinese on one line, about 350 px either way: more than the bowl holds beside the
     // point (about 230 px to the ring's inner edge). So the origin's names stand in the mark's mouth, from where the

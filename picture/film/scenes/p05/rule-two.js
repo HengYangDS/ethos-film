@@ -23,7 +23,7 @@ import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
 import { card, linkSet, verdictMark } from "../p04/marks.js";
-import { CLAIM_DATUM, CLAIM_H, claimPanel } from "../claim.js";
+import { CLAIM_DATUM, CLAIM_H, CLAIM_RADIUS, claimPanel } from "../claim.js";
 import { PLANE_H, PLANE_STEP, PLANE_W, PLANES_TOP, planeStack, planeTop } from "./planes.js";
 const TOP = PLANES_TOP,
   ASIDE = 600;
@@ -173,16 +173,18 @@ export function verifiedStage(s, t, c, g) {
   // The check beats on the cut, where its stage stands: on the word it beat 0.18 s before the stage was drawn, so its
   // ring rose to 98 ink in the stage's first frame (16 December).
   beats(t, x + PLANE_W - 36, one, 24, [cut], { alpha: g });
-  rejectedName(word("another-has-passed"), x + PLANE_W / 2, top + 5 * PLANE_STEP + 18, {
+  rejectedName(word("another-has-passed"), x + PLANE_W / 2, top + 5 * PLANE_STEP + 15, {
     alpha: g * named(t, c.another),
     mark: ramp(t, c.another + 0.35, 0.35),
   });
   // The sentence stands under the stack, centred on it, and its link runs up to the local proof's plane.
-  const refusedAt = top + 5 * PLANE_STEP + 18,
+  const refusedAt = top + 5 * PLANE_STEP + 15,
     PX = x + PLANE_W / 2,
     // The sentence's foot cleared the safe area only once the glide's lift reached it: on the cut's frames, before the
-    // lift, its second line ended at y 922 against the safe area's 920 (16 December). It stands 8 px higher.
-    PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 8,
+    // lift, its second line ended at y 922 against the safe area's 920 (16 December). It stands 1 px higher: at 8 px
+    // the frame audit's mark floor (0.3 em) gated the rejected name above it and the panel's top edge, 2.6 px apart;
+    // the rejected name stands 3 px higher too, and the panel 1 px higher keeps that gap over the floor.
+    PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 1,
     // The panel and its sentence rise rather than stand at full ink in the cut's first frame (16 December: 232 ink
     // within one frame at a declared cut). From the cut its outline crossed the caption band's rows for 0.2 s while
     // the stack rose (60 fps frames, zh 420.500–420.683 s and en 423.700–423.867 s; 17 December), which the rendered
@@ -191,7 +193,9 @@ export function verifiedStage(s, t, c, g) {
     edge = claimPanel(t, PX, PY, { alpha: g * ramp(t, cut + 0.28, 0.4) }),
     verified = g * named(t, c.verified);
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
-  link(edge.right, edge.top, x + PLANE_W - 36, top + 5 * PLANE_STEP, {
+  // The link leaves the panel's top edge where its straight run ends, at the corner radius, and meets the
+  // local proof plane on its bottom edge; a bounding-box corner would start it off the rounded outline.
+  link(edge.right - CLAIM_RADIUS, edge.top, x + PLANE_W - 36, top + 4 * PLANE_STEP + PLANE_H, {
     route: "hv",
     alpha: g * named(t, c.tell),
     draw: { t, at: c.tell + 0.05 },
@@ -236,7 +240,7 @@ export function outcomesStage(s, t, c, g) {
     natural = nameLeft + measure(heading[0]) + TERM_GAP,
     shared = Math.abs(natural - column) <= em,
     qualLeft = shared ? Math.max(natural, column) : column,
-    waitsY = ys[2] + labelSize(NOTE) * LEADING;
+    waitsY = ys[2] + labelSize(NOTE) * LEADING + 14;
   planeStack(t, x, top, { alpha: g });
   // The heading opens the names' column, so the marks stand in a gutter of their own.
   termRow(
@@ -273,12 +277,12 @@ export function outcomesStage(s, t, c, g) {
   // The example: the checks on GitLab and GitHub, with no result yet, are unknown. Its state mark flashes on the
   // words, the same unknown ring the outcomes' row carries, so the one names the other without a drawn link.
   const two = rowOf(top, 1);
-  beats(t, stateMark, two, 22, [c.example, c.notYet], { alpha: g });
+  beats(t, stateMark, two, 22, [c.example, c.notYet, c.isUnknown], { alpha: g });
   // Without a result nobody can say whether there is a problem: the question stands open under the list in the
-  // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack, the mark 14 px
+  // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack, the mark 17 px
   // clear of the waiting under unknown.
   const open = word("whether-there-is-a-problem"),
-    openY = waitsY + labelSize(NOTE) / 2 + 14 + 18,
+    openY = waitsY + labelSize(NOTE) / 2 + 17 + 18,
     centred = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
     // A name whose left edge would fall within an em of the conditions' column stands on it instead.
     openLeft =

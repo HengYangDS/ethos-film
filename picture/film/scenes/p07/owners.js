@@ -192,7 +192,7 @@ export function ruleFour(s, t, a) {
   // it holds the picture on the centre while the columns above it build.
   const every = word("obligation-2"),
     one = word("exactly-one-owner"),
-    KEY_GAP = 12,
+    KEY_GAP = 16,
     KEY_RUN = 96,
     keyWidth = measure(every) + 2 * KEY_GAP + KEY_RUN + measure(one),
     kx = 960 - keyWidth / 2,

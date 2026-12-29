@@ -311,7 +311,7 @@ export function stageLifetimes(t, a, c) {
         [c.carried, c.discarded],
       ],
     ],
-    termTops = rows.map(([term, , qual], i) => ys[i] - 14 - termRowLayout(term, qual, 640).height);
+    termTops = rows.map(([term, , qual], i) => ys[i] - 16 - termRowLayout(term, qual, 640).height);
   nameText(word("a-different-lifetime"), X0, termTops[0] - labelSize(LABEL) * LEADING, {
     align: "left",
     valign: "bottom",

@@ -167,7 +167,7 @@ export function boundaryStage(s, t, c, g) {
     alpha: rerun,
   });
   // Under the identity, on the line of the names in the row, whether this layer is needed and what decides that.
-  link(OX, under.bottom + 12, OX, nameTop - 12, {
+  link(OX, under.bottom + 12, OX, nameTop - 16, {
     alpha: g * named(t, c.whether),
     draw: { t, at: c.whether + 0.05 },
   });

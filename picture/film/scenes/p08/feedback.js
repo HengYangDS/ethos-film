@@ -184,13 +184,15 @@ const JUDGED = () => [
   ],
 ];
 /* The panels hang from one top line, each a card: with its stroke under 60,000 px², at which size a frame becomes a
- * container that its contents must fill. The English remedy's note takes three lines, so the English panels are 4 px
- * taller and their words stand 12 and 14 px higher, the term about 10 px under the panel's top edge and the note's last
- * line about 13 px over its bottom. Their words start 40 px in, so the remedy's column stands well apart from "If
+ * container that its contents must fill. The English remedy's note takes three lines, so the English panels are 9 px
+ * taller and 10 px narrower (392.5 x 151.5 with the stroke, under the 60,000 px² at which a frame becomes a container),
+ * and their note stands 17 px higher, the term about 10 px under the panel's top edge and the note's last line
+ * clear of the panel's bottom by the frame audit's mark floor; in Chinese the note stands 6 px lower so its first line
+ * clears the stop sign at the term's end. Their words start 40 px in, so the remedy's column stands well apart from "If
  * rejected" centred under it, which would otherwise start 17 px left of it, a near miss of one edge. */
-const PANEL_W = 400,
+const PANEL_W = L(400, 390),
   PANEL_TOP = 490,
-  panel = () => L({ h: 140, term: 38, note: 62, pad: 24 }, { h: 144, term: 26, note: 48, pad: 40 }),
+  panel = () => L({ h: 140, term: 38, note: 68, pad: 24 }, { h: 149, term: 26, note: 49, pad: 40 }),
   PANEL_X = [480, 960, 1440],
   PEOPLE_IN = L(0, 100);
 function verdictMark(i, x, y, alpha) {

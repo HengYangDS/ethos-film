@@ -4,8 +4,8 @@
  *
  * Geometry. The panel is centred on (x, y) and CLAIM_H = 84 px tall, under the 100 px at which a closed outline
  * counts as a frame that must hold content. It is as wide as its sentence plus CLAIM_PAD = 60 px on each side
- * (claimWidth(): 384 px in Chinese and 489 px in English with the headless metrics), with 16 px corners and a 2.5 px
- * paper outline, no fill. The sentence is one name at the label size, its quotation marks included, centred on the
+ * (claimWidth(): 384 px in Chinese and 489 px in English with the headless metrics), with CLAIM_RADIUS = 16 px
+ * corners and a 2.5 px paper outline, no fill. The sentence is one name at the label size, its quotation marks included, centred on the
  * panel. The datum is the mark's datum drawn by ethosMark (no hole, passages or boundary) at radius CLAIM_DATUM =
  * 12 px, centred on the middle of the right edge, so it overhangs the panel by 12 px; `datumAt` moves it elsewhere. */
 
@@ -16,7 +16,8 @@ import { P } from "../palette.js";
 import { word } from "filmkit/timeline.js";
 export const CLAIM_H = 84,
   CLAIM_PAD = 60,
-  CLAIM_DATUM = 12;
+  CLAIM_DATUM = 12,
+  CLAIM_RADIUS = 16;
 /* The sentence in its two parts, which may arrive on their own words; the comma that joins the Chinese parts comes with
  * the second, so the first waits for it without a trailing mark. */
 export const claimParts = () => [word("done"), word("all-tests-pass")];
@@ -37,7 +38,7 @@ export function claimPanel(
     w = claimWidth(),
     left = x - w / 2,
     right = x + w / 2;
-  box(left, y - CLAIM_H / 2, w, CLAIM_H, { stroke: P.ink, alpha, radius: 16, width: 2.5 });
+  box(left, y - CLAIM_H / 2, w, CLAIM_H, { stroke: P.ink, alpha, radius: CLAIM_RADIUS, width: 2.5 });
   growName(t, parts, ats ?? [-Infinity], left + CLAIM_PAD, y, {
     valign: "middle",
     alpha: words,

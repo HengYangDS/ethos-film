@@ -287,7 +287,7 @@ export function handoff(s, t, a) {
   agent(AX, AY, { size: 1.1, alpha: a * (1 - 0.5 * ended) });
   ring(AX, AY, 34, { color: P.line, alpha: a * ended, width: 2, dash: [6, 6] });
   link(AX, AY + 28, AX, RAIL_Y - 20, { alpha: a * (1 - passed) });
-  nameText(word("session-ends"), AX, AY - 40, {
+  nameText(word("session-ends"), AX, AY - 46, {
     valign: "bottom",
     alpha: a * named(t, endsAt),
   });
@@ -303,11 +303,11 @@ export function handoff(s, t, a) {
     takes,
     [overAt],
     BX,
-    AY - 40 - termRowLayout(taker, takes, Infinity, false).height,
+    AY - 46 - termRowLayout(taker, takes, Infinity, false).height,
     { alpha: a, align: "center", inline: false },
   );
   // The last one's memory, held between them under the rail and refused.
-  bubble((AX + BX) / 2, RAIL_Y + 80, 18, { alpha: m, color: P.muted });
+  bubble((AX + BX) / 2, RAIL_Y + 86, 18, { alpha: m, color: P.muted });
   rejectedName(word("the-last-one-s-memory"), (AX + BX) / 2, RAIL_Y + 130, {
     alpha: m,
     mark: ramp(t, memoryAt + 0.3, 0.4),
@@ -317,10 +317,10 @@ export function handoff(s, t, a) {
     const [x, y] = cells[i],
       r = a * named(t, terms[i]),
       told = a * listIn(t, tells, i),
-      tellTop = y + 34 + labelSize(LABEL) + 10;
+      tellTop = y + 36 + labelSize(LABEL) + 10;
     ordinal(i + 1, x - 72, y, r);
     sourceMark(i, x - 22, y, r);
-    nameText(term, x, y + 34, {
+    nameText(term, x, y + 36, {
       valign: "top",
       width: CELL_W,
       alpha: a * listIn(t, terms, i),

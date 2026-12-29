@@ -226,7 +226,8 @@ export function constraintsStage(s, t, c, g) {
   const MX = CX + CW + 150;
   names.forEach((v, i) => {
     const on = g * ramp(t, ats[i] - 0.15, 0.4);
-    link(CX + CW - 20, rows[i], MX - 30, rows[i], { alpha: on, draw: { t, at: ats[i] + 0.05 } });
+    // The link leaves the card on its right border; starting 20 px inside it crossed the border mid-run.
+    link(CX + CW, rows[i], MX - 30, rows[i], { alpha: on, draw: { t, at: ats[i] + 0.05 } });
     if (kinds[i] === "cross") cross(MX, rows[i], 22, { color: P.ink, alpha: on, width: 3.5 });
     else verdictMark(kinds[i], MX, rows[i], 17, { alpha: on });
     nameText(v, MX + 26 + NAME_GAP, rows[i], {

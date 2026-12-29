@@ -141,7 +141,9 @@ export function stageTools(t, a, c) {
     tools[0][1] + tools[0][3] / 2 + 31,
     { alpha: a, align: "center" },
   );
-  // What the tools are shown to reduce qualifies them too, under their name at the qualifiers' pitch. Chinese says the
+  // What the tools are shown to reduce qualifies them too, under their name: one NAME_GAP in English, where the
+  // frame audit's stack floor reads the gloss and the name; TERM_STACK in Chinese, whose gloss stands centred on the
+  // name as a qualifier under its term (the audit's column reads only a wrapped label). Chinese says the
   // three reductions in one phrase, set on one line as a qualifier stands under its term. English says the words that
   // make them a condition, set as one more line, then names each reduction: as one gloss they ran 4.4 times as wide as
   // the name over them (EN-R17-08), so they stand as a list of three on one line under it, each on its own words, the
@@ -152,7 +154,6 @@ export function stageTools(t, a, c) {
   // tools, so they are one name: the words that lead them and the three reductions, each joining in its place on its
   // own words, on two lines that break after the first reduction. The stage then holds eleven names, and the
   // reductions stay with their tools until the stage leaves.
-  const pitch = labelSize(NOTE) * (LEADING - 1);
   if (!en)
     nameText("减少总体的维护量、运行风险和使用方的负担", KX, toolsName.bottom + TERM_STACK, {
       valign: "top",
@@ -167,7 +168,7 @@ export function stageTools(t, a, c) {
       ", operational risk",
       ", burden on adopters",
     ];
-    growName(t, parts, [c.reduce, c.upkeep, c.risk, c.burden], KX, toolsName.bottom + pitch, {
+    growName(t, parts, [c.reduce, c.upkeep, c.risk, c.burden], KX, toolsName.bottom + NAME_GAP, {
       valign: "top",
       align: "center",
       size: NOTE,
@@ -390,7 +391,7 @@ export function stageLayer(t, a, c) {
   );
   // The layer is named on its own words: Chinese says them as the stage opens, and the English stage cuts in on them
   // (what.js), so the repositories never stand unnamed.
-  nameText(word("ethos-owns-in-one-place"), (x0 + x1) / 2, LY - 6, {
+  nameText(word("ethos-owns-in-one-place"), (x0 + x1) / 2, LY - 10, {
     alpha: a * named(t, c.owns),
   });
   // What is each repository's own: a shape of its own inside it, each centred on the same point of its card, right of

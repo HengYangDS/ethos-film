@@ -433,7 +433,9 @@ export function notAuthorityStage(s, t, c, g) {
   // words. The comma comes with the words after it, so the first condition waits for them without a trailing mark.
   const stop = g * named(t, c.cannotPass),
     judgment = JUDGMENT();
-  stopSign(cx - measure(judgment[0], LABEL) / 2 - 30, JUDGMENT_Y + labelSize(LABEL) / 2, 18, {
+  // The sign stands left of the wider of the term and its qualifier, clear of the qualifier's line below it.
+  const half = Math.max(measure(judgment[0], LABEL), measure(CONDITIONS().join(""), NOTE)) / 2;
+  stopSign(cx - half - 34, JUDGMENT_Y + labelSize(LABEL) / 2, 18, {
     color: P.ink,
     alpha: stop,
   });

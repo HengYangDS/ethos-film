@@ -393,7 +393,7 @@ export function overview(s, t, a) {
     [BX, hb, h, handoverAt + 0.05],
     [EX, eb, dp, droppedAt + 0.05],
   ].forEach(([x, name, alpha, at]) =>
-    link(from, NY, x, name.bottom + 12, { route: "hv", alpha, draw: { t, at } }),
+    link(from, NY, x, name.bottom + 18, { route: "hv", alpha, draw: { t, at } }),
   );
   nameText(word("acceptance-not-yet-complete"), DOCS_X, NY + DOC[1] / 2 + NAME_GAP, {
     valign: "top",
