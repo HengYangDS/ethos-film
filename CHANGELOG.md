@@ -4,6 +4,16 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- The films take the version 2.1.8. Edition 2.1.7's script, narration, picture, captions,
+  transcript and cover are unchanged; the films are re-stamped so that this release's tagged
+  changelog and release page state the recorded round-30 review of the 2.1.7 films (Chinese
+  100.0 with no finding, English 99.8 with four notes and no material finding). The `v2.1.7`
+  tag's own changelog was written before that review was re-run on the 2.1.7-stamped films and
+  cites the first run (English 99.7 with five notes); the tag cannot be moved, and the corrected
+  sentence is in commit 48f8408 on `dev`.
+
 ## [2.1.7] - 2026-12-29
 
 ### Changed
