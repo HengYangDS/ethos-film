@@ -27,5 +27,7 @@
 - [x] 2.2 Review round 30: `filmkit review prepare`, an independent review of both editions,
       `filmkit review record`. Done when the record is written. (prepare ticket 48127; zh 100.0,
       no finding; en 99.7, five notes, no material finding; record exit 0.)
-- [ ] 2.3 Cut edition 2.1.7: `VERSION` 2.1.7, Changelog section, `filmkit deliver`,
+- [x] 2.3 Cut edition 2.1.7: `VERSION` 2.1.7, Changelog section, `filmkit deliver`,
       `filmkit release`, `filmkit verify --release`. Done when the release is staged and verified.
+      (Round 30 re-prepared and reviewed on the 2.1.7 films: zh 100.0, en 99.8, no material
+      finding; deliver ticket 50530; release 80870; verify --release 10066, 670 files hashed.)
