@@ -17,7 +17,7 @@ All notable changes to the ETHOS introduction films and their build are recorded
   links that end at a name keep the mark floor's clear. The two Chinese legend notes of 09.4 are
   authored as their lines at a phrase boundary (round 29's ZH-R29-01). No narration, timing,
   caption, transcript or cover changes. Review round 30 reviewed the rebuilt films: the Chinese
-  review scored 100.0 with no finding, the English review 99.7 with five notes and no material
+  review scored 100.0 with no finding, the English review 99.8 with four notes and no material
   finding, and the lowest dimension score is 99.
 
 ## [2.1.6] - 2026-12-29
