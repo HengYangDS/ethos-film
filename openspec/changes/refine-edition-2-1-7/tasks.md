@@ -19,9 +19,11 @@
 
 ## 2. Edition
 
-- [ ] 2.1 Rebuild both editions: `filmkit check`, `build`, `geometry-check`, `check-picture`,
+- [x] 2.1 Rebuild both editions: `filmkit check`, `build`, `geometry-check`, `check-picture`,
       `package-film`, `scan-film`, `verify --technical-only`. Done when every node is fresh and
-      passed.
+      passed. (All 38 plan nodes fresh; geometry-check tickets 38977, render 83184 and 19655,
+      qualify-renderer 55447, compare-pictures 34674, package-film 48927, scan-film 82222,
+      verify 4872, all exit 0.)
 - [ ] 2.2 Review round 30: `filmkit review prepare`, an independent review of both editions,
       `filmkit review record`. Done when the record is written.
 - [ ] 2.3 Cut edition 2.1.7: `VERSION` 2.1.7, Changelog section, `filmkit deliver`,
