@@ -12,7 +12,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
   100.0 with no finding, English 99.8 with four notes and no material finding). The `v2.1.7`
   tag's own changelog was written before that review was re-run on the 2.1.7-stamped films and
   cites the first run (English 99.7 with five notes); the tag cannot be moved, and the corrected
-  sentence is in commit 48f8408 on `dev`.
+  sentence is in commit 48f8408 on `dev`. Review round 31 reviewed the rebuilt films: the Chinese
+  review scored 100.0 with no finding, the English review 99.8 with four notes and no material
+  finding, and the lowest dimension score is 99.
 
 ## [2.1.7] - 2026-12-29
 
