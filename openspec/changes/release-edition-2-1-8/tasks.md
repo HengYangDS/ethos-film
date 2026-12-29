@@ -13,5 +13,6 @@
       `filmkit review record`. Done when the record is written.
 - [x] 2.3 Write the recorded round-31 result into the `CHANGELOG.md` entry. Done when the entry
       states it.
-- [ ] 2.4 Cut 2.1.8: `filmkit deliver`, `filmkit release`, `filmkit verify --release`. Done when
+- [x] 2.4 Cut 2.1.8: `filmkit deliver`, `filmkit release`, `filmkit verify --release`. Done when
       the release is staged and verified.
+      (deliver ticket 51941; release 56650; verify --release 69870, 670 files hashed.)
