@@ -4,6 +4,20 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- The films take the version 2.1.7. Every spacing floor filmkit's frame audit reads is now
+  declared in `content/film.toml` `[picture.spacing]` (`row` 1.5, `stack` 0.75, `column` 1.0,
+  `mark` 0.3 em), and every pair the audit gated was fixed in layout across scenes 03, 05, 06,
+  07, 08 and 09. Links that connect a rounded shape or a card start and end on its outline: the
+  05.3 claim-panel link leaves the panel's top edge at its corner radius and meets the local
+  proof plane on its bottom edge, the 04.6 links leave their card on its right border, and the
+  links that end at a name keep the mark floor's clear. The two Chinese legend notes of 09.4 are
+  authored as their lines at a phrase boundary (round 29's ZH-R29-01). No narration, timing,
+  caption, transcript or cover changes. Review round 30 reviewed the rebuilt films: the Chinese
+  review scored 100.0 with no finding, the English review 99.7 with five notes and no material
+  finding, and the lowest dimension score is 99.
+
 ## [2.1.6] - 2026-12-29
 
 ### Changed

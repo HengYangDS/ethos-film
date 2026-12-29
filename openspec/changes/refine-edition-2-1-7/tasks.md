@@ -24,7 +24,8 @@
       passed. (All 38 plan nodes fresh; geometry-check tickets 38977, render 83184 and 19655,
       qualify-renderer 55447, compare-pictures 34674, package-film 48927, scan-film 82222,
       verify 4872, all exit 0.)
-- [ ] 2.2 Review round 30: `filmkit review prepare`, an independent review of both editions,
-      `filmkit review record`. Done when the record is written.
+- [x] 2.2 Review round 30: `filmkit review prepare`, an independent review of both editions,
+      `filmkit review record`. Done when the record is written. (prepare ticket 48127; zh 100.0,
+      no finding; en 99.7, five notes, no material finding; record exit 0.)
 - [ ] 2.3 Cut edition 2.1.7: `VERSION` 2.1.7, Changelog section, `filmkit deliver`,
       `filmkit release`, `filmkit verify --release`. Done when the release is staged and verified.
