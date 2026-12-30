@@ -4,6 +4,14 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+### Changed
+
+- The repository runs `filmkit` 0.58.0 instead of 0.57.0. 0.58.0 adds an optional
+  `[text_review] required = true` film declaration that refuses narration without a passed text
+  review; this film declares none and behaves as before. Both editions were rebuilt under 0.58.0
+  and their films, captions, transcripts and covers are byte-identical to release 2.1.9's, so no
+  edition is cut.
+
 ## [2.1.9] - 2026-12-30
 
 ### Changed
