@@ -6,6 +6,12 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ### Changed
 
+- The repository runs `filmkit` 0.59.0 instead of 0.58.0. 0.59.0 adds an optional
+  `[sound.previous]` sound gate comparing a retaken thought with the previous edition's take,
+  `filmkit edit` reporting the picture words an edit leaves behind, and a research page on the
+  engine's threshold lines; this film declares none and behaves as before. Both editions were
+  rebuilt under 0.59.0 and their films, captions, transcripts and covers are byte-identical to
+  release 2.1.9's, so no edition is cut.
 - The repository runs `filmkit` 0.58.0 instead of 0.57.0. 0.58.0 adds an optional
   `[text_review] required = true` film declaration that refuses narration without a passed text
   review; this film declares none and behaves as before. Both editions were rebuilt under 0.58.0
