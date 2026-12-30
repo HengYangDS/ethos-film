@@ -7,18 +7,22 @@ All notable changes to the ETHOS introduction films and their build are recorded
 ### Changed
 
 - The repository runs `filmkit` 0.57.0 instead of 0.55.1, and the films take the version 2.1.9.
-  0.56.0 lets a film declare how long its chapter card stands at full opacity: `[picture]
-  chapter_hold` in `content/film.toml` is 0.3 s, which keeps each chapter's scene opening where
-  2.1.8 had it (the card fully opaque 0.3 s after its ink-in, the scene opening 0.6 s after the
-  chapter's picture starts) and keeps the timeline's chapter picture lead at 0.6 of the gap; both
-  designed chapter pauses afford it (Chinese 2.15 s, English 2.6 s, against the least
-  0.3 + 1.35 s that `filmkit check`'s `chapter-pause` asks). 0.56.0 starts a chapter's first
-  scene 0.1 s after the card starts to leave (was 0.15 s), so the card's fade starts 0.05 s later
-  at each of the four chapter cards. Both editions were rebuilt under 0.57.0: the soundtrack's
-  decoded audio, the films' container, captions, transcript and cover are 2.1.8's, and every
-  picture frame is within the recorded 45 dB floor of 2.1.8's except the four chapter-card
-  dissolves (Chinese 41 frames, English 37 frames, lowest 42.3 and 42.0 dB). 0.57.0 lets a film
-  declare a language the engine does not hold (`languages/<code>.toml`); this film declares none.
+  0.56.0 lets a film declare how long its chapter card stands at full opacity: the
+  `chapter_hold` value under `[picture]` in `content/film.toml` is 0.3 s, which keeps each
+  chapter's scene opening where 2.1.8 had it (the card fully opaque 0.3 s after its ink-in, the
+  scene opening 0.6 s after the chapter's picture starts) and keeps the timeline's chapter
+  picture lead at 0.6 of the gap; both designed chapter pauses afford it (Chinese 2.15 s,
+  English 2.6 s, against the least 0.3 + 1.35 s that `filmkit check`'s `chapter-pause` asks).
+  0.56.0 starts a chapter's first scene 0.1 s after the card starts to leave (was 0.15 s), so
+  the card's fade starts 0.05 s later at each of the four chapter cards. Both editions were
+  rebuilt under 0.57.0: the soundtrack's decoded audio, the films' container, captions,
+  transcript and cover are 2.1.8's, and every picture frame is within the recorded 45 dB floor
+  of 2.1.8's except the four chapter-card dissolves (Chinese 41 frames, English 37 frames,
+  lowest 42.3 and 42.0 dB). 0.57.0 lets a film declare a language the engine does not hold
+  (`languages/<code>.toml`); this film declares none.
+  Review round 32 reviewed the rebuilt films: the Chinese review scored 100.0 with no finding,
+  the English review 99.8 with four notes and no material finding, and the lowest dimension
+  score is 99.
 
 ## [2.1.8] - 2026-12-30
 

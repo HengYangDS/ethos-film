@@ -13,9 +13,9 @@
 
 - [x] 3.1 Set `VERSION` 2.1.9 and the `CHANGELOG.md` entry, rebuild both editions and pass
       `verify --technical-only`. (3dcc8e7; `build/evidence/adopt-filmkit-0-57-0/edition-2.1.9`)
-- [ ] 3.2 Prepare and record review round 32 on the 2.1.9 films. Done when `review-zh.json` and
-      `review-en.json` are recorded and `filmkit review record` passes.
-- [ ] 3.3 Write the recorded round's scores into the CHANGELOG entry, run `mise run check` and
+- [x] 3.2 Prepare and record review round 32 on the 2.1.9 films. Done when `review-zh.json` and
+      `review-en.json` are recorded and `filmkit review record` passes. (zh 100.0 no finding; en 99.8 four notes, no material finding)
+- [x] 3.3 Write the recorded round's scores into the CHANGELOG entry, run `mise run check` and
       commit. Done when the tree is clean and the check passes.
 - [ ] 3.4 Deliver, release, `verify --release` with its report, archive the Change and pass the
       full proof. Done when the archive head is proven.
