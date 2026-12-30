@@ -4,6 +4,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+## [2.1.9] - 2026-12-30
+
 ### Changed
 
 - The repository runs `filmkit` 0.57.0 instead of 0.55.1, and the films take the version 2.1.9.
@@ -475,7 +477,8 @@ release --json` writes its result document again, and the headless audits rebuil
 
 [2.1.1]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
-[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.8...HEAD
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.9...HEAD
+[2.1.9]: https://github.com/HengYangDS/ethos-film/compare/v2.1.8...v2.1.9
 [2.1.8]: https://github.com/HengYangDS/ethos-film/compare/v2.1.7...v2.1.8
 [2.1.7]: https://github.com/HengYangDS/ethos-film/compare/v2.1.6...v2.1.7
 [2.1.6]: https://github.com/HengYangDS/ethos-film/compare/v2.1.5...v2.1.6
