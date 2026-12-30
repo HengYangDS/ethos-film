@@ -15,10 +15,14 @@ compared with release 2.1.8.
 
 1. **Adopt 0.57.0 directly.** 0.57.0 is the latest stable; the adoption moves `pyproject.toml`,
    `NOTICE` and `uv.lock` (filmkit only).
-2. **Declare `[picture] chapter_hold = 0.8`.** `filmkit check` names one finding: zh's designed
-   chapter pause 2.15 s is shorter than the 2.35 s a 1.0 s hold needs. The film keeps both
-   editions' designed pauses (zh 2.15 s, en 2.6 s) and declares the hold its Chinese pause
-   affords (0.8 + 1.35 = 2.15 s); no script or narration timing changes.
+2. **Declare `[picture] chapter_hold = 0.3`.** `filmkit check` names one finding: zh's designed
+   chapter pause 2.15 s is shorter than the 2.35 s a 1.0 s hold needs. 0.57.0 measures the hold
+   from full opacity (at segment start + 0.2 s) and starts the scene 0.1 s after the card begins
+   to leave; 0.3 s puts the scene opening at segment start + 0.6 s, where 0.55.1's
+   `CARD_STANDS = 0.6` put it, and keeps the timeline's chapter picture lead at 0.6 of the gap
+   (0.3 + 0.85 = 1.15 s, under zh's 1.29 s). Both designed pauses afford it (least 0.3 + 1.35 =
+   1.65 s). The engine moves the card's fade start 0.05 s later (`AHEAD` 0.15 to 0.1), so the
+   rebuilt films differ from 2.1.8 at chapter cards and cannot be published as a pin-only edition.
 
 ## Risks / Trade-offs
 

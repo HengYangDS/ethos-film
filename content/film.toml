@@ -294,10 +294,10 @@ fonts = [
   "assets/fonts/ibm-plex-sans-bold.ttf",
 ]
 
-# The seconds a chapter card stands at full opacity: the Chinese edition's designed chapter pause
-# is 2.15 s, the least pause a 0.8 s hold affords (0.8 + 1.35 s), and the English edition's 2.6 s
-# affords it too; a 1 s hold would need 2.35 s and lengthen the Chinese pause.
-chapter_hold = 0.8
+# The seconds a chapter card stands at full opacity before its scene opens: 0.3 s keeps the
+# opening the films had (card opaque at +0.2 s, scene at +0.6 s), and both designed chapter
+# pauses afford it (2.15 s and 2.6 s against the least 0.3 + 1.35 s).
+chapter_hold = 0.3
 
 # The fastest a glide or a flow may move, in px/s at 1080p: the film's own glide pace. The picture gate refuses a
 # stretch whose peak exceeds it.
