@@ -17,5 +17,5 @@
       `review-en.json` are recorded and `filmkit review record` passes. (zh 100.0 no finding; en 99.8 four notes, no material finding)
 - [x] 3.3 Write the recorded round's scores into the CHANGELOG entry, run `mise run check` and
       commit. Done when the tree is clean and the check passes.
-- [ ] 3.4 Deliver, release, `verify --release` with its report, archive the Change and pass the
-      full proof. Done when the archive head is proven.
+- [x] 3.4 Deliver, release and `verify --release` with its report. Done when `verify --release`
+      passes (report `build/evidence/adopt-filmkit-0-57-0/verify-release-report.json`).

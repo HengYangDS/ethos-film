@@ -36,7 +36,8 @@ moves 2.1.8 to 2.1.9 and the `[Unreleased]` entry states the adoption and the re
 difference from 2.1.8; the entry's review sentence is written after `filmkit review record`, and
 review round 32 is prepared on the 2.1.9 films with round 31 as its previous round.
 
-After the archive and the full proof, the steps that follow the archive are: `ethos land`,
+This Change is archived once tasks 1–3 are ticked, and the full proof runs at the archived head
+before `ethos land`. The steps that follow the archive are: `ethos land`,
 `ethos land --closeout`, `ethos land --release` at the archived head (tag `v2.1.9`), `ethos
 publish` of `dev`, `main` and the tag, the GitHub release page (15 viewing assets and
 `report.json`), a clean-clone rebuild of the tag with its reproduction report, and the lane's
