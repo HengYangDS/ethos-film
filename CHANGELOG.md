@@ -4,8 +4,6 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
-## [2.2.0] - 2027-01-01
-
 ### Changed
 
 - The films take the version 2.2.0. The film's links draw their flows with filmkit 0.60.0's
