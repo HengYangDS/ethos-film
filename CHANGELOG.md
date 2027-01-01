@@ -30,6 +30,9 @@ All notable changes to the ETHOS introduction films and their build are recorded
   and their films, captions, transcripts and covers are byte-identical to release 2.1.9's, so no
   edition is cut.
 
+Review round 33 reviewed the rebuilt films: the Chinese review scored 100.0 with no finding, the
+English review 99.8 with four notes and no material finding, and the lowest dimension score is 99.
+
 ## [2.1.9] - 2026-12-30
 
 ### Changed
