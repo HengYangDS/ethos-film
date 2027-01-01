@@ -16,5 +16,8 @@
       440 px/s)
 - [x] 2.2 Rebuild both editions and compare with 2.1.9. Done when the comparison is recorded.
       (films differ; captions, transcripts, covers byte-identical)
-- [ ] 2.3 Cut edition 2.2.0: `VERSION` and `CHANGELOG`, review round 33, deliver, release,
-      verify `--release`, archive, prove, land, publish, retire the lane.
+- [x] 2.3 Cut edition 2.2.0: `VERSION` and `CHANGELOG`, review round 33, deliver, release,
+      verify `--release`. (round 33: zh 100.0, en 99.8, lowest 99; deliver 25 members; release
+      recorded; verify --release 670 files pass)
+- [ ] 2.4 Archive, prove, land, publish and retire the lane. Done when `v2.2.0` is tagged and
+      published and the lane is retired.
