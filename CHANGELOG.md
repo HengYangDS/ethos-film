@@ -4,6 +4,8 @@ All notable changes to the ETHOS introduction films and their build are recorded
 
 ## [Unreleased]
 
+## [2.2.0] - 2027-01-01
+
 ### Changed
 
 - The films take the version 2.2.0. The film's links draw their flows with filmkit 0.60.0's
@@ -506,7 +508,8 @@ release --json` writes its result document again, and the headless audits rebuil
 
 [2.1.1]: https://github.com/HengYangDS/ethos-film/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HengYangDS/ethos-film/compare/v2.0.1...v2.1.0
-[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.1.9...HEAD
+[Unreleased]: https://github.com/HengYangDS/ethos-film/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/HengYangDS/ethos-film/compare/v2.1.9...v2.2.0
 [2.1.9]: https://github.com/HengYangDS/ethos-film/compare/v2.1.8...v2.1.9
 [2.1.8]: https://github.com/HengYangDS/ethos-film/compare/v2.1.7...v2.1.8
 [2.1.7]: https://github.com/HengYangDS/ethos-film/compare/v2.1.6...v2.1.7
