@@ -234,6 +234,13 @@ function sourceMark(i, x, y, alpha) {
  * the frame's axis and the third centred beneath them, each in its place from its own words, so nothing moves as the
  * next one joins and the picture stays about the centre wherever the reading has got to. Each source's term stands on
  * its mark's line from its first word, and what it tells hangs beneath. */
+/* The handoff stage's rail, which the release stage's flow continues across their cut: its ends and the longest
+ * stretch a point crosses on it. */
+const HANDOFF_OFF = 960 - (560 + 820) / 2 + 20,
+  HANDOFF_AX = 560 + HANDOFF_OFF,
+  HANDOFF_BX = 820 + HANDOFF_OFF;
+export const HANDOFF_RAIL = [HANDOFF_AX - 320, 2 * 960 - (HANDOFF_AX - 320)],
+  HANDOFF_LONGEST = HANDOFF_BX + 340 - (HANDOFF_AX - 320);
 export function handoff(s, t, a) {
   if (a <= 0) return;
   const [halfAt, endsAt, overAt, memoryAt, factsAt, nowAt, changeAt, doneAt, attestAt, passedAt] =
@@ -263,21 +270,20 @@ export function handoff(s, t, a) {
   // The handover stands on the frame's centre: the two Agents' pair is centred on it, and the sources' row below is
   // placed about the same axis, so neither half of the stage leans. The marks lean left of the rail they stand on, so
   // the stage stands 20 px right of that centring.
-  const off = 960 - (560 + 820) / 2 + 20,
-    AX = 560 + off,
-    BX = 820 + off,
+  const AX = HANDOFF_AX,
+    BX = HANDOFF_BX,
     AY = 410,
     // The rail runs a little further left of the first Agent than right of the second, so it is cut symmetric about
     // the frame's axis and the picture stands centred through the handover before any source has arrived.
-    railEnd = 2 * 960 - (AX - 320),
+    [railStart, railEnd] = HANDOFF_RAIL,
     ended = ramp(t, endsAt - 0.15, 1.2),
     passed = glideShare(t, overAt + 0.05, 820 - 560, 0.9),
     b = a * named(t, overAt),
     m = a * named(t, memoryAt),
     WX = mix(AX, BX, passed);
-  journeyRail(AX - 320, BX + 60, { alpha: a });
+  journeyRail(railStart, BX + 60, { alpha: a });
   journeyRail(BX + 60, railEnd, { alpha: a });
-  railFlow(t, AX - 320, railEnd, { alpha: a, longest: BX + 340 - (AX - 320) });
+  railFlow(t, railStart, railEnd, { alpha: a, longest: HANDOFF_LONGEST });
   // The work halfway, under the Agent working on it; the link passes to the next Agent with the work.
   work(WX, RAIL_Y, a);
   nameText(word("halfway-through"), WX, RAIL_Y + 30, {

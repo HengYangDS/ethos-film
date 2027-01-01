@@ -18,14 +18,15 @@ export function journeyRail(x0, x1, { alpha = 1, upto = 1, dash = null } = {}) {
 /* The way the journey runs: one quiet point travels the rail at the film's flow pace, in voice time, so the rail rests
  * in the quiet between thoughts and moves while the voice speaks. A point sets off as the last one leaves the rail at
  * its `longest`, so one stands on the rail at a time; a rail whose end draws back passes its longest, so its points
- * keep one period and never jump as it shortens. */
-export function railFlow(t, x0, x1, { alpha = 1, longest = x1 - x0 } = {}) {
+ * keep one period and never jump as it shortens. `clock` replaces the flow's own clock: a stage that keeps the rail
+ * across a cut offsets it so the point travels on from where it stood on the stage before. */
+export function railFlow(t, x0, x1, { alpha = 1, longest = x1 - x0, clock = null } = {}) {
   flowAlong(
     [
       [x0, RAIL_Y],
       [x1, RAIL_Y],
     ],
-    flowClock(t),
+    clock ?? flowClock(t),
     6,
     { every: Math.max(FLOW_EVERY, Math.abs(longest) / FLOW_PACE), color: P.line, alpha },
   );

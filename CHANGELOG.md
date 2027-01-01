@@ -2,15 +2,22 @@
 
 All notable changes to the ETHOS introduction films and their build are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.2.0] - 2027-01-01
 
 ### Changed
 
-- The repository runs `filmkit` 0.60.0 instead of 0.59.0. 0.60.0 adds the shared flow
-  primitive and makes the motion audit judge a flow on a moving way at every phase of its
-  clock; this film's flows come from its own drawing code and publish none, so it behaves as
-  before. Both editions were rebuilt under 0.60.0 and their films, captions, transcripts and
-  covers are byte-identical to release 2.1.9's, so no edition is cut.
+- The films take the version 2.2.0. The film's links draw their flows with filmkit 0.60.0's
+  shared flow primitive (`filmkit/drawing/flows.js`), replacing the private copy in
+  `picture/film/drawing/links.js`, and `picture/film/playback.js` publishes each flow in
+  `window.__filmLayout` so the motion audit reads it. The audit's flow sweep found three
+  flows over the film's declared pace limit of 450 px/s on 2.1.9's picture design, and both
+  spots were fixed: in scene 07 the duty-to-owner link's flow gives its pace to the columns'
+  glide that crosses it at right angles (`crossYield`; worst 440 px/s, was 476), and in scene
+  08 the release and publish rail flow continues the handoff's point across the stage cut
+  (`railClock`; 305 px/s at the cut, was 11019). Both editions pass `check-picture` with no
+  pace finding and a worst of 440 px/s. The rebuilt films differ from 2.1.9's where the flows
+  were fixed (scenes 07 and 08); the captions, transcripts and covers are byte-identical to
+  2.1.9's.
 - The repository runs `filmkit` 0.59.0 instead of 0.58.0. 0.59.0 adds an optional
   `[sound.previous]` sound gate comparing a retaken thought with the previous edition's take,
   `filmkit edit` reporting the picture words an edit leaves behind, and a research page on the

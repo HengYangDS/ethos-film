@@ -20,7 +20,7 @@ import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
-import { glideShare, pacedWay } from "../../timing/pauses.js";
+import { crossYield, glideShare, pacedWay } from "../../timing/pauses.js";
 import { card, recordRows } from "../p04/marks.js";
 import { SCRIPT, listRows, nameWidth, taskList } from "./example.js";
 /* Repositories of one group drawn as one mark: their stores one fill, their outlines and branch glyphs one stroke, so
@@ -169,15 +169,18 @@ export function ruleFour(s, t, a) {
   const heads = [everyAt, oneAt],
     duties = [sharedAt, ownAt],
     owners = [ethosAt, eachAt],
-    flow = flowClock(t),
     // The key stands at the name size, so it keeps three gaps of ground under the owners' names.
     LEG = 770,
     DUTY = 410,
     OWN = 580,
     // The columns' axes: the first on the frame's axis while it stands alone, then both either side of it.
     shift = mix(960 - 690, 0, glideShare(t, eachAt + 0.05, 960 - 690, 0.9)),
+    // The columns glide across on the owners' word while the links' flows run down them, so the flows give their
+    // pace up to the glide (timing/pauses.js crossYield): the two paces join at right angles.
+    yielded = crossYield(t, eachAt + 0.05, 960 - 690, 0.9),
     C1 = 690 + shift,
     C2 = 1230 + shift,
+    flow = flowClock(t) - yielded,
     G = [C2 - 110, C2, C2 + 110],
     KERNEL = 34,
     REPO = [96, 76],
@@ -238,7 +241,7 @@ export function ruleFour(s, t, a) {
   link(C2, d2.bottom + 12, C2, OWN - REPO[1] / 2 - 12, {
     alpha: o,
     draw: { t, at: ownAt + 0.05 },
-    flow: flowClock(t, 0.5),
+    flow: flowClock(t, 0.5) - yielded,
   });
   repoGroup(G, OWN, REPO[0], REPO[1], { alpha: r, checks: o });
   nameText(word("each-repository"), C2, ownerTop, {

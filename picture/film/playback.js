@@ -133,7 +133,7 @@ function drawAt(t) {
   publish(t);
 }
 function publish(t) {
-  window.__filmLayout = { time: t, texts: layout.texts, draws: layout.draws };
+  window.__filmLayout = { time: t, texts: layout.texts, draws: layout.draws, flows: layout.flows };
 }
 window.renderFrame = (t) => drawAt(t + (film.render_offset || 0));
 window.renderCover = () => {
