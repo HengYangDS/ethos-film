@@ -2,6 +2,8 @@
 
 All notable changes to the ETHOS introduction films and their build are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
 ## [2.2.0] - 2027-01-01
 
 ### Changed
