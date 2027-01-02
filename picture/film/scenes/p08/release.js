@@ -3,7 +3,7 @@
  * its own; once live, its actual benefit shows only in real use and needs four things; then the journey is seen
  * whole, with the stretches not yet accepted drawn dashed. */
 
-import { FLOW_EVERY, FLOW_PACE, flowClock, link } from "../../drawing/links.js";
+import { FLOW_EVERY, flowClock, link } from "../../drawing/links.js";
 import { ctx } from "filmkit/canvas.js";
 import { box, line, stroke } from "filmkit/drawing/strokes.js";
 import { ring } from "../../drawing/strokes.js";
@@ -24,23 +24,18 @@ import { mix, ramp } from "filmkit/timing/easing.js";
 import { DRAW_LEAD, glideSteps } from "../../timing/pauses.js";
 import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.js";
 import { HANDOFF_LONGEST, HANDOFF_RAIL } from "./lane.js";
-import { voiceTime } from "filmkit/timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
 /* The platforms' card, and the rail's ends: the journey runs from just inside the frame's left margin to just inside
  * its right, mirrored about the frame's axis so the picture's box holds the centre at every moment. */
 const PLATFORM = [140, 80],
-  RAIL = [158, L(1704, 1756)],
-  // The handoff rail's flow period, on which the release rail's flow is carried across their cut.
-  HANDOFF_PERIOD = Math.max(FLOW_EVERY, HANDOFF_LONGEST / FLOW_PACE);
-/* The rail's flow continues the handoff's point across their cut: the release rail begins left of the handoff's
- * (HANDOFF_RAIL[0] - RAIL[0]), so the flow's clock is offset to put its point where the handoff's stood when the
- * stage cuts in, and the point travels on from there instead of jumping. */
-function railClock(t, doneAt) {
-  const at = doneAt + STAGE_CUT,
-    v = voiceTime(at),
-    along = ((v % HANDOFF_PERIOD) * FLOW_PACE + HANDOFF_RAIL[0] - RAIL[0]) / FLOW_PACE;
-  return flowClock(t) - (v - along);
-}
+  RAIL = [158, L(1704, 1756)];
+/* The rail's flow continues the handoff's point across their cut, when the release stage cuts in: railFlow's
+ * `continues` puts the point where the handoff's stood and carries it on from there. */
+const CONTINUES = (doneAt) => ({
+  at: doneAt + STAGE_CUT,
+  x0: HANDOFF_RAIL[0],
+  longest: HANDOFF_LONGEST,
+});
 /* The proof chain's places, set by its names in either edition: the commit a little left of the axis, its attestation
  * beyond the proof's name by a word's space (the picture gate's 1.5 em), the maintainer's name beyond the attestation's
  * in a 300-wide column, the Agent clear of the commit's name; the names over the upper row end on one line clear of the
@@ -102,7 +97,11 @@ export function release(s, t, a) {
     p = a * named(t, proofAt),
     at = a * named(t, attestAt);
   journeyRail(RAIL[0], RAIL[1], { alpha: a });
-  railFlow(t, RAIL[0], RAIL[1], { alpha: a, longest: RAIL[1] - RAIL[0], clock: railClock(t, doneAt) });
+  railFlow(t, RAIL[0], RAIL[1], {
+    alpha: a,
+    longest: RAIL[1] - RAIL[0],
+    continues: CONTINUES(doneAt),
+  });
   // The Agent that finished the work, its name under it, and the commit the work became on the words that name it,
   // proved and attested; the Agent stands by while the proves build, so the frame keeps ink on both sides of its axis.
   // Its diamond is sized apart from the rings of the commit, proof and seal, so it is not read as one of them.
@@ -153,7 +152,11 @@ export function publish(s, t, a) {
     br = a * named(t, branchAt),
     each = a * named(t, eachAt);
   journeyRail(RAIL[0], RAIL[1], { alpha: a });
-  railFlow(t, RAIL[0], RAIL[1], { alpha: a, longest: RAIL[1] - RAIL[0], clock: railClock(t, doneAt) });
+  railFlow(t, RAIL[0], RAIL[1], {
+    alpha: a,
+    longest: RAIL[1] - RAIL[0],
+    continues: CONTINUES(doneAt),
+  });
   commitRow(BX - 60, 40, RAIL_Y, 4, { alpha: br, single: true });
   lock(BX, RAIL_Y - 52, { alpha: br, color: P.ink, size: 0.9 });
   nameText(BRANCH, BX, below, {

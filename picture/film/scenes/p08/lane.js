@@ -234,13 +234,21 @@ function sourceMark(i, x, y, alpha) {
  * the frame's axis and the third centred beneath them, each in its place from its own words, so nothing moves as the
  * next one joins and the picture stays about the centre wherever the reading has got to. Each source's term stands on
  * its mark's line from its first word, and what it tells hangs beneath. */
-/* The handoff stage's rail, which the release stage's flow continues across their cut: its ends and the longest
- * stretch a point crosses on it. */
-const HANDOFF_OFF = 960 - (560 + 820) / 2 + 20,
-  HANDOFF_AX = 560 + HANDOFF_OFF,
-  HANDOFF_BX = 820 + HANDOFF_OFF;
-export const HANDOFF_RAIL = [HANDOFF_AX - 320, 2 * 960 - (HANDOFF_AX - 320)],
-  HANDOFF_LONGEST = HANDOFF_BX + 340 - (HANDOFF_AX - 320);
+/* The handoff stage's geometry, which the release stage's flow continues across their cut: the two Agents' places
+ * before the stage is centred on the frame, the lean of its marks right of that centring, the rail's reach left of
+ * the first Agent and past the second, and the gap the link to the work opens at the second. The rail's ends and the
+ * longest stretch a point crosses derive from them and are shared with the release stage. */
+const HANDOFF_FIRST = 560,
+  HANDOFF_SECOND = 820,
+  HANDOFF_LEAN = 20,
+  HANDOFF_REACH = 320,
+  HANDOFF_PAST = 340,
+  HANDOFF_GAP = 60,
+  HANDOFF_OFF = 960 - (HANDOFF_FIRST + HANDOFF_SECOND) / 2 + HANDOFF_LEAN,
+  HANDOFF_AX = HANDOFF_FIRST + HANDOFF_OFF,
+  HANDOFF_BX = HANDOFF_SECOND + HANDOFF_OFF;
+export const HANDOFF_RAIL = [HANDOFF_AX - HANDOFF_REACH, 2 * 960 - (HANDOFF_AX - HANDOFF_REACH)],
+  HANDOFF_LONGEST = HANDOFF_BX + HANDOFF_PAST - (HANDOFF_AX - HANDOFF_REACH);
 export function handoff(s, t, a) {
   if (a <= 0) return;
   const [halfAt, endsAt, overAt, memoryAt, factsAt, nowAt, changeAt, doneAt, attestAt, passedAt] =
@@ -277,12 +285,12 @@ export function handoff(s, t, a) {
     // the frame's axis and the picture stands centred through the handover before any source has arrived.
     [railStart, railEnd] = HANDOFF_RAIL,
     ended = ramp(t, endsAt - 0.15, 1.2),
-    passed = glideShare(t, overAt + 0.05, 820 - 560, 0.9),
+    passed = glideShare(t, overAt + 0.05, HANDOFF_SECOND - HANDOFF_FIRST, 0.9),
     b = a * named(t, overAt),
     m = a * named(t, memoryAt),
     WX = mix(AX, BX, passed);
-  journeyRail(railStart, BX + 60, { alpha: a });
-  journeyRail(BX + 60, railEnd, { alpha: a });
+  journeyRail(railStart, BX + HANDOFF_GAP, { alpha: a });
+  journeyRail(BX + HANDOFF_GAP, railEnd, { alpha: a });
   railFlow(t, railStart, railEnd, { alpha: a, longest: HANDOFF_LONGEST });
   // The work halfway, under the Agent working on it; the link passes to the next Agent with the work.
   work(WX, RAIL_Y, a);

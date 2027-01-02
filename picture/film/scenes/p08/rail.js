@@ -8,6 +8,7 @@ import { ring } from "../../drawing/strokes.js";
 import { documentIcon } from "../../drawing/symbols.js";
 import { P } from "../../palette.js";
 import { clamp, mix } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
 /* The journey's rail stands on the content centre line from 08.1 to 08.6, so each stage that cuts in continues the
  * same line; it is four pixels wide in the line colour, a firm structure the stations stand on. */
 export const RAIL_Y = 500;
@@ -15,20 +16,37 @@ export function journeyRail(x0, x1, { alpha = 1, upto = 1, dash = null } = {}) {
   if (alpha < 0.01 || upto <= 0) return;
   line(x0, RAIL_Y, mix(x0, x1, clamp(upto)), RAIL_Y, { color: P.line, alpha, width: 4, dash });
 }
+/* The seconds between a rail's points: a point at the film's flow pace along the rail's `longest` stretch, no
+ * closer than FLOW_EVERY seconds apart, so a longer rail carries a point every FLOW_EVERY seconds. */
+export const railPeriod = (longest) => Math.max(FLOW_EVERY, Math.abs(longest) / FLOW_PACE);
+/* The flow clock of a rail whose flow continues the rail a stage before it drew across the cut at `at`: at that
+ * moment its point stands where the earlier rail's point stood — as far along this rail as the earlier rail's
+ * start `x0` lies before this one's — and travels on from there instead of jumping. `longest` is the earlier rail's
+ * longest stretch, on whose period its point stood. */
+function continuingClock(t, x0, { at, x0: from, longest }) {
+  const v = voiceTime(at),
+    along = (v % railPeriod(longest)) + (from - x0) / FLOW_PACE;
+  return flowClock(t) - (v - along);
+}
 /* The way the journey runs: one quiet point travels the rail at the film's flow pace, in voice time, so the rail rests
  * in the quiet between thoughts and moves while the voice speaks. A point sets off as the last one leaves the rail at
  * its `longest`, so one stands on the rail at a time; a rail whose end draws back passes its longest, so its points
- * keep one period and never jump as it shortens. `clock` replaces the flow's own clock: a stage that keeps the rail
- * across a cut offsets it so the point travels on from where it stood on the stage before. */
-export function railFlow(t, x0, x1, { alpha = 1, longest = x1 - x0, clock = null } = {}) {
+ * keep one period and never jump as it shortens. `continues` names the rail a stage before drew, whose flow this rail
+ * carries on across the cut it names; `clock` replaces the flow's own clock outright. */
+export function railFlow(
+  t,
+  x0,
+  x1,
+  { alpha = 1, longest = x1 - x0, clock = null, continues = null } = {},
+) {
   flowAlong(
     [
       [x0, RAIL_Y],
       [x1, RAIL_Y],
     ],
-    clock ?? flowClock(t),
+    clock ?? (continues ? continuingClock(t, x0, continues) : flowClock(t)),
     6,
-    { every: Math.max(FLOW_EVERY, Math.abs(longest) / FLOW_PACE), color: P.line, alpha },
+    { every: railPeriod(longest), color: P.line, alpha },
   );
 }
 /* The work the requirement has become: a firm point with its ring, standing on the rail. Its ring is a size no other

@@ -173,11 +173,14 @@ export function ruleFour(s, t, a) {
     LEG = 770,
     DUTY = 410,
     OWN = 580,
-    // The columns' axes: the first on the frame's axis while it stands alone, then both either side of it.
-    shift = mix(960 - 690, 0, glideShare(t, eachAt + 0.05, 960 - 690, 0.9)),
-    // The columns glide across on the owners' word while the links' flows run down them, so the flows give their
-    // pace up to the glide (timing/pauses.js crossYield): the two paces join at right angles.
-    yielded = crossYield(t, eachAt + 0.05, 960 - 690, 0.9),
+    // The columns' axes: the first on the frame's axis while it stands alone, then both either side of it. They
+    // glide across on the owners' word while the links' flows run down them, so the flows give their pace up to the
+    // glide (timing/pauses.js crossYield): the two paces join at right angles.
+    glideAt = eachAt + 0.05,
+    glideWay = 960 - 690,
+    glideLeast = 0.9,
+    shift = mix(glideWay, 0, glideShare(t, glideAt, glideWay, glideLeast)),
+    yielded = crossYield(t, glideAt, glideWay, glideLeast),
     C1 = 690 + shift,
     C2 = 1230 + shift,
     flow = flowClock(t) - yielded,
