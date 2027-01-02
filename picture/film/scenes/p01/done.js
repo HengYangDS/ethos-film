@@ -29,7 +29,7 @@ import { beats, listIn, listLevel, speaking } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, TERM_STACK } from "filmkit/naming/names.js";
 import { growName, nameText, wrapName } from "../../naming/names.js";
 import { railStations, rowNameTop } from "../../naming/placement.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { word } from "filmkit/timeline.js";
 import { cue, cues } from "../../timing/cues.js";
@@ -37,6 +37,30 @@ import { clamp, ease, mix, ramp, soon } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { glideShare } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "filmkit/timing/stages.js";
+/* 01's geometry. Stage 1: the Agent stands on the frame's axis, steps AGENT.STEP px left of the claim panel at
+ * CLAIM.X to hand its sentence over, and the four questions stand on a rail at QUESTION.Y, QUESTION.HALF either side
+ * of the axis. Stage 4: three Agents at ROW.PITCH from ROW.X0 beside the repository at REPO.X, the session frame
+ * SESSION_HALF either side of the Agent at work. Stage 4's lines: both start at LINE.X0 on LINE.Y, the writing line
+ * climbing CLIMB.BASE and steepening by CLIMB.STEEPEN, the relying line flat, their names at their end. Stages 5-6:
+ * the sentence stands at SENTENCE_Y, the listener below it at LISTENER.Y, rising LISTENER.LIFT as the fork draws, its
+ * two ways forking WAY.HALF either side of the axis to WAY.Y, each cost's mark MARK.GAP under its link, and the
+ * checks grid CHECKS_LIFT above the gamble's die. */
+const AGENT = { STEP: 320, R: 33, AY0: 560, AY1: 640 },
+  CLAIM = { X: 995, Y: 360 },
+  QUESTION = { Y: 620, HALF: 540 },
+  GRID_STEP = 46,
+  ROW = { X0: 560, PITCH: 160, Y: 500 },
+  SESSION_HALF = 48,
+  REPO = { X: 1330, W: 260, H: 200, ROW_DX: 70, ROW_Y: 30, ROW_PITCH: 30, ROW_W: 170 },
+  LINE = { X0: 340, X1: 1300, Y: 610, DOT_R: 7, STEP: 12, WRAP: 300 },
+  CLIMB = { BASE: 120, STEEPEN: 160, DRIFT: 6 },
+  SENTENCE_Y = 300,
+  ETHOS = { Y: 620, NAME_DY: 18 },
+  LISTENER = { Y: 450, LIFT: 170, GAP: 44, NAME_DX: 34, NAME_DY: 12, FOOT: 42 },
+  WAY = { HALF: 340, FORK_MID_Y: 525, Y: 565 },
+  COST_LINK_GAP = 14,
+  MARK = { GAP: 62, CLEARANCE: 42 },
+  CHECKS_LIFT = 16;
 /* An orthogonal route as link() draws it, for a flow that runs along it in the scene's own colour and size. */
 const route = (corners) => rounded(corners, 14);
 /* Checks that multiply with the Agents: `n` columns of a small Agent over the check it must redo, drawn as one mark of
@@ -45,7 +69,7 @@ const route = (corners) => rounded(corners, 14);
  * easing in and out over the step of n that brings it. Grown in step with n, a column could be caught a third grown in
  * the first frame that draws it: in Chinese the sixth Agent's 9 px outline appeared whole within one frame, a pop at
  * full ink (filmkit 0.21). */
-function checksGrid(x, y, n, { alpha = 1, step = 46 } = {}) {
+function checksGrid(x, y, n, { alpha = 1, step = GRID_STEP } = {}) {
   if (alpha < 0.01) return;
   const cols = Array.from({ length: Math.ceil(n - 1e-6) }, (_, i) => [
       x + (i - (n - 1) / 2) * step,
@@ -164,42 +188,43 @@ scenes["01"] = function (s, t) {
   // centred with the Agent, the panel glided 100 px with its words as the first question was asked (EN-R19-03).
   const drawA = (t, stageA) => {
     const q = flowClock(t);
-    const PX = 995,
-      aside = glideShare(t, hand + 0.05, Math.hypot(PX - 320 - 960, 80)),
-      AX = mix(960, PX - 320, aside),
-      AY = mix(560, 640, aside),
-      AR = 33,
+    const aside = glideShare(
+        t,
+        hand + 0.05,
+        Math.hypot(CLAIM.X - AGENT.STEP - FRAME_AXIS, AGENT.AY1 - AGENT.AY0),
+      ),
+      AX = mix(FRAME_AXIS, CLAIM.X - AGENT.STEP, aside),
+      AY = mix(AGENT.AY0, AGENT.AY1, aside),
       gone = ramp(t, opens - 0.15, 0.4),
       // The Agent and its name stand firm from the voice's first instant, no earlier than 0.3 s before the clause
       // that names it or 0.27 s before its own word.
       lead = Math.max(first - 0.28, s.voice_start - 0.1, cue(s, "Agent", "Agent") - 0.27),
       seen = stageA * ramp(t, lead - 0.15, 0.4) * (1 - gone);
-    const PY = 360,
-      left = PX - W / 2;
+    const left = CLAIM.X - W / 2;
     agent(AX, AY, { size: 1.5, alpha: seen });
-    nameText("Agent", AX, AY + AR + NAME_GAP, {
+    nameText("Agent", AX, AY + AGENT.R + NAME_GAP, {
       valign: "top",
       alpha: stageA * named(t, lead) * (1 - gone),
     });
     // The link draws on at the tip pace by its own length (drawnShare), as every drawn stroke of the film does.
     const corners = [
-        [AX, AY - AR],
-        [AX, PY],
-        [left, PY],
+        [AX, AY - AGENT.R],
+        [AX, CLAIM.Y],
+        [left, CLAIM.Y],
       ],
       handed = drawnShare({ t, at: hand + 0.05 }, lengthOf(route(corners)));
-    link(AX, AY - AR, left, PY, { route: "vh", alpha: seen, upto: handed, end: false });
+    link(AX, AY - AGENT.R, left, CLAIM.Y, { route: "vh", alpha: seen, upto: handed, end: false });
     // The Agent steps aside as its link draws on, so the flow keeps one period as the link's length changes.
     flowAlong(route(corners), q, 6, { upto: handed, every: FLOW_EVERY, color: P.ink, alpha: seen });
     const panel = stageA * ramp(t, hand + 0.35, 0.4);
-    const placed = claimPanel(t, PX, PY, {
+    const placed = claimPanel(t, CLAIM.X, CLAIM.Y, {
       alpha: panel,
       words: stageA,
       ats: [done, pass],
       datum: soon(t, landed + 0.05, 0.35),
     });
     const [DX, DY] = placed.datum;
-    nameText(word("how-much"), PX, PY - CLAIM_H / 2 - NAME_GAP, {
+    nameText(word("how-much"), CLAIM.X, CLAIM.Y - CLAIM_H / 2 - NAME_GAP, {
       valign: "bottom",
       alpha: stageA * named(t, much),
     });
@@ -221,24 +246,25 @@ scenes["01"] = function (s, t) {
     // plain point, so the row reaches only that point and its neighbour's name for most of the build; the row stands
     // midway between where that building row and the finished one are centred, so neither stands more than half their
     // difference off the centre, about 28 px in English, where they differ most.
-    const RY = 620,
-      RR = 34,
+    const RR = 34,
       POINT = 9,
-      base = railStations(names, 420, 1500, { wrap: Infinity }),
+      base = railStations(names, FRAME_AXIS - QUESTION.HALF, FRAME_AXIS + QUESTION.HALF, {
+        wrap: Infinity,
+      }),
       inkLeft = base[0] - Math.max(RR, measure(names[0]) / 2),
       inkRight = base.at(-1) + Math.max(RR, measure(names.at(-1)) / 2),
       buildRight = Math.max(
         base.at(-1) + POINT,
         base.at(-2) + Math.max(RR, measure(names.at(-2)) / 2),
       ),
-      xs = base.map((x) => x + 960 - (2 * inkLeft + inkRight + buildRight) / 4),
-      mid = (PY + CLAIM_H / 2 + RY - RR) / 2,
+      xs = base.map((x) => x + FRAME_AXIS - (2 * inkLeft + inkRight + buildRight) / 4),
+      mid = (CLAIM.Y + CLAIM_H / 2 + QUESTION.Y - RR) / 2,
       wayTo = (x) =>
         route([
-          [PX, PY + CLAIM_H / 2],
-          [PX, mid],
+          [CLAIM.X, CLAIM.Y + CLAIM_H / 2],
+          [CLAIM.X, mid],
           [x, mid],
-          [x, RY - RR],
+          [x, QUESTION.Y - RR],
         ]),
       ways = xs.map(wayTo);
     // Every question's link leaves the panel by the same run down to its turn, and one that turns the way of the link
@@ -256,8 +282,8 @@ scenes["01"] = function (s, t) {
     stroke(
       () =>
         [0, 1, 2].forEach((i) => {
-          ctx.moveTo(xs[i] + gapAt(i), RY);
-          ctx.lineTo(xs[i + 1] - gapAt(i + 1), RY);
+          ctx.moveTo(xs[i] + gapAt(i), QUESTION.Y);
+          ctx.lineTo(xs[i + 1] - gapAt(i + 1), QUESTION.Y);
         }),
       { color: P.line, width: 2.5, alpha: rail },
     );
@@ -266,8 +292,8 @@ scenes["01"] = function (s, t) {
         xs.forEach((x, i) => {
           const r = POINT * (1 - ease(shown[i] / 0.45));
           if (r < 0.3) return;
-          ctx.moveTo(x + r, RY);
-          ctx.arc(x, RY, r, 0, Math.PI * 2);
+          ctx.moveTo(x + r, QUESTION.Y);
+          ctx.arc(x, QUESTION.Y, r, 0, Math.PI * 2);
         }),
       { color: P.ink, alpha: rail },
     );
@@ -280,31 +306,31 @@ scenes["01"] = function (s, t) {
         inked = sharedRun(way, ways.slice(0, i)),
         own = drawnShare({ t, at: qs[i] + 0.05, lead: 0.45 }, newWay(i, ways)),
         drawn = (inked + (whole - inked) * own) / whole;
-      link(PX, PY + CLAIM_H / 2, x, RY - RR, {
+      link(CLAIM.X, CLAIM.Y + CLAIM_H / 2, x, QUESTION.Y - RR, {
         route: "vhv",
         mid,
         alpha: on,
         upto: drawn,
       });
       flowAlong(way, q, 5, { upto: drawn, every: FLOW_EVERY, color: P.ink, alpha: on * lit });
-      dot(x, RY, RR, { color: P.ground, alpha: on });
-      ring(x, RY, RR, { color: P.ink, alpha: on, width: 2.5 + lit });
+      dot(x, QUESTION.Y, RR, { color: P.ground, alpha: on });
+      ring(x, QUESTION.Y, RR, { color: P.ink, alpha: on, width: 2.5 + lit });
       if (i === 0) {
-        line(x - 20, RY, x + 20, RY, { color: P.ink, alpha: on, width: 2.5 });
-        commitDot(x, RY, { alpha: on, r: 8 });
+        line(x - 20, QUESTION.Y, x + 20, QUESTION.Y, { color: P.ink, alpha: on, width: 2.5 });
+        commitDot(x, QUESTION.Y, { alpha: on, r: 8 });
       }
       if (i === 1) {
-        box(x - 19, RY - 15, 38, 30, { stroke: P.ink, alpha: on, radius: 5, width: 2.5 });
-        check(x, RY + 1, 16, { color: P.ink, alpha: on, width: 3 });
+        box(x - 19, QUESTION.Y - 15, 38, 30, { stroke: P.ink, alpha: on, radius: 5, width: 2.5 });
+        check(x, QUESTION.Y + 1, 16, { color: P.ink, alpha: on, width: 3 });
       }
-      if (i === 2) documentIcon(x - 13, RY - 17, 26, 34, { alpha: on, rows: 3 });
-      if (i === 3) recoverIcon(x, RY, 15, { color: P.ink, alpha: on });
+      if (i === 2) documentIcon(x - 13, QUESTION.Y - 17, 26, 34, { alpha: on, rows: 3 });
+      if (i === 3) recoverIcon(x, QUESTION.Y, 15, { color: P.ink, alpha: on });
     });
     // railNames would give each name its nearer neighbour's distance less 30 px, 330 px at this pitch, and break the
     // widest question; the stations already keep each pair half of each name's width plus a gap apart, so each name
     // is set whole under its station.
     names.forEach((v, i) =>
-      nameText(v, xs[i], RY + RR + NAME_GAP, {
+      nameText(v, xs[i], QUESTION.Y + RR + NAME_GAP, {
         valign: "top",
         align: "center",
         alpha: stageA * listIn(t, qs, i),
@@ -321,25 +347,20 @@ scenes["01"] = function (s, t) {
   // another picks up the work the frame moves to the next Agent and closes again. The work flows into the code.
   if (stageB > 0) {
     const q = flowClock(t);
-    const xs = [560, 720, 880],
-      Y = 500,
-      R = 33,
-      S = 48,
-      RX = 1330,
-      RW = 260,
-      RH = 200;
+    const xs = [0, 1, 2].map((i) => ROW.X0 + i * ROW.PITCH),
+      Y = ROW.Y;
     // The row and its link stand from the cut, joined to the code they change, so the code's name names them until
     // their own name arrives. The whole stage stands centred on the frame, from the session frame's left edge to the
     // repository's right.
     const row = stageB;
     ctx.save();
-    ctx.translate(960 - (xs[0] - S + RX + RW / 2) / 2, 0);
-    repoIcon(RX, Y, RW, RH, { alpha: stageB });
+    ctx.translate(FRAME_AXIS - (xs[0] - SESSION_HALF + REPO.X + REPO.W / 2) / 2, 0);
+    repoIcon(REPO.X, Y, REPO.W, REPO.H, { alpha: stageB });
     stroke(
       () =>
         [0.7, 0.5, 0.8, 0.45].forEach((w, k) => {
-          ctx.moveTo(RX - 70, Y - 30 + k * 30);
-          ctx.lineTo(RX - 70 + 170 * w, Y - 30 + k * 30);
+          ctx.moveTo(REPO.X - REPO.ROW_DX, Y - REPO.ROW_Y + k * REPO.ROW_PITCH);
+          ctx.lineTo(REPO.X - REPO.ROW_DX + REPO.ROW_W * w, Y - REPO.ROW_Y + k * REPO.ROW_PITCH);
         }),
       { color: P.muted, alpha: stageB * 0.8, width: 2 },
     );
@@ -348,7 +369,7 @@ scenes["01"] = function (s, t) {
     // the cut, the name was read a second before it was heard, with the Agents named in between (zh-R19-06). The
     // Agents and the repository stand from the cut. In English the link stands from the cut, as nothing names it.
     const changing = en ? row : stageB * named(t, codeAt);
-    link(xs[2] + R, Y, RX - RW / 2, Y, {
+    link(xs[2] + AGENT.R, Y, REPO.X - REPO.W / 2, Y, {
       alpha: changing,
       flow: q,
       width: 2.5,
@@ -356,14 +377,16 @@ scenes["01"] = function (s, t) {
     // The names under the row hang on one baseline under its tallest mark: in English the code is named under the
     // repository, so the Agents' name hangs beside it; in Chinese the change is named over the link, and the Agents'
     // name, the row's only name beneath, hangs under the session frame.
-    const namesTop = en ? rowNameTop([Y + S, Y + RH / 2]) : Y + S + NAME_GAP;
+    const namesTop = en
+      ? rowNameTop([Y + SESSION_HALF, Y + REPO.H / 2])
+      : Y + SESSION_HALF + NAME_GAP;
     if (!en)
-      nameText("改代码", (xs[2] + R + RX - RW / 2) / 2, Y - NAME_GAP, {
+      nameText("改代码", (xs[2] + AGENT.R + REPO.X - REPO.W / 2) / 2, Y - NAME_GAP, {
         valign: "bottom",
         alpha: changing,
       });
     else
-      nameText("Code", RX, namesTop, {
+      nameText("Code", REPO.X, namesTop, {
         valign: "top",
         alpha: stageB * named(t, codeAt),
       });
@@ -386,13 +409,13 @@ scenes["01"] = function (s, t) {
       moved = glideShare(t, pick + 0.05, xs[1] - xs[0], 0.7),
       FX = mix(xs[0], xs[1], moved),
       dashedShare = ended * (1 - ramp(t, pick + 0.45, 0.4));
-    box(FX - S, Y - S, 2 * S, 2 * S, {
+    box(FX - SESSION_HALF, Y - SESSION_HALF, 2 * SESSION_HALF, 2 * SESSION_HALF, {
       stroke: P.ink,
       alpha: row * (1 - dashedShare),
       radius: 14,
       width: 2.5,
     });
-    box(FX - S, Y - S, 2 * S, 2 * S, {
+    box(FX - SESSION_HALF, Y - SESSION_HALF, 2 * SESSION_HALF, 2 * SESSION_HALF, {
       stroke: P.ink,
       alpha: row * dashedShare * 0.8,
       radius: 14,
@@ -407,7 +430,7 @@ scenes["01"] = function (s, t) {
       hung = /[、，。；：！？]$/u.test(ending) ? 0.3 * labelSize(LABEL) : 0,
       alone = xs[0] - measure(ending) / 2 + hung,
       whole = xs[1] - measure(parts.join("")) / 2;
-    growName(t, parts, [ends, pick], mix(alone, whole, moved), Y - S - NAME_GAP, {
+    growName(t, parts, [ends, pick], mix(alone, whole, moved), Y - SESSION_HALF - NAME_GAP, {
       valign: "bottom",
       alpha: stageB,
       build: true,
@@ -422,14 +445,11 @@ scenes["01"] = function (s, t) {
   // second curve was named (zh-R17-05); there the pair stands still from the cut, midway between where the first line
   // with its name and the finished pair are centred, so each of the two states stands about 30 px off the centre.
   const drawC = (t, stageC) => {
-    const X0 = 340,
-      X1 = 1300,
-      Y0 = 610,
-      writingName = word("writing-code"),
+    const writingName = word("writing-code"),
       relyName = word("whether-the-code-can-be-relied-on"),
-      relyWide = Math.max(...wrapName(relyName, 300).map((v) => measure(v))),
-      ends = X1 + 7 + NAME_GAP,
-      centre = (w) => 960 - (X0 + ends + w) / 2,
+      relyWide = Math.max(...wrapName(relyName, LINE.WRAP).map((v) => measure(v))),
+      ends = LINE.X1 + LINE.DOT_R + NAME_GAP,
+      centre = (w) => FRAME_AXIS - (LINE.X0 + ends + w) / 2,
       alone = centre(measure(writingName)),
       both = centre(Math.max(measure(writingName), relyWide)),
       shift = en
@@ -440,18 +460,18 @@ scenes["01"] = function (s, t) {
           )
         : (alone + both) / 2,
       climb =
-        120 +
-        160 * soon(t, easier + 0.05, 1.6) +
-        6 * Math.max(0, voiceTime(t) - voiceTime(easier + 1.65));
-    const rise = (x) => Y0 - climb * ((x - X0) / (X1 - X0)) ** 1.7,
+        CLIMB.BASE +
+        CLIMB.STEEPEN * soon(t, easier + 0.05, 1.6) +
+        CLIMB.DRIFT * Math.max(0, voiceTime(t) - voiceTime(easier + 1.65));
+    const rise = (x) => LINE.Y - climb * ((x - LINE.X0) / (LINE.X1 - LINE.X0)) ** 1.7,
       points = [];
-    for (let x = X0; x < X1; x += 12) points.push([x, rise(x)]);
-    points.push([X1, rise(X1)]);
+    for (let x = LINE.X0; x < LINE.X1; x += LINE.STEP) points.push([x, rise(x)]);
+    points.push([LINE.X1, rise(LINE.X1)]);
     ctx.save();
     ctx.translate(shift, 0);
     path(points, { color: P.ink, alpha: stageC, width: 4 });
-    dot(X1, rise(X1), 7, { color: P.ink, alpha: stageC });
-    nameText(writingName, ends, rise(X1), {
+    dot(LINE.X1, rise(LINE.X1), LINE.DOT_R, { color: P.ink, alpha: stageC });
+    nameText(writingName, ends, rise(LINE.X1), {
       align: "left",
       alpha: stageC * named(t, writing),
     });
@@ -461,14 +481,17 @@ scenes["01"] = function (s, t) {
     // line sets off on the clause's first words; the ring that lights its end keeps to its own words.
     const lineFrom = L(hard, flatAt),
       flat = stageC * ramp(t, lineFrom - 0.15, 0.4),
-      flatDrawn = drawnShare({ t, at: lineFrom + 0.05 }, X1 - X0),
-      flatReach = mix(X0, X1, flatDrawn);
-    line(X0, Y0, flatReach, Y0, { color: P.ink, alpha: flat, width: 4 });
-    dot(X1, Y0, 7, { color: P.ink, alpha: flat * ease((flatDrawn - 0.85) / 0.15) });
-    beats(t, X1, Y0, 22, [hard - 0.1], { alpha: stageC * ramp(t, flatAt - 0.15, 0.4) });
-    nameText(relyName, ends, Y0, {
+      flatDrawn = drawnShare({ t, at: lineFrom + 0.05 }, LINE.X1 - LINE.X0),
+      flatReach = mix(LINE.X0, LINE.X1, flatDrawn);
+    line(LINE.X0, LINE.Y, flatReach, LINE.Y, { color: P.ink, alpha: flat, width: 4 });
+    dot(LINE.X1, LINE.Y, LINE.DOT_R, {
+      color: P.ink,
+      alpha: flat * ease((flatDrawn - 0.85) / 0.15),
+    });
+    beats(t, LINE.X1, LINE.Y, 22, [hard - 0.1], { alpha: stageC * ramp(t, flatAt - 0.15, 0.4) });
+    nameText(relyName, ends, LINE.Y, {
       align: "left",
-      width: 300,
+      width: LINE.WRAP,
       alpha: stageC * named(t, rely),
     });
     ctx.restore();
@@ -486,34 +509,35 @@ scenes["01"] = function (s, t) {
   // sentence for the centre, and ETHOS stands under it.
   const drawDE = (t, stageD, stageE) => {
     const q = flowClock(t);
-    const PY = 300,
-      move = glideShare(t, ethos + 0.05, Math.hypot(W / 2, 620 - PY), 0.8);
-    claimPanel(t, 960, PY, {
+    const move = glideShare(t, ethos + 0.05, Math.hypot(W / 2, ETHOS.Y - SENTENCE_Y), 0.8);
+    claimPanel(t, FRAME_AXIS, SENTENCE_Y, {
       alpha: stageD + stageE,
       datum: mix(1, 1.5, move),
-      datumAt: [mix(960 + W / 2, 960, move), mix(PY, 620, move)],
+      datumAt: [mix(FRAME_AXIS + W / 2, FRAME_AXIS, move), mix(SENTENCE_Y, ETHOS.Y, move)],
     });
-    nameText("ETHOS", 960, 620 + 18 + NAME_GAP, { valign: "top", alpha: stageE * named(t, ethos) });
+    nameText("ETHOS", FRAME_AXIS, ETHOS.Y + ETHOS.NAME_DY + NAME_GAP, {
+      valign: "top",
+      alpha: stageE * named(t, ethos),
+    });
     if (stageD > 0) {
-      const HX = 960,
-        HY = 450 + 170 * (1 - glideShare(t, two + 0.05, 170, 0.5)),
+      const HY = LISTENER.Y + LISTENER.LIFT * (1 - glideShare(t, two + 0.05, LISTENER.LIFT, 0.5)),
         heard1 = stageD;
       // The listener is joined to the sentence by its link from the cut, so it is one mark with the panel until its
       // own name arrives on its words.
-      link(HX, PY + CLAIM_H / 2, HX, HY - 44, { alpha: heard1 });
-      person(HX, HY, { size: 1.3, alpha: heard1 });
-      nameText(word("people-2"), HX + 34 + NAME_GAP, HY - 12, {
+      link(FRAME_AXIS, SENTENCE_Y + CLAIM_H / 2, FRAME_AXIS, HY - LISTENER.GAP, { alpha: heard1 });
+      person(FRAME_AXIS, HY, { size: 1.3, alpha: heard1 });
+      nameText(word("people-2"), FRAME_AXIS + LISTENER.NAME_DX + NAME_GAP, HY - LISTENER.NAME_DY, {
         align: "left",
         alpha: stageD * named(t, people),
       });
-      const XS = [620, 1300],
-        FY = HY + 42,
-        MID = 525,
-        BY = 565,
+      const XS = [FRAME_AXIS - WAY.HALF, FRAME_AXIS + WAY.HALF],
+        FY = HY + LISTENER.FOOT,
+        MID = WAY.FORK_MID_Y,
+        BY = WAY.Y,
         // The ways' names and their costs under them, then each cost's mark one short link lower.
         NY = BY + NAME_GAP,
-        LINK = NY + labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + 14,
-        GY = LINK + 62,
+        LINK = NY + labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + COST_LINK_GAP,
+        GY = LINK + MARK.GAP,
         ways = [trust, again],
         // The costs, and when each cost's mark arrives: the gamble's die with its words, the checks with the words
         // that multiply the Agents.
@@ -522,13 +546,13 @@ scenes["01"] = function (s, t) {
         fork = stageD * ramp(t, two + 0.25, 0.3);
       XS.forEach((x, i) => {
         const way = route([
-            [HX, FY],
-            [HX, MID],
+            [FRAME_AXIS, FY],
+            [FRAME_AXIS, MID],
             [x, MID],
             [x, BY],
           ]),
           forked = drawnShare({ t, at: two + 0.4 }, lengthOf(way));
-        link(HX, FY, x, BY, {
+        link(FRAME_AXIS, FY, x, BY, {
           route: "vhv",
           mid: MID,
           alpha: fork,
@@ -556,15 +580,20 @@ scenes["01"] = function (s, t) {
         const on = stageD * ramp(t, marks[i] - 0.15, 0.4);
         // Each way's short link ends with its point clear above its cost's mark, so the checks' link does not land on
         // the middle Agent of the row.
-        link(x, LINK, x, GY - 42, { alpha: on, draw: { t, at: marks[i] - 0.1 } });
+        link(x, LINK, x, GY - MARK.CLEARANCE, { alpha: on, draw: { t, at: marks[i] - 0.1 } });
       });
       die(XS[0], GY, 46, { alpha: stageD * ramp(t, luck - 0.15, 0.4) });
       const grid = stageD * ramp(t, cant - 0.15, 0.4);
       // The row grows from two columns to seven over a second, so each column takes at least four frames to grow in
       // and is at most a sixth grown in the first frame that draws it.
-      checksGrid(XS[1], GY - 16, mix(2, 7, glideShare(t, many + 0.05, (5 * 46) / 2, 1)), {
-        alpha: grid,
-      });
+      checksGrid(
+        XS[1],
+        GY - CHECKS_LIFT,
+        mix(2, 7, glideShare(t, many + 0.05, (5 * GRID_STEP) / 2, 1)),
+        {
+          alpha: grid,
+        },
+      );
     }
   };
   // The sentence's two stages stand as one: the panel stays across their cut. Their offset is derived from their

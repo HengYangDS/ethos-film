@@ -9,7 +9,7 @@ import { caption } from "./framing/captions.js";
 import { chapterCard, opening, opensChapter, runningHead } from "filmkit/framing/chapters.js";
 import { measuringContext } from "filmkit/framing/measuring.js";
 import { credits, titleSignature } from "./framing/titles.js";
-import { P } from "./palette.js";
+import { FRAME_HEIGHT, FRAME_WIDTH, P } from "./palette.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { film } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
@@ -100,7 +100,7 @@ function drawAt(t) {
   ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
   ctx.globalAlpha = 1;
   ctx.fillStyle = P.ground;
-  ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillRect(0, 0, FRAME_WIDTH, FRAME_HEIGHT);
   const creditStart = film.duration - film.credits_duration;
   if (t >= creditStart) {
     credits(t);
@@ -140,7 +140,7 @@ window.renderCover = () => {
   setDrawing({ layout: { texts: [] } });
   ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
   ctx.fillStyle = P.ground;
-  ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillRect(0, 0, FRAME_WIDTH, FRAME_HEIGHT);
   titleSignature(1);
 };
 window.__filmScenes = scenes;

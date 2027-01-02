@@ -14,7 +14,7 @@ import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, rejectedName, wrapName } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
@@ -40,6 +40,11 @@ const BOUND_X = 700,
   BOUND_RUN = 440,
   AGENT_DX = 70,
   AGENT_DY = 220,
+  AGENT_HALF = 40,
+  AGENT_Y = 560,
+  AGENT_R = 33,
+  SENTENCE_Y = 470,
+  JUDGED_Y = 380,
   FAN = () => L(210, 190),
   BOUND_ROWS = [385, 470, 555],
   SEAL_NAME = () => word("attestations"),
@@ -50,16 +55,16 @@ const BOUND_X = 700,
   ];
 /* How far the sentence's picture reaches left of the panel's centre: the Agent's outline or its name, below the
  * panel's left end. */
-const boundLeft = () => -claimWidth() / 2 - AGENT_DX - Math.max(40, measure("Agent") / 2);
+const boundLeft = () => -claimWidth() / 2 - AGENT_DX - Math.max(AGENT_HALF, measure("Agent") / 2);
 /* Where the sentence stands once its attestations have come: the finished picture, from the Agent to the longest row,
  * is centred on the frame. 09.3 takes the sentence up from here. */
 export const boundShift = () =>
-  960 -
+  FRAME_AXIS -
   (2 * BOUND_X +
     boundLeft() +
     BOUND_RUN +
     FAN() +
-    30 +
+    ROW_LABEL_DX +
     Math.max(...ATTESTED().map((v) => measure(v)))) /
     2;
 function bound(s, t, a) {
@@ -83,10 +88,10 @@ function bound(s, t, a) {
   // step to the finished picture sets off 0.3 s before the first row's words, so that row, which would stand past the
   // safe area's right edge where the chain stands, appears with the stage a third of its way there.
   const W = claimWidth(),
-    alone = 960 - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2,
+    alone = FRAME_AXIS - BOUND_X - (boundLeft() + W / 2 + CLAIM_DATUM) / 2,
     wayRight = (W / 2 + CLAIM_DATUM + BOUND_RUN) / 2 + measure(word("in-ethos"), NOTE) / 2,
-    sealRight = BOUND_RUN + 36 + Math.max(26, measure(SEAL_NAME()) / 2),
-    chain = 960 - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4,
+    sealRight = BOUND_RUN + SEAL_DX + Math.max(SEAL_R, measure(SEAL_NAME()) / 2),
+    chain = FRAME_AXIS - BOUND_X - (2 * boundLeft() + wayRight + sealRight) / 4,
     glides = [
       [wayAt + 0.05, chain - alone],
       [commitAt - 0.3, boundShift() - chain],
@@ -97,19 +102,19 @@ function bound(s, t, a) {
       glideShare(t, ...glides[1], 0.9),
     ),
     PX = BOUND_X + off,
-    Y = 470,
+    Y = SENTENCE_Y,
     // The Agent steps aside from the centre as its sentence comes back, as in 01.
     // Its way, from the centre to its place beside the sentence as the sentence stands alone.
     aside = glideShare(
       t,
       beganAt + 0.05,
-      Math.hypot(960 - (BOUND_X + alone - W / 2 - AGENT_DX), 560 - Y - AGENT_DY),
+      Math.hypot(FRAME_AXIS - (BOUND_X + alone - W / 2 - AGENT_DX), AGENT_Y - Y - AGENT_DY),
       0.6,
     ),
-    AX = mix(960, PX - W / 2 - AGENT_DX, aside),
-    AY = mix(560, Y + AGENT_DY, aside),
+    AX = mix(FRAME_AXIS, PX - W / 2 - AGENT_DX, aside),
+    AY = mix(AGENT_Y, Y + AGENT_DY, aside),
     // The question's top, at its gap under the panel; the seal's name shares its baseline.
-    under = Y + CLAIM_H / 2 + 18,
+    under = Y + CLAIM_H / 2 + UNDER_GAP,
     clear = a,
     // The Agent stands at full ink by the first word; its sentence comes back on the words that bring it back.
     seen = clear * ramp(t, s.voice_start - 0.3, 0.4),
@@ -122,10 +127,10 @@ function bound(s, t, a) {
     // The points on the links ride the stage's glides, so they give their pace up to them (timing/pauses.js).
     flow = glides.reduce((v, [at, way]) => v - glideYield(t, at, way, 0.9), flowClock(t));
   agent(AX, AY, { size: 1.5, alpha: seen });
-  nameText("Agent", AX, AY + 33 + NAME_GAP, { valign: "top", alpha: seen });
+  nameText("Agent", AX, AY + AGENT_R + NAME_GAP, { valign: "top", alpha: seen });
   // The Agent's link draws out to the sentence and then carries a point to it while the voice speaks, ending in its
   // quiet point there.
-  link(AX, AY - 33, PX - W / 2 - 6, Y, {
+  link(AX, AY - AGENT_R, PX - W / 2 - PANEL_GAP, Y, {
     route: "vh",
     alpha: seen,
     upto: aside,
@@ -139,7 +144,7 @@ function bound(s, t, a) {
     words: clear * named(t, doneAt),
     ats: [doneAt, passAt],
   });
-  nameText(word("opening-sentence"), PX, Y - CLAIM_H / 2 - 44, {
+  nameText(word("opening-sentence"), PX, Y - CLAIM_H / 2 - TITLE_DY, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -157,10 +162,10 @@ function bound(s, t, a) {
   // named, its quiet point arriving under the seal; its tip moves at most at the film's tip pace (drawnShare).
   const drawn = drawnShare(
     { t, at: wayAt + 0.05, least: Math.max(0.9, sealAt - wayAt) },
-    end - dx - 16,
+    end - dx - DATUM_GAP,
   );
-  link(dx + 16, dy, end, dy, { alpha: way, upto: drawn, flow });
-  nameText(word("in-ethos"), (dx + end) / 2, dy - 22, {
+  link(dx + DATUM_GAP, dy, end, dy, { alpha: way, upto: drawn, flow });
+  nameText(word("in-ethos"), (dx + end) / 2, dy - NAME_ABOVE, {
     valign: "bottom",
     size: NOTE,
     color: P.muted,
@@ -170,16 +175,21 @@ function bound(s, t, a) {
   // baseline under the panel: a name's alphabetic baseline stands its face's ascent below its top (0.88 em in the CJK
   // face, 0.78 em in the Latin), so the seal's larger name starts higher by that share of the difference in size.
   const x = end + FAN();
-  seal(end + 36, dy, 26, { alpha: at, color: P.ink });
-  nameText(SEAL_NAME(), end + 36, under - L(0.88, 0.78) * (labelSize(LABEL) - labelSize(NOTE)), {
-    valign: "top",
-    alpha: at,
-  });
+  seal(end + SEAL_DX, dy, SEAL_R, { alpha: at, color: P.ink });
+  nameText(
+    SEAL_NAME(),
+    end + SEAL_DX,
+    under - L(0.88, 0.78) * (labelSize(LABEL) - labelSize(NOTE)),
+    {
+      valign: "top",
+      alpha: at,
+    },
+  );
   rows.forEach((y, i) => {
     const r = a * named(t, ats[i]);
-    link(end + 66, dy, x - 24, y, {
+    link(end + SEAL_DX + ROW_LABEL_DX, dy, x - ROW_LINK_IN, y, {
       route: "hvh",
-      mid: x - 30,
+      mid: x - ROW_LABEL_DX,
       alpha: r,
       draw: { t, at: ats[i] + 0.05 },
     });
@@ -188,7 +198,7 @@ function bound(s, t, a) {
     else askIcon(x, y - 2, 16, { alpha: r, color: P.ink });
   });
   ATTESTED().forEach((v, i) =>
-    nameText(v, x + 30, rows[i], {
+    nameText(v, x + ROW_LABEL_DX, rows[i], {
       align: "left",
       alpha: a * listIn(t, ats, i),
       set: "09.2:attested",
@@ -199,10 +209,16 @@ function bound(s, t, a) {
   const pitch = rows[1] - rows[0],
     look = a * named(t, lookAt),
     ruleY = rows[2] + 0.75 * pitch;
-  line(x - 16, ruleY, x + 30 + Math.max(...ATTESTED().map((v) => measure(v))), ruleY, {
-    alpha: look,
-  });
-  nameText(word("all-on-record"), x - 16, rows[2] + 1.5 * pitch, {
+  line(
+    x - RULE_OVER,
+    ruleY,
+    x + ROW_LABEL_DX + Math.max(...ATTESTED().map((v) => measure(v))),
+    ruleY,
+    {
+      alpha: look,
+    },
+  );
+  nameText(word("all-on-record"), x - RULE_OVER, rows[2] + 1.5 * pitch, {
     align: "left",
     alpha: look,
   });
@@ -237,34 +253,33 @@ function judged(s, t, a, cutAt) {
   const refused = REFUSED(),
     conditions = CONDITIONS(),
     // The cross after each refusal, and the box and its gap before each condition.
-    A = Math.max(...refused.map((v) => measure(v))) + 16 + 26,
-    B = 36 + 20 + Math.max(...conditions.map((v) => measure(v))),
-    GUTTER = 200,
+    A = Math.max(...refused.map((v) => measure(v))) + CROSS_GAP + CROSS_W,
+    B = BOX + BOX_GAP + Math.max(...conditions.map((v) => measure(v))),
     // The table's left edge, centred on the frame, and its axis, the middle of the gutter, under the sentence.
-    left = 960 - (A + GUTTER + B) / 2,
+    left = FRAME_AXIS - (A + GUTTER + B) / 2,
     axis = left + A + GUTTER / 2,
     // The refusals and the sentence, with its datum, are centred on the frame while they stand alone.
-    alone = 960 - (left + axis + claimWidth() / 2 + CLAIM_DATUM) / 2,
+    alone = FRAME_AXIS - (left + axis + claimWidth() / 2 + CLAIM_DATUM) / 2,
     shift = mix(alone, 0, glideShare(t, meaningAt + 0.05, alone, 0.9)),
-    RX = left + A - 42 + shift,
+    RX = left + A - REFUSED_DX + shift,
     BX = left + A + GUTTER + shift;
   // The sentence rises from the cut, the question having been put before it, over a second, so its longest rise, in
   // English, keeps a step between frames that reads as one mark moving.
   const q = glideShare(
       t,
       Math.max(trustAt + 0.05, cutAt),
-      Math.hypot(BOUND_X + boundShift() - axis - alone, 470 - 380),
+      Math.hypot(BOUND_X + boundShift() - axis - alone, SENTENCE_Y - JUDGED_Y),
       1.0,
     ),
     PX = mix(BOUND_X + boundShift(), axis + shift, q),
-    PY = mix(470, 380, q),
+    PY = mix(SENTENCE_Y, JUDGED_Y, q),
     conds = [meaningAt, withinAt, backAt],
-    rows = [545, 630, 715];
+    rows = JUDGED_ROWS;
   claimPanel(t, PX, PY, { alpha: a });
   // The gutter's rule comes with the judgement: it overhangs the boxes of the first and last conditions, the ink at
   // either end of the two lists, by the same 12 px.
-  line(axis + shift, rows[0] - 30, axis + shift, rows[2] + 30, { alpha: a });
-  nameText(word("whether-it-can-be-trusted"), PX, PY + CLAIM_H / 2 + 18, {
+  line(axis + shift, rows[0] - GUTTER_OVER, axis + shift, rows[2] + GUTTER_OVER, { alpha: a });
+  nameText(word("whether-it-can-be-trusted"), PX, PY + CLAIM_H / 2 + UNDER_GAP, {
     valign: "top",
     size: NOTE,
     color: P.muted,
@@ -284,18 +299,43 @@ function judged(s, t, a, cutAt) {
   );
   conditions.forEach((v, i) => {
     const k = a * named(t, conds[i]);
-    box(BX, rows[i] - 18, 36, 36, { stroke: P.ink, alpha: k, radius: 6, width: 2.5 });
-    check(BX + 18, rows[i] + 1, 22, { alpha: a * named(t, conds[i] + 0.5), width: 3.5 });
-    nameText(v, BX + 56, rows[i], {
+    box(BX, rows[i] - BOX / 2, BOX, BOX, { stroke: P.ink, alpha: k, radius: 6, width: 2.5 });
+    check(BX + BOX / 2, rows[i] + 1, 22, { alpha: a * named(t, conds[i] + 0.5), width: 3.5 });
+    nameText(v, BX + BOX + BOX_GAP, rows[i], {
       align: "left",
-      width: 520,
+      width: CONDITION_W,
       alpha: a * listIn(t, conds, i),
       set: "09.3:conditions",
     });
   });
 }
 /* The mark of the close, centred and large: its bowl holds every part's name beside the part. */
-const MARK = [960, 470, 900];
+const MARK = [FRAME_AXIS, 470, 900];
+/* The judged table's gutter between the refusals and the conditions, and the three rows of the conditions. */
+const GUTTER = 200,
+  JUDGED_ROWS = [545, 630, 715],
+  CROSS_GAP = 16,
+  CROSS_W = 26,
+  BOX = 36,
+  BOX_GAP = 20,
+  REFUSED_DX = 42,
+  GUTTER_OVER = 30,
+  CONDITION_W = 520;
+/* The spaces about the sentence, its Agent, its panel and the seal, and the rows of names under it. */
+const SEAL_DX = 36,
+  SEAL_R = 26,
+  UNDER_GAP = 18,
+  PANEL_GAP = 6,
+  DATUM_GAP = 16,
+  NAME_ABOVE = 22,
+  TITLE_DY = 44,
+  ROW_LABEL_DX = 30,
+  ROW_LINK_IN = 24,
+  RULE_OVER = 16;
+/* The parts' names and notes, the note's gap under its term, and the point's names 4 px lower. */
+const PART_W = 380,
+  NOTE_GAP = 8,
+  UNDER_NUDGE = 4;
 /* The width of the notes of the passages and the boundary: within it the Chinese notes stand on one line; the English
  * ones are authored as three lines, since the words the narration says break by measure into three or four whose lines
  * fall under the wrapping rule's shares or end on a lead word. */
@@ -381,14 +421,14 @@ function close(s, t, a) {
     alpha: a * ramp(t, markAt - (en ? 0.75 : 0.15), 0.4),
   });
   // Names: each with what it stands for, the term ending on the pair's line and the note hanging below it.
-  const pair = (term, termAt, said, saidAt, x, y, align, width = 380) => {
+  const pair = (term, termAt, said, saidAt, x, y, align, width = PART_W) => {
     nameText(term, x, y, {
       align,
       valign: "bottom",
       alpha: a * named(t, termAt),
       set: "09.4:parts",
     });
-    nameText(said, x, y + 8, {
+    nameText(said, x, y + NOTE_GAP, {
       align,
       valign: "top",
       size: NOTE,
@@ -407,11 +447,11 @@ function close(s, t, a) {
       Y +
       MOUTH[1] -
       (labelSize(LABEL) +
-        8 +
+        NOTE_GAP +
         labelSize(NOTE) * (1 + LEADING * (wrapName(said, width, NOTE).length - 1))) /
         2 +
       labelSize(LABEL),
-    under = Y + point + 4 * NAME_GAP + labelSize(LABEL) + 4,
+    under = Y + point + 4 * NAME_GAP + labelSize(LABEL) + UNDER_NUDGE,
     // The origin's note stands on the narration's words in full, the English as the two lines granted with the
     // picture-names sheet and the Chinese on one line, about 350 px either way: more than the bowl holds beside the
     // point (about 230 px to the ring's inner edge). So the origin's names stand in the mark's mouth, from where the
@@ -421,7 +461,7 @@ function close(s, t, a) {
     originSaid = en
       ? [word("a-question-bounded"), word("before-it-becomes-a-change")]
       : word("a-question-bounded-before-a-change"),
-    originWidth = 380;
+    originWidth = PART_W;
   pair(
     word("one-origin"),
     originAt,

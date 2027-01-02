@@ -20,7 +20,7 @@ import {
   wrapName,
 } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
@@ -34,6 +34,44 @@ const R1 = 370,
   OWNER = [170, 120],
   LIST = [140, 170];
 export { SCRIPT };
+/* The example's columns in its two pictures: the Agent, its makings and the owners, each at its place while the
+ * makings show and while the owners carry the picture; a centred group stands FRAME_AXIS less half its reach. The
+ * Agent's ring reaches AGENT_REACH either side; links turn LINK_MID right of the Agent and stop LINK_GAP short of the
+ * marks they join, and the links between a making and its owner stop LINK_END_GAP short of each and draw back to
+ * leads LEAD_IN inside the owners' edges. */
+const AGENT_MAKINGS_X = 640,
+  AGENT_OWNERS_X = 400,
+  MAKING_MAKINGS_X = 1040,
+  MAKING_OWNERS_X = 760,
+  OWNER_MAKINGS_X = 1330,
+  OWNER_OWNERS_X = 1150,
+  AGENT_Y = 495,
+  AGENT_RING = 52,
+  AGENT_REACH = AGENT_RING + 1,
+  LINK_MID = 125,
+  LINK_GAP = 10,
+  LINK_END_GAP = 12,
+  LEAD_IN = 150,
+  DUTY_INSET = 20,
+  DUTY_ABOVE = 26,
+  REFUSAL_X = 700,
+  REFUSAL_SHIFT = 60;
+/* The ghost stage's picture before its centring offset: the script at SCRIPT_X, the finder at FINDER_X and the
+ * question at QUESTION_X, the declared check at CHECK_X, rising from the owners' place at 07.1's row R1 to GHOST_Y;
+ * the results stand at RESULT_Y. The finder's name reaches at least FINDER_REACH either side of its axis, its link
+ * leaves FINDER_LINK right of it, and names under the stage's marks hang GHOST_NAME_DROP below them. */
+const SCRIPT_X = 640,
+  FINDER_X = 390,
+  FINDER_REACH = 30,
+  FINDER_LINK = 40,
+  FINDER_DROP = 8,
+  QUESTION_X = 975,
+  CHECK_X = 1310,
+  GHOST_Y = 380,
+  RESULT_Y = 625,
+  GHOST_NAME_DROP = 60,
+  MONTHS_RIGHT = 38,
+  ASK_UP = 6;
 /* A Change's task list: a document whose rows are tick boxes and lines, drawn as one stroke; its first `done` rows
  * are ticked at the ink `tick`, the last of them at `last`, so a list ticked one row at a time fades each tick in. Its
  * rows run from `first` of its height over `span` of it, and their lines end `reach` of its width right of its axis; a
@@ -106,7 +144,7 @@ const CONTEXT_W = 400,
 function exampleContext(alpha, flow) {
   const name = word("the-example"),
     // The pipeline spans its width about its centre.
-    x = 960 + (NAME_GAP + measure(name)) / 2;
+    x = FRAME_AXIS + (NAME_GAP + measure(name)) / 2;
   pipelineMark(x, CONTEXT_Y, CONTEXT_W, { alpha, flow });
   nameText(name, x - CONTEXT_W / 2 - NAME_GAP, CONTEXT_Y, { align: "right", alpha });
 }
@@ -154,37 +192,37 @@ export function makings(s, t, a) {
   // picture standing over 50 px off centre (zh-R16-08). The makings leave over the settle's first 0.4 s, so the
   // obligations' names, which follow their owners, never pass over a making still shown.
   const owners = ownersShift(),
-    settleWay = 1330 + owners - 1150,
+    settleWay = OWNER_MAKINGS_X + owners - OWNER_OWNERS_X,
     settleFrom = glideStart(caseAt + 0.05, settleWay, 0.6);
   const gone = a * mix(1, 0.58, ramp(t, retireAt + 0.05, 0.4)) * (1 - ramp(t, settleFrom, 0.4));
   // How far each column's marks and names reach either side of its axis.
-  const agentHalf = Math.max(53, measure(word("the-first-agent")) / 2),
+  const agentHalf = Math.max(AGENT_REACH, measure(word("the-first-agent")) / 2),
     makingHalf = Math.max(
       SCRIPT[0] / 2,
       nameWidth(word("temporary-deduplication-script"), NAME_WRAP) / 2,
       measure(word("progress-sheet")) / 2,
     ),
-    first = 960 - (640 - agentHalf + 1040 + makingHalf) / 2,
+    first = FRAME_AXIS - (AGENT_MAKINGS_X - agentHalf + MAKING_MAKINGS_X + makingHalf) / 2,
     owned = owners,
     // Before its makings arrive, the Agent stands alone at the frame's centre.
-    alone = 960 - 640,
+    alone = FRAME_AXIS - AGENT_MAKINGS_X,
     start = mix(alone, first, glideShare(t, scriptAt + 0.05, first - alone, 0.9)),
     // The makings step left by the film's structural glide over the making's way, the longer of the two; the owners
     // settle and the obligations' links draw back to their leads over the owners' way.
-    lift = glideShare(t, moveAt + 0.05, 1040 + first - 760 - owned, 0.9),
+    lift = glideShare(t, moveAt + 0.05, MAKING_MAKINGS_X + first - MAKING_OWNERS_X - owned, 0.9),
     settle = glideShare(t, settleFrom, settleWay, 0.6);
-  const AX = mix(640 + start, 400 + owned, lift),
-    MX = mix(1040 + start, 760 + owned, lift),
-    OX = mix(1330 + owned, 1150, settle),
-    AY = 495,
+  const AX = mix(AGENT_MAKINGS_X + start, AGENT_OWNERS_X + owned, lift),
+    MX = mix(MAKING_MAKINGS_X + start, MAKING_OWNERS_X + owned, lift),
+    OX = mix(OWNER_MAKINGS_X + owned, OWNER_OWNERS_X, settle),
+    AY = AGENT_Y,
     flow = flowClock(t);
   // The example sets the scene for the Agent and its makings, and leaves with its name as the owners arrive.
   exampleContext(a * named(t, exampleAt) * (1 - ramp(t, checkAt + 0.05, 0.4)), flow);
   // The Agent and its place stand from the cut; its name may lead its clause by a fifth of a second, so the thought
   // is named within its first second.
   agent(AX, AY, { size: 1.5, alpha: gone });
-  ring(AX, AY, 52, { color: P.line, alpha: gone, width: 2 });
-  nameText(word("the-first-agent"), AX, AY + 52 + NAME_GAP, {
+  ring(AX, AY, AGENT_RING, { color: P.line, alpha: gone, width: 2 });
+  nameText(word("the-first-agent"), AX, AY + AGENT_RING + NAME_GAP, {
     valign: "top",
     alpha: gone * ramp(t, agentAt - 0.35, 0.4),
     set: "07.1:makings",
@@ -194,8 +232,8 @@ export function makings(s, t, a) {
   const sIn = gone * named(t, scriptAt),
     hIn = gone * named(t, sheetAt),
     // The links turn clear of the Agent's name at their left and of the script's name at their right.
-    mid = AX + 125;
-  link(AX + 52, AY, MX - SCRIPT[0] / 2 - 10, R1, {
+    mid = AX + LINK_MID;
+  link(AX + AGENT_RING, AY, MX - SCRIPT[0] / 2 - LINK_GAP, R1, {
     route: "hvh",
     mid,
     alpha: sIn,
@@ -203,7 +241,7 @@ export function makings(s, t, a) {
     flow,
     flowEvery: FLOW_EVERY,
   });
-  link(AX + 52, AY, MX - SHEET[0] / 2 - 10, R2, {
+  link(AX + AGENT_RING, AY, MX - SHEET[0] / 2 - LINK_GAP, R2, {
     route: "hvh",
     mid,
     alpha: hIn,
@@ -264,15 +302,15 @@ export function makings(s, t, a) {
     ],
     [R2, MX + SHEET[0] / 2, OX - LIST[0] / 2, progressAt, [word("progress")], []],
   ];
-  const lead = Math.min(...rows.map(([, , to]) => to)) - 150,
-    spans = rows.map(([, from, to]) => [mix(from + 12, lead, settle), to - 12]);
+  const lead = Math.min(...rows.map(([, , to]) => to)) - LEAD_IN,
+    spans = rows.map(([, from, to]) => [mix(from + LINK_END_GAP, lead, settle), to - LINK_END_GAP]);
   // The two names stand one above the other on one axis, the middle of their links, and stop short of the owners'
   // edges.
   const axis = Math.min(
     (spans[0][0] + spans[0][1] + spans[1][0] + spans[1][1]) / 4,
     ...rows.map(
       ([, , to, , term, qual]) =>
-        to - 20 - Math.max(measure(term[0]), ...qual.map((v) => measure(v, NOTE))) / 2,
+        to - DUTY_INSET - Math.max(measure(term[0]), ...qual.map((v) => measure(v, NOTE))) / 2,
     ),
   );
   rows.forEach(([y, , , at, term, qual], i) => {
@@ -292,7 +330,7 @@ export function makings(s, t, a) {
       qual,
       [at],
       axis,
-      y - 26 - termRowLayout(term, qual, Infinity, false).height,
+      y - DUTY_ABOVE - termRowLayout(term, qual, Infinity, false).height,
       {
         alpha: a,
         align: "center",
@@ -303,7 +341,7 @@ export function makings(s, t, a) {
   });
   // Kept just in case: refused where the makings stood. The English refusal, the wider, stands 60 px nearer the owners,
   // so the finished picture's box stays within the reviewers' 50 px with the example stepped left.
-  rejectedName(word("just-in-case"), L(700, 760), AY, {
+  rejectedName(word("just-in-case"), L(REFUSAL_X, REFUSAL_X + REFUSAL_SHIFT), AY, {
     alpha: a * named(t, caseAt),
     mark: ramp(t, caseAt + 0.3, 0.4),
   });
@@ -311,13 +349,13 @@ export function makings(s, t, a) {
 /* How far the Agent with its owners stands shifted so that, from the Agent's name to the owners' widest name, it is
  * centred on the frame. */
 function ownersShift() {
-  const agentHalf = Math.max(53, measure(word("the-first-agent")) / 2),
+  const agentHalf = Math.max(AGENT_REACH, measure(word("the-first-agent")) / 2),
     ownerHalf = Math.max(
       OWNER[0] / 2,
       nameWidth(CHECK_NAME(), 300) / 2,
       nameWidth(word("the-official-change-s-task-list"), NAME_WRAP) / 2,
     );
-  return 960 - (400 - agentHalf + 1330 + ownerHalf) / 2;
+  return FRAME_AXIS - (AGENT_OWNERS_X - agentHalf + OWNER_MAKINGS_X + ownerHalf) / 2;
 }
 /* A kept script: its window as a dashed outline, an obsolete mark that no owner carries. */
 function ghostScript(x, y, alpha) {
@@ -364,21 +402,26 @@ export function ghost(s, t, a) {
   const FOUND = en
       ? [word("someone-may-find-it"), word("and-use-it")]
       : word("someone-may-find-it-and-use-it"),
-    left = Math.min(390 - 30, 390 - nameWidth(FOUND, 220) / 2),
-    right = Math.max(1310 + OWNER[0] / 2, 1310 + nameWidth(CHECK_NAME(), 300) / 2),
-    DX = 960 - (left + right) / 2,
+    left = Math.min(FINDER_X - FINDER_REACH, FINDER_X - nameWidth(FOUND, 220) / 2),
+    right = Math.max(CHECK_X + OWNER[0] / 2, CHECK_X + nameWidth(CHECK_NAME(), 300) / 2),
+    DX = FRAME_AXIS - (left + right) / 2,
     // Until the finder comes, the script and the check stand alone in their places of the finished picture, the two
     // together centred on the frame, from the script's left edge to the check's outer edge.
-    ALONE = 960 - (640 - SCRIPT[0] / 2 + right) / 2;
-  const rise = glideShare(t, backAt + 0.2, Math.hypot(1310 + ALONE - 1150, 380 - R1), 0.9),
+    ALONE = FRAME_AXIS - (SCRIPT_X - SCRIPT[0] / 2 + right) / 2;
+  const rise = glideShare(
+      t,
+      backAt + 0.2,
+      Math.hypot(CHECK_X + ALONE - OWNER_OWNERS_X, GHOST_Y - R1),
+      0.9,
+    ),
     off = mix(ALONE, DX, glideShare(t, foundAt + 0.05, DX - ALONE, 0.9)),
-    CX = mix(1150, 1310 + off, rise),
-    CY = mix(R1, 380, rise),
-    GX = 640 + off,
-    FX = 390 + off,
-    QX = 975 + off,
-    Y = 380,
-    RY = 625;
+    CX = mix(OWNER_OWNERS_X, CHECK_X + off, rise),
+    CY = mix(R1, GHOST_Y, rise),
+    GX = SCRIPT_X + off,
+    FX = FINDER_X + off,
+    QX = QUESTION_X + off,
+    Y = GHOST_Y,
+    RY = RESULT_Y;
   declaredCheck(CX, CY, a);
   nameText(CHECK_NAME(), CX, CY + OWNER[1] / 2 + NAME_GAP, { valign: "top", width: 300, alpha: a });
   const g = a * named(t, backAt),
@@ -393,23 +436,26 @@ export function ghost(s, t, a) {
     valign: "top",
     alpha: g,
   });
-  nameText(word("months-later"), GX + SCRIPT[0] / 2 + 38, Y - SCRIPT[1] / 2, {
+  nameText(word("months-later"), GX + SCRIPT[0] / 2 + MONTHS_RIGHT, Y - SCRIPT[1] / 2, {
     align: "left",
     alpha: m,
   });
   // Someone takes the script up.
   const f = a * named(t, foundAt);
-  person(FX, Y + 8, { size: 1.3, alpha: f });
-  link(FX + 40, Y, GX - SCRIPT[0] / 2 - 10, Y, { alpha: f, draw: { t, at: foundAt + 0.05 } });
+  person(FX, Y + FINDER_DROP, { size: 1.3, alpha: f });
+  link(FX + FINDER_LINK, Y, GX - SCRIPT[0] / 2 - LINK_GAP, Y, {
+    alpha: f,
+    draw: { t, at: foundAt + 0.05 },
+  });
   if (en)
-    growName(t, FOUND, [foundAt, useAt], FX, Y + 60 + NAME_GAP, {
+    growName(t, FOUND, [foundAt, useAt], FX, Y + GHOST_NAME_DROP + NAME_GAP, {
       align: "center",
       width: 220,
       alpha: a,
       build: true,
     });
   else
-    nameText(FOUND, FX, Y + 60 + NAME_GAP, {
+    nameText(FOUND, FX, Y + GHOST_NAME_DROP + NAME_GAP, {
       valign: "top",
       width: 220,
       alpha: f,
@@ -419,15 +465,18 @@ export function ghost(s, t, a) {
     r2 = a * named(t, differAt),
     q = a * named(t, trustAt);
   resultCard(GX, RY, 3, { alpha: r1 });
-  nameText(word("its-results"), GX, RY + 60 + NAME_GAP, {
+  nameText(word("its-results"), GX, RY + GHOST_NAME_DROP + NAME_GAP, {
     valign: "top",
     alpha: r1,
   });
   resultCard(CX, RY, 4, { alpha: r2 });
-  nameText(word("the-check-s-results"), CX, RY + 60 + NAME_GAP, {
+  nameText(word("the-check-s-results"), CX, RY + GHOST_NAME_DROP + NAME_GAP, {
     valign: "top",
     alpha: r2,
   });
-  askIcon(QX, RY - 6, 30, { alpha: q, color: P.ink });
-  nameText(word("which-to-trust"), QX, RY + 60 + NAME_GAP, { valign: "top", alpha: q });
+  askIcon(QX, RY - ASK_UP, 30, { alpha: q, color: P.ink });
+  nameText(word("which-to-trust"), QX, RY + GHOST_NAME_DROP + NAME_GAP, {
+    valign: "top",
+    alpha: q,
+  });
 }

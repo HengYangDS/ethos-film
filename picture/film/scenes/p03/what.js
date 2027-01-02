@@ -9,6 +9,10 @@ import { L } from "../../edition.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { standStages } from "../../timing/stages.js";
+/* The side the systems and the aims lean to keep their mass on the frame's centre: in Chinese their mass stood 102 px
+ * left and 106 px right of the centre, so each stands that far toward it as a whole, within the shifts that cleared
+ * them on the picture gate's mass samples of 13 December 2026. */
+const STAGE_LEAN = { systems: L(28, 0), aims: L(-30, 0) };
 scenes["03"] = function (s, t) {
   const c = { first: s.words[0].start };
   const take = (pairs) =>
@@ -141,9 +145,7 @@ scenes["03"] = function (s, t) {
   c.reader = cueFrom(s, "后来的人", "someone", c.aCut);
   // The tools arrive on the words that turn to them in Chinese, and on the word that names them in English.
   c.toolsAt = cueFrom(s, "别的功能", "tools", c.elseAt);
-  // Each stage stands on the frame's centre (timing/stages.js). The systems and the aims lean a little to one side in
-  // Chinese (their mass stood 102 px left and 106 px right of x 960) and stand that far toward the centre as a whole,
-  // within the shifts that cleared them on the picture gate's mass samples of 13 December 2026.
+  // Each stage stands on the frame's centre (timing/stages.js); the systems and the aims lean by STAGE_LEAN.
   const stage = (draw, from, to, o = {}) => ({
     at: from && c[from],
     until: to && c[to],
@@ -157,8 +159,8 @@ scenes["03"] = function (s, t) {
     lifetimes: stage(stageLifetimes, "lCut", "aCut"),
     scope: stage(stageScope, "aCut", "tCut"),
     tools: stage(stageTools, "tCut", "sCut"),
-    systems: stage(stageSystems, "sCut", "layerCut", { dx: L(28, 0) }),
+    systems: stage(stageSystems, "sCut", "layerCut", { dx: STAGE_LEAN.systems }),
     layer: stage(stageLayer, "layerCut", "aimsCut"),
-    aims: stage(stageAims, "aimsCut", null, { dx: L(-30, 0) }),
+    aims: stage(stageAims, "aimsCut", null, { dx: STAGE_LEAN.aims }),
   });
 };

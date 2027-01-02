@@ -14,8 +14,8 @@ import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
-import { rowNameTop } from "../../naming/placement.js";
-import { LABEL, P } from "../../palette.js";
+import { CONTENT_CY, rowNameTop } from "../../naming/placement.js";
+import { FRAME_AXIS, FRAME_CY, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
@@ -23,6 +23,58 @@ import { voiceTime } from "filmkit/timing/pauses.js";
 import { crossYield, glideShare, pacedWay } from "../../timing/pauses.js";
 import { card, recordRows } from "../p04/marks.js";
 import { SCRIPT, listRows, nameWidth, taskList } from "./example.js";
+/* Rule four's table: the key at LEG, the duties at DUTY and the owners at OWN; the columns' axes at C1_X and C2_X,
+ * the three repositories of the second column at REPO_PITCH about C2_X, the kernel's radius, the repositories' size,
+ * the key's gap and run, and the gap links keep from the marks they join. */
+const LEG = 770,
+  DUTY = 410,
+  OWN = 580,
+  C1_X = 690,
+  C2_X = 1230,
+  REPO_PITCH = 110,
+  KERNEL = 34,
+  REPO = [96, 76],
+  KEY_GAP = 16,
+  KEY_RUN = 96,
+  LINK_GAP = 12;
+/* 07.4's own repository stage: the kernel at KERNEL_X with radius KERNEL_R and reach KERNEL_REACH, the ledger on the
+ * frame's axis, the other repositories at REPO_GROUP_X at one pitch, its own repository at OWN_Y and the group at
+ * GROUP_Y; the links turn at LINK_TURN_X and leave the kernel KERNEL_LINK_OUT right of its centre. */
+const KERNEL_X = 620,
+  KERNEL_R = 60,
+  KERNEL_REACH = 52,
+  KERNEL_LINK_OUT = 72,
+  LINK_TURN_X = 1124,
+  OWN_REPO = [180, 110],
+  OWN_Y = 330,
+  GROUP_Y = 690,
+  GROUP_W = 100,
+  GROUP_H = 76,
+  OWN_LEDGER = [100, 130],
+  REPO_GROUP_X = 1210,
+  REPO_GROUP_PITCH = 120,
+  REPO_GROUP = [0, 1, 2].map((i) => REPO_GROUP_X + i * REPO_GROUP_PITCH);
+/* The replacement's row and the duplicates card: the script and the duplicates either side of the frame's axis at
+ * ROW_HALF, the duplicates' records inset DUP_INSET inside their card and DUP_ROW_UP above its centre; links stop
+ * MARK_GAP short of their marks, and the duplicates' link rises UP_INSET inside the check's right edge. */
+const ROW_HALF = 260,
+  DUP_INSET = 30,
+  DUP_ROW_UP = 18,
+  MARK_GAP = 10,
+  UP_INSET = 30;
+/* The official Change and the record: the Change at CHANGE_X, the bracket BRACKET_W wide and BRACKET_H either side of
+ * its rows; the record's ledger CLOSING_LEDGER at least RECORD_MIN_DX right of the Change, its link stopping
+ * LEDGER_GAP short of it, and the refusal REFUSAL_DROP below the names' line. */
+const CHANGE_X = 700,
+  CLOSING_LEDGER = [110, 140],
+  RECORD_MIN_DX = 540,
+  BRACKET_W = 14,
+  BRACKET_INSET = 18,
+  BRACKET_GAP = 2,
+  BRACKET_H = 21,
+  LEDGER_GAP = 7,
+  LINK_INSET = 4,
+  REFUSAL_DROP = 100;
 /* Repositories of one group drawn as one mark: their stores one fill, their outlines and branch glyphs one stroke, so
  * one name names the group. `checks` ticks each with a check of its own, again in one stroke. */
 export function repoGroup(xs, y, w, h, { alpha = 1, checks = 0 } = {}) {
@@ -79,13 +131,13 @@ function ruleHeading(t, { kick, kickAt, rule, ruleAt, settleAt, alpha }) {
       RULE_Y +
       labelSize(LABEL) * (1 + LEADING * (rest.lines.length - 1)) -
       (KICK_Y - labelSize(NOTE) / 2),
-    top = 500 - (e.bottom - e.top + GLYPH_GAP + text) / 2,
+    top = CONTENT_CY - (e.bottom - e.top + GLYPH_GAP + text) / 2,
     open = {
-      mx: 960 - (e.left + e.right) / 2,
+      mx: FRAME_AXIS - (e.left + e.right) / 2,
       my: top - e.top,
       dy: top + e.bottom - e.top + GLYPH_GAP + labelSize(NOTE) / 2 - KICK_Y,
-      kick: 960 - measure(kick, NOTE) / 2,
-      rule: 960 - Math.max(...rest.lines.map((v) => measure(v))) / 2,
+      kick: FRAME_AXIS - measure(kick, NOTE) / 2,
+      rule: FRAME_AXIS - Math.max(...rest.lines.map((v) => measure(v))) / 2,
     };
   // While the rule is spoken the column drifts slowly up, as one, toward the glyph's place in voice time, keeping the
   // axis. It settles on the next words by the structural glide: the column rises as one and its parts move across
@@ -169,24 +221,18 @@ export function ruleFour(s, t, a) {
   const heads = [everyAt, oneAt],
     duties = [sharedAt, ownAt],
     owners = [ethosAt, eachAt],
-    // The key stands at the name size, so it keeps three gaps of ground under the owners' names.
-    LEG = 770,
-    DUTY = 410,
-    OWN = 580,
     // The columns' axes: the first on the frame's axis while it stands alone, then both either side of it. They
     // glide across on the owners' word while the links' flows run down them, so the flows give their pace up to the
     // glide (timing/pauses.js crossYield): the two paces join at right angles.
     glideAt = eachAt + 0.05,
-    glideWay = 960 - 690,
+    glideWay = FRAME_AXIS - C1_X,
     glideLeast = 0.9,
     shift = mix(glideWay, 0, glideShare(t, glideAt, glideWay, glideLeast)),
     yielded = crossYield(t, glideAt, glideWay, glideLeast),
-    C1 = 690 + shift,
-    C2 = 1230 + shift,
+    C1 = C1_X + shift,
+    C2 = C2_X + shift,
     flow = flowClock(t) - yielded,
-    G = [C2 - 110, C2, C2 + 110],
-    KERNEL = 34,
-    REPO = [96, 76],
+    G = [C2 - REPO_PITCH, C2, C2 + REPO_PITCH],
     // The owners' names share one baseline under the taller of their marks.
     ownerTop = rowNameTop([OWN + KERNEL, OWN + REPO[1] / 2]),
     e = a * named(t, ethosAt),
@@ -198,10 +244,8 @@ export function ruleFour(s, t, a) {
   // it holds the picture on the centre while the columns above it build.
   const every = word("obligation-2"),
     one = word("exactly-one-owner"),
-    KEY_GAP = 16,
-    KEY_RUN = 96,
     keyWidth = measure(every) + 2 * KEY_GAP + KEY_RUN + measure(one),
-    kx = 960 - keyWidth / 2,
+    kx = FRAME_AXIS - keyWidth / 2,
     ky = LEG;
   nameText(every, kx, ky, {
     align: "left",
@@ -224,7 +268,7 @@ export function ruleFour(s, t, a) {
     alpha: a * listIn(t, duties, 0),
     set: "07.3:duties",
   });
-  link(C1, d1.bottom + 12, C1, OWN - KERNEL - 12, {
+  link(C1, d1.bottom + LINK_GAP, C1, OWN - KERNEL - LINK_GAP, {
     alpha: e,
     draw: { t, at: ethosAt + 0.05 },
     flow,
@@ -241,7 +285,7 @@ export function ruleFour(s, t, a) {
     alpha: a * listIn(t, duties, 1),
     set: "07.3:duties",
   });
-  link(C2, d2.bottom + 12, C2, OWN - REPO[1] / 2 - 12, {
+  link(C2, d2.bottom + LINK_GAP, C2, OWN - REPO[1] / 2 - LINK_GAP, {
     alpha: o,
     draw: { t, at: ownAt + 0.05 },
     flow: flowClock(t, 0.5) - yielded,
@@ -255,7 +299,7 @@ export function ruleFour(s, t, a) {
 }
 /* ETHOS's own repository, ticked by the obligations it ships. */
 function ownRepo(x, y, alpha, ticked) {
-  repoIcon(x, y, 180, 110, { alpha });
+  repoIcon(x, y, OWN_REPO[0], OWN_REPO[1], { alpha });
   check(x + 30, y + 10, 40, { alpha: alpha * ticked, width: 4 });
 }
 /* 07.4, first: ETHOS, as its kernel, judges its own repository on its words; the same obligations it ships stand
@@ -272,28 +316,28 @@ export function ownRepository(s, t, a) {
     ["同一套义务", "the same obligations"],
   ]);
   // The kernel's hexagon reaches 52 px either side of its centre; the group of repositories ends at its last outline.
-  const DX = 960 - (620 - 52 + 1450 + 50) / 2,
-    KX = 620 + DX,
-    LX = 960 + DX,
-    MID = 1124 + DX,
-    G = [1210, 1330, 1450].map((x) => x + DX),
+  const DX = FRAME_AXIS - (KERNEL_X - KERNEL_REACH + REPO_GROUP.at(-1) + GROUP_W / 2) / 2,
+    KX = KERNEL_X + DX,
+    LX = FRAME_AXIS + DX,
+    MID = LINK_TURN_X + DX,
+    G = REPO_GROUP.map((x) => x + DX),
     OWNX = G[1],
     flow = flowClock(t),
     o = a * named(t, ownAt),
     g = a * named(t, allAt),
     l = a * named(t, sameAt),
     // The kernel's name and the obligations' share one baseline under the taller of their marks.
-    top = rowNameTop([500 + 60, 500 + 65]);
-  kernelIcon(KX, 500, 60, { alpha: a, color: P.ink });
+    top = rowNameTop([CONTENT_CY + KERNEL_R, CONTENT_CY + OWN_LEDGER[1] / 2]);
+  kernelIcon(KX, CONTENT_CY, KERNEL_R, { alpha: a, color: P.ink });
   nameText("ETHOS", KX, top, { valign: "top", alpha: a * named(t, ethosAt) });
-  link(KX + 72, 500, OWNX - 102, 330, {
+  link(KX + KERNEL_LINK_OUT, CONTENT_CY, OWNX - OWN_REPO[0] / 2 - LINK_GAP, OWN_Y, {
     route: "hvh",
     mid: MID,
     alpha: o,
     draw: { t, at: ownAt + 0.05 },
     flow,
   });
-  link(LX + 50, 500, G[0] - 62, 690, {
+  link(LX + OWN_LEDGER[0] / 2, CONTENT_CY, G[0] - GROUP_W / 2 - LINK_GAP, GROUP_Y, {
     route: "hvh",
     mid: MID,
     alpha: l,
@@ -302,17 +346,17 @@ export function ownRepository(s, t, a) {
   });
   // The repository stands with the kernel from the cut, so the kernel never stands alone at the left; its name and
   // the link that judges it come on their words.
-  ownRepo(OWNX, 330, a, named(t, sameAt + 0.4));
-  nameText(word("its-own-repository"), OWNX, 385 + NAME_GAP, {
+  ownRepo(OWNX, OWN_Y, a, named(t, sameAt + 0.4));
+  nameText(word("its-own-repository"), OWNX, OWN_Y + OWN_REPO[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: o,
   });
-  repoGroup(G, 690, 100, 76, { alpha: g, checks: named(t, sameAt + 0.4) });
-  nameText(word("every-other-repository"), G[1], 728 + NAME_GAP, {
+  repoGroup(G, GROUP_Y, GROUP_W, GROUP_H, { alpha: g, checks: named(t, sameAt + 0.4) });
+  nameText(word("every-other-repository"), G[1], GROUP_Y + GROUP_H / 2 + NAME_GAP, {
     valign: "top",
     alpha: g,
   });
-  ledger(LX, 500, 100, 130, { alpha: l });
+  ledger(LX, CONTENT_CY, OWN_LEDGER[0], OWN_LEDGER[1], { alpha: l });
   nameText(word("the-same-obligations"), LX, top, {
     valign: "top",
     width: 300,
@@ -337,12 +381,10 @@ export function ownRepository(s, t, a) {
 const DUPLICATES = [200, 104],
   ROW_GAP = 18,
   CHECK = [460, 240];
-/* The frame's centre line, about which the reviewers measure a still state's balance, and the line the row's names end
- * on at the lowest: the caption's ink begins at about y 956, and with the scene's camera the names then end about
- * 85 px above it. They ended 54 px above it, 32 px further from their own figure than now, so the caption read as the
- * figure's third row (zh-R19-05). */
-const FRAME_CY = 540,
-  ROW_NAMES_BOTTOM = 864;
+/* The line the row's names end on at the lowest: the caption's ink begins at about y 956, and with the scene's camera
+ * the names then end about 85 px above it. They ended 54 px above it, 32 px further from their own figure than now, so
+ * the caption read as the figure's third row (zh-R19-05). */
+const ROW_NAMES_BOTTOM = 864;
 /* The replacement: the declared check (example.js) drawn large, its check as four lines of code under the repository's
  * branch and its tick right of them, at the declared check's place for its tick. */
 function replacementCheck(x, y, alpha) {
@@ -385,15 +427,15 @@ export function replacement(s, t, a) {
     top = Math.min(FRAME_CY - (first + height) / 4, ROW_NAMES_BOTTOM - height),
     CY = top + ruleHeight + NAME_GAP + CHECK[1] / 2,
     RY = CY + CHECK[1] / 2 + NAME_GAP + em + ROW_GAP + SCRIPT[1] / 2,
-    SX = 960 - 260,
-    DX = 960 + 260,
+    SX = FRAME_AXIS - ROW_HALF,
+    DX = FRAME_AXIS + ROW_HALF,
     rowTop = rowNameTop([RY + SCRIPT[1] / 2, RY + DUPLICATES[1] / 2]),
     n = a * named(t, cutAt),
     sIn = a * named(t, scriptAt),
     dIn = a * named(t, dupAt);
-  termRow(t, term, [cutAt], qual, [weakAt], 960, top, { alpha: a, align: "center" });
-  replacementCheck(960, CY, n);
-  nameText(word("the-declared-check"), 960, CY + CHECK[1] / 2 + NAME_GAP, {
+  termRow(t, term, [cutAt], qual, [weakAt], FRAME_AXIS, top, { alpha: a, align: "center" });
+  replacementCheck(FRAME_AXIS, CY, n);
+  nameText(word("the-declared-check"), FRAME_AXIS, CY + CHECK[1] / 2 + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, checkAt),
   });
@@ -402,17 +444,17 @@ export function replacement(s, t, a) {
   // The duplicates: a card of two records that are one and the same, as 04.5's exact repeat.
   const [w, h] = DUPLICATES;
   card(DX - w / 2, RY - h / 2, w, h, { alpha: dIn });
-  recordRows(DX - w / 2 + 30, RY - 18, w - 60, [0, 1], { alpha: dIn });
+  recordRows(DX - w / 2 + DUP_INSET, RY - DUP_ROW_UP, w - 2 * DUP_INSET, [0, 1], { alpha: dIn });
   nameText(word("every-duplicate"), DX, rowTop, { valign: "top", alpha: dIn });
   // What the script caught runs from it to the duplicates, on the later of their words; the duplicates run straight up
   // into the declared check, 30 px inside its right edge, on the words that say it must catch them, once they stand.
-  link(SX + SCRIPT[0] / 2 + 10, RY, DX - w / 2 - 10, RY, {
+  link(SX + SCRIPT[0] / 2 + MARK_GAP, RY, DX - w / 2 - MARK_GAP, RY, {
     alpha: Math.min(sIn, dIn),
     draw: { t, at: Math.max(scriptAt, dupAt) + 0.05 },
     flow: flowClock(t),
   });
-  const UP = 960 + CHECK[0] / 2 - 30;
-  link(UP, RY - h / 2 - 10, UP, CY + CHECK[1] / 2 + 10, {
+  const UP = FRAME_AXIS + CHECK[0] / 2 - UP_INSET;
+  link(UP, RY - h / 2 - MARK_GAP, UP, CY + CHECK[1] / 2 + MARK_GAP, {
     alpha: Math.min(n, dIn),
     draw: { t, at: Math.max(catchAt, dupAt) + 0.1 },
     flow: flowClock(t, 0.5),
@@ -449,30 +491,38 @@ export function closing(s, t, a) {
     // middle, and the unfinished rows' link between the last two.
     ROWS = { first: 0.24, span: 0.62, reach: 0.4 },
     rowsY = listRows(DY, H, 4, ROWS.first, ROWS.span),
-    BX = W / 2 + 18,
-    left = Math.min(700 - W / 2, 700 - nameWidth(word("an-official-change")) / 2),
+    BX = W / 2 + BRACKET_INSET,
+    left = Math.min(CHANGE_X - W / 2, CHANGE_X - nameWidth(word("an-official-change")) / 2),
     DELIVERED_WIDTH = L(330, 300),
-    delivered = 700 + BX + 14 + 2 + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH),
+    delivered =
+      CHANGE_X + BX + BRACKET_W + BRACKET_GAP + NAME_GAP + nameWidth(DELIVERED, DELIVERED_WIDTH),
     // The record's ledger, 110 px wide, stands RECORD_DX right of the Change: 540 px, or as far as keeps two gaps of
     // ground between the delivered rows' name and the ledger's edge.
-    RECORD_DX = Math.max(540, delivered - 700 + 2 * NAME_GAP + 55),
-    right = Math.max(700 + RECORD_DX + 55, 700 + RECORD_DX + nameWidth(RECORD, 300) / 2, delivered),
+    RECORD_DX = Math.max(
+      RECORD_MIN_DX,
+      delivered - CHANGE_X + 2 * NAME_GAP + CLOSING_LEDGER[0] / 2,
+    ),
+    right = Math.max(
+      CHANGE_X + RECORD_DX + CLOSING_LEDGER[0] / 2,
+      CHANGE_X + RECORD_DX + nameWidth(RECORD, 300) / 2,
+      delivered,
+    ),
     // Where the Change stands from its words: where it and its delivered rows, arriving a moment later, are centred.
-    centred = 960 - (left + delivered) / 2,
+    centred = FRAME_AXIS - (left + delivered) / 2,
     // English: the Change alone, centred by its list and its name, until its delivered rows' words.
-    alone = 960 - (left + Math.max(700 + W / 2, 1400 - left)) / 2,
+    alone = FRAME_AXIS - (left + Math.max(CHANGE_X + W / 2, CHANGE_X + (CHANGE_X - left))) / 2,
     first = mix(
       L(centred, alone),
       centred,
       glideShare(t, deliveredAt + 0.05, L(0, centred - alone), 0.7),
     ),
     // The picture's offset: that place, then, on the record's words, where the whole is centred.
-    whole = 960 - (left + right) / 2,
+    whole = FRAME_AXIS - (left + right) / 2,
     S = mix(first, whole, glideShare(t, recordAt + 0.05, whole - centred, 0.9)),
-    LX = 700 + S,
-    RX = 700 + RECORD_DX + S,
+    LX = CHANGE_X + S,
+    RX = CHANGE_X + RECORD_DX + S,
     RY = (rowsY[2] + rowsY[3]) / 2,
-    top = rowNameTop([DY + H / 2, RY + 70]);
+    top = rowNameTop([DY + H / 2, RY + CLOSING_LEDGER[1] / 2]);
   const c = a * named(t, changeAt),
     d = a * named(t, deliveredAt),
     r = a * named(t, recordAt),
@@ -485,31 +535,31 @@ export function closing(s, t, a) {
   // The bracket of the delivered rows, and their name beside it.
   stroke(
     () => {
-      ctx.moveTo(LX + BX, rowsY[0] - 21);
-      ctx.lineTo(LX + BX + 14, rowsY[0] - 21);
-      ctx.lineTo(LX + BX + 14, rowsY[1] + 21);
-      ctx.lineTo(LX + BX, rowsY[1] + 21);
+      ctx.moveTo(LX + BX, rowsY[0] - BRACKET_H);
+      ctx.lineTo(LX + BX + BRACKET_W, rowsY[0] - BRACKET_H);
+      ctx.lineTo(LX + BX + BRACKET_W, rowsY[1] + BRACKET_H);
+      ctx.lineTo(LX + BX, rowsY[1] + BRACKET_H);
     },
     { color: P.ink, alpha: d, width: 2.5 },
   );
-  nameText(DELIVERED, LX + BX + 16 + NAME_GAP, (rowsY[0] + rowsY[1]) / 2, {
+  nameText(DELIVERED, LX + BX + BRACKET_W + BRACKET_GAP + NAME_GAP, (rowsY[0] + rowsY[1]) / 2, {
     align: "left",
     width: DELIVERED_WIDTH,
     alpha: d,
   });
   // The unfinished rows go on record.
-  link(LX + BX + 4, RY, RX - 62, RY, {
+  link(LX + BX + LINK_INSET, RY, RX - CLOSING_LEDGER[0] / 2 - LEDGER_GAP, RY, {
     alpha: r,
     draw: { t, at: recordAt + 0.05 },
     flow: flowClock(t),
   });
-  ledger(RX, RY, 110, 140, { alpha: r });
+  ledger(RX, RY, CLOSING_LEDGER[0], CLOSING_LEDGER[1], { alpha: r });
   nameText(RECORD, RX, top, {
     valign: "top",
     width: 300,
     alpha: r,
   });
-  rejectedName(word("passing-for-done"), 960, top + 100, {
+  rejectedName(word("passing-for-done"), FRAME_AXIS, top + REFUSAL_DROP, {
     alpha: p,
     mark: ramp(t, passAt + 0.3, 0.4),
   });

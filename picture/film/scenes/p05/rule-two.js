@@ -17,14 +17,25 @@ import { named } from "filmkit/naming/lists.js";
 import { beats, listLevel, reachAt } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, TERM_GAP, nameText, rejectedName, termRow } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { mix, ramp, soon } from "filmkit/timing/easing.js";
 import { glideShare } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
 import { card, linkSet, verdictMark } from "../p04/marks.js";
 import { CLAIM_DATUM, CLAIM_H, CLAIM_RADIUS, claimPanel } from "../claim.js";
-import { PLANE_H, PLANE_STEP, PLANE_W, PLANES_TOP, planeStack, planeTop } from "./planes.js";
+import {
+  PLANE_H,
+  PLANE_PAD,
+  PLANE_STATE_INSET,
+  PLANE_STEP,
+  PLANE_TEXT_W,
+  PLANE_TOP_OFFSET,
+  PLANE_W,
+  PLANES_TOP,
+  planeStack,
+  planeTop,
+} from "./planes.js";
 const TOP = PLANES_TOP,
   ASIDE = 600;
 /* The middle of plane `i`'s row, the local proof at the base (planeTop), and the middle of the stack's `k`-th row from
@@ -34,7 +45,9 @@ const rowOf = (top, i) => planeTop(top, i) + PLANE_H / 2;
  * STEP_R, so the steps rise as a staircase from the local proof's, the nearest, at the base. Their heading hangs over
  * the staircase, left-aligned on the first step's left edge as the stack's heading is on the stack's, on the same
  * line. */
-const STEPS = [14, 32, 50, 68, 86],
+const STEP_FIRST = 14,
+  STEP_PITCH = 18,
+  STEPS = [0, 1, 2, 3, 4].map((k) => STEP_FIRST + k * STEP_PITCH),
   STEP_R = 12;
 const stepsName = () => word("a-different-next-step");
 /* How far right of the stack's right edge the staircase reaches. The steps stay within the margin the frame's box
@@ -43,7 +56,7 @@ const stepsName = () => word("a-different-next-step");
  * stage's last second (English, 15 December 2026). */
 /* The stack stands on the content centre through the scene: its own ink sits 63 px left of its box, and the steps'
  * light ink cannot balance a slide sideways. */
-const separateX = () => 960 - PLANE_W / 2;
+const separateX = () => FRAME_AXIS - PLANE_W / 2;
 /* A judgment's three outcomes and their conditions, in each edition. */
 export const outcomeNames = () => [word("pass"), word("block"), word("unknown")];
 export const outcomeQuals = () => [
@@ -54,11 +67,13 @@ export const outcomeQuals = () => [
 /* The outcomes list's columns, from the stack's left edge: the list's mark at `mark`, the names after it, and the
  * conditions in one column after the widest name. The heading's qualifier stands in that column (`heading`), or after
  * its term (`natural`) where the term ends past it, so the heading row reads on the list's grid. */
+const OUTCOME_GAP = 80,
+  OUTCOME_MARK_R = 18;
 export function outcomesColumns() {
-  const mark = PLANE_W + 80,
-    names = mark + 18 + NAME_GAP,
+  const mark = PLANE_W + OUTCOME_GAP,
+    names = mark + OUTCOME_MARK_R + NAME_GAP,
     quals = names + Math.max(...outcomeNames().map((v) => measure(v, LABEL))) + TERM_GAP,
-    natural = mark - 18 + measure(word("a-judgment")) + TERM_GAP;
+    natural = mark - OUTCOME_MARK_R + measure(word("a-judgment")) + TERM_GAP;
   return { mark, names, quals, natural, heading: Math.max(quals, natural) };
 }
 /* The parts of the outcomes list, each with how far right it reaches from the stack's left edge: the heading's term,
@@ -70,7 +85,7 @@ export function outcomesParts(c) {
     quals = outcomeQuals(),
     qualifier = measure(word("only-three-outcomes"), NOTE);
   return [
-    [c.first4, col.mark - 18 + measure(word("a-judgment"))],
+    [c.first4, col.mark - OUTCOME_MARK_R + measure(word("a-judgment"))],
     [c.three, col.heading + qualifier],
     ...[c.pass, c.block, c.unknown].map((at, i) => [at, col.names + measure(names[i])]),
     ...[c.ahead, c.conflict, c.missing].map((at, i) => [
@@ -155,7 +170,11 @@ export function separateStage(s, t, c, g) {
  * (14 December 2026). Under the planes the two stand on one column, and the link to the local proof's plane is short.
  * Under the refused inference the sentence would end past the safe area's foot at y 920, so the stack rises
  * VERIFIED_LIFT as it glides aside. */
-const VERIFIED_LIFT = 24;
+const VERIFIED_LIFT = 24,
+  STACK_BELOW = 15,
+  PANEL_TOP_GAP = 15,
+  PANEL_DROP = 12,
+  PANEL_LIFT = 1;
 export function verifiedStage(s, t, c, g) {
   // The stage stands from its cut, so the stack sets off from where the separate stage left it on the cut's own frame,
   // not 0.18 s into the glide (16 December: the first frame moved it 4 px across and 9 px up, a jump of 12 px).
@@ -172,19 +191,19 @@ export function verifiedStage(s, t, c, g) {
   });
   // The check beats on the cut, where its stage stands: on the word it beat 0.18 s before the stage was drawn, so its
   // ring rose to 98 ink in the stage's first frame (16 December).
-  beats(t, x + PLANE_W - 36, one, 24, [cut], { alpha: g });
-  rejectedName(word("another-has-passed"), x + PLANE_W / 2, top + 5 * PLANE_STEP + 15, {
+  beats(t, x + PLANE_W - PLANE_STATE_INSET, one, 24, [cut], { alpha: g });
+  rejectedName(word("another-has-passed"), x + PLANE_W / 2, top + 5 * PLANE_STEP + STACK_BELOW, {
     alpha: g * named(t, c.another),
     mark: ramp(t, c.another + 0.35, 0.35),
   });
   // The sentence stands under the stack, centred on it, and its link runs up to the local proof's plane.
-  const refusedAt = top + 5 * PLANE_STEP + 15,
+  const refusedAt = top + 5 * PLANE_STEP + STACK_BELOW,
     PX = x + PLANE_W / 2,
     // The sentence's foot cleared the safe area only once the glide's lift reached it: on the cut's frames, before the
     // lift, its second line ended at y 922 against the safe area's 920 (16 December). It stands 1 px higher: at 8 px
     // the frame audit's mark floor (0.3 em) gated the rejected name above it and the panel's top edge, 2.6 px apart;
     // the rejected name stands 3 px higher too, and the panel 1 px higher keeps that gap over the floor.
-    PY = refusedAt + 15 + 12 + CLAIM_H / 2 - 1,
+    PY = refusedAt + PANEL_TOP_GAP + PANEL_DROP + CLAIM_H / 2 - PANEL_LIFT,
     // The panel and its sentence rise rather than stand at full ink in the cut's first frame (16 December: 232 ink
     // within one frame at a declared cut). From the cut its outline crossed the caption band's rows for 0.2 s while
     // the stack rose (60 fps frames, zh 420.500–420.683 s and en 423.700–423.867 s; 17 December), which the rendered
@@ -195,12 +214,18 @@ export function verifiedStage(s, t, c, g) {
   beats(t, edge.left, PY, 20, [c.saysDone], { alpha: g });
   // The link leaves the panel's top edge where its straight run ends, at the corner radius, and meets the
   // local proof plane on its bottom edge; a bounding-box corner would start it off the rounded outline.
-  link(edge.right - CLAIM_RADIUS, edge.top, x + PLANE_W - 36, top + 4 * PLANE_STEP + PLANE_H, {
-    route: "hv",
-    alpha: g * named(t, c.tell),
-    draw: { t, at: c.tell + 0.05 },
-    flow: flowClock(t),
-  });
+  link(
+    edge.right - CLAIM_RADIUS,
+    edge.top,
+    x + PLANE_W - PLANE_STATE_INSET,
+    top + 4 * PLANE_STEP + PLANE_H,
+    {
+      route: "hv",
+      alpha: g * named(t, c.tell),
+      draw: { t, at: c.tell + 0.05 },
+      flow: flowClock(t),
+    },
+  );
   nameText(word("verified-this-time"), edge.right + CLAIM_DATUM + NAME_GAP, PY, {
     align: "left",
     alpha: verified,
@@ -216,23 +241,28 @@ export function verifiedStage(s, t, c, g) {
  * under the list with unknown's mark. Each part stands in its place from its words, so nothing moves as the list builds
  * (zh-R16-08). */
 const OUTCOMES_TOP = 300,
-  ROW_PITCH = 46;
+  ROW_PITCH = 46,
+  MARK_INSET = 42,
+  HEAD_DROP = 24,
+  ROW_TOP = 36,
+  OPEN_GAP = 17,
+  OPEN_R = 18;
 export function outcomesStage(s, t, c, g) {
   const top = OUTCOMES_TOP,
-    x = 960 - PLANE_W / 2,
+    x = FRAME_AXIS - PLANE_W / 2,
     // Each outcome's mark stands before its name, where 05.6 returns the row. A mark at the row's far end reached no
     // name within the 240 px a name covers along its row (16 December: block and unknown waited 9.03 s).
-    mx = x + 42,
-    nameLeft = mx + 18 + NAME_GAP,
-    stateMark = x + PLANE_W - 36,
+    mx = x + MARK_INSET,
+    nameLeft = mx + OUTCOME_MARK_R + NAME_GAP,
+    stateMark = x + PLANE_W - PLANE_STATE_INSET,
     em = labelSize(LABEL),
     names = outcomeNames(),
     quals = outcomeQuals(),
     kinds = ["pass", "block", "unknown"],
     ats = [c.pass, c.block, c.unknown],
     qualAts = [c.ahead, c.conflict, c.missing],
-    headY = top + 5 * PLANE_STEP + 24,
-    ys = [1, 2, 3].map((k) => headY + 36 + (k - 1) * ROW_PITCH),
+    headY = top + 5 * PLANE_STEP + HEAD_DROP,
+    ys = [1, 2, 3].map((k) => headY + ROW_TOP + (k - 1) * ROW_PITCH),
     // The conditions stand in one column after the widest outcome's name. The heading's qualifier follows its name;
     // where that place falls within an em of the column, the column moves to it, so the two read as one edge.
     heading = [word("a-judgment")],
@@ -253,18 +283,18 @@ export function outcomesStage(s, t, c, g) {
     headY - em / 2,
     {
       alpha: g,
-      width: PLANE_W - 90,
+      width: PLANE_TEXT_W,
       qualLeft: shared ? qualLeft : null,
     },
   );
   const restated = [[c.onlyPass], [c.isBlock], [c.isUnknownToo]];
   ats.forEach((at, i) => {
-    verdictMark(kinds[i], mx, ys[i], 18, { alpha: g * ramp(t, at - 0.15, 0.4) });
+    verdictMark(kinds[i], mx, ys[i], OUTCOME_MARK_R, { alpha: g * ramp(t, at - 0.15, 0.4) });
     beats(t, mx, ys[i], 26, restated[i], { alpha: g });
     termRow(t, [names[i]], [at], quals[i], [qualAts[i]], nameLeft, ys[i] - em / 2, {
       alpha: g * listLevel(t, ats, i),
       set: "outcomes",
-      width: PLANE_W - 90,
+      width: PLANE_TEXT_W,
       qualLeft,
     });
   });
@@ -282,14 +312,16 @@ export function outcomesStage(s, t, c, g) {
   // voice's words, after the unknown mark that 未知 carries, the two centred together on the stack, the mark 17 px
   // clear of the waiting under unknown.
   const open = word("whether-there-is-a-problem"),
-    openY = waitsY + labelSize(NOTE) / 2 + 17 + 18,
-    centred = x + PLANE_W / 2 - (36 + NAME_GAP + measure(open)) / 2,
+    openY = waitsY + labelSize(NOTE) / 2 + OPEN_GAP + OPEN_R,
+    centred = x + PLANE_W / 2 - (2 * OPEN_R + NAME_GAP + measure(open)) / 2,
     // A name whose left edge would fall within an em of the conditions' column stands on it instead.
     openLeft =
-      Math.abs(centred + 36 + NAME_GAP - qualLeft) <= em ? qualLeft - 36 - NAME_GAP : centred,
+      Math.abs(centred + 2 * OPEN_R + NAME_GAP - qualLeft) <= em
+        ? qualLeft - 2 * OPEN_R - NAME_GAP
+        : centred,
     asked = g * named(t, c.anyProblem);
-  verdictMark("unknown", openLeft + 18, openY, 18, { alpha: asked });
-  nameText(open, openLeft + 36 + NAME_GAP, openY, { align: "left", alpha: asked });
+  verdictMark("unknown", openLeft + OPEN_R, openY, OPEN_R, { alpha: asked });
+  nameText(open, openLeft + 2 * OPEN_R + NAME_GAP, openY, { align: "left", alpha: asked });
 }
 /* 05.7 A distinction that changes no action is never added: a sixth plane is offered under the five, refused and left
  * dashed, one more thing to keep track of; the five that matter stand held by a bracket at their foot and named under
@@ -301,10 +333,12 @@ const REFUSED_TOP = 320,
   FIVE_FOOT = REFUSED_TOP + 4 * PLANE_STEP + PLANE_H,
   MATTER_BRACKET_Y = FIVE_FOOT + 22,
   MATTER_NAME_Y = MATTER_BRACKET_Y + 32,
-  SIXTH_TOP = MATTER_NAME_Y + 48;
+  SIXTH_TOP = MATTER_NAME_Y + 48,
+  SIXTH_TEXT_W = PLANE_W - 80,
+  BRACKET_TICK = 12;
 export function refusedStage(s, t, c, g) {
   const matterName = word("the-ones-that-matter"),
-    x = 960 - PLANE_W / 2,
+    x = FRAME_AXIS - PLANE_W / 2,
     offered = g * named(t, c.distinction),
     refused = soon(t, c.never2 + 0.05, 0.5),
     matter = g * named(t, c.matter);
@@ -316,31 +350,33 @@ export function refusedStage(s, t, c, g) {
     [c.distinction],
     [word("that-would-not-change-any-action")],
     [c.sixth],
-    x + 24,
-    SIXTH_TOP + PLANE_H / 2 - 15,
-    { alpha: g * mix(1, 0.62, refused), width: PLANE_W - 80 },
+    x + PLANE_PAD,
+    SIXTH_TOP + PLANE_H / 2 - PLANE_TOP_OFFSET,
+    { alpha: g * mix(1, 0.62, refused), width: SIXTH_TEXT_W },
   );
-  cross(x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, {
+  cross(x + PLANE_W - PLANE_STATE_INSET, SIXTH_TOP + PLANE_H / 2, 22, {
     color: P.ink,
     alpha: g * refused,
     width: 3.5,
   });
-  beats(t, x + PLANE_W - 36, SIXTH_TOP + PLANE_H / 2, 22, [c.changesNone], { alpha: g });
-  nameText(word("one-more-thing-to-keep-track-of"), 960, SIXTH_TOP + PLANE_H + NAME_GAP, {
+  beats(t, x + PLANE_W - PLANE_STATE_INSET, SIXTH_TOP + PLANE_H / 2, 22, [c.changesNone], {
+    alpha: g,
+  });
+  nameText(word("one-more-thing-to-keep-track-of"), FRAME_AXIS, SIXTH_TOP + PLANE_H + NAME_GAP, {
     valign: "top",
     alpha: g * named(t, c.oneMore),
   });
   // The five that matter: a bracket under their width at their foot, named on its words centred under it.
   stroke(
     () => {
-      ctx.moveTo(x, MATTER_BRACKET_Y - 12);
+      ctx.moveTo(x, MATTER_BRACKET_Y - BRACKET_TICK);
       ctx.lineTo(x, MATTER_BRACKET_Y);
       ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y);
-      ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y - 12);
+      ctx.lineTo(x + PLANE_W, MATTER_BRACKET_Y - BRACKET_TICK);
     },
     { color: P.ink, alpha: matter, width: 2.5 },
   );
-  nameText(matterName, 960, MATTER_NAME_Y, {
+  nameText(matterName, FRAME_AXIS, MATTER_NAME_Y, {
     align: "center",
     alpha: matter,
   });

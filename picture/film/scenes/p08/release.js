@@ -17,7 +17,7 @@ import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, termRow, termRowLayout } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { nameWidth } from "../p07/example.js";
-import { P } from "../../palette.js";
+import { FRAME_AXIS, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
@@ -28,7 +28,19 @@ import { STAGE_CUT } from "filmkit/timing/stages.js";
 /* The platforms' card, and the rail's ends: the journey runs from just inside the frame's left margin to just inside
  * its right, mirrored about the frame's axis so the picture's box holds the centre at every moment. */
 const PLATFORM = [140, 80],
-  RAIL = [158, L(1704, 1756)];
+  RAIL = [158, L(1704, 1756)],
+  BRANCH_W = 480,
+  TURN_GAP = 24,
+  TURN_CLEAR = 12,
+  PLATFORM_DY = 155,
+  COMMIT_DX = 60,
+  COMMIT_STEP = 40,
+  LOCK_DY = 52,
+  BRANCH_LINK_OUT = 102,
+  CHECK_DX = 34,
+  CHECK_DY = 12,
+  WORK_BRANCH = 90,
+  WORK_SETTLE = 70;
 /* The rail's flow continues the handoff's point across their cut, when the release stage cuts in: railFlow's
  * `continues` puts the point where the handoff's stood and carries it on from there. */
 const CONTINUES = (doneAt) => ({
@@ -45,33 +57,57 @@ const PROOF = word("a-full-local-proof"),
   MAINT = word("a-maintainer-reviews-and-authorizes"),
   BETWEEN = 44,
   CX = 800,
-  AX = CX + Math.max(220, nameWidth(PROOF) / 2 + nameWidth(STORED) / 2 + BETWEEN),
-  MX = AX + Math.max(200, nameWidth(STORED) / 2 + (en ? 150 : nameWidth(MAINT) / 2) + BETWEEN),
-  WORK = CX + (en ? 300 : 170),
+  AX_MIN = 220,
+  MX_MIN = 200,
+  COLUMN_W = 300,
+  WORK_DX = L(170, 300),
+  AX = CX + Math.max(AX_MIN, nameWidth(PROOF) / 2 + nameWidth(STORED) / 2 + BETWEEN),
+  MX =
+    AX +
+    Math.max(MX_MIN, nameWidth(STORED) / 2 + (en ? COLUMN_W / 2 : nameWidth(MAINT) / 2) + BETWEEN),
+  WORK = CX + WORK_DX,
   UP = 410,
-  above = Math.min(UP - 26, UP - 22, UP + 4 - 2.15 * 15 * 1.15) - NAME_GAP,
-  below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]);
+  PERSON_DY = 4,
+  PROOF_R = 26,
+  SEAL_R = 22,
+  COMMIT_TOP = 23,
+  WORK_TOP = 19,
+  above = Math.min(UP - PROOF_R, UP - SEAL_R, UP + PERSON_DY - 2.15 * 15 * 1.15) - NAME_GAP,
+  below = rowNameTop([RAIL_Y + COMMIT_TOP, RAIL_Y + WORK_TOP]),
+  PERSON_LINK_DY = 40,
+  MAINTAINER_RAIL_GAP = 12,
+  AGENT_LINK_DY = 36,
+  AGENT_RAIL_GAP = 22,
+  PROOF_LINK_DY = 30,
+  PROOF_RAIL_GAP = 24,
+  COMMIT_OUT = 30,
+  SEAL_IN = 34,
+  WORK_FROM = 36,
+  WORK_TO_REVIEW = 30;
 /* The maintainer of the work, reviewing and authorizing it on the rail: English names the person and sets what it does
  * as the name's qualifier, under it. */
 function maintainer(t, at, a) {
   const m = a * named(t, at);
-  person(MX, UP + 4, { size: 1.15, alpha: m });
-  link(MX, UP + 40, MX, RAIL_Y - 12, { alpha: m, draw: { t, at: at + 0.05 } });
+  person(MX, UP + PERSON_DY, { size: 1.15, alpha: m });
+  link(MX, UP + PERSON_LINK_DY, MX, RAIL_Y - MAINTAINER_RAIL_GAP, {
+    alpha: m,
+    draw: { t, at: at + 0.05 },
+  });
   if (en) {
     const term = ["A maintainer"],
       qual = ["reviews and authorizes"],
-      { height } = termRowLayout(term, qual, 300, false);
+      { height } = termRowLayout(term, qual, COLUMN_W, false);
     termRow(t, term, [at], qual, [at], MX, above - height, {
-      width: 300,
+      width: COLUMN_W,
       alpha: a,
       align: "center",
       inline: false,
     });
-  } else nameText(MAINT, MX, above, { valign: "bottom", width: 300, alpha: m });
+  } else nameText(MAINT, MX, above, { valign: "bottom", width: COLUMN_W, alpha: m });
 }
 /* The proof: a check in its ring, the executed check of one commit. */
 function proofMark(x, y, alpha) {
-  ring(x, y, 26, { color: P.ink, alpha, width: 2.5 });
+  ring(x, y, PROOF_R, { color: P.ink, alpha, width: 2.5 });
   check(x, y + 1, 26, { alpha, width: 3.5 });
 }
 /* 08.4a, the proof. The commit stands a little left of the frame's axis, its proof over it and its attestation beside;
@@ -106,21 +142,24 @@ export function release(s, t, a) {
   // proved and attested; the Agent stands by while the proves build, so the frame keeps ink on both sides of its axis.
   // Its diamond is sized apart from the rings of the commit, proof and seal, so it is not read as one of them.
   agent(WORK, UP, { size: 1.45, alpha: a });
-  link(WORK, UP + 36, WORK, RAIL_Y - 22, { alpha: a, end: false });
-  nameText(DONE, WORK, below, { valign: "top", width: 300, alpha: a * named(t, doneAt) });
+  link(WORK, UP + AGENT_LINK_DY, WORK, RAIL_Y - AGENT_RAIL_GAP, { alpha: a, end: false });
+  nameText(DONE, WORK, below, { valign: "top", width: COLUMN_W, alpha: a * named(t, doneAt) });
   // The commit is larger than the work's point, so the two are never read as one list of points.
   commitDot(CX, RAIL_Y, { alpha: c, r: 14, picked: c });
   nameText(COMMIT, CX, below, { valign: "top", alpha: c });
   proofMark(CX, UP, p);
-  link(CX, UP + 30, CX, RAIL_Y - 24, { alpha: p, draw: { t, at: proofAt + 0.05 } });
+  link(CX, UP + PROOF_LINK_DY, CX, RAIL_Y - PROOF_RAIL_GAP, {
+    alpha: p,
+    draw: { t, at: proofAt + 0.05 },
+  });
   nameText(PROOF, CX, above, { valign: "bottom", alpha: p });
-  link(CX + 30, UP, AX - 34, UP, { alpha: at, draw: { t, at: attestAt + 0.05 } });
-  seal(AX, UP, 22, { alpha: at, color: P.ink });
+  link(CX + COMMIT_OUT, UP, AX - SEAL_IN, UP, { alpha: at, draw: { t, at: attestAt + 0.05 } });
+  seal(AX, UP, SEAL_R, { alpha: at, color: P.ink });
   nameText(STORED, AX, above, { valign: "bottom", alpha: at });
   // Review and authorization on the rail; it stands on into publication (below) and leaves as the platforms arrive.
   maintainer(t, reviewAt, a);
   // The work travels on from its commit to the review by the film's structural glide, so it keeps one pace on the rail.
-  work(glideSteps(t, CX + 36, [[reviewAt, MX + 30]], 0.9), RAIL_Y, a);
+  work(glideSteps(t, CX + WORK_FROM, [[reviewAt, MX + WORK_TO_REVIEW]], 0.9), RAIL_Y, a);
 }
 /* 08.4b, publication. The work joins the protected development branch under its lock on the words that name the branch;
  * on the words that name each platform the two platforms arrive as one group with their name, a link drawing out to
@@ -144,11 +183,11 @@ export function publish(s, t, a) {
     // and the platforms stand one run further on, each link reaching its platform's near edge. The platforms' cards
     // end clear of the maintainer's name, which stands on from the review until they arrive.
     BX = 720,
-    TURN = BX + nameWidth(BRANCH, 480) / 2 + 24,
-    PX = TURN + 12 + PLATFORM[0] / 2 + 12,
+    TURN = BX + nameWidth(BRANCH, BRANCH_W) / 2 + TURN_GAP,
+    PX = TURN + TURN_CLEAR + PLATFORM[0] / 2 + TURN_CLEAR,
     // The two platforms stand well clear of the rail, one above it and one below.
-    PY = [345, 655],
-    below = rowNameTop([RAIL_Y + 23, RAIL_Y + 19]),
+    PY = [RAIL_Y - PLATFORM_DY, RAIL_Y + PLATFORM_DY],
+    below = rowNameTop([RAIL_Y + COMMIT_TOP, RAIL_Y + WORK_TOP]),
     br = a * named(t, branchAt),
     each = a * named(t, eachAt);
   journeyRail(RAIL[0], RAIL[1], { alpha: a });
@@ -157,11 +196,11 @@ export function publish(s, t, a) {
     longest: RAIL[1] - RAIL[0],
     continues: CONTINUES(doneAt),
   });
-  commitRow(BX - 60, 40, RAIL_Y, 4, { alpha: br, single: true });
-  lock(BX, RAIL_Y - 52, { alpha: br, color: P.ink, size: 0.9 });
+  commitRow(BX - COMMIT_DX, COMMIT_STEP, RAIL_Y, 4, { alpha: br, single: true });
+  lock(BX, RAIL_Y - LOCK_DY, { alpha: br, color: P.ink, size: 0.9 });
   nameText(BRANCH, BX, below, {
     valign: "top",
-    width: 480,
+    width: BRANCH_W,
     alpha: br,
   });
   // The maintainer stands on from the review, so the work's point and the work's author never leave the frame across
@@ -171,7 +210,7 @@ export function publish(s, t, a) {
   // drawing out to them a moment before, and their name, over the upper platform, 0.2 s later; each result is ticked
   // on its own. A platform no one has named waits in its place, so they come no earlier than the reading.
   PY.forEach((y, i) =>
-    link(BX + 102, RAIL_Y, PX - 82, y, {
+    link(BX + BRANCH_LINK_OUT, RAIL_Y, PX - PLATFORM[0] / 2 - TURN_CLEAR, y, {
       route: "hvh",
       mid: TURN,
       alpha: each,
@@ -186,7 +225,7 @@ export function publish(s, t, a) {
     alpha: a * named(t, eachAt + 0.2),
   });
   PY.forEach((y, i) =>
-    check(PX + 34, y + 12, 26, { alpha: a * named(t, ownAt + 0.7 * i), width: 3.5 }),
+    check(PX + CHECK_DX, y + CHECK_DY, 26, { alpha: a * named(t, ownAt + 0.7 * i), width: 3.5 }),
   );
   nameText(OWN, PX, PY[1] + PLATFORM[1] / 2 + NAME_GAP, {
     valign: "top",
@@ -197,10 +236,10 @@ export function publish(s, t, a) {
   work(
     glideSteps(
       t,
-      MX + 30,
+      MX + WORK_TO_REVIEW,
       [
-        [publishAt, BX + 90],
-        [publishAt + 0.6, BX + 70],
+        [publishAt, BX + WORK_BRANCH],
+        [publishAt + 0.6, BX + WORK_SETTLE],
       ],
       0.9,
     ),
@@ -229,12 +268,25 @@ const NEEDS = () => [
  * live, real use and the question. The needs stand in one row of equal cells about the axis, under their rule, at a
  * pitch that holds the longest need — the English "How things were done before" — on one line, so no need is a wrap
  * that leaves a short line above. */
-const LIVE_RAIL = [240, 1680],
-  STATIONS = [600, 960, 1320],
-  CELL_X = [315, 745, 1175, 1605],
+const RAIL_HALF = 720,
+  RAIL_ENDS = [FRAME_AXIS - RAIL_HALF, FRAME_AXIS + RAIL_HALF],
+  STATION_PITCH = 360,
+  STATIONS = [FRAME_AXIS - STATION_PITCH, FRAME_AXIS, FRAME_AXIS + STATION_PITCH],
+  CELL_PITCH = 430,
+  CELL_X = [-1.5, -0.5, 0.5, 1.5].map((k) => FRAME_AXIS + k * CELL_PITCH),
   CELL_W = 400,
   BUS_Y = 630,
-  MARK_Y = 690;
+  MARK_Y = 690,
+  ASK_R = 30,
+  ASK_ABOVE = 11,
+  ASK_CLEAR = 40,
+  STATION_NAMES = RAIL_Y + 50,
+  TAG_DX = 30,
+  PERSON_ABOVE = 66,
+  PERSON_LINK = [30, 10],
+  NAME_LINK_GAP = 12,
+  STUB = 34,
+  NEED_NAME_DY = 40;
 /* 08.6, first: the version goes live on the full rail; whether it works stands as a question over its actual benefit,
  * and real use is where it shows. A claim of actual benefit then needs four things: a rule drops from the benefit's
  * name to one across a row of equal cells under the rail, and each need arrives in its cell on its words, its mark over
@@ -254,26 +306,29 @@ export function liveUse(s, t, a) {
     ["原来的做法", "how things were done before"],
     ["约定的一段时间", "a set period"],
   ]);
-  const [X0, X1] = LIVE_RAIL,
+  const [X0, X1] = RAIL_ENDS,
     [TX, UX, QX] = STATIONS,
-    QY = RAIL_Y - 11,
-    NAMES = RAIL_Y + 50,
+    QY = RAIL_Y - ASK_ABOVE,
+    NAMES = STATION_NAMES,
     ats = [versionAt, envAt, baseAt, periodAt],
     v = a * named(t, liveAt),
     q = a * named(t, worksAt),
     u = a * named(t, useAt),
     hung = a * named(t, versionAt);
   // The rail leaves room for the question and runs on past it to its end.
-  journeyRail(X0, QX - 40, { alpha: a });
-  journeyRail(QX + 40, X1, { alpha: a });
-  railFlow(t, X0, QX - 40, { alpha: a });
-  tagIcon(TX - 30, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
+  journeyRail(X0, QX - ASK_CLEAR, { alpha: a });
+  journeyRail(QX + ASK_CLEAR, X1, { alpha: a });
+  railFlow(t, X0, QX - ASK_CLEAR, { alpha: a });
+  tagIcon(TX - TAG_DX, RAIL_Y, 64, 34, { alpha: v, color: P.ink });
   nameText(word("the-version-is-live"), TX, NAMES, { alpha: v });
-  person(UX, RAIL_Y - 66, { size: 1.15, alpha: u });
-  link(UX, RAIL_Y - 30, UX, RAIL_Y - 10, { alpha: u, draw: { t, at: useAt + 0.05 } });
+  person(UX, RAIL_Y - PERSON_ABOVE, { size: 1.15, alpha: u });
+  link(UX, RAIL_Y - PERSON_LINK[0], UX, RAIL_Y - PERSON_LINK[1], {
+    alpha: u,
+    draw: { t, at: useAt + 0.05 },
+  });
   nameText(word("real-use"), UX, NAMES, { alpha: u });
-  askIcon(QX, QY, 30, { alpha: q, color: P.ink });
-  nameText(word("whether-it-works"), QX, QY - 30 - NAME_GAP, {
+  askIcon(QX, QY, ASK_R, { alpha: q, color: P.ink });
+  nameText(word("whether-it-works"), QX, QY - ASK_R - NAME_GAP, {
     valign: "bottom",
     alpha: q,
   });
@@ -282,7 +337,7 @@ export function liveUse(s, t, a) {
   });
   // What a claim of actual benefit needs hangs from its name: the rule drops and spans the row as the first need is
   // named, and each need's stub, mark and name arrive on its own words.
-  link(QX, benefit.bottom + 12, QX, BUS_Y, {
+  link(QX, benefit.bottom + NAME_LINK_GAP, QX, BUS_Y, {
     alpha: hung,
     draw: { t, at: versionAt + 0.05 },
     end: false,
@@ -291,9 +346,9 @@ export function liveUse(s, t, a) {
   NEEDS().forEach((need, i) => {
     const x = CELL_X[i],
       n = a * named(t, ats[i]);
-    line(x, BUS_Y, x, MARK_Y - 34, { color: P.line, alpha: n, width: 2 });
+    line(x, BUS_Y, x, MARK_Y - STUB, { color: P.line, alpha: n, width: 2 });
     needMark(i, x, MARK_Y, n);
-    nameText(need, x, MARK_Y + 40, {
+    nameText(need, x, MARK_Y + NEED_NAME_DY, {
       valign: "top",
       width: CELL_W,
       alpha: a * listIn(t, ats, i),
@@ -308,30 +363,44 @@ export function liveUse(s, t, a) {
  * A long name wraps at NAME_WRAP into two lines. The documents stand at DOCS_X, where the stage's weight holds within
  * the picture gate both while they stand alone with the path and while the walked stretches are named before what the
  * documents say has joined them. */
-const RAIL_ENDS = [240, 1680],
-  PATH_START = 880,
+const PATH_START = 880,
   NAMES_APART = 56,
   NAME_WRAP = 280,
   HANDOVER_WRAP = 360,
-  DOCS_X = 1400;
+  DOCS_X = 1400,
+  HERE_DX = 40,
+  PATH_GAP = 20,
+  STRETCH_GAP = 40,
+  STRETCH_HALF = 50,
+  NAME_DY = 30,
+  LINK_GAP = 10,
+  NAME_LINK_DY = 18,
+  NY = 700,
+  DOC = [40, 52];
 const HANDOVER = word("handover-to-another-agent"),
   DROPPED = word("the-dropped-push"),
   PATH = word("the-path-ethos-is-designed-for");
 /* The five stretches and the centres of the three named ones, from the names' widths. */
 function stretches() {
-  const here = PATH_START + 40,
-    pathLeft = here + 20,
+  const here = PATH_START + HERE_DX,
+    pathLeft = here + PATH_GAP,
     wB = nameWidth(HANDOVER, HANDOVER_WRAP),
     [wE, wP] = [DROPPED, PATH].map((v) => nameWidth(v, NAME_WRAP)),
     PX = pathLeft + wP / 2,
     EX = pathLeft - NAMES_APART - wE / 2,
     BX = EX - wE / 2 - NAMES_APART - wB / 2,
-    E = [2 * EX - (PATH_START - 40), PATH_START - 40],
-    B = [BX - 50, BX + 50];
+    E = [2 * EX - (PATH_START - STRETCH_GAP), PATH_START - STRETCH_GAP],
+    B = [BX - STRETCH_HALF, BX + STRETCH_HALF];
   return {
     here,
     centres: [BX, EX, PX],
-    parts: [[RAIL_ENDS[0], B[0] - 40], B, [B[1] + 40, E[0] - 40], E, [PATH_START, RAIL_ENDS[1]]],
+    parts: [
+      [RAIL_ENDS[0], B[0] - STRETCH_GAP],
+      B,
+      [B[1] + STRETCH_GAP, E[0] - STRETCH_GAP],
+      E,
+      [PATH_START, RAIL_ENDS[1]],
+    ],
   };
 }
 /* 08.6, second: the whole journey on one rail, the work at the start of its last stretch, named "from here on" over
@@ -379,39 +448,41 @@ export function overview(s, t, a) {
   railFlow(t, D[0], D[1], { alpha: a });
   // "From here on" names the work's point, where the dashed stretch begins, so it stands over that point.
   work(HERE, RAIL_Y, a);
-  nameText(word("from-here-on"), HERE, RAIL_Y - 30, {
+  nameText(word("from-here-on"), HERE, RAIL_Y - NAME_DY, {
     valign: "bottom",
     alpha: a * named(t, hereAt),
   });
   // English names the path as its clause begins, within its words' lead, so the overview is full by 70% of 08.5.
-  const db = nameText(PATH, PX, RAIL_Y + 30, {
+  const db = nameText(PATH, PX, RAIL_Y + NAME_DY, {
     valign: "top",
     width: NAME_WRAP,
     alpha: a * ramp(t, pathAt - (en ? 1.15 : 0.15), 0.4),
   });
-  const hb = nameText(HANDOVER, BX, RAIL_Y + 30, {
+  const hb = nameText(HANDOVER, BX, RAIL_Y + NAME_DY, {
     valign: "top",
     width: HANDOVER_WRAP,
     alpha: h,
   });
-  const eb = nameText(DROPPED, EX, RAIL_Y + 30, { valign: "top", width: NAME_WRAP, alpha: dp });
+  const eb = nameText(DROPPED, EX, RAIL_Y + NAME_DY, {
+    valign: "top",
+    width: NAME_WRAP,
+    alpha: dp,
+  });
   // No stretch has completed acceptance, as its own documents say. One rule leaves the documents leftwards under the
   // names and rises to each: to the path ETHOS is designed for, already named, as they arrive, and to the handover and
   // the dropped push as each is named, so they never stand alone; the rule leaves them as the rail's links leave their
   // marks, so all are one mark. What they say hangs one gap under them on its words. The first rise is long, and at the
   // tip pace it would reach its name about 0.9 s after the documents stand, so it sets off DRAW_LEAD before their words,
   // unseen until their ink rises, and reaches the name within half a second.
-  const NY = 700,
-    DOC = [40, 52],
-    docs = a * named(t, docsAt),
-    from = DOCS_X - DOC[0] / 2 - 10;
+  const docs = a * named(t, docsAt),
+    from = DOCS_X - DOC[0] / 2 - LINK_GAP;
   docMark(DOCS_X - DOC[0] / 2, NY - DOC[1] / 2, DOC[0], DOC[1], { alpha: docs, rows: 3 });
   [
     [PX, db, docs, docsAt - DRAW_LEAD],
     [BX, hb, h, handoverAt + 0.05],
     [EX, eb, dp, droppedAt + 0.05],
   ].forEach(([x, name, alpha, at]) =>
-    link(from, NY, x, name.bottom + 18, { route: "hv", alpha, draw: { t, at } }),
+    link(from, NY, x, name.bottom + NAME_LINK_DY, { route: "hv", alpha, draw: { t, at } }),
   );
   nameText(word("acceptance-not-yet-complete"), DOCS_X, NY + DOC[1] / 2 + NAME_GAP, {
     valign: "top",

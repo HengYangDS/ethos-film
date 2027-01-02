@@ -22,7 +22,7 @@ import { named } from "filmkit/naming/lists.js";
 import { beats, listIn, listLevel } from "../../naming/lists.js";
 import { NAME_GAP, NOTE, TERM_STACK } from "filmkit/naming/names.js";
 import { LEADING, nameText, termRow, termRowLayout } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cueFrom } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
@@ -71,7 +71,7 @@ function authorityPlace() {
     noteBottom = h.bottom + TERM_STACK + labelSize(NOTE),
     e = markExtent(AUTHORITY_SIZE, FULL);
   return {
-    x: 960 - (e.left + e.right) / 2,
+    x: FRAME_AXIS - (e.left + e.right) / 2,
     y: noteBottom + labelSize(LABEL) * LEADING - e.top,
     size: AUTHORITY_SIZE,
   };
@@ -94,14 +94,18 @@ const VIEW_CELLS = L([525, 815, 1105, 1395], [494, 829, 1178, 1436]),
   VIEW_NAME_Y = 776,
   VIEW_BUS_Y = 664,
   VIEW_HEAD_Y = 600,
+  // The views' heading starts this far left of the first cell, and each stub ends this far above its icon.
+  VIEW_HEAD_LEFT = 58,
   VIEW_PANEL_Y = 858,
   VIEW_DROP = 48,
-  AXIS = 960;
+  VIEW_STUB_GAP = 6;
 /* A view kept on alone in 06.5 stands higher than the row, so that under its name and role the judgment and its
  * conditions, each its own line, end inside the safe area at y 920: the judgment's top at 852 puts the conditions'
  * bottom near 916, and the view's role ends 36 px above the judgment, the stage's lines in two groups. */
 const ALONE_ICON_Y = 688,
   ALONE_NAME_Y = ALONE_ICON_Y + (VIEW_NAME_Y - VIEW_ICON_Y),
+  // With one line missing under it, the view's name stands this much lower, on the content centre.
+  ALONE_LOWER = 30,
   JUDGMENT_Y = 852;
 const VIEWS = () => [
   word("summaries-2"),
@@ -121,7 +125,7 @@ const KEPT = () => word("a-view"),
 /* The mark's place from 06.4: centred on the frame by its ink and lifted, so the row and the panel stand under it. */
 function viewsPlace() {
   const e = markExtent(VIEWS_SIZE, FULL);
-  return { x: 960 - (e.left + e.right) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
+  return { x: FRAME_AXIS - (e.left + e.right) / 2, y: VIEWS_Y, size: VIEWS_SIZE };
 }
 /* Where the views hang from the mark at `place`: the mouth's centre, the fork's vertical and the row's cells. */
 function viewsOf({ x, y, size }) {
@@ -141,8 +145,18 @@ const SOURCES = () => [
   word("applicable-policy"),
   word("valid-attestations"),
 ];
-/* The rows' offsets from the origin for the mark at AUTHORITY_SIZE: each clear of the boundary and the passages. */
-const SOURCE_ROWS = [-160, -127, -94, 94, 127, 160];
+/* The rows' offsets from the origin for the mark at AUTHORITY_SIZE: each clear of the boundary and the passages,
+ * three either side of the datum at one pitch, the nearest at 94. */
+const SOURCE_PITCH = 33,
+  SOURCE_NEAR = 94,
+  SOURCE_ROWS = [
+    -SOURCE_NEAR - 2 * SOURCE_PITCH,
+    -SOURCE_NEAR - SOURCE_PITCH,
+    -SOURCE_NEAR,
+    SOURCE_NEAR,
+    SOURCE_NEAR + SOURCE_PITCH,
+    SOURCE_NEAR + 2 * SOURCE_PITCH,
+  ];
 function sources(t, c, g, { x, y, size }) {
   const e = markExtent(size, FULL),
     axis = x + (e.left + e.right) / 2,
@@ -221,7 +235,7 @@ function views(
   names.forEach((name, i) => {
     if (only !== null && only !== i) return;
     const when = at ?? ats[i],
-      cx = only === null ? v.cells[i] : AXIS,
+      cx = only === null ? v.cells[i] : FRAME_AXIS,
       [iconY, nameY] = only === null ? [VIEW_ICON_Y, VIEW_NAME_Y] : [ALONE_ICON_Y, ALONE_NAME_Y];
     viewIcon(i, cx, iconY, g * ramp(t, (iconAt ?? when) - 0.15, 0.4));
     if (i === 1)
@@ -271,18 +285,24 @@ export function viewsStage(s, t, c, g) {
   c.views.forEach((at, i) => {
     const on = g * ramp(t, at - 0.15, 0.4);
     if (on > 0.01)
-      link(VIEW_CELLS[i], VIEW_BUS_Y, VIEW_CELLS[i], VIEW_ICON_Y - VIEW_ICON_HALF[i] - 6, {
-        alpha: on,
-      });
+      link(
+        VIEW_CELLS[i],
+        VIEW_BUS_Y,
+        VIEW_CELLS[i],
+        VIEW_ICON_Y - VIEW_ICON_HALF[i] - VIEW_STUB_GAP,
+        {
+          alpha: on,
+        },
+      );
   });
   views(t, c, g, place);
-  nameText(VIEWS_NAME(), v.cells[0] - 58, VIEW_HEAD_Y, {
+  nameText(VIEWS_NAME(), v.cells[0] - VIEW_HEAD_LEFT, VIEW_HEAD_Y, {
     align: "left",
     valign: "bottom",
     alpha: g * named(t, c.areViews),
   });
   const report = g * named(t, c.sentence);
-  claimPanel(t, 960, VIEW_PANEL_Y, { alpha: report, ats: [c.said, c.allPass] });
+  claimPanel(t, FRAME_AXIS, VIEW_PANEL_Y, { alpha: report, ats: [c.said, c.allPass] });
   beats(t, v.cells[3], VIEW_ICON_Y, 34, [c.suchReport], { alpha: g });
 }
 /* The branch inside the boundary, what the repository actually contains: four commits and, once things change, a
@@ -292,7 +312,12 @@ export function viewsStage(s, t, c, g) {
 /* Its offsets and its step were set on the mark at BRANCH_SIZE and scale with the mark it stands in, so the branch and
  * what is said over it keep their clearance of the bowl at any size. The branch stands left of the datum, clear of the
  * upper passage; what is said over it centres on the datum, the bowl's centre, where the bowl is widest at its height. */
-const BRANCH_SIZE = 980;
+/* The branch's commit row: a line to a commit stops this far short of its centre, the ring's radius; the link ends
+ * and what is said of the branch stand 22 px above it, its name one gap above that with a small nudge. */
+const BRANCH_SIZE = 980,
+  COMMIT_GAP = 9,
+  BRANCH_UP = 22,
+  BRANCH_NAME_ADJUST = 8;
 function branchOf({ x, y, size }) {
   const k = size / BRANCH_SIZE,
     step = 70 * k,
@@ -304,14 +329,14 @@ function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4
   commitRow(b.bx, b.step, b.by, 4, { alpha: a, single: true });
   stroke(
     () => {
-      ctx.moveTo(b.bx + 3 * b.step + 9, b.by);
-      ctx.lineTo(mix(b.bx + 3 * b.step + 9, b.end - 9, moved), b.by);
+      ctx.moveTo(b.bx + 3 * b.step + COMMIT_GAP, b.by);
+      ctx.lineTo(mix(b.bx + 3 * b.step + COMMIT_GAP, b.end - COMMIT_GAP, moved), b.by);
     },
     { color: P.ink, alpha: a * ramp(moved, 0, 0.1), width: 2.5 },
   );
   ring(b.end, b.by, 9, { color: P.ink, alpha: a * landed, width: 3 });
   if (says)
-    nameText(says, b.says, b.by - 22 - NAME_GAP + 8, {
+    nameText(says, b.says, b.by - BRANCH_UP - NAME_GAP + BRANCH_NAME_ADJUST, {
       valign: "bottom",
       alpha: a,
     });
@@ -323,8 +348,8 @@ function innerBranch(a, place, moved, says = null, landed = ramp(moved, 0.6, 0.4
 export function staleViewStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
-    cx = AXIS,
-    top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - 6,
+    cx = FRAME_AXIS,
+    top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - VIEW_STUB_GAP,
     cut = c.first5 + STAGE_CUT,
     back = { cut, at: Math.max(c.computed, cut + 0.25) };
   boundaryMark(t, c, g, place);
@@ -336,7 +361,7 @@ export function staleViewStage(s, t, c, g) {
     at: back.at,
     // The condition waits for its words, so the name stands alone under the view for 2.4 s; it stands lower by that
     // much so the stage's ink stays on the content centre while one line is missing (16 December: 59 px above).
-    lower: 30,
+    lower: ALONE_LOWER,
     role: {
       name: word("computed"),
       text: [word("not-shown")],
@@ -353,12 +378,17 @@ export function staleViewStage(s, t, c, g) {
   innerBranch(
     g * named(t, c.changes),
     place,
-    drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, branchOf(place).step - 18),
+    drawnShare({ t, at: c.changes + 0.05, least: 0.7 }, branchOf(place).step - 2 * COMMIT_GAP),
     word("the-facts-can-change"),
     ramp(t, c.changes + 0.35, 0.45),
   );
   beats(t, cx, ALONE_ICON_Y, 36, [c.notShown, c.turnedGreen], { alpha: g });
 }
+/* The cross stands right of the view's axis, its name one gap below it; the stop sign stands left of the judgment's
+ * wider line, one gap clear of it. */
+const CROSS_OFFSET = 145,
+  CROSS_LABEL_Y = 30,
+  STOP_GAP = 34;
 /* 06.5 Not authority: the view helps people see, but taken as authority its relation back into the boundary is
  * struck where it leaves the view, with what is refused under the cross; acting on it would overwrite the new commit,
  * someone else's work; and when authority is ambiguous or stale, the judgment cannot pass. The view stands under the
@@ -369,8 +399,8 @@ export function notAuthorityStage(s, t, c, g) {
   const place = viewsPlace(),
     v = viewsOf(place),
     b = branchOf(place),
-    cx = AXIS,
-    top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - 6;
+    cx = FRAME_AXIS,
+    top = ALONE_ICON_Y - VIEW_ICON_HALF[1] - VIEW_STUB_GAP;
   boundaryMark(t, c, g, place);
   // The view is named from the cut, on the stage's first words, and its role joins under it on its own words. The
   // dashboard stands as 06.5 left it, at full ink through the cut; the name is new in this stage's set, so it rises on
@@ -392,13 +422,13 @@ export function notAuthorityStage(s, t, c, g) {
   // length (drawnShare). It leaves the view going right, turns up clear of the boundary's ink, and enters through the
   // opening.
   const refused = g * named(t, c.never),
-    way = lengthOf(linkPoints(cx, top, b.end, b.by + 22, { route: "hvh", mid: v.drop })),
+    way = lengthOf(linkPoints(cx, top, b.end, b.by + BRANCH_UP, { route: "hvh", mid: v.drop })),
     reach =
       drawnShare({ t, at: c.never + 0.05 }, way, 0.45) +
       drawnShare({ t, at: c.act + 0.05 }, way, 0.55),
     // What is refused is named in the narration's words: one line in Chinese, and in English two, broken by measure.
     counts = word("never-counts-as-authority");
-  link(cx, top, b.end, b.by + 22, {
+  link(cx, top, b.end, b.by + BRANCH_UP, {
     route: "hvh",
     mid: v.drop,
     alpha: refused,
@@ -406,9 +436,9 @@ export function notAuthorityStage(s, t, c, g) {
     upto: reach,
   });
   // The cross stands on the relation as it leaves the view, its words under it, clear of the view.
-  const crossX = cx + 145;
+  const crossX = cx + CROSS_OFFSET;
   cross(crossX, top, 20, { color: P.ink, alpha: refused, width: 3 });
-  nameText(counts, crossX, top + 30, {
+  nameText(counts, crossX, top + CROSS_LABEL_Y, {
     valign: "top",
     width: 200,
     color: P.muted,
@@ -426,7 +456,11 @@ export function notAuthorityStage(s, t, c, g) {
     whose,
     [c.overwrite],
     b.says,
-    b.by - 22 - NAME_GAP + 8 - termRowLayout(overwrite, whose, Infinity, false).height,
+    b.by -
+      BRANCH_UP -
+      NAME_GAP +
+      BRANCH_NAME_ADJUST -
+      termRowLayout(overwrite, whose, Infinity, false).height,
     { alpha: g, align: "center", inline: false },
   );
   // The judgment cannot pass: a stop beside its words, its conditions its gloss under them, each condition on its own
@@ -435,7 +469,7 @@ export function notAuthorityStage(s, t, c, g) {
     judgment = JUDGMENT();
   // The sign stands left of the wider of the term and its qualifier, clear of the qualifier's line below it.
   const half = Math.max(measure(judgment[0], LABEL), measure(CONDITIONS().join(""), NOTE)) / 2;
-  stopSign(cx - half - 34, JUDGMENT_Y + labelSize(LABEL) / 2, 18, {
+  stopSign(cx - half - STOP_GAP, JUDGMENT_Y + labelSize(LABEL) / 2, 18, {
     color: P.ink,
     alpha: stop,
   });

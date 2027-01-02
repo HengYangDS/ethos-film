@@ -4,6 +4,12 @@ import { measure } from "filmkit/drawing/strokes.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, wrapName } from "./names.js";
 import { LABEL, P } from "../palette.js";
+/* Names along a rail stand one name gap plus this much from it; a station name keeps this much clear of its neighbour's
+ * share of the rail, and a name around a ring wraps at this width. */
+const RAIL_NAME_GAP = NAME_GAP + 18,
+  RAIL_ROOM = 30,
+  STATION_GAP = 34,
+  RADIAL_WRAP = 260;
 /* The centre line of the content area, between the chapter label and the caption band; a composed stage balances its
  * groups about it. */
 export const CONTENT_CY = 500;
@@ -18,7 +24,7 @@ export function railNames(
   y,
   {
     side = 1,
-    gap = NAME_GAP + 18,
+    gap = RAIL_NAME_GAP,
     size = LABEL,
     alpha = () => 1,
     color = () => P.ink,
@@ -29,7 +35,7 @@ export function railNames(
   // Each name may use the rail up to its neighbours' share, less a gap, and wraps no wider than the rail's wrap width.
   const room = (i) =>
     Math.min(i ? xs[i] - xs[i - 1] : Infinity, i + 1 < xs.length ? xs[i + 1] - xs[i] : Infinity) -
-    30;
+    RAIL_ROOM;
   names.forEach((v, i) => {
     const width = Math.min(wrap, room(i));
     nameText(v, xs[i], y + side * gap, {
@@ -52,7 +58,7 @@ export function railStations(
   names,
   first,
   last,
-  { size = LABEL, gap = 34, wrap = RAIL_WRAP } = {},
+  { size = LABEL, gap = STATION_GAP, wrap = RAIL_WRAP } = {},
 ) {
   const widths = names.map((v) =>
     Math.max(...wrapName(v, wrap, size).map((line) => measure(line, size))),
@@ -66,7 +72,14 @@ export function railStations(
 }
 /* A name around a ring, set `gap` outside it along its angle: names on the right begin at their mark, names on the
  * left end at it, and names at the top and bottom centre on it. */
-export function radialName(v, cx, cy, r, a, { gap = NAME_GAP, ry = r, width = 260, ...o } = {}) {
+export function radialName(
+  v,
+  cx,
+  cy,
+  r,
+  a,
+  { gap = NAME_GAP, ry = r, width = RADIAL_WRAP, ...o } = {},
+) {
   const c = Math.cos(a),
     sn = Math.sin(a),
     x = cx + c * (r + gap),

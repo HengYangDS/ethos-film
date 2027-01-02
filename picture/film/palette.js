@@ -21,8 +21,22 @@ export const LABEL = 26;
 /* Scene labels are drawn this much larger than their layout size so they stay legible on small screens; captions,
  * chapter cards and title cards keep their own sizes. */
 export const TYPE = 1.12;
+/* The frame's size and the two centre lines every stage places its marks from: across (FRAME_AXIS) and down
+ * (FRAME_CY). A local value that happens to equal one keeps its own name. */
 export const FRAME_WIDTH = 1920;
-export const FACES = {"latin": "EthosLatin", "latinBold": "EthosLatinBold", "cjk": "Ethos", "cjkBold": "EthosBold"};
-export const CAMERA = {"push": ["01", "04", "07", "09", "13", "15", "18"], "reveal": ["03", "06", "08", "11", "14", "16"], "drift": ["02", "05", "10", "12", "17"]};
+export const FRAME_HEIGHT = 1080;
+export const FRAME_AXIS = FRAME_WIDTH / 2;
+export const FRAME_CY = FRAME_HEIGHT / 2;
+export const FACES = {
+  latin: "EthosLatin",
+  latinBold: "EthosLatinBold",
+  cjk: "Ethos",
+  cjkBold: "EthosBold",
+};
+export const CAMERA = {
+  push: ["01", "04", "07", "09", "13", "15", "18"],
+  reveal: ["03", "06", "08", "11", "14", "16"],
+  drift: ["02", "05", "10", "12", "17"],
+};
 export const HEAD_INK = 0.72;
 export const MEASURING_FONT = "30px Ethos";

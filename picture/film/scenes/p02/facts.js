@@ -27,6 +27,55 @@ import { LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { ease, mix, ramp } from "filmkit/timing/easing.js";
 import { drawShare, glideShare, glideSteps } from "../../timing/pauses.js";
+/* 02.5 The branch's geometry: four commit stations at one pitch from BRANCH_X0, the first three the branch's commits
+ * and the fourth the newest, which the second Agent's commit drops from by DROP; the two Agents stand over the last
+ * two stations, the outdated memory over the first Agent. The memory holds three commits MEM_DX either side of its
+ * centre inside a MEM_W by MEM_H box, its link running to the branch at WRITE_MID. */
+const BRANCH_X0 = 760,
+  BRANCH_PITCH = 160,
+  BRANCH_Y = 640,
+  AGENT_Y = 460,
+  AGENT_R = 31,
+  COMMIT_R = 9,
+  DROP = 96,
+  STRIKE_DY = 15,
+  MEM_Y = 330,
+  MEM_W = 160,
+  MEM_H = 60,
+  MEM_DX = 50,
+  WRITE_MID = 560;
+/* 02.5 The same version on its two platforms: the version's tag is TAG_W by TAG_H, the hosts stand HOST_DY either side
+ * of the stage at HOST_X in a HOST_W by HOST_H box, their links running at LINK_MID_Y, with the result mark
+ * RESULT_MARK_DX and its name RESULT_NAME_DX right of each box. While the version stands alone the stage stands
+ * PLATFORM_LOW px lower. */
+const VERSION_X = 470,
+  VERSION_Y = 600,
+  PLATFORM_LOW = 40,
+  HOST_X = 1100,
+  HOST_DY = 140,
+  HOST_W = 220,
+  HOST_H = 84,
+  TAG_W = 140,
+  TAG_H = 56,
+  LINK_MID_Y = 840,
+  RESULT_MARK_DX = 40,
+  RESULT_NAME_DX = 76;
+/* 02.5 The error's row and the second push's stand below the docked index, at FORK_Y, so that picture and index stay
+ * balanced while only that row stands. The error at ERROR_X links to its question at FORK_QX, which forks to the two
+ * outcomes at OUTCOME_X, FORK_DY either side, the link stopping OUTCOME_STOP px short of them with its elbow
+ * FORK_MID_DX right of the question. The check's question stands at CHECK_QX and its platform at CHECK_HOST_X. */
+const FORK_Y = 720,
+  ERROR_X = 640,
+  ERROR_R = 20,
+  FORK_QX = 900,
+  OUTCOME_X = 1150,
+  FORK_DY = 100,
+  OUTCOME_GAP = 36,
+  OUTCOME_STOP = 24,
+  FORK_MID_DX = 90,
+  UNKNOWN_GAP = 16,
+  CHECK_QX = 860,
+  CHECK_HOST_X = 1330;
 /* Two Agents drawn as one mark: their outlines one stroke and their cores one fill, so one name names the pair. */
 function agentPair(xs, y, { alpha = 1, size = 1 } = {}) {
   const r = 22 * size,
@@ -98,27 +147,26 @@ const finished = (parts) =>
  * that name. */
 export function stageBranch(t, a, c) {
   if (a <= 0) return;
-  const xs = [760, 920, 1080, 1240],
-    Y = 640,
-    AX = 920,
-    BX = 1240,
-    AY = 460,
-    R = 31;
+  const xs = [0, 1, 2, 3].map((i) => BRANCH_X0 + i * BRANCH_PITCH),
+    Y = BRANCH_Y,
+    AX = xs[1],
+    BX = xs[3],
+    AY = AGENT_Y;
   agentPair([AX, BX], AY, { alpha: a, size: 1.4 });
-  nameText(word("two-agents"), (AX + BX) / 2, AY + R + NAME_GAP, {
+  nameText(word("two-agents"), (AX + BX) / 2, AY + AGENT_R + NAME_GAP, {
     valign: "top",
     alpha: a * named(t, c.bCut),
   });
   // The branch, on its words: one line and its commits as one mark; the newest, under the other Agent, is its work.
-  const over = glideShare(t, c.overwritten + 0.05, 96, 0.6),
+  const over = glideShare(t, c.overwritten + 0.05, DROP, 0.6),
     branch = a * ramp(t, c.branch - 0.15, 0.4);
   line(xs[2], Y, xs[3], Y, { color: P.ink, alpha: branch, width: 2.5 });
-  commitRow(xs[0], xs[1] - xs[0], Y, 3, { alpha: branch, single: true });
-  nameText(word("the-same-branch"), xs[0] - 9 - NAME_GAP, Y, {
+  commitRow(xs[0], BRANCH_PITCH, Y, 3, { alpha: branch, single: true });
+  nameText(word("the-same-branch"), xs[0] - COMMIT_R - NAME_GAP, Y, {
     align: "right",
     alpha: a * named(t, c.branch),
   });
-  const dropY = mix(Y, Y + 96, over);
+  const dropY = mix(Y, Y + DROP, over);
   commitDot(BX, dropY, { alpha: branch * mix(1, 0.75, over) });
   cross(BX, dropY, 30, { color: P.ink, alpha: branch * over, width: 3.5 });
   // The name hangs one gap under the struck commit and drops with it, so it stays on its mark from its first word.
@@ -129,24 +177,29 @@ export function stageBranch(t, a, c) {
     [word("overwritten")],
     [c.overwritten],
     BX,
-    dropY + 15 + NAME_GAP,
+    dropY + STRIKE_DY + NAME_GAP,
     { alpha: a, align: "center" },
   );
   // The outdated memory: the branch as it was, three commits, over the first Agent.
   const mem = a * ramp(t, c.memory - 0.15, 0.4),
-    MY = 330;
-  box(AX - 80, MY - 30, 160, 60, { stroke: P.ink, alpha: mem, radius: 14, width: 2.5 });
-  line(AX - 50, MY, AX + 50, MY, { color: P.muted, alpha: mem, width: 2 });
+    MY = MEM_Y;
+  box(AX - MEM_W / 2, MY - MEM_H / 2, MEM_W, MEM_H, {
+    stroke: P.ink,
+    alpha: mem,
+    radius: 14,
+    width: 2.5,
+  });
+  line(AX - MEM_DX, MY, AX + MEM_DX, MY, { color: P.muted, alpha: mem, width: 2 });
   fill(
     () =>
-      [-50, 0, 50].forEach((dx) => {
+      [-MEM_DX, 0, MEM_DX].forEach((dx) => {
         ctx.moveTo(AX + dx + 6, MY);
         ctx.arc(AX + dx, MY, 6, 0, Math.PI * 2);
       }),
     { color: P.ink, alpha: mem },
   );
-  line(AX, MY + 30, AX, AY - R, { color: P.ink, alpha: mem, width: 2.5 });
-  nameText(word("an-outdated-memory"), AX - 80 - NAME_GAP, MY, {
+  line(AX, MY + MEM_H / 2, AX, AY - AGENT_R, { color: P.ink, alpha: mem, width: 2.5 });
+  nameText(word("an-outdated-memory"), AX - MEM_W / 2 - NAME_GAP, MY, {
     align: "right",
     alpha: a * named(t, c.memory),
   });
@@ -155,16 +208,16 @@ export function stageBranch(t, a, c) {
   const write = a * ramp(t, c.writes - 0.15, 0.4),
     wrote = drawnShare(
       { t, at: c.writes + 0.05 },
-      lengthOf(linkPoints(AX, AY + R, BX, Y - 9, { route: "vhv", mid: 560 })),
+      lengthOf(linkPoints(AX, AY + AGENT_R, BX, Y - COMMIT_R, { route: "vhv", mid: WRITE_MID })),
     );
-  link(AX, AY + R, BX, Y - 9, {
+  link(AX, AY + AGENT_R, BX, Y - COMMIT_R, {
     route: "vhv",
-    mid: 560,
+    mid: WRITE_MID,
     alpha: write,
     upto: wrote,
     flow: flowClock(t),
   });
-  dot(BX, Y, 9 * ease((wrote - 0.8) / 0.2), { color: P.ink, alpha: a });
+  dot(BX, Y, COMMIT_R * ease((wrote - 0.8) / 0.2), { color: P.ink, alpha: a });
 }
 /* 02.5 The same version pushed to two platforms: one succeeds, the other reports an error, and between them the state
  * nobody can name. The row grows to the right as it is told, so it stands centred on what stands: the version alone
@@ -175,49 +228,53 @@ export function stageBranch(t, a, c) {
  * name it rises as one to its place. */
 export function stagePlatforms(t, a, c) {
   if (a <= 0) return;
-  const VX = 470,
-    VY = 600 + 40 * (1 - glideShare(t, c.github + 0.05, 40, 0.7)),
-    PX = 1100,
-    ys = [VY - 140, VY + 140],
-    W = 220,
-    H = 84,
+  const VX = VERSION_X,
+    VY = VERSION_Y + PLATFORM_LOW * (1 - glideShare(t, c.github + 0.05, PLATFORM_LOW, 0.7)),
+    PX = HOST_X,
+    ys = [VY - HOST_DY, VY + HOST_DY],
     q = flowClock(t);
   const versionName = word("the-same-version"),
     resultNames = [word("succeeds-on-one"), word("reports-an-error-on-the-other")],
     unclearName = word("nobody-can-say-what-state-things-are-in");
   const come = [c.gitlab, c.github],
     results = [c.ok, c.fail];
-  const from = Math.min(VX, VX + 70 - measure(versionName) / 2),
-    after = PX + W / 2 + 76;
+  const from = Math.min(VX, VX + TAG_W / 2 - measure(versionName) / 2),
+    after = PX + HOST_W / 2 + RESULT_NAME_DX;
   ctx.save();
   ctx.translate(
     standing(t, [
-      [-Infinity, from, Math.max(VX + 140, VX + 70 + measure(versionName) / 2)],
-      [come[0], from, PX + W / 2],
+      [-Infinity, from, Math.max(VX + TAG_W, VX + TAG_W / 2 + measure(versionName) / 2)],
+      [come[0], from, PX + HOST_W / 2],
       ...results.map((at, i) => [at, from, after + measure(resultNames[i])]),
       [c.unclear, from, after + measure(unclearName)],
     ]),
     0,
   );
-  tagIcon(VX, VY, 140, 56, { alpha: a, color: P.ink });
-  nameText(versionName, VX + 70, VY - 28 - NAME_GAP, {
+  tagIcon(VX, VY, TAG_W, TAG_H, { alpha: a, color: P.ink });
+  nameText(versionName, VX + TAG_W / 2, VY - TAG_H / 2 - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.vCut),
   });
   ys.forEach((y, i) => {
     const on = a * ramp(t, come[i] - 0.15, 0.4);
-    link(VX + 140, VY, PX - W / 2, y, {
+    link(VX + TAG_W, VY, PX - HOST_W / 2, y, {
       route: "hvh",
-      mid: 840,
+      mid: LINK_MID_Y,
       alpha: on,
       draw: { t, at: come[i] + 0.05 },
       flow: q,
     });
-    box(PX - W / 2, y - H / 2, W, H, { stroke: P.ink, alpha: on, radius: 14, width: 2.5 });
+    box(PX - HOST_W / 2, y - HOST_H / 2, HOST_W, HOST_H, {
+      stroke: P.ink,
+      alpha: on,
+      radius: 14,
+      width: 2.5,
+    });
     nameText(["GitLab", "GitHub"][i], PX, y, { alpha: a * named(t, come[i]), set: "hosts" });
     const done = a * ramp(t, results[i] - 0.15, 0.4);
-    if (i === 0) check(PX + W / 2 + 40, y, 30, { color: P.ink, alpha: done, width: 4 });
-    else stopSign(PX + W / 2 + 40, y, 20, { color: P.ink, alpha: done });
+    if (i === 0)
+      check(PX + HOST_W / 2 + RESULT_MARK_DX, y, 30, { color: P.ink, alpha: done, width: 4 });
+    else stopSign(PX + HOST_W / 2 + RESULT_MARK_DX, y, 20, { color: P.ink, alpha: done });
     nameText(resultNames[i], after, y, {
       align: "left",
       alpha: a * listIn(t, results, i),
@@ -227,34 +284,31 @@ export function stagePlatforms(t, a, c) {
   // Between the two, the state of the version: unknown.
   const unknown = a * ramp(t, c.unclear - 0.15, 0.4),
     UY = (ys[0] + ys[1]) / 2;
-  unknownMark(PX + W / 2 + 40, UY, unknown);
+  unknownMark(PX + HOST_W / 2 + RESULT_MARK_DX, UY, unknown);
   nameText(unclearName, after, UY, {
     align: "left",
     alpha: a * named(t, c.unclear),
   });
   ctx.restore();
 }
-/* The row of the error and of the second push: below the docked index, so that picture and index stand balanced while
- * only that row stands. */
-const FORK_Y = 720;
 /* 02.5 The error may mean either: from the error a link runs to a question, and the question forks to the two things
  * the error may mean, the push failed, and the push went through with only its reply lost, each named on its words, the
  * lost reply joining after its name. The error and its question stand from the cut where the finished fork places them,
  * so each part arrives in its place and nothing travels; the docked index above keeps the picture balanced meanwhile. */
 export function stageFork(t, a, c) {
   if (a <= 0) return;
-  const EX = 640,
-    QX = 900,
-    OX = 1150,
+  const EX = ERROR_X,
+    QX = FORK_QX,
+    OX = OUTCOME_X,
     Y = FORK_Y,
-    ys = [Y - 100, Y + 100],
+    ys = [Y - FORK_DY, Y + FORK_DY],
     q = flowClock(t);
   const errorName = word("the-error"),
     outcomeNames = [word("the-push-failed"), word("went-through")],
     outcomeQuals = [[], [word("only-the-reply-was-lost")]],
     ats = [c.failed, c.through],
-    after = OX + 36,
-    left = EX - 20 - NAME_GAP - measure(errorName),
+    after = OX + OUTCOME_GAP,
+    left = EX - ERROR_R - NAME_GAP - measure(errorName),
     reach = (i) =>
       after +
       measure(outcomeNames[i]) +
@@ -269,9 +323,12 @@ export function stageFork(t, a, c) {
     ]),
     0,
   );
-  stopSign(EX, Y, 20, { color: P.ink, alpha: a });
-  nameText(errorName, EX - 20 - NAME_GAP, Y, { align: "right", alpha: a * named(t, c.xName) });
-  link(EX + 20, Y, QX - UNKNOWN_R, Y, {
+  stopSign(EX, Y, ERROR_R, { color: P.ink, alpha: a });
+  nameText(errorName, EX - ERROR_R - NAME_GAP, Y, {
+    align: "right",
+    alpha: a * named(t, c.xName),
+  });
+  link(EX + ERROR_R, Y, QX - UNKNOWN_R, Y, {
     alpha: a,
     draw: { t, at: c.xCut + 0.05 },
     end: false,
@@ -280,9 +337,9 @@ export function stageFork(t, a, c) {
   unknownMark(QX, Y, a * ramp(t, c.xCut + 0.3, 0.4));
   ys.forEach((y, i) => {
     const on = a * ramp(t, ats[i] - 0.15, 0.4);
-    link(QX + UNKNOWN_R, Y, OX - 24, y, {
+    link(QX + UNKNOWN_R, Y, OX - OUTCOME_STOP, y, {
       route: "hvh",
-      mid: QX + 90,
+      mid: QX + FORK_MID_DX,
       alpha: on,
       draw: { t, at: ats[i] + 0.05 },
       flow: q,
@@ -308,41 +365,50 @@ export function stageFork(t, a, c) {
  * so each part arrives in its place. */
 export function stageCheck(t, a, c) {
   if (a <= 0) return;
-  const TX = 470,
-    QX = 860,
-    PX = 1330,
+  const TX = VERSION_X,
+    QX = CHECK_QX,
+    PX = CHECK_HOST_X,
     Y = FORK_Y,
-    W = 220,
-    H = 84,
-    NY = Y - H / 2 - NAME_GAP;
+    NY = Y - HOST_H / 2 - NAME_GAP;
   const retryName = word("trying-again"),
     whichName = word("cannot-tell-which"),
     lookName = word("looking-at-that-platform"),
-    left = Math.min(TX, TX + 70 - measure(retryName) / 2),
-    whichRight = QX + UNKNOWN_R + 16 + measure(whichName);
+    left = Math.min(TX, TX + TAG_W / 2 - measure(retryName) / 2),
+    whichRight = QX + UNKNOWN_R + UNKNOWN_GAP + measure(whichName);
   ctx.save();
   ctx.translate(
     finished([
       [-Infinity, left, QX + UNKNOWN_R],
       [c.which, left, whichRight],
-      [c.look, left, Math.max(whichRight, PX + W / 2, PX + measure(lookName) / 2)],
+      [c.look, left, Math.max(whichRight, PX + HOST_W / 2, PX + measure(lookName) / 2)],
     ]),
     0,
   );
-  tagIcon(TX, Y, 140, 56, { alpha: a, color: P.ink });
-  nameText(retryName, TX + 70, NY, { valign: "bottom", alpha: a * named(t, c.retry) });
+  tagIcon(TX, Y, TAG_W, TAG_H, { alpha: a, color: P.ink });
+  nameText(retryName, TX + TAG_W / 2, NY, {
+    valign: "bottom",
+    alpha: a * named(t, c.retry),
+  });
   // The second push draws on as every stroke's tip does (drawShare) and stops at the question it cannot settle.
-  link(TX + 140, Y, QX - UNKNOWN_R, Y, {
+  link(TX + TAG_W, Y, QX - UNKNOWN_R, Y, {
     alpha: a,
-    upto: drawShare(t, c.retry + 0.05, QX - UNKNOWN_R - TX - 140, 0.6),
+    upto: drawShare(t, c.retry + 0.05, QX - UNKNOWN_R - TX - TAG_W, 0.6),
     dash: [8, 8],
     end: false,
   });
   unknownMark(QX, Y, a * ramp(t, c.retry + 0.45, 0.4));
-  nameText(whichName, QX + UNKNOWN_R + 16, Y, { align: "left", alpha: a * named(t, c.which) });
+  nameText(whichName, QX + UNKNOWN_R + UNKNOWN_GAP, Y, {
+    align: "left",
+    alpha: a * named(t, c.which),
+  });
   // The platform, and a lens over it: the one way to tell.
   const look = a * ramp(t, c.look - 0.15, 0.4);
-  box(PX - W / 2, Y - H / 2, W, H, { stroke: P.ink, alpha: look, radius: 14, width: 2.5 });
+  box(PX - HOST_W / 2, Y - HOST_H / 2, HOST_W, HOST_H, {
+    stroke: P.ink,
+    alpha: look,
+    radius: 14,
+    width: 2.5,
+  });
   ring(PX - 8, Y - 6, 20, { color: P.ink, alpha: look, width: 3.5 });
   line(PX + 7, Y + 9, PX + 26, Y + 28, { color: P.ink, alpha: look, width: 4 });
   nameText(lookName, PX, NY, { valign: "bottom", alpha: a * named(t, c.look) });

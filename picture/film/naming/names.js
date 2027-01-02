@@ -213,6 +213,8 @@ export function growName(
  * words and the qualifier joins it whole on its own, so a long condition reads as a few key words rather than a
  * sentence; a qualifier that lists what is said over several seconds may `build`, each part on its own words. */
 export const TERM_GAP = 16;
+/* The gap between a refused name and the cross beside it. */
+const CROSS_GAP = 16;
 /* Whether a term row keeps its qualifier on the term's line, and the row's height. A list sets every row's qualifier
  * the same way: `inline` true or false decides it for the row, and null lets the row's own width decide. */
 export function termRowLayout(term, qual, width = Infinity, inline = null) {
@@ -306,7 +308,7 @@ export function rejectedName(
   } = {},
 ) {
   const s = Math.min(26, labelSize(size) * 0.9),
-    at = align === "center" && markLeft === null ? x - (16 + s) / 2 : x;
+    at = align === "center" && markLeft === null ? x - (CROSS_GAP + s) / 2 : x;
   const block = nameText(v, at, y, {
     align,
     valign,
@@ -318,7 +320,7 @@ export function rejectedName(
   });
   const w = Math.max(...block.lines.map((line) => measure(line, size))),
     left = align === "left" ? at : align === "right" ? at - w : at - w / 2,
-    markAt = markLeft ?? left + w + 16;
+    markAt = markLeft ?? left + w + CROSS_GAP;
   cross(markAt + s / 2, (block.top + block.bottom) / 2, s, {
     alpha: alpha * mark,
     width: 3,

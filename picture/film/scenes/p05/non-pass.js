@@ -14,7 +14,7 @@ import { named } from "filmkit/naming/lists.js";
 import { listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { docMark } from "../p08/rail.js";
@@ -35,6 +35,9 @@ const KINDS = ["pass", "block", "unknown"],
   THING_PITCH = 76,
   COLUMN_GAP = 64,
   ROW_LEAN = L(0, 5);
+/* The document mark among the five things is DOC_W by DOC_H about its anchor. */
+const DOC_W = 34,
+  DOC_H = 44;
 const notPassName = () => word("any-result-other-than-pass");
 const thingNames = () => [
   word("what-happened"),
@@ -58,8 +61,9 @@ function rowColumns() {
 /* The five things' column: their marks at one x, their names after the widest mark. */
 function thingColumns() {
   const names = thingNames(),
-    reach = MARK_R * 2 + NAME_GAP + Math.max(...names.map((v) => measure(v, LABEL)));
-  return { left: 960 - reach / 2, names: 960 - reach / 2 + MARK_R * 2 + NAME_GAP };
+    reach = MARK_R * 2 + NAME_GAP + Math.max(...names.map((v) => measure(v, LABEL))),
+    left = FRAME_AXIS - reach / 2;
+  return { left, names: left + MARK_R * 2 + NAME_GAP };
 }
 /* The five marks: what happened an event, a point on a short line of time; why a step stopped a question raised, its
  * evidence or the missing fact a document, the safe next action the open step of 05.3, and a decision a person. */
@@ -69,7 +73,7 @@ function thingMark(i, x, y, alpha) {
     line(x - 20, y, x + 20, y, { color: P.ink, alpha, width: 2.5 });
     dot(x, y, 7, { color: P.ink, alpha });
   } else if (i === 1) askIcon(x, y - 1, 19, { alpha, color: P.ink });
-  else if (i === 2) docMark(x - 17, y - 22, 34, 44, { alpha, rows: 3 });
+  else if (i === 2) docMark(x - DOC_W / 2, y - DOC_H / 2, DOC_W, DOC_H, { alpha, rows: 3 });
   else if (i === 3) {
     ring(x, y, 17, { color: P.ink, alpha, width: 2.5 });
     dot(x, y, 7, { color: P.ink, alpha });
@@ -80,7 +84,7 @@ export function nonPassStage(s, t, c, g) {
   const row = rowColumns(),
     // The row centres on its ink with the conditions; once they leave, the English row's ink ends 104 px nearer, so
     // it stands ROW_LEAN right, where its box stays within 50 px after and its mass within 90 px before.
-    x = 960 - row.ink / 2 + ROW_LEAN,
+    x = FRAME_AXIS - row.ink / 2 + ROW_LEAN,
     em = labelSize(LABEL),
     names = outcomeNames(),
     quals = outcomeQuals(),
@@ -88,7 +92,7 @@ export function nonPassStage(s, t, c, g) {
     ats = [c.happened, c.why, c.evidence, c.nextSafe, c.person],
     other = g * named(t, c.notPass),
     aside = mix(1, 0.62, ramp(t, c.notPass + 0.2, 0.4));
-  nameText(word("by-ethos-s-design"), 960, LABEL_Y, {
+  nameText(word("by-ethos-s-design"), FRAME_AXIS, LABEL_Y, {
     align: "center",
     size: NOTE,
     color: P.muted,
@@ -128,7 +132,7 @@ export function nonPassStage(s, t, c, g) {
     },
     { color: P.ink, alpha: other, width: 2.5 },
   );
-  nameText(notPassName(), 960, NAME_Y, { align: "center", alpha: other });
+  nameText(notPassName(), FRAME_AXIS, NAME_Y, { align: "center", alpha: other });
   const col = thingColumns();
   things.forEach((name, i) => {
     const on = g * named(t, ats[i]);

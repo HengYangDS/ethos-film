@@ -16,7 +16,7 @@ import { listIn, speaking } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { growName, nameText, rejectedName } from "../../naming/names.js";
 import { railNames, railStations, rowNameTop } from "../../naming/placement.js";
-import { P } from "../../palette.js";
+import { FRAME_AXIS, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { ease, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -24,8 +24,11 @@ import { drawShare, drawTime, glideShare, glideTime } from "../../timing/pauses.
 /* The point at a path's end. It stands where the stroke will end and lands as the stroke arrives, growing to its size
  * over the last tenth of the drawing as a link's point does: carried on the stroke's tip it moved at the tip's pace,
  * which only a tip may (768 px/s in 03.1, 744 in the English 03.2). */
+/* The path's stations are rings of STATION_R; the path's end point grows to END_R. */
+const STATION_R = 28,
+  END_R = 7;
 const endPoint = (x, y, drawn, alpha) => {
-  const r = 7 * ease((drawn - 0.9) / 0.1);
+  const r = END_R * ease((drawn - 0.9) / 0.1);
   if (r > 0.3) dot(x, y, r, { color: P.ink, alpha });
 };
 /* A path from x0 to x1 at y, in pieces that leave the rings of the stations at `gaps` clear, so no line runs under a
@@ -36,8 +39,8 @@ function pathLine(x0, x1, y, gaps, { alpha = 1, split = Infinity } = {}) {
   const ends = [
       x0,
       ...gaps.flatMap((g) => [
-        [g].flat()[0] - ([g].flat()[1] ?? 28),
-        [g].flat()[0] + ([g].flat()[1] ?? 28),
+        [g].flat()[0] - ([g].flat()[1] ?? STATION_R),
+        [g].flat()[0] + ([g].flat()[1] ?? STATION_R),
       ]),
       x1,
     ],
@@ -70,8 +73,8 @@ const NAME_PATH_Y = () => 600;
 /* `glyph` is the glyph's own ink where it arrives later than its ring. */
 function station(x, y, i, alpha, glyph = alpha) {
   if (alpha < 0.01) return;
-  dot(x, y, 28, { color: P.ground, alpha });
-  ring(x, y, 28, { color: P.ink, alpha, width: 2.5 });
+  dot(x, y, STATION_R, { color: P.ground, alpha });
+  ring(x, y, STATION_R, { color: P.ink, alpha, width: 2.5 });
   if (glyph < 0.01) return;
   if (i === 0) text("?", x, y + 1, 30, { role: "mark", align: "center", alpha: glyph, bold: true });
   if (i === 1) {
@@ -92,6 +95,7 @@ function station(x, y, i, alpha, glyph = alpha) {
  * the meaning, said in another order than the letters', so the list builds in the order it is spoken. The path runs
  * centred under the letters, from the gap after the first to the gap before the last, and its name hangs past its end,
  * so the picture stays centred with it; it stands low enough that that name keeps clear of the last initial's word. */
+const NAME = { Y: 350, LY: 430, LR: 40, PITCH: 215, HALO: 8, DATUM_R: 14 };
 export function stageName(s, t, a, c) {
   if (a <= 0) return;
   // The chapter opens on the first word: the name and its five initials, one mark of rings, stand together.
@@ -99,14 +103,14 @@ export function stageName(s, t, a, c) {
     open = g * ramp(t, c.first - 0.4, 0.4),
     // The pitch leaves the English words 1.7 times their size or more between neighbours: at 200 px "Human-Agent" stood
     // 36 px from "Operational" and "Evidence-grounded" 43 px from "Trust".
-    xs = [530, 745, 960, 1175, 1390],
-    LY = 430,
-    LR = 40,
+    xs = [-2, -1, 0, 1, 2].map((k) => FRAME_AXIS + k * NAME.PITCH),
+    LY = NAME.LY,
+    LR = NAME.LR,
     Y = NAME_PATH_Y(),
     X0 = (xs[0] + xs[1]) / 2,
     X1 = (xs[3] + xs[4]) / 2,
     lights = [c.w1, c.w2, c.w3, c.w4, c.w5];
-  nameText("ETHOS", 960, 350, { alpha: g * named(t, c.first - 0.25) });
+  nameText("ETHOS", FRAME_AXIS, NAME.Y, { alpha: g * named(t, c.first - 0.25) });
   stroke(
     () =>
       xs.forEach((x) => {
@@ -117,7 +121,7 @@ export function stageName(s, t, a, c) {
   );
   "ETHOS".split("").forEach((letter, i) => {
     const lit = en ? speaking(t, lights, i) : ramp(t, lights[i] - 0.1, 0.4);
-    ring(xs[i], LY, LR + 8, { color: P.ink, alpha: open * lit * 0.6, width: 3 });
+    ring(xs[i], LY, LR + NAME.HALO, { color: P.ink, alpha: open * lit * 0.6, width: 3 });
     text(letter, xs[i], LY + 1, 40, {
       role: "mark",
       align: "center",
@@ -128,23 +132,23 @@ export function stageName(s, t, a, c) {
   // A different path, drawn on its words from the datum, the claim's point, at its start, and named at its end; it
   // draws out as a stroke drawing on (drawShare), from just before its ink arrives, so the path nears its name within
   // half a second of standing, and its end point lands as it arrives.
-  const drawn = drawShare(t, c.otherPath - 0.2, X1 - X0 - 14, 0.9),
-    reach = mix(X0 + 14, X1, drawn),
+  const drawn = drawShare(t, c.otherPath - 0.2, X1 - X0 - NAME.DATUM_R, 0.9),
+    reach = mix(X0 + NAME.DATUM_R, X1, drawn),
     on = a * ramp(t, c.otherPath - 0.15, 0.4);
-  datumMark(X0, Y, 14, on);
-  line(X0 + 14, Y, reach, Y, { color: P.ink, alpha: on, width: 3 });
+  datumMark(X0, Y, NAME.DATUM_R, on);
+  line(X0 + NAME.DATUM_R, Y, reach, Y, { color: P.ink, alpha: on, width: 3 });
   endPoint(X1, Y, drawn, on);
   // Once it is drawn, points run along it.
   flowAlong(
     [
-      [X0 + 14, Y],
+      [X0 + NAME.DATUM_R, Y],
       [X1, Y],
     ],
     flowClock(t),
     6,
     { upto: drawn, color: P.ink, alpha: on },
   );
-  nameText(word("a-different-path"), X1 + 7 + NAME_GAP, Y, {
+  nameText(word("a-different-path"), X1 + END_R + NAME_GAP, Y, {
     align: "left",
     alpha: a * named(t, c.otherPath),
   });
@@ -184,10 +188,26 @@ export function stageName(s, t, a, c) {
  * caption, and there the path alone would stand 156 px above the content's centre line for the 11 s before the
  * promises, past the 8% a thought's late instant allows. From PATH_RISE under it the path alone stands 66 px above
  * that line, within the limit, and the rise is under 100 px. */
+/* 03.2's path: PATH_LEN long, its three stations at HEAD in from the start and STATION_INSET inside its end, the
+ * travellers at TRAVELLER_DX in from the start, their heading HEADING_DY over it, the promises PROMISE_Y under it at
+ * PROMISE_PITCH, and the refusal one and a half pitches after them. */
 const PATH_LEN = 1080,
   PROMISE_PITCH = 80,
   PATH_Y = 380,
-  PATH_RISE = 90;
+  PATH_RISE = 90,
+  HEAD = 280,
+  SHIFT = 0,
+  STATION_INSET = 60,
+  STATION_FIRST = 170,
+  TRAVELLER_DX = 30,
+  PERSON_DY = 38,
+  AGENT_DX = 64,
+  AGENT_DY = 32,
+  HEADING_DY = 102,
+  HEADING_MIN = 60,
+  PROMISE_Y = 185,
+  PROMISE_R = 22,
+  REFUSAL_PITCH = 1.5;
 /* The larger of two reaches, joined over about `s` px so that a picture centred on it never sets off at speed when
  * one reach passes the other. */
 const softMax = (a, b, s = 80) => (a + b + Math.hypot(a - b, s)) / 2;
@@ -213,7 +233,7 @@ export function stagePath(t, a, c) {
     travellers = party.join(""),
     // While the Chinese heading names only the people, the person ends what stands, 70 px right of the path's start;
     // the Agent arrives with its name, and the picture glides to the whole heading as they join it.
-    alone = Math.max(60, measure(party[0])),
+    alone = Math.max(HEADING_MIN, measure(party[0])),
     heading = en
       ? measure(travellers)
       : mix(
@@ -231,10 +251,10 @@ export function stagePath(t, a, c) {
     room = (NAME_GAP + measure(endName)) / 2,
     named2 = nameAt - 0.1 < whole ? 1 : glideShare(t, nameAt - 0.1, room, 0.6),
     // The travellers stand on the path a little way in from its start, their heading on the person's left edge.
-    HEAD = 280,
-    SHIFT = 0,
     startFor = (share) =>
-      960 + SHIFT - softMax(HEAD + heading, PATH_LEN * share + 7 + 2 * room * named2) / 2,
+      FRAME_AXIS +
+      SHIFT -
+      softMax(HEAD + heading, PATH_LEN * share + END_R + 2 * room * named2) / 2,
     X0 = startFor(drawn),
     PY = mix(PATH_Y + PATH_RISE, PATH_Y, glideShare(t, c.three + 0.05, PATH_RISE, 0.7)),
     X1 = X0 + PATH_LEN,
@@ -244,19 +264,19 @@ export function stagePath(t, a, c) {
     // draws out. The name never stands left of the end of the travellers' heading.
     END = startFor(1) + PATH_LEN,
     nameX = Math.max(
-      END + 7 + NAME_GAP,
+      END + END_R + NAME_GAP,
       END - PATH_LEN + HEAD + measure(travellers) - measure(endName),
     ),
     names = STATION_NAMES(),
-    xs = railStations(names, X0 + HEAD + 170, X1 - 60),
+    xs = railStations(names, X0 + HEAD + STATION_FIRST, X1 - STATION_INSET),
     sts = [c.st1, c.st2, c.st3];
   pathLine(
     X0,
     reach,
     PY,
     xs
-      .map((x, i) => [x, 28 * ramp(t, sts[i] - 0.15, 0.4)])
-      .filter(([x, half]) => half > 0 && x + 28 < reach),
+      .map((x, i) => [x, STATION_R * ramp(t, sts[i] - 0.15, 0.4)])
+      .filter(([x, half]) => half > 0 && x + STATION_R < reach),
     { alpha: on },
   );
   endPoint(END, PY, drawn, on);
@@ -277,7 +297,7 @@ export function stagePath(t, a, c) {
       // The path grows, so its dots keep one period whatever its length: 1.6 s, 288 px apart, out of step with the
       // stations' pitch of about 390 px, so the dots never all shrink at the stations at once.
       every: 1.6,
-      clear: xs.map((x, i) => [x, PY, 28, ramp(t, sts[i] - 0.15, 0.4)]),
+      clear: xs.map((x, i) => [x, PY, STATION_R, ramp(t, sts[i] - 0.15, 0.4)]),
       color: P.ink,
       alpha: on,
     },
@@ -288,10 +308,13 @@ export function stagePath(t, a, c) {
   });
   // The travellers stand on the path's start, their shoulders and the Agent's foot 8 px over it, from the cut, as their
   // clause begins: English names them there; Chinese names the people on 给人, and the Agent arrives with its name.
-  const TX = X0 + HEAD + 30;
-  person(TX, PY - 38, { size: 1.3, alpha: a });
-  agent(TX + 64, PY - 32, { size: 1.1, alpha: a * (en ? 1 : ramp(t, c.agents - 0.15, 0.4)) });
-  growName(t, party, L([c.people, c.agents], [c.pCut + 0.15]), X0 + HEAD, PY - 102, {
+  const TX = X0 + HEAD + TRAVELLER_DX;
+  person(TX, PY - PERSON_DY, { size: 1.3, alpha: a });
+  agent(TX + AGENT_DX, PY - AGENT_DY, {
+    size: 1.1,
+    alpha: a * (en ? 1 : ramp(t, c.agents - 0.15, 0.4)),
+  });
+  growName(t, party, L([c.people, c.agents], [c.pCut + 0.15]), X0 + HEAD, PY - HEADING_DY, {
     valign: "bottom",
     alpha: a,
     build: true,
@@ -302,7 +325,7 @@ export function stagePath(t, a, c) {
   xs.forEach((x, i) =>
     station(x, PY, i, a * ramp(t, sts[i] - 0.15, 0.4), a * ramp(t, sts[i] + 0.05, 0.35)),
   );
-  railNames(names, xs, PY + 28, {
+  railNames(names, xs, PY + STATION_R, {
     gap: NAME_GAP,
     alpha: (i) => a * listIn(t, sts, i),
     set: "stations",
@@ -312,13 +335,13 @@ export function stagePath(t, a, c) {
   const ps = [c.p1, c.p2, c.p3],
     edge = (X0 + X1) / 2,
     IX = edge,
-    rowY = (i) => PY + 185 + PROMISE_PITCH * i;
+    rowY = (i) => PY + PROMISE_Y + PROMISE_PITCH * i;
   ps.forEach((at, i) => {
     const on = a * ramp(t, at - 0.15, 0.4),
       y = rowY(i);
     if (on < 0.01) return;
-    dot(IX, y, 22, { color: P.ground, alpha: on });
-    ring(IX, y, 22, { color: P.ink, alpha: on, width: 2.5 });
+    dot(IX, y, PROMISE_R, { color: P.ground, alpha: on });
+    ring(IX, y, PROMISE_R, { color: P.ink, alpha: on, width: 2.5 });
     if (i === 0) check(IX, y + 1, 18, { color: P.ink, alpha: on, width: 3 });
     if (i === 1) text("?", IX, y + 1, 26, { role: "mark", align: "center", alpha: on, bold: true });
     if (i === 2) recoverIcon(IX, y, 11, { color: P.ink, alpha: on });
@@ -328,12 +351,12 @@ export function stagePath(t, a, c) {
       [word("meaning-is-kept"), word("uncertainty-is-stated"), word("the-result-can-be-recovered")][
         i
       ],
-      IX + 22 + NAME_GAP,
+      IX + PROMISE_R + NAME_GAP,
       rowY(i),
       { align: "left", alpha: a * listIn(t, ps, i), set: "promises" },
     ),
   );
-  rejectedName(word("more-governance"), edge, rowY(2) + 1.5 * PROMISE_PITCH, {
+  rejectedName(word("more-governance"), edge, rowY(2) + REFUSAL_PITCH * PROMISE_PITCH, {
     align: "left",
     alpha: a * named(t, c.gov),
     mark: ramp(t, c.notPromise + 0.1, 0.4),
@@ -349,6 +372,28 @@ export function stagePath(t, a, c) {
  * whole path, so the repositories of 03.7 never hold into the thought (EN-R16-06); the aim, the documents and the
  * kernel join on their words, and the refused claim at its end. The picture stands midway between where the path with
  * its name and the finished picture are centred: neither stands more than half their difference off the centre. */
+/* 03.8's picture: the path from X0 to X1 at PY, the kernel at KX, the stretch beyond SPLIT dashed, its documents at
+ * DOCS_X (DOCS_W by DOCS_H), the refused claim at CLAIM_X (CLAIM_Y), and the stations STATION_FIRST and STATION_INSET
+ * inside the path's ends. */
+const AIMS = {
+    PY: 430,
+    X0: 600,
+    X1: 1440,
+    KX: 700,
+    SPLIT: 800,
+    KERNEL_Y: 640,
+    KERNEL_R: 46,
+    DOCS_X: 1150,
+    DOCS_Y: 590,
+    DOCS_W: 72,
+    DOCS_H: 92,
+    CLAIM_X: 1260,
+    CLAIM_Y: 636,
+    CLAIM_REACH: 1282,
+    CLAIM_MARK: 42,
+    STATION_INSET: 50,
+  },
+  AIMS_STATIONS = [AIMS.SPLIT + AIMS.STATION_INSET, AIMS.X1 - AIMS.STATION_INSET];
 export function stageAims(t, a, c) {
   if (a <= 0) return;
   const names = STATION_NAMES(),
@@ -358,50 +403,58 @@ export function stageAims(t, a, c) {
       ? [word("the-whole-path"), word("has-been-delivered")]
       : [word("the-whole-path-delivered")],
     claimWide = Math.max(...claim.map((v) => measure(v))),
-    base = railStations(names, 850, 1390),
+    base = railStations(names, ...AIMS_STATIONS),
     // The rejected name's cross stands 16 px after its words and is 26 px wide.
     docsName = word("its-own-documents"),
     pathName = word("the-whole-path-2"),
-    left = Math.min(600, 700 - measure(kernelName) / 2),
+    left = Math.min(AIMS.X0, AIMS.KX - measure(kernelName) / 2),
     open = Math.max(
-      1440 + 7 + NAME_GAP + measure(pathName),
+      AIMS.X1 + END_R + NAME_GAP + measure(pathName),
       base[2] + measure(names[2]) / 2,
-      1186 + measure(docsName) / 2,
+      AIMS.DOCS_X + AIMS.DOCS_W / 2 + measure(docsName) / 2,
     ),
-    right = Math.max(open, 1282 + claimWide + 42),
-    dx = 960 - (2 * left + open + right) / 4;
-  const PY = 430,
-    X0 = 600 + dx,
-    X1 = 1440 + dx,
-    KX = 700 + dx,
-    split = 800 + dx,
+    right = Math.max(open, AIMS.CLAIM_REACH + claimWide + AIMS.CLAIM_MARK),
+    dx = FRAME_AXIS - (2 * left + open + right) / 4;
+  const PY = AIMS.PY,
+    X0 = AIMS.X0 + dx,
+    X1 = AIMS.X1 + dx,
+    KX = AIMS.KX + dx,
+    split = AIMS.SPLIT + dx,
     xs = base.map((x) => x + dx);
   pathLine(X0, X1, PY, xs, { alpha: a, split });
-  dot(X1, PY, 7, { color: P.ink, alpha: a });
+  dot(X1, PY, END_R, { color: P.ink, alpha: a });
   xs.forEach((x, i) => station(x, PY, i, a));
-  railNames(names, xs, PY + 28, { gap: NAME_GAP, alpha: () => a, set: "aims stations" });
-  nameText(pathName, X1 + 7 + NAME_GAP, PY, { align: "left", alpha: a * named(t, c.aimsCut) });
-  nameText(word("design-aim"), xs[1], PY - 28 - NAME_GAP, {
+  railNames(names, xs, PY + STATION_R, { gap: NAME_GAP, alpha: () => a, set: "aims stations" });
+  nameText(pathName, X1 + END_R + NAME_GAP, PY, { align: "left", alpha: a * named(t, c.aimsCut) });
+  nameText(word("design-aim"), xs[1], PY - STATION_R - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.aims),
   });
-  const namesTop = rowNameTop([640 + 46, 590 + 92]);
+  const namesTop = rowNameTop([AIMS.KERNEL_Y + AIMS.KERNEL_R, AIMS.DOCS_Y + AIMS.DOCS_H]);
   // The kernel alone, under the path's start, holding up only that part of it.
   const kernel = a * ramp(t, c.alone - 0.15, 0.4);
-  kernelIcon(KX, 640, 46, { alpha: kernel, color: P.ink, turn: 0.12 * voiceTime(t) });
-  link(KX, 594, KX, PY + 3, { alpha: kernel, draw: { t, at: c.alone + 0.05 }, end: false });
+  kernelIcon(KX, AIMS.KERNEL_Y, AIMS.KERNEL_R, {
+    alpha: kernel,
+    color: P.ink,
+    turn: 0.12 * voiceTime(t),
+  });
+  link(KX, AIMS.KERNEL_Y - AIMS.KERNEL_R, KX, PY + 3, {
+    alpha: kernel,
+    draw: { t, at: c.alone + 0.05 },
+    end: false,
+  });
   nameText(kernelName, KX, namesTop, {
     valign: "top",
     alpha: a * named(t, c.alone),
   });
   // Its own documents, and what they will not claim.
   const docs = a * ramp(t, c.docs - 0.15, 0.4);
-  paper(1150 + dx, 590, 72, 92, { alpha: docs, rows: 4 });
-  nameText(docsName, 1186 + dx, namesTop, {
+  paper(AIMS.DOCS_X + dx, AIMS.DOCS_Y, AIMS.DOCS_W, AIMS.DOCS_H, { alpha: docs, rows: 4 });
+  nameText(docsName, AIMS.DOCS_X + AIMS.DOCS_W / 2 + dx, namesTop, {
     valign: "top",
     alpha: a * named(t, c.docs),
   });
-  rejectedName(claim, 1260 + NAME_GAP + dx, 636, {
+  rejectedName(claim, AIMS.CLAIM_X + NAME_GAP + dx, AIMS.CLAIM_Y, {
     align: "left",
     alpha: a * named(t, c.wholePath),
     mark: 1,

@@ -38,7 +38,12 @@ export function claimPanel(
     w = claimWidth(),
     left = x - w / 2,
     right = x + w / 2;
-  box(left, y - CLAIM_H / 2, w, CLAIM_H, { stroke: P.ink, alpha, radius: CLAIM_RADIUS, width: 2.5 });
+  box(left, y - CLAIM_H / 2, w, CLAIM_H, {
+    stroke: P.ink,
+    alpha,
+    radius: CLAIM_RADIUS,
+    width: 2.5,
+  });
   growName(t, parts, ats ?? [-Infinity], left + CLAIM_PAD, y, {
     valign: "middle",
     alpha: words,

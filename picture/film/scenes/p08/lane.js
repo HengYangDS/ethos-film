@@ -16,7 +16,7 @@ import { listIn } from "../../naming/lists.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText, rejectedName, termRow, termRowLayout } from "../../naming/names.js";
 import { railNames } from "../../naming/placement.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, FRAME_WIDTH, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
 import { mix, ramp, soon } from "filmkit/timing/easing.js";
@@ -25,7 +25,14 @@ import { nameWidth } from "../p07/example.js";
 import { RAIL_Y, docMark, journeyRail, ordinal, railFlow, work } from "./rail.js";
 /* The requirement's document at the start of the rail, where the request is named. */
 const REQ = [120, 150],
-  REQ_X = 250;
+  REQ_X = 250,
+  REQ_RAIL_GAP = 8,
+  FLOW_X = REQ_X + 70,
+  RAIL_END = 1680,
+  RAIL_CLEAR = 2,
+  STATION_END = 1556,
+  STATION_GAP = 30,
+  SHEET_GAP = 14;
 const requirement = (alpha) =>
   docMark(REQ_X - REQ[0] / 2, RAIL_Y - REQ[1] / 2, REQ[0], REQ[1], { alpha, rows: 4 });
 /* The files under version control, two sheets abreast at the rail's end, drawn as one mark: their outlines, fills,
@@ -39,7 +46,7 @@ function versionedFiles(x, alpha) {
   if (alpha < 0.01) return;
   const c = Math.min(22, REQ[0] * 0.2),
     sheets = [-1, 1].map((side) => [
-      x + (side * (REQ[0] + 14)) / 2 - REQ[0] / 2,
+      x + (side * (REQ[0] + SHEET_GAP)) / 2 - REQ[0] / 2,
       RAIL_Y - REQ[1] / 2,
     ]);
   const outline = ([sx, sy]) => {
@@ -79,7 +86,7 @@ function versionedFiles(x, alpha) {
  * a rail, it and its one neighbour's name keep half of each name's width and more than a gap between their stations
  * (about 58 px between their inks). The Work Lane's span runs between its folder and its gate within one pitch, and
  * its two records stand above it a fifth of a pitch from either end, so their names stand apart. */
-const PITCH = (1556 - REQ_X) / 4;
+const PITCH = (STATION_END - REQ_X) / 4;
 const XS = () => [0, 1, 2, 3, 4].map((k) => REQ_X + k * PITCH),
   STATION_WRAP = () => L(240, 340);
 const STATIONS = () => [
@@ -94,12 +101,30 @@ const STATIONS = () => [
 function stationsShift() {
   const names = STATIONS(),
     xs = XS(),
-    width = Math.min(STATION_WRAP(), PITCH - 30),
+    width = Math.min(STATION_WRAP(), PITCH - STATION_GAP),
     left = Math.min(REQ_X - REQ[0] / 2, xs[0] - nameWidth(names[0], width) / 2),
-    right = Math.max(1680 + 2, xs[4] + nameWidth(names[4], width) / 2);
-  return 960 - (left + right) / 2;
+    right = Math.max(RAIL_END + RAIL_CLEAR, xs[4] + nameWidth(names[4], width) / 2);
+  return FRAME_AXIS - (left + right) / 2;
 }
-const LEASE_Y = 405;
+const LEASE_Y = 405,
+  LEASE_WRAP = 230,
+  LEASE_GAP = 30,
+  LEASE_TOP = 30,
+  LEASE_NAME_DY = 34,
+  LEASE_LINK_GAP = 6;
+/* The stations' marks on the rail and the work's stops between them: the Change's document, the lane's folder and its
+ * gate, each centred on its station. */
+const CHANGE = [150, 170],
+  FOLDER = [72, 58],
+  GATE_W = 110,
+  GATE_TRAVEL = 70,
+  FOLDER_REACH = 44,
+  GATE_REACH = 40,
+  WORK_CLEAR = 22,
+  WORK_GAP = 26,
+  GATE_STOP = 30,
+  GATE_BACK = 24,
+  STATION_NAMES_DY = 85;
 /* 08.1-08.2. The rail of the journey, the requirement's document at its start and the work the requirement has become
  * appear across the band as the chapter card, which names the requirement's life, leaves, so the picture stands
  * balanced and firm on the first word; on the request's first words its
@@ -135,22 +160,30 @@ export function lane(s, t, a) {
     [x0, x1, x2, x3, x4] = xs;
   ctx.save();
   ctx.translate(stationsShift(), 0);
-  journeyRail(REQ_X + REQ[0] / 2 + 8, 1680, { alpha: a });
-  railFlow(t, REQ_X + 70, 1680, { alpha: a * soon(t, reqAt + 0.05, 0.4) });
+  journeyRail(REQ_X + REQ[0] / 2 + REQ_RAIL_GAP, RAIL_END, { alpha: a });
+  railFlow(t, FLOW_X, RAIL_END, { alpha: a * soon(t, reqAt + 0.05, 0.4) });
   requirement(a);
-  docMark(x1 - 75, RAIL_Y - 85, 150, 170, { alpha: shown(1), rows: 5 });
-  folderIcon(x2 - 36, RAIL_Y - 29, 72, 58, { alpha: shown(2) });
+  docMark(x1 - CHANGE[0] / 2, RAIL_Y - CHANGE[1] / 2, CHANGE[0], CHANGE[1], {
+    alpha: shown(1),
+    rows: 5,
+  });
+  folderIcon(x2 - FOLDER[0] / 2, RAIL_Y - FOLDER[1] / 2, FOLDER[0], FOLDER[1], {
+    alpha: shown(2),
+  });
   // The lane's own track from its folder to its gate, drawn on its words over the rail.
-  link(x2 + 44, RAIL_Y, x3 - 40, RAIL_Y, {
+  link(x2 + FOLDER_REACH, RAIL_Y, x3 - GATE_REACH, RAIL_Y, {
     color: P.ink,
     width: 3,
     alpha: shown(2),
     draw: { t, at: laneAt + 0.05 },
     end: false,
   });
-  writeGate(x3, RAIL_Y, 110, { alpha: shown(3), open: glideShare(t, writeAt + 0.05, 70, 0.6) });
+  writeGate(x3, RAIL_Y, GATE_W, {
+    alpha: shown(3),
+    open: glideShare(t, writeAt + 0.05, GATE_TRAVEL, 0.6),
+  });
   versionedFiles(x4, a);
-  railNames(STATIONS(), xs, RAIL_Y + 85, {
+  railNames(STATIONS(), xs, RAIL_Y + STATION_NAMES_DY, {
     alpha: level,
     set: "08.2:stations",
     wrap: STATION_WRAP(),
@@ -161,29 +194,29 @@ export function lane(s, t, a) {
   const lease = [holdAt, untilAt],
     hx = mix(x2, x3, 0.18),
     ux = mix(x2, x3, 0.82),
-    leaseWrap = L(230, Math.min(230, ux - hx - 30)),
+    leaseWrap = L(LEASE_WRAP, Math.min(LEASE_WRAP, ux - hx - LEASE_GAP)),
     h = a * named(t, holdAt),
     u = a * named(t, untilAt);
   agent(hx, LEASE_Y, { size: 0.9, alpha: h });
   clock(ux, LEASE_Y, 20, { hand: 0.62, alpha: u });
   // Each holds its record above the lane, as the lane's own track holds it, so neither ends in a point.
-  link(hx, RAIL_Y - 6, hx, LEASE_Y + 30, {
+  link(hx, RAIL_Y - LEASE_LINK_GAP, hx, LEASE_Y + LEASE_TOP, {
     alpha: h,
     draw: { t, at: holdAt + 0.05 },
     end: false,
   });
-  link(ux, RAIL_Y - 6, ux, LEASE_Y + 30, {
+  link(ux, RAIL_Y - LEASE_LINK_GAP, ux, LEASE_Y + LEASE_TOP, {
     alpha: u,
     draw: { t, at: untilAt + 0.05 },
     end: false,
   });
-  nameText(word("who-holds-that-lane"), hx, LEASE_Y - 34, {
+  nameText(word("who-holds-that-lane"), hx, LEASE_Y - LEASE_NAME_DY, {
     valign: "bottom",
     width: leaseWrap,
     alpha: a * listIn(t, lease, 0),
     set: "08.2:lease",
   });
-  nameText(word("until-when"), ux, LEASE_Y - 34, {
+  nameText(word("until-when"), ux, LEASE_Y - LEASE_NAME_DY, {
     valign: "bottom",
     width: leaseWrap,
     alpha: a * listIn(t, lease, 1),
@@ -193,12 +226,12 @@ export function lane(s, t, a) {
   // each leg by the film's structural glide.
   const wx = glideSteps(
     t,
-    x0 + REQ[0] / 2 + 22,
+    x0 + REQ[0] / 2 + WORK_CLEAR,
     [
-      [changeAt, x1 + 75 + 22],
-      [laneAt, x2 + 36 + 26],
-      [fileAt, x3 - 30 - 24],
-      [writeAt, x3 + 30 + 26],
+      [changeAt, x1 + CHANGE[0] / 2 + WORK_CLEAR],
+      [laneAt, x2 + FOLDER[0] / 2 + WORK_GAP],
+      [fileAt, x3 - GATE_STOP - GATE_BACK],
+      [writeAt, x3 + GATE_STOP + WORK_GAP],
     ],
     0.9,
   );
@@ -219,7 +252,11 @@ const SOURCES = () => [
 const CELL_PITCH = 560,
   CELL_W = 580,
   TOP_Y = 679,
-  MID_Y = 815;
+  MID_Y = 815,
+  SOURCE_TERM_DY = 36,
+  TELL_GAP = 10,
+  ORDINAL_DX = 72,
+  MARK_DX = 22;
 function sourceMark(i, x, y, alpha) {
   if (i === 0) {
     ring(x, y, 18, { color: P.ink, alpha, width: 2.5 });
@@ -244,10 +281,20 @@ const HANDOFF_FIRST = 560,
   HANDOFF_REACH = 320,
   HANDOFF_PAST = 340,
   HANDOFF_GAP = 60,
-  HANDOFF_OFF = 960 - (HANDOFF_FIRST + HANDOFF_SECOND) / 2 + HANDOFF_LEAN,
+  AGENT_Y = 410,
+  AGENT_LINK_DY = 28,
+  AGENT_NAME_DY = 46,
+  RAIL_LINK_GAP = 20,
+  WORK_NAME_DY = 30,
+  MEMORY_BUBBLE_DY = 86,
+  MEMORY_NAME_DY = 130,
+  HANDOFF_OFF = FRAME_AXIS - (HANDOFF_FIRST + HANDOFF_SECOND) / 2 + HANDOFF_LEAN,
   HANDOFF_AX = HANDOFF_FIRST + HANDOFF_OFF,
   HANDOFF_BX = HANDOFF_SECOND + HANDOFF_OFF;
-export const HANDOFF_RAIL = [HANDOFF_AX - HANDOFF_REACH, 2 * 960 - (HANDOFF_AX - HANDOFF_REACH)],
+export const HANDOFF_RAIL = [
+    HANDOFF_AX - HANDOFF_REACH,
+    FRAME_WIDTH - (HANDOFF_AX - HANDOFF_REACH),
+  ],
   HANDOFF_LONGEST = HANDOFF_BX + HANDOFF_PAST - (HANDOFF_AX - HANDOFF_REACH);
 export function handoff(s, t, a) {
   if (a <= 0) return;
@@ -271,16 +318,16 @@ export function handoff(s, t, a) {
   // the lit pair's own extent centres on the frame's axis.
   const shift = (measure(sources[1][1], NOTE) - measure(sources[0][1], NOTE)) / 4,
     cells = [
-      [960 - CELL_PITCH / 2 - shift, TOP_Y],
-      [960 + CELL_PITCH / 2 - shift, TOP_Y],
-      [960, MID_Y],
+      [FRAME_AXIS - CELL_PITCH / 2 - shift, TOP_Y],
+      [FRAME_AXIS + CELL_PITCH / 2 - shift, TOP_Y],
+      [FRAME_AXIS, MID_Y],
     ];
   // The handover stands on the frame's centre: the two Agents' pair is centred on it, and the sources' row below is
   // placed about the same axis, so neither half of the stage leans. The marks lean left of the rail they stand on, so
   // the stage stands 20 px right of that centring.
   const AX = HANDOFF_AX,
     BX = HANDOFF_BX,
-    AY = 410,
+    AY = AGENT_Y,
     // The rail runs a little further left of the first Agent than right of the second, so it is cut symmetric about
     // the frame's axis and the picture stands centred through the handover before any source has arrived.
     [railStart, railEnd] = HANDOFF_RAIL,
@@ -294,19 +341,19 @@ export function handoff(s, t, a) {
   railFlow(t, railStart, railEnd, { alpha: a, longest: HANDOFF_LONGEST });
   // The work halfway, under the Agent working on it; the link passes to the next Agent with the work.
   work(WX, RAIL_Y, a);
-  nameText(word("halfway-through"), WX, RAIL_Y + 30, {
+  nameText(word("halfway-through"), WX, RAIL_Y + WORK_NAME_DY, {
     valign: "top",
     alpha: a * named(t, halfAt),
   });
   agent(AX, AY, { size: 1.1, alpha: a * (1 - 0.5 * ended) });
   ring(AX, AY, 34, { color: P.line, alpha: a * ended, width: 2, dash: [6, 6] });
-  link(AX, AY + 28, AX, RAIL_Y - 20, { alpha: a * (1 - passed) });
-  nameText(word("session-ends"), AX, AY - 46, {
+  link(AX, AY + AGENT_LINK_DY, AX, RAIL_Y - RAIL_LINK_GAP, { alpha: a * (1 - passed) });
+  nameText(word("session-ends"), AX, AY - AGENT_NAME_DY, {
     valign: "bottom",
     alpha: a * named(t, endsAt),
   });
   agent(BX, AY, { size: 1.1, alpha: b });
-  link(BX, AY + 28, BX, RAIL_Y - 20, { alpha: b * passed, upto: passed });
+  link(BX, AY + AGENT_LINK_DY, BX, RAIL_Y - RAIL_LINK_GAP, { alpha: b * passed, upto: passed });
   // The English sets what the Agent does as its name's qualifier: on one line the name would crowd the session's.
   const taker = [word("the-agent")],
     takes = en ? [word("that-takes-over")] : [];
@@ -317,12 +364,12 @@ export function handoff(s, t, a) {
     takes,
     [overAt],
     BX,
-    AY - 46 - termRowLayout(taker, takes, Infinity, false).height,
+    AY - AGENT_NAME_DY - termRowLayout(taker, takes, Infinity, false).height,
     { alpha: a, align: "center", inline: false },
   );
   // The last one's memory, held between them under the rail and refused.
-  bubble((AX + BX) / 2, RAIL_Y + 86, 18, { alpha: m, color: P.muted });
-  rejectedName(word("the-last-one-s-memory"), (AX + BX) / 2, RAIL_Y + 130, {
+  bubble((AX + BX) / 2, RAIL_Y + MEMORY_BUBBLE_DY, 18, { alpha: m, color: P.muted });
+  rejectedName(word("the-last-one-s-memory"), (AX + BX) / 2, RAIL_Y + MEMORY_NAME_DY, {
     alpha: m,
     mark: ramp(t, memoryAt + 0.3, 0.4),
   });
@@ -331,10 +378,10 @@ export function handoff(s, t, a) {
     const [x, y] = cells[i],
       r = a * named(t, terms[i]),
       told = a * listIn(t, tells, i),
-      tellTop = y + 36 + labelSize(LABEL) + 10;
-    ordinal(i + 1, x - 72, y, r);
-    sourceMark(i, x - 22, y, r);
-    nameText(term, x, y + 36, {
+      tellTop = y + SOURCE_TERM_DY + labelSize(LABEL) + TELL_GAP;
+    ordinal(i + 1, x - ORDINAL_DX, y, r);
+    sourceMark(i, x - MARK_DX, y, r);
+    nameText(term, x, y + SOURCE_TERM_DY, {
       valign: "top",
       width: CELL_W,
       alpha: a * listIn(t, terms, i),

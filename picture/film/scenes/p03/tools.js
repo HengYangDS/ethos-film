@@ -19,7 +19,7 @@ import {
   termRow,
   termRowLayout,
 } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -33,20 +33,38 @@ import { drawShare, drawStart, glideShare } from "../../timing/pauses.js";
  * what they are shown to reduce, in the voice's words, joins under that name on its words. Then the conditions for
  * ETHOS's own tools (gapTool). The panel's names ride its top and bottom edges as it draws in, so each stays one gap
  * from what it names. */
+/* 03.6 The kernel at KY with the code panel (PANEL_W by PANEL_H) round it, its code lines CODE_GAP clear of the kernel
+ * and CODE_MARGIN inside the panel's edge; the two tools of one size at FRAME_AXIS ± TOOL_DX about TOOL_Y, the gap's
+ * tool GAP_W by GAP_H at GAP_Y. */
+const TOOLS = {
+    KY: 420,
+    KR: 36,
+    PANEL_W: 560,
+    PANEL_H: 240,
+    CODE_GAP: 20,
+    CODE_MARGIN: 26,
+    TOOL_DX: 340,
+    TOOL_Y: 610,
+    TOOL_W: 280,
+    TOOL_H: 160,
+    TOOL_LABEL_DY: 46,
+    GIT_DX: 20,
+    NAME_DY: 31,
+  },
+  TOOL_XS = [FRAME_AXIS - TOOLS.TOOL_DX, FRAME_AXIS + TOOLS.TOOL_DX];
 export function stageTools(t, a, c) {
   if (a <= 0) return;
-  const KX = 960,
-    KY = 420,
-    KR = 36,
+  const { KY, KR, PANEL_W, PANEL_H, CODE_GAP, CODE_MARGIN, TOOL_Y, TOOL_W, TOOL_H } = TOOLS,
+    KX = FRAME_AXIS,
     // The panel draws in over the time until the tools are said, so the kernel stands alone only a moment.
     gather = glideShare(
       t,
       c.oneJob + 0.05,
-      (560 - 2 * KR) / 2,
+      (PANEL_W - 2 * KR) / 2,
       Math.max(0.9, c.elseAt - c.oneJob - 0.2),
     ),
-    PW = mix(560, 2 * KR, gather),
-    PH = mix(240, 2 * KR, gather),
+    PW = mix(PANEL_W, 2 * KR, gather),
+    PH = mix(PANEL_H, 2 * KR, gather),
     code = a * (1 - gather),
     turnTo = a * ramp(t, c.elseAt - 0.15, 0.4),
     tooled = a * ramp(t, c.toolsAt - 0.15, 0.4),
@@ -55,18 +73,15 @@ export function stageTools(t, a, c) {
     // centre, inside the 8% the balance check allows 70% through a thought, where under 178 px tools about y 640 it
     // stood 101 px under it. The links from the kernel end on the tools' tops, 65 px above the name between them, so
     // that name stays out of the links' reach and names the tool Git does not.
-    tools = [
-      [620, 610, 280, 160],
-      [1300, 610, 280, 160],
-    ];
+    tools = TOOL_XS.map((x) => [x, TOOL_Y, TOOL_W, TOOL_H]);
   // ETHOS's own code: a panel whose rows of code stand either side of the kernel, drawing in with the panel.
   box(KX - PW / 2, KY - PH / 2, PW, PH, { stroke: P.ink, alpha: code, radius: 16, width: 2.5 });
   stroke(
     () =>
       [-0.34, -0.17, 0, 0.17, 0.34].forEach((k, i) => {
         const y = KY + k * PH,
-          inner = KR + 20,
-          outer = PW / 2 - 26;
+          inner = KR + CODE_GAP,
+          outer = PW / 2 - CODE_MARGIN;
         if (outer <= inner) return;
         ctx.moveTo(KX - outer, y);
         ctx.lineTo(KX - inner - (outer - inner) * [0, 0.3, 0.5, 0.15, 0.4][i], y);
@@ -121,14 +136,14 @@ export function stageTools(t, a, c) {
       }),
     { color: P.muted, alpha: tooled * 0.8, width: 2.5 },
   );
-  nameText(word("required-behavior"), fx, fy + 46, {
+  nameText(word("required-behavior"), fx, fy + TOOLS.TOOL_LABEL_DY, {
     size: NOTE,
     alpha: a * named(t, c.kept),
   });
   // Two tools of one size each need a name of their own: the name between them names one, and Git names the other.
   // English says Git late in its clause, so its name leads its word by a second and a half less a frame, within its
   // clause, and stands a fifth of a second after the tools arrive on "tools".
-  nameText("Git", gx + 20, gy, { alpha: a * named(t, L(c.git, c.git - 1.45)) });
+  nameText("Git", gx + TOOLS.GIT_DX, gy, { alpha: a * named(t, L(c.git, c.git - 1.45)) });
   // The tools' name hangs one gap under the pair, centred between them and clear of both corners: in English its
   // relative clause, which on one line would run under Git's corner, joins under it as its smaller gloss on its words.
   const toolsName = termRow(
@@ -138,7 +153,7 @@ export function stageTools(t, a, c) {
     en ? [word("that-already-exist")] : [],
     [c.exist],
     KX,
-    tools[0][1] + tools[0][3] / 2 + 31,
+    tools[0][1] + tools[0][3] / 2 + TOOLS.NAME_DY,
     { alpha: a, align: "center" },
   );
   // What the tools are shown to reduce qualifies them too, under their name: one NAME_GAP in English, where the
@@ -193,9 +208,15 @@ export function stageTools(t, a, c) {
  * stands between them, on its own words. Chinese names no tool before its conditions and says the three with equal
  * weight, so they stand as one list in one size and ink (zh-R20-03); English names the tool, and its three conditions
  * stand under that name as its qualifiers. */
+/* The gap's tool: its outline GAP_W by GAP_H at GAP_Y, the code lines GAP_LINE_X in from its left edge, the first
+ * GAP_LINE_Y above its centre at GAP_LINE_PITCH, and the conditions one NAME_GAP right of its edge. */
 const GAP_W = 150,
   GAP_H = 84,
-  GAP_Y = 215;
+  GAP_Y = 215,
+  GAP_LINE_X = 26,
+  GAP_LINE_Y = 18,
+  GAP_LINE_PITCH = 18,
+  GAP_LINE_WIDTHS = [92, 60, 78];
 function gapTool(t, a, c) {
   const [[term, termAt], ...quals] = en
       ? [
@@ -211,7 +232,7 @@ function gapTool(t, a, c) {
         ],
     size = en ? NOTE : LABEL,
     wide = Math.max(measure(term), ...quals.map(([v]) => measure(v, size))),
-    left = 960 - (GAP_W + NAME_GAP + wide) / 2,
+    left = FRAME_AXIS - (GAP_W + NAME_GAP + wide) / 2,
     step = labelSize(size) * LEADING,
     height = en
       ? labelSize(LABEL) + TERM_STACK + labelSize(NOTE) + step * (quals.length - 1)
@@ -228,13 +249,13 @@ function gapTool(t, a, c) {
   // 才自己写, and the lines before it keep at least 0.05 s ahead of it, so they are still written in order. A line's
   // ink rises as it sets off: keyed to its words instead, the third Chinese line had drawn 33 px on when its ink rose
   // from under 25 levels to 60 within one frame, a pop (filmkit 0.22).
-  const widths = [92, 60, 78],
+  const widths = GAP_LINE_WIDTHS,
     starts = widths.map((w, i) => drawStart(c.ownTools + 0.05 + 0.12 * i, w));
   for (let i = starts.length - 2; i >= 0; i--)
     starts[i] = Math.min(starts[i], starts[i + 1] - 0.05);
   widths.forEach((w, i) => {
-    const x = left + 26,
-      y = GAP_Y - 18 + 18 * i;
+    const x = left + GAP_LINE_X,
+      y = GAP_Y - GAP_LINE_Y + GAP_LINE_PITCH * i;
     line(x, y, x + w * drawShare(t, starts[i], w), y, {
       color: P.muted,
       alpha: a * 0.8 * ramp(t, starts[i] - 0.05, 0.2),
@@ -267,27 +288,40 @@ function gapTool(t, a, c) {
  * systems' four places around it, one mark drawn with the heading that names them on its words; each system is named in
  * its place as it is said, and left as it is. ETHOS stands on the user's own machine, depending on no vendor; on the words that connect
  * them the systems are linked to ETHOS's sides, and becoming part of ETHOS's own record is refused. */
+/* 03.7 The systems' places: two columns at FRAME_AXIS ± SYSTEMS.DX and two rows at SYSTEMS.YS, each a box SYSTEMS.W by
+ * SYSTEMS.H, the heading at SYSTEMS.HEAD_Y, the machine icon MACHINE_W by MACHINE_H at MACHINE_Y with its name
+ * MACHINE_RISE above the icon's foot, and the refused record at REJECT_Y. */
+const SYSTEMS = {
+  KY: 480,
+  KR: 40,
+  // Each place holds its longest name with room to spare: the Chinese 运行那些 Agent 的应用 and the English "Apps their
+  // Agents run in".
+  W: L(370, 400),
+  H: 84,
+  DX: L(440, 490),
+  YS: [380, 600],
+  HEAD_Y: 290,
+  MACHINE_W: 180,
+  MACHINE_H: 76,
+  MACHINE_Y: 560,
+  MACHINE_RISE: 6,
+  REJECT_Y: 800,
+  LINK_MID: 100,
+  LINK_DY: 12,
+  NAME_W: 560,
+};
 export function stageSystems(t, a, c) {
   if (a <= 0) return;
-  const KX = 960,
-    KY = 480,
-    KR = 40,
-    // Each place holds its longest name with room to spare: the Chinese 运行那些 Agent 的应用 and the English "Apps their
-    // Agents run in".
-    W = L(370, 400),
-    H = 84,
-    spots = [
-      [L(520, 470), 380],
-      [L(1400, 1450), 380],
-      [L(520, 470), 600],
-      [L(1400, 1450), 600],
-    ],
+  const { KY, KR, W, H, DX, YS, HEAD_Y, MACHINE_W, MACHINE_H, MACHINE_Y, MACHINE_RISE, REJECT_Y } =
+      SYSTEMS,
+    KX = FRAME_AXIS,
+    spots = YS.flatMap((y) => [FRAME_AXIS - DX, FRAME_AXIS + DX].map((x) => [x, y])),
     ats = [c.sys1, c.sys2, c.sys3, c.sys4],
     q = flowClock(t),
     joined = a * ramp(t, c.connect - 0.15, 0.4);
   // The places and their heading arrive a third of a second ahead of the heading's words, within its clause.
   const places = a * ramp(t, c.systems - 0.45, 0.4);
-  nameText(word("the-systems-adopters-already-have"), KX, 290, { alpha: places });
+  nameText(word("the-systems-adopters-already-have"), KX, HEAD_Y, { alpha: places });
   kernelIcon(KX, KY, KR, { alpha: a, color: P.ink, turn: 0.1 * voiceTime(t) });
   nameText("ETHOS", KX, KY - KR - NAME_GAP, { valign: "bottom", alpha: a * named(t, c.sCut) });
   stroke(() => spots.forEach(([x, y]) => ctx.roundRect(x - W / 2, y - H / 2, W, H, 14)), {
@@ -310,18 +344,24 @@ export function stageSystems(t, a, c) {
     // Connected, each system is linked to a side of ETHOS, round its name; it stays what it is.
     const right = x > KX,
       side = right ? 1 : -1;
-    link(x - side * (W / 2), y, KX + side * KR * 0.87, KY + (y < KY ? -12 : 12), {
-      route: "hvh",
-      mid: KX + side * 100,
-      alpha: joined,
-      draw: { t, at: c.connect + 0.05 + 0.15 * i },
-      flow: q,
-    });
+    link(
+      x - side * (W / 2),
+      y,
+      KX + side * KR * 0.87,
+      KY + (y < KY ? -SYSTEMS.LINK_DY : SYSTEMS.LINK_DY),
+      {
+        route: "hvh",
+        mid: KX + side * SYSTEMS.LINK_MID,
+        alpha: joined,
+        draw: { t, at: c.connect + 0.05 + 0.15 * i },
+        flow: q,
+      },
+    );
   });
   // The user's own machine, under ETHOS, depending on no vendor: its name centred under it from its first word, the
   // qualifier joining under the name, each line on the machine's axis.
   const machine = a * ramp(t, c.machine - 0.15, 0.4);
-  terminalIcon(KX - 90, 560, 180, 76, { alpha: machine });
+  terminalIcon(KX - MACHINE_W / 2, MACHINE_Y, MACHINE_W, MACHINE_H, { alpha: machine });
   termRow(
     t,
     [word("adopters-own-machines")],
@@ -329,12 +369,12 @@ export function stageSystems(t, a, c) {
     [word("without-depending-on-any-one-vendor")],
     [c.vendor],
     KX,
-    560 + 76 + NAME_GAP - 6,
-    { width: 560, alpha: a, align: "center" },
+    MACHINE_Y + MACHINE_H + NAME_GAP - MACHINE_RISE,
+    { width: SYSTEMS.NAME_W, alpha: a, align: "center" },
   );
   // The negation comes before the words it refuses in both editions ("不会因此纳入" / "does not make"), so the
   // cross arrives with the name: in Chinese the stage cuts soon after the words, too soon for a cross that followed them.
-  rejectedName(word("part-of-ethos-s-own-record"), KX, 800, {
+  rejectedName(word("part-of-ethos-s-own-record"), KX, REJECT_Y, {
     alpha: a * named(t, c.truth),
     mark: ramp(t, c.truth - 0.05, 0.35),
   });
@@ -345,25 +385,38 @@ export function stageSystems(t, a, c) {
  * stand at equal gaps, the row and the layer under it centred on the frame, so the middle card stands on the axis of
  * the layer's name and of the heading over the row, which centres on it from its first word, its qualifier joining
  * under it. */
+/* The layer's row: three cards REPO_W wide at REPO_GAP, RH tall about RY, over the layer band LAYER_H tall LAYER_GAP
+ * under them; the branch glyph sits BRANCH_INSET in from its card's corner, each own mark OWN_DX right of its card's
+ * centre at OWN_DY below it, and the names wrap at NAME_W. */
 const REPO_W = 260,
-  REPO_GAP = 140;
+  REPO_GAP = 140,
+  RH = 150,
+  RY = 520,
+  LAYER_H = 72,
+  LAYER_GAP = 50,
+  LAYER_FLOW_INSET = 30,
+  LAYER_FLOW_DY = 22,
+  LAYER_NAME_DY = 10,
+  BRANCH_INSET = [34, 26],
+  OWN_DX = 30,
+  OWN_DY = 8,
+  OWN_BOX = 48,
+  NAME_W = 520;
 export function stageLayer(t, a, c) {
   if (a <= 0) return;
   const total = 3 * REPO_W + 2 * REPO_GAP,
-    x0 = 960 - total / 2,
+    x0 = FRAME_AXIS - total / 2,
     x1 = x0 + total,
     repos = [0, 1, 2].map((i) => [x0 + REPO_W / 2 + i * (REPO_W + REPO_GAP), REPO_W]),
-    RH = 150,
-    RY = 520,
-    LY = RY + RH / 2 + 50;
+    LY = RY + RH / 2 + LAYER_GAP;
   repos.forEach(([x, w]) =>
     box(x - w / 2, RY - RH / 2, w, RH, { stroke: P.ink, alpha: a, radius: 14, width: 2.5 }),
   );
   stroke(
     () =>
       repos.forEach(([x, w]) => {
-        const gx = x - w / 2 + 34,
-          gy = RY - RH / 2 + 26;
+        const gx = x - w / 2 + BRANCH_INSET[0],
+          gy = RY - RH / 2 + BRANCH_INSET[1];
         ctx.moveTo(gx, gy);
         ctx.lineTo(gx, gy + 30);
         ctx.moveTo(gx, gy + 20);
@@ -371,19 +424,19 @@ export function stageLayer(t, a, c) {
       }),
     { color: P.ink, alpha: a, width: 2.5 },
   );
-  box(x0, LY - 36, x1 - x0, 72, { stroke: P.ink, alpha: a, radius: 16, width: 2.5 });
+  box(x0, LY - LAYER_H / 2, x1 - x0, LAYER_H, { stroke: P.ink, alpha: a, radius: 16, width: 2.5 });
   stroke(
     () =>
       repos.forEach(([x]) => {
         ctx.moveTo(x, RY + RH / 2);
-        ctx.lineTo(x, LY - 36);
+        ctx.lineTo(x, LY - LAYER_H / 2);
       }),
     { color: P.ink, alpha: a, width: 2.5 },
   );
   flowAlong(
     [
-      [x0 + 30, LY + 22],
-      [x1 - 30, LY + 22],
+      [x0 + LAYER_FLOW_INSET, LY + LAYER_FLOW_DY],
+      [x1 - LAYER_FLOW_INSET, LY + LAYER_FLOW_DY],
     ],
     flowClock(t),
     6,
@@ -391,14 +444,14 @@ export function stageLayer(t, a, c) {
   );
   // The layer is named on its own words: Chinese says them as the stage opens, and the English stage cuts in on them
   // (what.js), so the repositories never stand unnamed.
-  nameText(word("ethos-owns-in-one-place"), (x0 + x1) / 2, LY - 10, {
+  nameText(word("ethos-owns-in-one-place"), (x0 + x1) / 2, LY - LAYER_NAME_DY, {
     alpha: a * named(t, c.owns),
   });
   // What is each repository's own: a shape of its own inside it, each centred on the same point of its card, right of
   // the card's centre and clear of its branch.
   const own = a * ramp(t, c.own - 0.15, 0.4),
-    [ax, bx, cx] = repos.map(([x]) => x + 30),
-    SY = RY + 8;
+    [ax, bx, cx] = repos.map(([x]) => x + OWN_DX),
+    SY = RY + OWN_DY;
   ring(ax, SY, 26, { color: P.ink, alpha: own, width: 3 });
   stroke(
     () => {
@@ -409,12 +462,17 @@ export function stageLayer(t, a, c) {
     },
     { color: P.ink, alpha: own, width: 3 },
   );
-  box(cx - 24, SY - 24, 48, 48, { stroke: P.ink, alpha: own, radius: 6, width: 3 });
+  box(cx - OWN_BOX / 2, SY - OWN_BOX / 2, OWN_BOX, OWN_BOX, {
+    stroke: P.ink,
+    alpha: own,
+    radius: 6,
+    width: 3,
+  });
   const term = [word("each-repository")],
     qual = [word("only-what-is-its-own")],
-    { height } = termRowLayout(term, qual, 520, false);
+    { height } = termRowLayout(term, qual, NAME_W, false);
   termRow(t, term, [c.each], qual, [c.own], (x0 + x1) / 2, RY - RH / 2 - NAME_GAP - height, {
-    width: 520,
+    width: NAME_W,
     alpha: a,
     align: "center",
   });

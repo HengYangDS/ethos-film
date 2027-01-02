@@ -23,7 +23,7 @@ import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { growTexts, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
 import { nameWidth } from "../p07/example.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_WIDTH, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
@@ -33,8 +33,9 @@ import { RAIL_Y, docMark, journeyRail, platforms, railFlow, work } from "./rail.
 /* The rail from its start, its two ends mirrored about the frame's axis, the platform inside its reach, the cut near
  * the middle and the work's place on either side of its travel. */
 const X0 = 240,
-  X1 = 1920 - X0,
+  X1 = FRAME_WIDTH - X0,
   PLATFORM = [140, 76],
+  PLATFORM_GAP = 8,
   CUT = 910,
   CUT_GAP = 34,
   FROM = 620,
@@ -42,12 +43,19 @@ const X0 = 240,
   FIRST_WRAP = 330,
   ASK_Y = 350,
   ASK_R = 28,
+  ASK_GAP = 8,
+  ASK_FROM = RAIL_Y - 26,
+  ASK_TO = ASK_Y + ASK_R + ASK_GAP,
   CLEAR = 24,
   ROW_Y = 700,
   DOC = [44, 56],
   NOTE_X = (X0 + STOP) / 2,
   NEXT_STEP = 370,
-  STEP_R = 17;
+  STEP_R = 17,
+  LINK_GAP = 10,
+  LINK_OVER = 6,
+  WORK_RING = 19,
+  UNKNOWN_DROP = 13;
 const CUT_NAME = word("the-connection-drops"),
   FIRST = word("the-first-push"),
   LANDED = word("may-already-have-succeeded");
@@ -80,11 +88,11 @@ export function droppedPush(s, t, a) {
     PX =
       REPORT_X + CLEAR + Math.max(PLATFORM[0], widest([FIRST], LABEL), widest([LANDED], NOTE)) / 2,
     NEXT_X = REPORT_X + NEXT_STEP,
-    near = PX - PLATFORM[0] / 2 - 8,
-    far = PX + PLATFORM[0] / 2 + 8;
+    near = PX - PLATFORM[0] / 2 - PLATFORM_GAP,
+    far = PX + PLATFORM[0] / 2 + PLATFORM_GAP;
   const dropped = ramp(t, dropAt - 0.1, 0.4),
     wx = mix(FROM, STOP, glideShare(t, nameAt, STOP - FROM, 0.9)),
-    below = rowNameTop([RAIL_Y + PLATFORM[1] / 2, RAIL_Y + 19]),
+    below = rowNameTop([RAIL_Y + PLATFORM[1] / 2, RAIL_Y + WORK_RING]),
     rowTop = rowNameTop([ROW_Y + DOC[1] / 2, ROW_Y + STEP_R]);
   // The rail: solid up to the cut, and beyond it solid until the connection drops, then dashed. Where the platform
   // will stand, the rail draws back to the platform's near edge as a stroke's tip draws (drawShare), and is clear of it
@@ -118,13 +126,13 @@ export function droppedPush(s, t, a) {
     inline: false,
     width: FIRST_WRAP,
   });
-  verdictMark("unknown", PX, RAIL_Y + 13, 15, { alpha: a * named(t, landedAt) });
+  verdictMark("unknown", PX, RAIL_Y + UNKNOWN_DROP, 15, { alpha: a * named(t, landedAt) });
   // The second push, not safe: it rises from the work and stops at a stop sign that arrives on the words that say so,
   // drawing on at most 820 px/s.
   const again = a * named(t, againAt);
-  link(STOP, RAIL_Y - 26, STOP, ASK_Y + ASK_R + 8, {
+  link(STOP, ASK_FROM, STOP, ASK_TO, {
     alpha: again,
-    upto: drawShare(t, againAt + 0.05, RAIL_Y - 26 - ASK_Y - ASK_R - 8, 0.7),
+    upto: drawShare(t, againAt + 0.05, ASK_FROM - ASK_TO, 0.7),
     dash: [8, 9],
     end: false,
   });
@@ -140,7 +148,7 @@ export function droppedPush(s, t, a) {
   });
   // Before it, a note of what it is about to do, linked up to the rail's start.
   const note = a * named(t, noteAt);
-  link(NOTE_X, ROW_Y - DOC[1] / 2 - 10, NOTE_X, RAIL_Y + 6, {
+  link(NOTE_X, ROW_Y - DOC[1] / 2 - LINK_GAP, NOTE_X, RAIL_Y + LINK_OVER, {
     alpha: note,
     draw: { t, at: noteAt + 0.05 },
   });
@@ -159,7 +167,7 @@ export function droppedPush(s, t, a) {
   // each joining on its own words.
   const report = a * named(t, afterAt),
     reports = [word("whether-it-is-still-running"), word("whether-anything-was-written")];
-  link(REPORT_X, ROW_Y - DOC[1] / 2 - 10, REPORT_X, RAIL_Y + 6, {
+  link(REPORT_X, ROW_Y - DOC[1] / 2 - LINK_GAP, REPORT_X, RAIL_Y + LINK_OVER, {
     alpha: report,
     draw: { t, at: afterAt + 0.05 },
   });
@@ -182,7 +190,7 @@ export function droppedPush(s, t, a) {
   );
   // And the one safe next action: the open step, led to from the report.
   const next = a * named(t, nextAt);
-  link(REPORT_X + DOC[0] / 2 + 10, ROW_Y, NEXT_X - STEP_R - 10, ROW_Y, {
+  link(REPORT_X + DOC[0] / 2 + LINK_GAP, ROW_Y, NEXT_X - STEP_R - LINK_GAP, ROW_Y, {
     alpha: next,
     draw: { t, at: nextAt + 0.05 },
     flow: flowClock(t),

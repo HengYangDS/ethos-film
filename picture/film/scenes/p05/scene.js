@@ -24,6 +24,11 @@ import {
   separateStage,
   verifiedStage,
 } from "./rule-two.js";
+/* How far each stage leans toward the frame's centre, to clear the picture gate's mass samples. */
+const SEPARATE_LEAN = L(20, 0),
+  VERIFIED_LEAN = L(12, 0),
+  BOUNDARY_LEAN = L(46, 35),
+  NONPASS_LEAN = L(25, 0);
 /* The spoken cues, in the order they are said. */
 function cuesOf(s) {
   const c = {
@@ -135,17 +140,17 @@ scenes["05"] = function (s, t) {
     apart: stage(apartStage, null, "first3"),
     separate: stage(separateStage, "first3", "first3b", {
       held: headed,
-      dx: L(20, 0),
+      dx: SEPARATE_LEAN,
       keeps: "apart",
     }),
     verified: stage(verifiedStage, "first3b", "edgeFirst", {
       held: headed,
-      dx: L(12, 0),
+      dx: VERIFIED_LEAN,
       keeps: "separate",
     }),
-    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: L(46, 35) }),
+    boundary: stage(boundaryStage, "edgeFirst", "first4", { keeps: "verified", dx: BOUNDARY_LEAN }),
     outcomes: stage(outcomesStage, "first4", "nonPassFirst"),
-    nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: L(25, 0) }),
+    nonPass: stage(nonPassStage, "nonPassFirst", "first5", { dx: NONPASS_LEAN }),
     refused: stage(refusedStage, "first5", null),
   });
   // The opening sentence's scenario is made up: its chip stands while the sentence is taken apart and while it stands

@@ -15,7 +15,7 @@ import { beats, building, listIn, listLevel } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { growName, nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
-import { P } from "../../palette.js";
+import { FRAME_AXIS, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { cueFrom, cues } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
@@ -25,21 +25,39 @@ import { docMark } from "./rail.js";
 /* The pipeline of the example, drawn here as the vendor's feed, the run and a store of two slots. */
 const Y = 530,
   FEED = 470,
+  FEED_R = 38,
+  FEED_OUT = FEED + 40,
+  FEED_WAY = FEED + 44,
   RUN = 800,
+  RUN_W = 220,
+  RUN_H = 96,
+  CHEVRON_PITCH = 50,
   STORE = [1220, Y, 400, 148],
-  SLOTS = [Y - 37, Y + 37];
+  STORE_GAP = 2,
+  SLOT_BOX = [370, 54],
+  SLOTS = [Y - 37, Y + 37],
+  SLOT_LABEL_DX = 170,
+  TURN_DX = 150,
+  SLOT_DX = 165,
+  CLOCK_Y = 330;
 /* The feed and the run stand with the vendor; the store stands with its first slot and each slot with its name, since
  * two slots of one size are read as a list whose members each wait for a name. */
 function pipelineParts(alpha, store, slots) {
   if (alpha < 0.01) return;
   const [sx, sy, sw, sh] = STORE;
-  ring(FEED, Y, 38, { color: P.ink, alpha, width: 2.5 });
+  ring(FEED, Y, FEED_R, { color: P.ink, alpha, width: 2.5 });
   dot(FEED, Y, 12, { color: P.ink, alpha });
-  box(RUN - 110, Y - 48, 220, 96, { fill: P.row, stroke: P.ink, alpha, radius: 10, width: 2.5 });
+  box(RUN - RUN_W / 2, Y - RUN_H / 2, RUN_W, RUN_H, {
+    fill: P.row,
+    stroke: P.ink,
+    alpha,
+    radius: 10,
+    width: 2.5,
+  });
   stroke(
     () => {
       for (let i = -1; i <= 1; i++) {
-        const cx = RUN + i * 50;
+        const cx = RUN + i * CHEVRON_PITCH;
         ctx.moveTo(cx - 8, Y - 16);
         ctx.lineTo(cx + 8, Y);
         ctx.lineTo(cx - 8, Y + 16);
@@ -47,8 +65,11 @@ function pipelineParts(alpha, store, slots) {
     },
     { color: P.ink, alpha, width: 2.5 },
   );
-  link(FEED + 40, Y, RUN - 110, Y, { alpha, end: false });
-  link(RUN + 110, Y, sx - sw / 2 - 2, Y, { alpha: Math.min(alpha, store), end: false });
+  link(FEED_OUT, Y, RUN - RUN_W / 2, Y, { alpha, end: false });
+  link(RUN + RUN_W / 2, Y, sx - sw / 2 - STORE_GAP, Y, {
+    alpha: Math.min(alpha, store),
+    end: false,
+  });
   box(sx - sw / 2, sy - sh / 2, sw, sh, {
     stroke: P.ink,
     alpha: Math.min(alpha, store),
@@ -56,7 +77,7 @@ function pipelineParts(alpha, store, slots) {
     width: 2.5,
   });
   SLOTS.forEach((y, i) =>
-    box(sx - 185, y - 27, 370, 54, {
+    box(sx - SLOT_BOX[0] / 2, y - SLOT_BOX[1] / 2, SLOT_BOX[0], SLOT_BOX[1], {
       stroke: P.line,
       alpha: Math.min(alpha, slots[i]),
       radius: 8,
@@ -66,13 +87,13 @@ function pipelineParts(alpha, store, slots) {
 }
 /* A correction's way: from the feed into the run, and from the run into the store's slot of a single correction. */
 const INTO_RUN = [
-    [FEED + 44, Y],
+    [FEED_WAY, Y],
     [RUN, Y],
   ],
   INTO_SLOT = [
     [RUN, Y],
-    [STORE[0] + 150, Y],
-    [STORE[0] + 165, SLOTS[1]],
+    [STORE[0] + TURN_DX, Y],
+    [STORE[0] + SLOT_DX, SLOTS[1]],
   ];
 /* One way from the feed through the run into the slot, and how far along it a correction stands once it has gone
  * `toRun` of the way into the run and then `toSlot` of the rest of the way from there to the slot, so it never leaves
@@ -109,34 +130,34 @@ export function corrections(s, t, a) {
     VENDOR = word("the-vendor"),
     TWO = word("two-corrections"),
     OVER = word("overwritten-2"),
-    left = Math.min(FEED - 38, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2),
-    before = Math.max(RUN + 110, FEED + 40 + measure(LATER)),
+    left = Math.min(FEED - FEED_R, FEED - measure(TWO) / 2, FEED - measure(VENDOR) / 2),
+    before = Math.max(RUN + RUN_W / 2, FEED_OUT + measure(LATER)),
     after = Math.max(before, STORE[0] + STORE[2] / 2, STORE[0] + measure(OVER) / 2),
-    ABOVE = Y - 48 - NAME_GAP;
+    ABOVE = Y - RUN_H / 2 - NAME_GAP;
   const v = a * named(t, vendorAt),
     over = ramp(t, overAt - 0.15, 0.4),
-    alone = 960 - (left + before) / 2,
-    done = 960 - (left + after) / 2,
+    alone = FRAME_AXIS - (left + before) / 2,
+    done = FRAME_AXIS - (left + after) / 2,
     // At least 0.8 s, longer for a longer step, so the picture keeps one pace as it steps.
     off = mix(alone, done, glideShare(t, origAt - 0.45, alone - done, 0.8));
   ctx.save();
   ctx.translate(off, 0);
-  clock(FEED, 330, 24, { hand: (voiceTime(t) * 0.5) % 1, alpha: a });
-  nameText(LATER, FEED + 40, 330, {
+  clock(FEED, CLOCK_Y, 24, { hand: (voiceTime(t) * 0.5) % 1, alpha: a });
+  nameText(LATER, FEED_OUT, CLOCK_Y, {
     align: "left",
     alpha: a * named(t, laterAt),
   });
   pipelineParts(v, a * named(t, origAt), [a * named(t, origAt), a * named(t, singleAt)]);
-  nameText(VENDOR, FEED, Y + 38 + NAME_GAP, { valign: "top", alpha: v });
+  nameText(VENDOR, FEED, Y + FEED_R + NAME_GAP, { valign: "top", alpha: v });
   nameText(word("the-pipeline"), RUN, ABOVE, {
     valign: "bottom",
     alpha: a * named(t, pipeAt),
   });
-  nameText(word("original-value"), STORE[0] - 170, SLOTS[0], {
+  nameText(word("original-value"), STORE[0] - SLOT_LABEL_DX, SLOTS[0], {
     align: "left",
     alpha: a * named(t, origAt),
   });
-  nameText(word("single-correction"), STORE[0] - 170, SLOTS[1], {
+  nameText(word("single-correction"), STORE[0] - SLOT_LABEL_DX, SLOTS[1], {
     align: "left",
     alpha: a * named(t, singleAt),
   });
@@ -192,8 +213,18 @@ const JUDGED = () => [
  * rejected" centred under it, which would otherwise start 17 px left of it, a near miss of one edge. */
 const PANEL_W = L(400, 390),
   PANEL_TOP = 490,
+  PANEL_PITCH = 480,
+  PANEL_GAP = 40,
+  PANEL_STEP = PANEL_W / 2 + PANEL_GAP,
+  VERDICT_INSET = 40,
+  NOTE_INSET = 66,
+  RULE_OVER = 12,
+  PERSON_REACH = 40,
+  LINK_GAP = 12,
+  ROW_TOP = [450, 300],
+  DOC = [84, 108],
   panel = () => L({ h: 140, term: 38, note: 68, pad: 24 }, { h: 149, term: 26, note: 49, pad: 40 }),
-  PANEL_X = [480, 960, 1440],
+  PANEL_X = [FRAME_AXIS - PANEL_PITCH, FRAME_AXIS, FRAME_AXIS + PANEL_PITCH],
   PEOPLE_IN = L(0, 100);
 function verdictMark(i, x, y, alpha) {
   if (i === 0) check(x, y, 28, { alpha, width: 4 });
@@ -246,10 +277,9 @@ export function judgement(s, t, a) {
   const p = a * named(t, peopleAt),
     b = a * named(t, backAt),
     open = glideShare(t, obsAt - 0.5, 150, 0.8),
-    TOP = mix(450, 300, open),
+    TOP = mix(ROW_TOP[0], ROW_TOP[1], open),
     PX = mix(PANEL_X[0] + PEOPLE_IN, PANEL_X[0], open),
     DX = PANEL_X[2],
-    DOC = [84, 108],
     PY = TOP + DOC[1] / 2 - 22.7 * 1.5,
     names = rowNameTop([PY + 22.7 * 1.5, TOP + DOC[1] / 2]);
   person(PX, PY, { size: 1.5, alpha: p });
@@ -265,7 +295,7 @@ export function judgement(s, t, a) {
     { alpha: a, align: "center", inline: false },
   );
   // The link spans the three panels; it draws on at the tip pace by its own length (drawnShare).
-  link(PX + 40, TOP, DX - DOC[0] / 2 - 12, TOP, {
+  link(PX + PERSON_REACH, TOP, DX - DOC[0] / 2 - LINK_GAP, TOP, {
     alpha: b,
     draw: { t, at: backAt + 0.05 },
     flow: flowClock(t),
@@ -287,7 +317,7 @@ export function judgement(s, t, a) {
     // The row closes a step before the panel it makes room for begins to appear: a panel's fade opens 0.15 s before
     // its words and reaches ink at 0.15, and a step closed on the words left the third panel's right edge at 1844
     // against the action-safe area's 1824 for two frames (the frame audit, 16 December 2026).
-    shift = building(t, terms, PANEL_W / 2 + 40, glideTime(PANEL_W / 2 + 40) + 0.5),
+    shift = building(t, terms, PANEL_STEP, glideTime(PANEL_STEP) + 0.5),
     { h: PANEL_H, term: TERM_Y, note: NOTE_Y, pad: PAD } = panel();
   JUDGED().forEach(([term, said], i) => {
     const x = PANEL_X[i] + shift,
@@ -307,7 +337,7 @@ export function judgement(s, t, a) {
     // The remedy's parts each bring their own entrance, so they take the list's level alone.
     if (i === 2)
       growName(t, said, remedyAts, left, PANEL_TOP + NOTE_Y, {
-        width: PANEL_W - 66 - PAD,
+        width: PANEL_W - NOTE_INSET - PAD,
         size: NOTE,
         color: P.muted,
         alpha: a * listLevel(t, says, i),
@@ -318,15 +348,16 @@ export function judgement(s, t, a) {
       nameText(said, left, PANEL_TOP + NOTE_Y, {
         align: "left",
         valign: "top",
-        width: PANEL_W - 66 - PAD,
+        width: PANEL_W - NOTE_INSET - PAD,
         size: NOTE,
         color: P.muted,
         alpha: a * listIn(t, says, i),
         set: "08.7:says",
       });
     const v = a * named(t, verdicts[i]);
-    verdictMark(i, x + PANEL_W / 2 - 40, PANEL_TOP + TERM_Y, v);
-    if (i === 0) beats(t, x + PANEL_W / 2 - 40, PANEL_TOP + TERM_Y, 30, [problemAt], { alpha: a });
+    verdictMark(i, x + PANEL_W / 2 - VERDICT_INSET, PANEL_TOP + TERM_Y, v);
+    if (i === 0)
+      beats(t, x + PANEL_W / 2 - VERDICT_INSET, PANEL_TOP + TERM_Y, 30, [problemAt], { alpha: a });
   });
   // They stay apart: a rule between each two panels, on the words that say so, firm enough to read in a frame seen
   // small.
@@ -335,8 +366,8 @@ export function judgement(s, t, a) {
     () =>
       [0, 1].forEach((i) => {
         const x = (PANEL_X[i] + PANEL_X[i + 1]) / 2 + shift;
-        ctx.moveTo(x, PANEL_TOP + 12);
-        ctx.lineTo(x, PANEL_TOP + PANEL_H - 12);
+        ctx.moveTo(x, PANEL_TOP + RULE_OVER);
+        ctx.lineTo(x, PANEL_TOP + PANEL_H - RULE_OVER);
       }),
     { alpha: apart, width: 4 },
   );

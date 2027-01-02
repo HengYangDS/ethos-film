@@ -11,7 +11,7 @@ import { L } from "../../edition.js";
 import { named } from "filmkit/naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, wrapName } from "../../naming/names.js";
-import { P } from "../../palette.js";
+import { FRAME_AXIS, FRAME_CY, P } from "../../palette.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { word } from "filmkit/timeline.js";
 import { cues } from "../../timing/cues.js";
@@ -37,10 +37,12 @@ const CENTRE_R = 100,
   DOCK_Y = 166,
   DOCK_GAP = 12,
   DOCK_R = 16,
-  WRAP = 520;
+  WRAP = 520,
+  RAIL_ROOM = 30,
+  HEADING_GAP = 44;
 /* The longest way a mark of the index makes between the centre and the dock: the names beneath the stations rise with
  * the rail and close up to it as its rings shrink, so the index's glide is timed by their way, not the rail's. */
-const INDEX_WAY = 540 - DOCK_Y + CENTRE_R - DOCK_R + NAME_GAP - DOCK_GAP,
+const INDEX_WAY = FRAME_CY - DOCK_Y + CENTRE_R - DOCK_R + NAME_GAP - DOCK_GAP,
   KICKER_FROM = 0.6;
 const halfName = (v) => Math.max(...wrapName(v, WRAP).map((line) => measure(line))) / 2;
 /* The index closes up to the names it shows, standing at the centre and at the dock alike: its pitch is the smallest
@@ -63,7 +65,7 @@ const DESCENT_ROOM = 0.25;
 function pitchOf(shown, names, min, gap) {
   let p = min;
   shown.forEach((v, i) => {
-    if (v > 0) p = mix(p, Math.max(p, measure(names[i]) + 30), v);
+    if (v > 0) p = mix(p, Math.max(p, measure(names[i]) + RAIL_ROOM), v);
   });
   [0, 1].forEach((i) => {
     const pair = shown[i] * shown[i + 1];
@@ -91,14 +93,15 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     rowAt = (k, g, veil) => {
       const [centre, dock] = spread(g),
         pitch = mix(centre, dock, k),
-        xs = [0, 1, 2].map((i) => 960 + (i - 1) * pitch),
-        x = [0, 1, 2].map((i) => mix(960, xs[i], clamp(k + othersOf(g, i)))),
+        xs = [0, 1, 2].map((i) => FRAME_AXIS + (i - 1) * pitch),
+        x = [0, 1, 2].map((i) => mix(FRAME_AXIS, xs[i], clamp(k + othersOf(g, i)))),
         rings = Math.max(
           ...[0, 1, 2].map((i) => mix(CENTRE_R, DOCK_R, k) * veil[i] + Math.abs(i - 1) * pitch),
         ),
         extent = (side) =>
           [0, 1, 2].reduce(
-            (at, i) => mix(at, Math.max(at, side * (x[i] - 960) + halfName(names[i])), clamp(g[i])),
+            (at, i) =>
+              mix(at, Math.max(at, side * (x[i] - FRAME_AXIS) + halfName(names[i])), clamp(g[i])),
             rings,
           );
       return { pitch, xs, x, lean: (extent(-1) - extent(1)) / 2 };
@@ -137,7 +140,7 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     // across, plus 44 and 39 px of lean.
     across = (n, k) => {
       const r = rowAt(k, rest(n), rest(n));
-      return { stand: r.x[0] - 960, lean: r.lean };
+      return { stand: r.x[0] - FRAME_AXIS, lean: r.lean };
     },
     wayOf = (to, from, k0, k1) => {
       const [a, b, c] = [across(from, k0), across(to, k0), across(to, k1)],
@@ -168,7 +171,7 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
     kicker -= ramp(t, descends[i] - 0.05, 0.25);
   });
   k = clamp(k);
-  const Y = mix(540, DOCK_Y, k),
+  const Y = mix(FRAME_CY, DOCK_Y, k),
     R = mix(CENTRE_R, DOCK_R, k),
     gap = mix(NAME_GAP, DOCK_GAP, k),
     // All three stations stand from the index's first frame, on the heading's words, at the second ink until their
@@ -189,7 +192,7 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
         mix(
           WRAP,
           Math.min(...xs.filter((_, j) => j !== i).map((station) => Math.abs(xs[i] - station))) -
-            30,
+            RAIL_ROOM,
           clamp(others),
         ),
         // Never narrower than the name itself: the pitch keeps every shown name's room above its width, and this stops
@@ -246,7 +249,7 @@ function hardIndex(t, { heading, headAt, names, ats, levels, ups, downs, yielded
       set: "hard",
     });
   });
-  nameText(heading, xs[1], Y - R - 44, {
+  nameText(heading, xs[1], Y - R - HEADING_GAP, {
     valign: "bottom",
     alpha: named(t, headAt) * clamp(1.5 - 2 * k) * (1 - yielded),
   });

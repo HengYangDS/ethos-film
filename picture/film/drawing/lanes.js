@@ -6,6 +6,14 @@ import { box, fill, line, stroke } from "filmkit/drawing/strokes.js";
 import { folderIcon } from "./workspace.js";
 import { P } from "../palette.js";
 import { clamp } from "filmkit/timing/easing.js";
+/* The lane mark's sizes: a folder 62 by 52, with the flow of work setting off 8 px past its right edge. The write
+ * gate's two posts stand 30 px either side of its x, and its 22 px bar lifts over all but the top 40 px of its height. */
+const FOLDER_W = 62,
+  FOLDER_H = 52,
+  FLOW_FROM = FOLDER_W + 8,
+  GATE_HALF = 30,
+  GATE_BAR = 22,
+  GATE_LIFT = 40;
 /* A work lane: its folder, the worktree, at the start of a track, and points of work moving along it: `flow` is the
  * flow's clock (flowClock). */
 export function laneTrack(
@@ -15,12 +23,12 @@ export function laneTrack(
   { alpha = 1, color = P.line, flow = null, tone = P.evidence, upto = 1 } = {},
 ) {
   if (alpha < 0.01) return;
-  folderIcon(x0, y - 26, 62, 52, { alpha, color: P.ink });
-  link(x0 + 62, y, x1, y, { alpha, color, upto, width: 2.5, end: false });
+  folderIcon(x0, y - FOLDER_H / 2, FOLDER_W, FOLDER_H, { alpha, color: P.ink });
+  link(x0 + FOLDER_W, y, x1, y, { alpha, color, upto, width: 2.5, end: false });
   if (flow !== null)
     flowAlong(
       [
-        [x0 + 70, y],
+        [x0 + FLOW_FROM, y],
         [x1, y],
       ],
       flow,
@@ -33,8 +41,8 @@ export function laneTrack(
  * side differ in `size`, so each reads as its own group. */
 export function laneGroup(x0, x1, ys, { alpha = 1, q = 0, tones = [], size = 1 } = {}) {
   if (alpha < 0.01) return;
-  const W = 62 * size,
-    H = 52 * size,
+  const W = FOLDER_W * size,
+    H = FOLDER_H * size,
     tab = Math.min(46, W * 0.4);
   const folders = () =>
     ys.forEach((y) => {
@@ -61,7 +69,7 @@ export function laneGroup(x0, x1, ys, { alpha = 1, q = 0, tones = [], size = 1 }
   ys.forEach((y, i) =>
     flowAlong(
       [
-        [x0 + 70, y],
+        [x0 + FLOW_FROM, y],
         [x1, y],
       ],
       q + i * 0.31 * FLOW_EVERY,
@@ -81,21 +89,25 @@ export function writeGate(
   if (alpha < 0.01) return;
   const top = y - h / 2,
     bottom = y + h / 2,
-    lift = clamp(open) * (h - 40);
+    lift = clamp(open) * (h - GATE_LIFT);
   // `single` draws both posts as one stroke, so the gate reads as one mark and one name.
   if (single)
     stroke(
       () => {
-        ctx.moveTo(x - 30, top);
-        ctx.lineTo(x - 30, bottom);
-        ctx.moveTo(x + 30, top);
-        ctx.lineTo(x + 30, bottom);
+        ctx.moveTo(x - GATE_HALF, top);
+        ctx.lineTo(x - GATE_HALF, bottom);
+        ctx.moveTo(x + GATE_HALF, top);
+        ctx.lineTo(x + GATE_HALF, bottom);
       },
       { color, alpha, width: 3 },
     );
   else {
-    line(x - 30, top, x - 30, bottom, { color, alpha, width: 3 });
-    line(x + 30, top, x + 30, bottom, { color, alpha, width: 3 });
+    line(x - GATE_HALF, top, x - GATE_HALF, bottom, { color, alpha, width: 3 });
+    line(x + GATE_HALF, top, x + GATE_HALF, bottom, { color, alpha, width: 3 });
   }
-  box(x - 30, bottom - 22 - lift, 60, 22, { fill: color, alpha, radius: 4 });
+  box(x - GATE_HALF, bottom - GATE_BAR - lift, 2 * GATE_HALF, GATE_BAR, {
+    fill: color,
+    alpha,
+    radius: 4,
+  });
 }

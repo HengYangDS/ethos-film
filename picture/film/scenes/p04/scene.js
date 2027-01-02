@@ -27,6 +27,12 @@ import {
   leadsStage,
 } from "./accounting.js";
 import { changeStage, modelStage, readersStage, ruleOneHeading } from "./rule-one.js";
+/* How far each stage leans toward the frame's centre, to clear the picture gate's mass samples. */
+const EXAMPLE_LEAN = L(-24, -40),
+  REQUEST_LEAN = L(0, -40),
+  HANDOFF_LEAN = L(24, 15),
+  DELETE_LEAN = 45,
+  CONSTRAINTS_LEAN = L(0, 30);
 /* The spoken cues of each stage, in the order they are said. */
 function cuesOf(s) {
   const c = {
@@ -146,16 +152,16 @@ scenes["04"] = function (s, t) {
   if (t > c.first5b && t < c.first6 + STAGE_CUT) examplesHeading(t, c, 1);
   standStages(s, t, {
     contract: stage(contractStage, null, "first1b"),
-    example: stage(exampleStage, "first1b", "first2", { dx: L(-24, -40) }),
-    request: stage(requestStage, "first2", "first3", { keeps: "example", dx: L(0, -40) }),
-    handoff: stage(handoffStage, "first3", "follow", { dx: L(24, 15) }),
+    example: stage(exampleStage, "first1b", "first2", { dx: EXAMPLE_LEAN }),
+    request: stage(requestStage, "first2", "first3", { keeps: "example", dx: REQUEST_LEAN }),
+    handoff: stage(handoffStage, "first3", "follow", { dx: HANDOFF_LEAN }),
     // The English table makes room on its right for "Corrections that had to stay", which is wider than
     // the Chinese name, and the unit then stands 129.5 px left of centre (the mass gate reads 316.50-318.00
     // s); the stage steps that far toward the centre as the corrections are named.
     delete: stage(deleteStage, "follow", "first3c", {
       dx: L(0, [
         [0, 0],
-        [c.corrections - 0.1, 45],
+        [c.corrections - 0.1, DELETE_LEAN],
       ]),
     }),
     replace: stage(replaceStage, "first3c", "first4"),
@@ -163,8 +169,11 @@ scenes["04"] = function (s, t) {
     change: stage(changeStage, "first4b", "first5", { held: headed }),
     readers: stage(readersStage, "first5", "exact", { held: examined, keeps: "change" }),
     examples: stage(examplesStage, "exact", "first6", { held: examined }),
-    constraints: stage(constraintsStage, "first6", "first6b", { held: headed, dx: L(0, 30) }),
-    compile: stage(compileStage, "first6b", "first6c", { held: headed, dx: L(0, 30) }),
+    constraints: stage(constraintsStage, "first6", "first6b", {
+      held: headed,
+      dx: CONSTRAINTS_LEAN,
+    }),
+    compile: stage(compileStage, "first6b", "first6c", { held: headed, dx: CONSTRAINTS_LEAN }),
     leads: stage(leadsStage, "first6c", null, { held: headed }),
   });
   const A2 = stageIn(t, c.first1b) * stageOut(t, c.first2),

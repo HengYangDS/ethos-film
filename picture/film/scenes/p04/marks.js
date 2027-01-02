@@ -14,14 +14,15 @@ export function card(x, y, w, h, { alpha = 1, color = P.line, dash = null, width
   box(x, y, w, h, { stroke: color, alpha, radius: 12, width, dash });
 }
 /* Records as rows of three cells (a code, a date, a value), drawn as one stroke so a table reads as one mark rather
- * than a list of rows that each wait for a name. `rows` are the row indices to draw, `step` px apart from `y`. */
+ * than a list of rows that each wait for a name. `rows` are the row indices to draw, ROW_PITCH px apart from `y`. */
+const ROW_PITCH = 36;
 const CELLS = [0.2, 0.34, 0.22];
 export function recordRows(
   x,
   y,
   w,
   rows,
-  { step = 36, alpha = 1, color = P.muted, width = 3 } = {},
+  { step = ROW_PITCH, alpha = 1, color = P.muted, width = 3 } = {},
 ) {
   if (!rows.length) return;
   stroke(

@@ -19,6 +19,10 @@ import {
   viewsStage,
 } from "./authority.js";
 import { checkStage, oneStepStage, platformsStage, staleStage } from "./example.js";
+/* The stage leans that land the picture's weight on the frame's centre: the remembered Agent's view, the picture that
+ * checks again (which comes in where that view stood and glides left on "moved on"), the one step, and the platforms,
+ * which lean in English only. */
+const LEAN = { stale: 16, check: -44, oneStep: 20, platforms: L(0, 10) };
 /* The spoken cues, in the order they are said. */
 function cuesOf(s) {
   const c = {
@@ -140,15 +144,15 @@ scenes["06"] = function (s, t) {
   });
   if (H3 > 0) ruleThreeHeading(t, c, H3);
   standStages(s, t, {
-    stale: stage(staleStage, J1, { dx: 16 }),
+    stale: stage(staleStage, J1, { dx: LEAN.stale }),
     check: stage(checkStage, J2, {
       dx: [
-        [null, 16],
-        [cueFrom(s, "向前推进", "moved on", c.movedOn), -44],
+        [null, LEAN.stale],
+        [cueFrom(s, "向前推进", "moved on", c.movedOn), LEAN.check],
       ],
     }),
-    oneStep: stage(oneStepStage, K1, { dx: 20 }),
-    platforms: stage(platformsStage, K2, { dx: L(0, 10) }),
+    oneStep: stage(oneStepStage, K1, { dx: LEAN.oneStep }),
+    platforms: stage(platformsStage, K2, { dx: LEAN.platforms }),
     authority: stage(authorityStage, L3),
     views: stage(viewsStage, M4),
     staleView: stage(staleViewStage, N1),

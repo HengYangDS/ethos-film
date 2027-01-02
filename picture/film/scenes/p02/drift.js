@@ -13,11 +13,91 @@ import { beats, listIn, listLevel } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
 import { railNames, rowNameTop } from "../../naming/placement.js";
-import { P } from "../../palette.js";
+import { FRAME_AXIS, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideSteps } from "../../timing/pauses.js";
 import { STAGE_CUT } from "filmkit/timing/stages.js";
+/* The module's layout. The rail of a request's handoffs, shared by its two stages: the request at its start, three
+ * handlers standing over it (a person, an Agent and a person, `heads` their tops and `ys` their anchors; at this size a
+ * figure's head and shoulders read as one) and its end, the five stations at one pitch about the frame's axis. The
+ * pitch leaves the English "What must not be done", which no line break can split, room on one line between its
+ * neighbours' names, a gap of 1.7 times the names' size or more on each side: at a pitch of 280 px it stood 36 px from
+ * "Any constraint", 1.24 times. Each handler lights inside a ring of BEAT_R px centred on its `beatYs` entry. */
+const RAIL_PITCH = 295,
+  RAIL_TICK = 10,
+  BEAT_R = 46,
+  RAIL = {
+    y: 690,
+    x0: 370,
+    x1: 1550,
+    xs: [FRAME_AXIS - RAIL_PITCH, FRAME_AXIS, FRAME_AXIS + RAIL_PITCH],
+    ys: [640, 646, 640],
+    beatYs: [634, 646, 634],
+    heads: [604, 624, 604],
+  };
+/* The request: a document whose foot stands on the rail's start; the delivery: a sheet standing on the rail's end,
+ * the thing the chain hands over. The two ends carry a document each so that the rail's mass stands on the centre at
+ * every instant of the journey between them: with the request alone at the left and a target point at the right, the
+ * picture gate read the rail's frame 167 px left of x 960 on 14 December. A sheet's foot stands SHEET_CLEARANCE px
+ * above the rail, or above the handler whose summary it is.
+ * The delivery stands 14 px wider, the one measure by which it differs: the seat check reads two sheets of one kind
+ * and size that do not touch as a list, each owing a name while it stands, and English says "delivery" last. The two
+ * names share one baseline because the two sheets share their height, and the width shows at 1100 px apart. */
+const DOC_W = 72,
+  DOC_H = 96,
+  DEL_W = 86,
+  SHEET_CLEARANCE = 4,
+  DOC_TOP = RAIL.y - SHEET_CLEARANCE - DOC_H;
+/* 02.2 The person and its work stand on the middle of the track, SPAN px either side of the frame's axis when the span
+ * is whole, its ends ticked SPAN_TICK px up and down. The person stands still: walking the track carried the person,
+ * its sheet, its two names and the story over its head to one side of the frame while the track's other half ran on,
+ * which the picture gate read as the frame's mass standing 122 px left of centre on 14 December; a span drawn out
+ * from the centre leaves the frame balanced at every instant of the walk. The work's sheet stands WORK_DX right of
+ * the person with its top at WORK_TOP, where the story's pointer ends; the two names flank the person at
+ * PERSON_NAME_DX and WORK_NAME_DX. The story is a STORY_W by STORY_H box at STORY_Y whose rows stand STORY_ROW apart
+ * from STORY_ROW_DX inside it and run up to STORY_ROW_W long. */
+const PERSON_Y = 700,
+  SPAN = 440,
+  SPAN_TICK = 12,
+  FIGURE_Y = 662,
+  WORK_DX = 30,
+  WORK_TOP = 610,
+  WORK_W = 44,
+  WORK_H = 56,
+  PERSON_NAME_DX = 40,
+  PERSON_NAME_Y = 640,
+  WORK_NAME_DX = 74,
+  WORK_NAME_Y = 638,
+  STORY_Y = 515,
+  STORY_W = 200,
+  STORY_H = 76,
+  STORY_ROW_DX = 70,
+  STORY_ROW_W = 140,
+  STORY_ROW = 18;
+/* 02.3 The summaries stand SUMMARY_W wide, each shorter than the one before, on its handler's head; what drops out
+ * stands under the rail LOST_DY below it, LOST_HALF either side of its station, with its name one gap under it. The
+ * point that runs along the rail sets off FLOW_FROM px in from its start and stops FLOW_TO px short of its end. */
+const SUMMARY_W = [56, 48, 40],
+  FLOW_FROM = 44,
+  FLOW_TO = 20,
+  LOST_DY = 34,
+  LOST_HALF = 44;
+/* 02.3 The aim and its two ends stand 30 px below the band's middle-and-a-half: with the docked index in the box from
+ * y 120, the still panel read 53.4 px high for 2.37 s (16 December), and the names' second line is what reaches
+ * lowest. The specification is a SPEC_W by SPEC_H sheet centred on SPEC_X and GOAL_Y with its check on the lower
+ * corner; the aim stops AIM_STOP px short of the goal's rings at GOAL_X, and the cross stands GOAL_CROSS up and right
+ * of them. Both names wrap at NAME_W. */
+const SPEC_X = 750,
+  SPEC_W = 140,
+  SPEC_H = 180,
+  GOAL_Y = 610,
+  GOAL_X = 1280,
+  SPEC_CHECK_R = 22,
+  SPEC_SIDE_Y = 58,
+  AIM_STOP = 58,
+  GOAL_CROSS = 84,
+  NAME_W = 400;
 /* Documents drawn as one mark: their outlines and folds one stroke and their rows another, so a set of copies reads as
  * one thing and a sheet's rows as its own lines rather than a list of marks to name. Sheets are outlines without a
  * fill, as every panel of the film is. Each document is [x, y, w, h, rows], its top-left corner first. */
@@ -68,36 +148,19 @@ function railLine(alpha) {
       ctx.moveTo(x0, y);
       ctx.lineTo(x1, y);
       [x0, x1].forEach((x) => {
-        ctx.moveTo(x, y - 10);
-        ctx.lineTo(x, y + 10);
+        ctx.moveTo(x, y - RAIL_TICK);
+        ctx.lineTo(x, y + RAIL_TICK);
       });
     },
     { color: P.line, alpha, width: 6 },
   );
 }
-/* The rail of a request's handoffs, shared by its two stages: the request at its start, three handlers standing over
- * it (a person, an Agent and a person, `heads` their tops; at this size a figure's head and shoulders read as one) and
- * its end, the five stations at one pitch. The pitch leaves the English "What must not be done", which no line break
- * can split, room on one line between its neighbours' names, a gap of 1.7 times the names' size or more on each side:
- * at a pitch of 280 px it stood 36 px from "Any constraint", 1.24 times. */
-const RAIL = { y: 690, x0: 370, x1: 1550, xs: [665, 960, 1255], heads: [604, 624, 604] };
 function handlers(seen) {
-  const { xs } = RAIL;
-  person(xs[0], 640, { size: 1.1, alpha: seen[0] });
-  agent(xs[1], 646, { alpha: seen[1] });
-  person(xs[2], 640, { size: 1.1, alpha: seen[2] });
+  const { xs, ys } = RAIL;
+  person(xs[0], ys[0], { size: 1.1, alpha: seen[0] });
+  agent(xs[1], ys[1], { alpha: seen[1] });
+  person(xs[2], ys[2], { size: 1.1, alpha: seen[2] });
 }
-/* The request: a document whose foot stands on the rail's start; the delivery: a sheet standing on the rail's end,
- * the thing the chain hands over. The two ends carry a document each so that the rail's mass stands on the centre at
- * every instant of the journey between them: with the request alone at the left and a target point at the right, the
- * picture gate read the rail's frame 167 px left of x 960 on 14 December.
- * The delivery stands 14 px wider, the one measure by which it differs: the seat check reads two sheets of one kind
- * and size that do not touch as a list, each owing a name while it stands, and English says "delivery" last. The two
- * names share one baseline because the two sheets share their height, and the width shows at 1100 px apart. */
-const DOC_W = 72,
-  DOC_H = 96,
-  DEL_W = 86,
-  DOC_TOP = RAIL.y - 4 - DOC_H;
 const requestDoc = (alpha) => paper(RAIL.x0 - DOC_W / 2, DOC_TOP, DOC_W, DOC_H, { alpha, rows: 4 });
 const deliveredDoc = (alpha) =>
   paper(RAIL.x1 - DEL_W / 2, DOC_TOP, DEL_W, DOC_H, { alpha, rows: 4 });
@@ -107,15 +170,11 @@ function railEnd(alpha) {
 }
 /* 02.2 One person carried a piece of work from start to finish: the person and its work stand on the middle of the
  * track, and on the words that say so the track's ink reaches out to both ends, the span opening around the one who
- * covers it; the whole story stands over the person's head, in that one head. The person stands still: walking the
- * track carried the person, its sheet, its two names and the story over its head to one side of the frame while the
- * track's other half ran on, which the picture gate read as the frame's mass standing 122 px left of centre on 14
- * December; a span drawn out from the centre leaves the frame balanced at every instant of the walk. */
-const SPAN = 440;
+ * covers it; the whole story stands over the person's head, in that one head. */
 export function stagePerson(t, a, c) {
   if (a <= 0) return;
-  const Y = 700,
-    X = 960,
+  const Y = PERSON_Y,
+    X = FRAME_AXIS,
     reach = glideShare(t, c.span - 0.05, SPAN, 3),
     ends = [X - SPAN * reach, X + SPAN * reach],
     work = a * ramp(t, c.work - 0.15, 0.4),
@@ -127,20 +186,20 @@ export function stagePerson(t, a, c) {
       ctx.moveTo(X - SPAN, Y);
       ctx.lineTo(X + SPAN, Y);
       ends.forEach((x) => {
-        ctx.moveTo(x, Y - 12);
-        ctx.lineTo(x, Y + 12);
+        ctx.moveTo(x, Y - SPAN_TICK);
+        ctx.lineTo(x, Y + SPAN_TICK);
       });
     },
     { color: P.line, alpha: a, width: 2.5 },
   );
   line(ends[0], Y, ends[1], Y, { color: P.ink, alpha: a * ramp(t, c.span - 0.15, 0.4), width: 3 });
-  person(X, 662, { size: 1.5, alpha: who });
-  paper(X + 30, 610, 44, 56, { alpha: work, rows: 3 });
-  nameText(word("one-person"), X - 40 - NAME_GAP, 640, {
+  person(X, FIGURE_Y, { size: 1.5, alpha: who });
+  paper(X + WORK_DX, WORK_TOP, WORK_W, WORK_H, { alpha: work, rows: 3 });
+  nameText(word("one-person"), X - PERSON_NAME_DX - NAME_GAP, PERSON_NAME_Y, {
     align: "right",
     alpha: a * named(t, c.person),
   });
-  nameText(word("a-piece-of-work"), X + 74 + NAME_GAP, 638, {
+  nameText(word("a-piece-of-work"), X + WORK_NAME_DX + NAME_GAP, WORK_NAME_Y, {
     align: "left",
     alpha: a * named(t, c.work),
   });
@@ -150,20 +209,25 @@ export function stagePerson(t, a, c) {
   });
   // The whole story: a thought over the person's head, its rows the work's context.
   const story = a * ramp(t, c.story - 0.15, 0.4),
-    BY = 515;
+    BY = STORY_Y;
   if (story > 0.01) {
-    box(X - 100, BY - 38, 200, 76, { stroke: P.ink, alpha: story, radius: 18, width: 2.5 });
-    line(X, BY + 38, X, 610, { color: P.ink, alpha: story, width: 2.5 });
+    box(X - STORY_W / 2, BY - STORY_H / 2, STORY_W, STORY_H, {
+      stroke: P.ink,
+      alpha: story,
+      radius: 18,
+      width: 2.5,
+    });
+    line(X, BY + STORY_H / 2, X, WORK_TOP, { color: P.ink, alpha: story, width: 2.5 });
     stroke(
       () =>
         [0.8, 0.55, 0.7].forEach((w, k) => {
-          ctx.moveTo(X - 70, BY - 18 + k * 18);
-          ctx.lineTo(X - 70 + 140 * w, BY - 18 + k * 18);
+          ctx.moveTo(X - STORY_ROW_DX, BY + (k - 1) * STORY_ROW);
+          ctx.lineTo(X - STORY_ROW_DX + STORY_ROW_W * w, BY + (k - 1) * STORY_ROW);
         }),
       { color: P.muted, alpha: story * 0.8, width: 2 },
     );
   }
-  nameText(word("the-whole-story"), X, BY - 38 - NAME_GAP, {
+  nameText(word("the-whole-story"), X, BY - STORY_H / 2 - NAME_GAP, {
     valign: "bottom",
     alpha: a * named(t, c.story),
   });
@@ -204,9 +268,9 @@ export function stageRail(t, a, c) {
   });
   const seen = stations.map((at) => a * ramp(t, at - 0.15, 0.4));
   handlers(seen);
-  beats(t, xs[0], 634, 46, [c.people], { alpha: seen[0] });
-  beats(t, xs[2], 634, 46, [c.people], { alpha: seen[2] });
-  beats(t, xs[1], 646, 46, [c.agents], { alpha: seen[1] });
+  beats(t, xs[0], RAIL.beatYs[0], BEAT_R, [c.people], { alpha: seen[0] });
+  beats(t, xs[2], RAIL.beatYs[2], BEAT_R, [c.people], { alpha: seen[2] });
+  beats(t, xs[1], RAIL.beatYs[1], BEAT_R, [c.agents], { alpha: seen[1] });
   // The request's point moves on to each station on its words, and to the end once it has passed them all, each step
   // by the film's structural glide.
   const stops = [...xs, x1],
@@ -231,11 +295,9 @@ export function stageSummaries(t, a, c) {
   // The summaries: each shorter than the one before, standing on its handler's head, all one mark with what holds
   // them, named by the words that say a summary takes the place. The document the chain hands over stands whole at
   // the rail's end: the words shrink on the way through, and what comes out still reads as a complete document.
-  const sheets = [
-      [xs[0], 56, 3, heads[0] - 4],
-      [xs[1], 48, 2, heads[1] - 4],
-      [xs[2], 40, 1, heads[2] - 4],
-    ].map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]),
+  const sheets = xs
+      .map((x, i) => [x, SUMMARY_W[i], SUMMARY_W.length - i, heads[i] - SHEET_CLEARANCE])
+      .map(([x, w, rows, foot]) => [x - w / 2, foot - w * 1.27, w, w * 1.27, rows]),
     above = Math.min(DOC_TOP, ...sheets.map(([, top]) => top)) - NAME_GAP;
   // The original's name stands over the request's sheet: the request is what was said, and the name hangs over it.
   const original = word("the-words-before-it");
@@ -248,8 +310,8 @@ export function stageSummaries(t, a, c) {
   // cut: the first point sets off from the rail's start and grows in by its size, as a flow's points enter.
   flowAlong(
     [
-      [x0 + 44, y],
-      [x1 - 20, y],
+      [x0 + FLOW_FROM, y],
+      [x1 - FLOW_TO, y],
     ],
     flowClock(t) - flowClock(c.sCut + STAGE_CUT),
     7,
@@ -279,12 +341,16 @@ export function stageSummaries(t, a, c) {
   });
   // What drops out: rows under the rail, the first solid until its session ends and then an outline.
   const lost = [L(c.unwritten, c.anyConstraint), c.mustNot, c.benefit],
-    LY = y + 34;
+    LY = y + LOST_DY;
   xs.forEach((x, i) => {
     const on = a * ramp(t, lost[i] - 0.15, 0.4),
       gone = i ? 1 : ramp(t, c.gone - 0.15, 0.4);
-    line(x - 44, LY, x + 44, LY, { color: P.ink, alpha: on * (1 - gone), width: 3 });
-    dashed(x - 44, LY, x + 44, LY, { color: P.ink, alpha: on * gone * 0.85, width: 3 });
+    line(x - LOST_HALF, LY, x + LOST_HALF, LY, { color: P.ink, alpha: on * (1 - gone), width: 3 });
+    dashed(x - LOST_HALF, LY, x + LOST_HALF, LY, {
+      color: P.ink,
+      alpha: on * gone * 0.85,
+      width: 3,
+    });
   });
   // The names hang one gap under the rows on one baseline, each centred on its row; the second English name stands on
   // one line, since each of its breaks would end a line on "What", "must" or "not".
@@ -303,20 +369,17 @@ export function stageSummaries(t, a, c) {
  * says the goal before what is wrong with it, which joins under it as its qualifier. */
 export function stageWrongGoal(t, a, c) {
   if (a <= 0) return;
-  // The aim and its two ends stand 30 px below the band's middle-and-a-half: with the docked index in the box from
-  // y 120, the still panel read 53.4 px high for 2.37 s (16 December), and the names' second line is what reaches
-  // lowest.
-  const DX = 750,
-    DY = 610,
-    TX = 1280,
+  const DX = SPEC_X,
+    DY = GOAL_Y,
+    TX = GOAL_X,
     q = flowClock(t),
     aim = a * ramp(t, c.wrong - 0.15, 0.4);
-  paper(DX - 70, DY - 90, 140, 180, { alpha: a, rows: 5 });
-  dot(DX + 70, DY + 90, 22, { color: P.ground, alpha: a });
-  ring(DX + 70, DY + 90, 22, { color: P.ink, alpha: a, width: 2.5 });
-  check(DX + 70, DY + 91, 20, { color: P.ink, alpha: a, width: 3 });
+  paper(DX - SPEC_W / 2, DY - SPEC_H / 2, SPEC_W, SPEC_H, { alpha: a, rows: 5 });
+  dot(DX + SPEC_W / 2, DY + SPEC_H / 2, SPEC_CHECK_R, { color: P.ground, alpha: a });
+  ring(DX + SPEC_W / 2, DY + SPEC_H / 2, SPEC_CHECK_R, { color: P.ink, alpha: a, width: 2.5 });
+  check(DX + SPEC_W / 2, DY + SPEC_H / 2 + 1, 20, { color: P.ink, alpha: a, width: 3 });
   // The two ends of the aim are named on one baseline, under the deeper of the two: the document's check.
-  const namesTop = rowNameTop([DY + 90 + 22, DY + 58]);
+  const namesTop = rowNameTop([DY + SPEC_H / 2 + SPEC_CHECK_R, DY + SPEC_SIDE_Y]);
   // The specification is named by its words from the cut, and how well it is written joins under it on its own.
   termRow(
     t,
@@ -326,10 +389,10 @@ export function stageWrongGoal(t, a, c) {
     [c.wellFormed],
     DX,
     namesTop,
-    { width: 400, alpha: a, align: "center" },
+    { width: NAME_W, alpha: a, align: "center" },
   );
   // The aim draws on at the tip pace by its own length (drawnShare).
-  link(DX + 70, DY, TX - 58, DY, {
+  link(DX + SPEC_W / 2, DY, TX - AIM_STOP, DY, {
     alpha: a,
     draw: { t, at: c.gCut + 0.3 },
     flow: q,
@@ -337,7 +400,7 @@ export function stageWrongGoal(t, a, c) {
   });
   [72, 46].forEach((r) => ring(TX, DY, r, { color: P.ink, alpha: a, width: 2.5 }));
   dot(TX, DY, 14, { color: P.ink, alpha: a });
-  cross(TX + 84, DY - 84, 30, { color: P.ink, alpha: aim, width: 3.5 });
+  cross(TX + GOAL_CROSS, DY - GOAL_CROSS, 30, { color: P.ink, alpha: aim, width: 3.5 });
   termRow(
     t,
     [word("the-wrong-goal")],
@@ -347,7 +410,7 @@ export function stageWrongGoal(t, a, c) {
     TX,
     namesTop,
     {
-      width: 400,
+      width: NAME_W,
       alpha: a,
       align: "center",
     },

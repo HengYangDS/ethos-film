@@ -14,6 +14,15 @@ import { handoff, lane } from "./lane.js";
 import { liveUse, overview, publish, release } from "./release.js";
 import { corrections, judgement } from "./feedback.js";
 import { faultApart, goalKept, meanwhile, modelRevision, noWayAround } from "./model.js";
+/* Each stage's sideways shift, in px, that keeps its ink balanced about the frame's centre: the Chinese judgement
+ * steps right and further right as its authorized realignment is said, the faults told apart stand left, the English
+ * meanwhile right, and the goal steps aside as the words that say what counts as done come. */
+const JUDGEMENT_DX = 40,
+  JUDGEMENT_ALIGN_DX = 15,
+  ALIGN_GLIDE = 25,
+  FAULT_DX = -45,
+  MEANWHILE_DX = 18,
+  GOAL_DX = -60;
 scenes["08"] = function (s, t) {
   const [halfAt, proofAt, branchAt, dropAt, liveAt, hereAt, daysAt] = cues(s, [
     ["做到一半", "Halfway through"],
@@ -67,20 +76,20 @@ scenes["08"] = function (s, t) {
     judgement: stage(judgement, peopleAt, failAt, {
       dx: L(
         [
-          [null, 40],
-          [alignAt + glideTime(25), 15],
+          [null, JUDGEMENT_DX],
+          [alignAt + glideTime(ALIGN_GLIDE), JUDGEMENT_ALIGN_DX],
         ],
         0,
       ),
     }),
-    faultApart: stage(faultApart, failAt, recordAt, { dx: L(-45, 0) }),
+    faultApart: stage(faultApart, failAt, recordAt, { dx: L(FAULT_DX, 0) }),
     modelRevision: stage(modelRevision, recordAt, noneAt),
     noWayAround: stage(noWayAround, noneAt, meanAt),
-    meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, 18) }),
+    meanwhile: stage(meanwhile, meanAt, goalAt, { dx: L(0, MEANWHILE_DX) }),
     goalKept: stage(goalKept, goalAt, null, {
       dx: [
         [null, 0],
-        [doneAt, -60],
+        [doneAt, GOAL_DX],
       ],
     }),
   });

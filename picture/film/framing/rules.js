@@ -9,7 +9,7 @@ import { labelSize, measure } from "filmkit/drawing/strokes.js";
 import { named } from "filmkit/naming/lists.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, wrapName } from "../naming/names.js";
-import { LABEL, P } from "../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../palette.js";
 export const KICK_Y = 196,
   RULE_Y = 218,
   RULE_WRAP = 600,
@@ -22,7 +22,7 @@ export function ruleHeadingLayout(
   statement,
   size,
   glyph,
-  { cx = 960, dy = 0, wrap = RULE_WRAP } = {},
+  { cx = FRAME_AXIS, dy = 0, wrap = RULE_WRAP } = {},
 ) {
   const lines = wrapName(statement, wrap),
     tw = Math.max(measure(number, NOTE), ...lines.map((v) => measure(v))),

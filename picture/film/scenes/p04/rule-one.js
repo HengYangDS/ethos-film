@@ -16,7 +16,7 @@ import { beats, listIn } from "../../naming/lists.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
 import { rowNameTop } from "../../naming/placement.js";
-import { P } from "../../palette.js";
+import { FRAME_AXIS, FRAME_CY, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideTime, glideYield } from "../../timing/pauses.js";
@@ -53,22 +53,29 @@ export function ruleOneHeading(t, c, g) {
   return h.bottom;
 }
 /* A model of the right size: three concepts and the two links of their structure, one stroke each, with the meaning
- * held in its top concept. Once the model is explained, a point runs along its structure; `given` is the voice time
- * its clock has given up to the glide that carries the model (glideYield). */
+ * held in its top concept. The three concepts are CONCEPT_W by CONCEPT_H, MODEL_REACH either side of the anchor and
+ * MODEL_RISE above and below it, the links meeting them LINK_INSET from their centres. Once the model is explained, a
+ * point runs along its structure; `given` is the voice time its clock has given up to the glide that carries the
+ * model (glideYield). */
+const CONCEPT_W = 64,
+  CONCEPT_H = 40,
+  MODEL_RISE = 28,
+  MODEL_REACH = 78,
+  LINK_INSET = 20;
 function enoughModel(t, x, y, a, flowing, given = 0) {
   const cells = [
-    [x - 78, y + 28],
-    [x, y - 28],
-    [x + 78, y + 28],
+    [x - MODEL_REACH, y + MODEL_RISE],
+    [x, y - MODEL_RISE],
+    [x + MODEL_REACH, y + MODEL_RISE],
   ];
   const links = [
     [
-      [cells[0][0] + 20, cells[0][1] - 20],
-      [cells[1][0] - 20, cells[1][1] + 20],
+      [cells[0][0] + LINK_INSET, cells[0][1] - LINK_INSET],
+      [cells[1][0] - LINK_INSET, cells[1][1] + LINK_INSET],
     ],
     [
-      [cells[1][0] + 20, cells[1][1] + 20],
-      [cells[2][0] - 20, cells[2][1] - 20],
+      [cells[1][0] + LINK_INSET, cells[1][1] + LINK_INSET],
+      [cells[2][0] - LINK_INSET, cells[2][1] - LINK_INSET],
     ],
   ];
   stroke(
@@ -79,12 +86,14 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
       }),
     { color: P.line, alpha: a, width: 2.5 },
   );
-  stroke(() => cells.forEach(([cx, cy]) => ctx.roundRect(cx - 32, cy - 20, 64, 40, 6)), {
-    color: P.ink,
-    alpha: a,
-    width: 2.5,
-  });
-  dot(x, y - 28, 6, { color: P.ink, alpha: a });
+  stroke(
+    () =>
+      cells.forEach(([cx, cy]) =>
+        ctx.roundRect(cx - CONCEPT_W / 2, cy - CONCEPT_H / 2, CONCEPT_W, CONCEPT_H, 6),
+      ),
+    { color: P.ink, alpha: a, width: 2.5 },
+  );
+  dot(x, y - MODEL_RISE, 6, { color: P.ink, alpha: a });
   if (flowing > 0)
     flowAlong([links[0][0], links[0][1], links[1][0], links[1][1]], flowClock(t) - given, 6, {
       color: P.ink,
@@ -105,14 +114,21 @@ function enoughModel(t, x, y, a, flowing, given = 0) {
 const MODEL_PITCH = 450,
   MODEL_LEAD = 196,
   MODEL_SEAT = L(8, 20),
-  MODEL_END = L(-50, -60);
+  MODEL_END = L(-50, -60),
+  MODEL_Y = 620,
+  MODEL_BOX_W = 260,
+  MODEL_BOX_H = 150,
+  MEANING_DX = 44,
+  MEANING_UP = 30,
+  MEANING_DOWN = 40,
+  MEANING_FALL = MEANING_UP + MEANING_DOWN;
 export function modelStage(s, t, c, g) {
   const way = MODEL_LEAD - MODEL_SEAT + MODEL_END,
     s3 = glideShare(t, c.small + 0.05, way, 0.6),
-    Y = 620,
-    under = rowNameTop([Y + 48, Y + 75, Y + 20]),
-    first = 960 + MODEL_END - way * (1 - s3),
-    xs = [960 + MODEL_END - MODEL_PITCH, first, first + MODEL_PITCH],
+    Y = MODEL_Y,
+    under = rowNameTop([Y + MODEL_RISE + CONCEPT_H / 2, Y + MODEL_BOX_H / 2, Y + CONCEPT_H / 2]),
+    first = FRAME_AXIS + MODEL_END - way * (1 - s3),
+    xs = [FRAME_AXIS + MODEL_END - MODEL_PITCH, first, first + MODEL_PITCH],
     bigAt = c.big + 0.25,
     row = { alpha: g, align: "center" };
   const enough = g * named(t, c.enough);
@@ -135,7 +151,10 @@ export function modelStage(s, t, c, g) {
     row,
   );
   const big = g * named(t, bigAt);
-  modelGrid(xs[2] - 130, Y - 75, 260, 150, { alpha: big, color: P.ink });
+  modelGrid(xs[2] - MODEL_BOX_W / 2, Y - MODEL_BOX_H / 2, MODEL_BOX_W, MODEL_BOX_H, {
+    alpha: big,
+    color: P.ink,
+  });
   termRow(
     t,
     [word("bigger-than-it-needs-to-be")],
@@ -147,10 +166,18 @@ export function modelStage(s, t, c, g) {
     row,
   );
   const small = g * named(t, c.small),
-    lost = glideShare(t, c.lost + 0.05, 70, 0.9);
-  box(xs[0] - 32, Y - 20, 64, 40, { stroke: P.ink, alpha: small, radius: 6, width: 2.5 });
+    lost = glideShare(t, c.lost + 0.05, MEANING_FALL, 0.9);
+  box(xs[0] - CONCEPT_W / 2, Y - CONCEPT_H / 2, CONCEPT_W, CONCEPT_H, {
+    stroke: P.ink,
+    alpha: small,
+    radius: 6,
+    width: 2.5,
+  });
   // The meaning does not fit the small model: it sits on its edge and falls away when it is lost.
-  dot(xs[0] + 44, mix(Y - 30, Y + 40, lost), 6, { color: P.ink, alpha: small * (1 - lost) });
+  dot(xs[0] + MEANING_DX, mix(Y - MEANING_UP, Y + MEANING_DOWN, lost), 6, {
+    color: P.ink,
+    alpha: small * (1 - lost),
+  });
   termRow(
     t,
     [word("too-small")],
@@ -166,20 +193,36 @@ export function modelStage(s, t, c, g) {
  * name wider than its mark. */
 export const rowHalf = (term, qual = []) =>
   Math.max(measure(term.join("")), qual.length ? measure(qual.join(""), NOTE) : 0) / 2;
-/* The Change: a document that holds the intent at its head and, on their words, its three fields. */
+/* The Change: a document that holds the intent at its head and, on their words, its three fields. The intent is
+ * INTENT_W by INTENT_H, INTENT_X in from the Change's left and INTENT_Y under its top; each field rule is FIELD_PAD in
+ * from the left, the middle one ending FIELD_SHORT sooner, the others FIELD_END sooner. */
 export const CHANGE_W = 150,
   CHANGE_H = 240;
+const INTENT_W = 46,
+  INTENT_H = 58,
+  INTENT_X = 52,
+  INTENT_Y = 26,
+  FIELD_PAD = 24,
+  FIELD_SHORT = 52,
+  FIELD_END = 28,
+  FIELD_GAP = 90,
+  FIELD_CLEAR = 14,
+  CHANGE_Y = 440;
 const fieldNames = () => [word("what-is-to-be-solved"), word("why"), word("what-counts-as-solved")];
 const fieldY = (y, i) => y + CHANGE_H * (0.42 + i * 0.19);
 export function changeDocument(x, y, { alpha = 1, fields = [1, 1, 1], intent = 1 } = {}) {
   documentIcon(x, y, CHANGE_W, CHANGE_H, { alpha, rows: 0 });
-  documentIcon(x + 52, y + 26, 46, 58, { alpha: alpha * intent, rows: 2, fold: false });
+  documentIcon(x + INTENT_X, y + INTENT_Y, INTENT_W, INTENT_H, {
+    alpha: alpha * intent,
+    rows: 2,
+    fold: false,
+  });
   fields.forEach((f, i) => {
     if (f > 0.01)
       stroke(
         () => {
-          ctx.moveTo(x + 24, fieldY(y, i));
-          ctx.lineTo(x + CHANGE_W - (i === 1 ? 52 : 28), fieldY(y, i));
+          ctx.moveTo(x + FIELD_PAD, fieldY(y, i));
+          ctx.lineTo(x + CHANGE_W - (i === 1 ? FIELD_SHORT : FIELD_END), fieldY(y, i));
         },
         { color: P.ink, alpha: alpha * f, width: 3 },
       );
@@ -196,38 +239,45 @@ function changeX(t, c) {
   const [term, qual] = changeName(),
     over = Math.max(0, rowHalf(term, qual) - CHANGE_W / 2),
     alone = CHANGE_W + over,
-    whole = Math.max(alone, ...fieldNames().map((v) => CHANGE_W + 90 + measure(v))),
+    whole = Math.max(alone, ...fieldNames().map((v) => CHANGE_W + FIELD_GAP + measure(v))),
     way = (whole - alone) / 2,
     reach = mix(alone, whole, glideShare(t, c.f1 - 0.15 - glideTime(way, 0.7), way, 0.7));
-  return 960 - (reach - over) / 2;
+  return FRAME_AXIS - (reach - over) / 2;
 }
 /* 04.4 One Change: the intent, named, moves into a Change, which is named with "only there"; then its three fields
  * arrive on their words, each a row of the document linked to its name at the right. The Change stands centred while
  * it is alone, the intent named at its left and moving into it; just before the first field is named, the Change
  * glides once with its name to stand centred together with all three field names, which then arrive in place. */
+const INTENT_FROM_X = 190,
+  INTENT_FROM_Y = 150;
 export function changeStage(s, t, c, g) {
   const names = fieldNames(),
     [term, qual] = changeName(),
     ats = [c.f1, c.f2, c.f3],
-    alone = 960 - CHANGE_W / 2,
+    alone = FRAME_AXIS - CHANGE_W / 2,
     DX = changeX(t, c),
-    DY = 440,
-    FX = DX + CHANGE_W + 90,
+    DY = CHANGE_Y,
+    FX = DX + CHANGE_W + FIELD_GAP,
     // The intent's way, from its place to the head of the Change as the Change stands alone.
     // It sets off as the Change's word begins, so it stands in the Change's head within half a second of the Change.
     // Its way from (alone - 190, DY + 150) to (alone + 52, DY + 26) as the Change stands alone: 242 px across and 124
     // up; the Change may stand further left once its fields are named, so the way allows for that too.
-    into = glideShare(t, c.change - 0.1, Math.hypot(242 + Math.max(0, alone - DX), 124), 0.7),
+    into = glideShare(
+      t,
+      c.change - 0.1,
+      Math.hypot(INTENT_FROM_X + INTENT_X + Math.max(0, alone - DX), INTENT_FROM_Y - INTENT_Y),
+      0.7,
+    ),
     fields = ats.map((at) => ramp(t, at - 0.15, 0.4));
   changeDocument(DX, DY, { alpha: g * named(t, c.change), fields, intent: 0 });
   // The intent travels from its place into the head of the Change.
-  const ix = mix(alone - 190, DX + 52, into),
-    iy = mix(DY + 150, DY + 26, into),
+  const ix = mix(alone - INTENT_FROM_X, DX + INTENT_X, into),
+    iy = mix(DY + INTENT_FROM_Y, DY + INTENT_Y, into),
     meant = g * named(t, c.intent);
-  documentIcon(ix, iy, 46, 58, { alpha: meant, rows: 2, fold: false });
+  documentIcon(ix, iy, INTENT_W, INTENT_H, { alpha: meant, rows: 2, fold: false });
   // Its name goes with it toward the Change, one gap under it, and fades over the first third of its way, well before
   // it would meet the Change's outline; the Change's own name takes over from there.
-  nameText(word("the-intent"), ix + 23, iy + 58 + NAME_GAP, {
+  nameText(word("the-intent"), ix + INTENT_W / 2, iy + INTENT_H + NAME_GAP, {
     valign: "top",
     alpha: meant * (1 - ramp(t, c.change - 0.05, 0.3)),
   });
@@ -237,7 +287,7 @@ export function changeStage(s, t, c, g) {
     align: "center",
   });
   names.forEach((v, i) => {
-    link(DX + CHANGE_W, fieldY(DY, i), FX - 14, fieldY(DY, i), {
+    link(DX + CHANGE_W, fieldY(DY, i), FX - FIELD_CLEAR, fieldY(DY, i), {
       alpha: g * fields[i],
       draw: { t, at: ats[i] + 0.05 },
     });
@@ -249,6 +299,15 @@ export function changeStage(s, t, c, g) {
  * their marks, the Agent. The readers and what they read join the Change where they stand: the group stands still midway
  * between where the readers and the Change, and the whole with what they read, would be centred, so no name moves as
  * they join (EN-R16-05). The stage stands on under 04.5's heading until its first example is named. */
+const READER_OFFSET = 250,
+  READER_AGENT_Y = 666,
+  AGENT_R = 22,
+  READ_GAP = 10,
+  LINK_FROM_PERSON = 34,
+  LINK_FROM_AGENT = 26,
+  PERSON_LINK_Y = 90,
+  AGENT_LINK_Y = 160,
+  SAME_DROP = 120;
 export function readersStage(s, t, c, g) {
   // The English readers' name is their noun, and its relative clause joins under it as a smaller gloss on its own
   // words, so no line ends on "who".
@@ -259,10 +318,10 @@ export function readersStage(s, t, c, g) {
     qual = [word("one-copy")],
     // The group's reach from the Change's left edge: the readers' name to the left, the Change or its name to the
     // right, and what they read beyond it.
-    left = 250 + rowHalf(readers, readersQual),
+    left = READER_OFFSET + rowHalf(readers, readersQual),
     right = Math.max(CHANGE_W, CHANGE_W / 2 + rowHalf(term, qual)),
-    read = CHANGE_W + NAME_GAP + 10 + measure(same),
-    seat = 960 + (2 * left - right - read) / 4,
+    read = CHANGE_W + NAME_GAP + READ_GAP + measure(same),
+    seat = FRAME_AXIS + (2 * left - right - read) / 4,
     // Chinese carries the Change from where 04.4 left it to its seat by the structural glide from the cut, since its
     // 04.4 place is 289 px away and a jump at the cut would move the named figure in one frame; English, whose 04.4
     // place is near its seat, stands it there from the cut (EN-R16-05).
@@ -270,10 +329,10 @@ export function readersStage(s, t, c, g) {
     from = L(changeX(cut, c), seat),
     arrive = glideShare(t, cut, seat - from),
     DX = mix(from, seat, arrive),
-    DY = 440,
-    RX = seat - 250,
-    AY = 666,
-    names = mix(rowNameTop([DY + CHANGE_H]), rowNameTop([AY + 22, DY + CHANGE_H]), arrive),
+    DY = CHANGE_Y,
+    RX = seat - READER_OFFSET,
+    AY = READER_AGENT_Y,
+    names = mix(rowNameTop([DY + CHANGE_H]), rowNameTop([AY + AGENT_R, DY + CHANGE_H]), arrive),
     who = g * named(t, c.readers),
     reading = g * named(t, c.same);
   changeDocument(DX, DY, { alpha: g });
@@ -283,7 +342,7 @@ export function readersStage(s, t, c, g) {
     alpha: g,
     align: "center",
   });
-  person(RX, 540, { alpha: who, size: 1.1 });
+  person(RX, FRAME_CY, { alpha: who, size: 1.1 });
   agent(RX, AY, { alpha: who });
   termRow(t, readers, [c.readers], readersQual, [c.readersWho], RX, names, {
     alpha: g,
@@ -291,8 +350,8 @@ export function readersStage(s, t, c, g) {
   });
   // The person's link runs level into the Change; the Agent's turns up to its lower row.
   for (const [x, y, to, k] of [
-    [RX + 34, DY + 90, DY + 90, 0],
-    [RX + 26, AY, DY + 160, 0.5],
+    [RX + LINK_FROM_PERSON, DY + PERSON_LINK_Y, DY + PERSON_LINK_Y, 0],
+    [RX + LINK_FROM_AGENT, AY, DY + AGENT_LINK_Y, 0.5],
   ])
     link(x, y, DX, to, {
       route: "hvh",
@@ -300,5 +359,8 @@ export function readersStage(s, t, c, g) {
       draw: { t, at: c.same + 0.05 },
       flow: flowClock(t, k),
     });
-  nameText(same, DX + CHANGE_W + NAME_GAP + 10, DY + 120, { align: "left", alpha: reading });
+  nameText(same, DX + CHANGE_W + NAME_GAP + READ_GAP, DY + SAME_DROP, {
+    align: "left",
+    alpha: reading,
+  });
 }

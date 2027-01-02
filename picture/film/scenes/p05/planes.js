@@ -11,7 +11,7 @@ import { ring } from "../../drawing/strokes.js";
 import { listLevel } from "../../naming/lists.js";
 import { NAME_GAP } from "filmkit/naming/names.js";
 import { nameText, termRow } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { FRAME_AXIS, LABEL, P } from "../../palette.js";
 import { word } from "filmkit/timeline.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { glideShare, glideYield } from "../../timing/pauses.js";
@@ -24,6 +24,12 @@ export const PLANE_W = 700,
   PLANE_H = 58,
   PLANE_STEP = 70,
   PLANES_TOP = 420;
+/* Inside a plane: its name PLANE_PAD in from the left, its state mark PLANE_STATE_INSET in from the right, its text
+ * block PLANE_TEXT_W wide, and the first plane's two-line name PLANE_TOP_OFFSET above its centre. */
+export const PLANE_PAD = 24,
+  PLANE_STATE_INSET = 36,
+  PLANE_TEXT_W = PLANE_W - 90,
+  PLANE_TOP_OFFSET = 15;
 export const PLANE_STATES = ["pass", "unknown", "none", "none", "none"];
 /* The top of plane `i` in a stack whose top is `top`: the local proof, plane 0, at the base, and each later plane one
  * step above the one before, so the evidence reads upward from what was verified here to the benefit observed. */
@@ -50,27 +56,34 @@ export function plane(t, i, x, y, { alpha = 1, at, qualAt = at, stateAt = at, le
   card(x, y, PLANE_W, PLANE_H, { alpha: on });
   const term = planeNames()[i];
   if (i === 0)
-    termRow(t, term, [at], planeQualifier(), [qualAt], x + 24, cy - 15, {
+    termRow(t, term, [at], planeQualifier(), [qualAt], x + PLANE_PAD, cy - PLANE_TOP_OFFSET, {
       alpha: alpha * level,
       set: "planes",
-      width: PLANE_W - 90,
+      width: PLANE_TEXT_W,
     });
-  else nameText(term[0], x + 24, cy, { align: "left", alpha: on * level, set: "planes" });
-  planeState(PLANE_STATES[i], x + PLANE_W - 36, cy, alpha * ramp(t, stateAt - 0.15, 0.4));
+  else nameText(term[0], x + PLANE_PAD, cy, { align: "left", alpha: on * level, set: "planes" });
+  planeState(
+    PLANE_STATES[i],
+    x + PLANE_W - PLANE_STATE_INSET,
+    cy,
+    alpha * ramp(t, stateAt - 0.15, 0.4),
+  );
 }
 /* The whole stack with its top-left at (x, top), every plane named and in its state. */
 export function planeStack(t, x, top, { alpha = 1 } = {}) {
   for (let i = 0; i < 5; i++) plane(t, i, x, planeTop(top, i), { alpha, at: -Infinity });
 }
-/* The Agent and its sentence, the claim: the Agent at the left of its speech panel, linked to it. The Agent's name
- * hangs from `nameTop`; `ats` builds the sentence's parts on their words (claim.js). Returns the panel's edges. */
+/* The Agent and its sentence, the claim: the Agent at the left of its speech panel, linked to it. The Agent's mark is
+ * AGENT_R across; its name hangs from `nameTop`; `ats` builds the sentence's parts on their words (claim.js). Returns
+ * the panel's edges. */
+const AGENT_R = 22;
 export function claimRow(
   t,
   ax,
   ay,
   px,
   py,
-  { alpha = 1, flow = null, nameTop = ay + 22 + NAME_GAP, ats = null } = {},
+  { alpha = 1, flow = null, nameTop = ay + AGENT_R + NAME_GAP, ats = null } = {},
 ) {
   const edge = claimPanel(t, px, py, { alpha, ats });
   agents([[ax, ay]], { alpha });
@@ -79,7 +92,7 @@ export function claimRow(
   // level with the panel its start moves round from the Agent's top to its right point and the upward run shrinks
   // away, so the relation stays one line throughout.
   const up = clamp((ay - py) / 60);
-  link(ax + 22 * (1 - up), ay - 22 * up, edge.left, py, {
+  link(ax + AGENT_R * (1 - up), ay - AGENT_R * up, edge.left, py, {
     route: "vh",
     alpha,
     flow,
@@ -104,17 +117,21 @@ const latinDrop = (name, neighbour) =>
  * (glideYield). */
 const CLAIM_GAP = 320,
   CLAIM_TOP = 320,
-  CLAIM_RISE = 1.1 * Math.hypot((CLAIM_GAP - 260) / 2, 386);
+  CLAIM_SEAT_GAP = 260,
+  CLAIM_LOW_Y = 600,
+  CLAIM_HIGH_Y = 214,
+  CLAIM_RISE_Y = CLAIM_LOW_Y - CLAIM_HIGH_Y,
+  CLAIM_RISE = 1.1 * Math.hypot((CLAIM_GAP - CLAIM_SEAT_GAP) / 2, CLAIM_RISE_Y);
 function claimAt(t, c) {
   const w = claimWidth(),
     rise = glideShare(t, c.local + 0.05, CLAIM_RISE, 0.7),
-    gap = mix(CLAIM_GAP, 260, rise),
-    ax = 960 - (w + gap) / 2;
+    gap = mix(CLAIM_GAP, CLAIM_SEAT_GAP, rise),
+    ax = FRAME_AXIS - (w + gap) / 2;
   return {
     ax,
-    ay: mix(600, 214, rise),
+    ay: mix(CLAIM_LOW_Y, CLAIM_HIGH_Y, rise),
     px: ax + gap + w / 2,
-    py: mix(CLAIM_TOP, 214, rise),
+    py: mix(CLAIM_TOP, CLAIM_HIGH_Y, rise),
     rise,
     given: glideYield(t, c.local + 0.05, CLAIM_RISE, 0.7),
   };
@@ -137,14 +154,14 @@ export function apartStage(s, t, c, g) {
     // The Agent's name keeps its gap under the Agent while it rises and joins the panel's line as the two come level,
     // on the baseline of the rule's name beside it.
     nameTop:
-      Math.max(ay + 22, mix(ay + 22, py + CLAIM_H / 2, rise)) +
+      Math.max(ay + AGENT_R, mix(ay + AGENT_R, py + CLAIM_H / 2, rise)) +
       NAME_GAP +
       rise * latinDrop("Agent", rule),
   });
   // The first plane waits a moment on its words so the rising Agent has cleared its place.
   const ats = [c.local + 0.35, c.ci, c.release, c.use, c.benefit],
     stateAts = [c.passed, c.noResult, c.release, c.use, c.noObs],
-    x = 960 - PLANE_W / 2;
+    x = FRAME_AXIS - PLANE_W / 2;
   termRow(t, [rule], [c.first2], [word("taken-apart")], [c.apart], px, under, {
     alpha: g,
     align: "center",
