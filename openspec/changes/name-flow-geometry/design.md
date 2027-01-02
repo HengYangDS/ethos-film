@@ -31,4 +31,7 @@ lives in `rail.js` beside `railFlow`; the rebuilt films are byte-identical to 2.
 
 ## Outcome
 
-Pending.
+The rebuilt films, captions, transcripts and covers are byte-identical to release 2.2.0's
+(comparison in `build/evidence/name-flow-geometry/comparison.md`): no edition is cut. `npm test`
+(27 pass) and `mise run check` pass; the Change is archived and proven, then `ethos land`,
+`ethos land --closeout` and `ethos publish` of `dev`.
