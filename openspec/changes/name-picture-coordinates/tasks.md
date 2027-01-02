@@ -10,5 +10,6 @@
       reports no change.
 - [x] 1.4 Name the coordinate literals in scenes 07–09. Done when `npm test` passes and Prettier
       reports no change.
-- [ ] 1.5 Rebuild both editions and compare them with release 2.2.0. Done when the comparison is
+- [x] 1.5 Rebuild both editions and compare them with release 2.2.0. Done when the comparison is
       recorded and the next step is stated.
+      (build/evidence/name-picture-coordinates/comparison.md: 16 of 16 assets byte-identical to 2.2.0; record only)

@@ -40,4 +40,7 @@ type sizes, opacities, ratios, counts or timing values; moving layout between mo
 
 ## Outcome
 
-Pending.
+The rebuilt films, captions, transcripts and covers are byte-identical to release 2.2.0's (16 of 16
+assets; comparison in `build/evidence/name-picture-coordinates/comparison.md`): no edition is cut.
+`npm test` (27 pass) and `mise run check` pass; the Change is archived and proven, then `ethos land`,
+`ethos land --closeout` and `ethos publish` of `dev`.
