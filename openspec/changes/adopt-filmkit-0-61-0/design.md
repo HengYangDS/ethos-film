@@ -27,4 +27,7 @@ compared with release 2.2.0.
 
 ## Outcome
 
-Pending.
+The rebuilt films, captions, transcripts and covers are byte-identical to release 2.2.0's
+(comparison in `build/evidence/adopt-filmkit-0-61-0/comparison.md`), so no edition is cut. The
+Change is archived and proven, then `ethos land`, `ethos land --closeout` and `ethos publish` of
+`dev`; the pin ships with the next edition.
